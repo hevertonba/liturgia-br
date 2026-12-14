@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap");
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
+@import "tailwindcss";
 
 
 :root{--fundo:#f7f5f0;--superficie:#fff;--superficie2:#f0ede8;--texto:#1a1714;--texto-sub:#6b6560;--borda:#e2ddd6;--sombra:rgba(0,0,0,.06);--sombra-hover:rgba(0,0,0,.14);--liturgica:#2e7d32;--liturgica-rgb:46,125,50;--ouro:#8a6d1f;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;--r-sm:6px;--r-md:12px;--r-lg:20px;--t:.3s ease;--tc:.8s ease}
@@ -258,3 +257,4 @@ body{overflow-x:clip}
 .acervo-vazio a,.search-status a{color:var(--liturgica);font-weight:600}
 @media(max-width:768px){.acervo-grid{grid-template-columns:1fr 1fr;gap:22px 18px}.acervo-dropdown.is-open{padding:22px 0}}
 @media(max-width:340px){.acervo-grid{grid-template-columns:1fr}}
+

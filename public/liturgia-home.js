@@ -1,3 +1,4 @@
+
 const $=id=>document.getElementById(id);
 function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
 
@@ -33,7 +34,7 @@ function toggleDark(){applyTheme(document.documentElement.getAttribute('data-the
 /* ===== ACERVO ===== */
 /* Para adicionar ou remover uma página, edite apenas esta lista: ['Nome', '/p/pagina.html'].
    Grupos sem links são ignorados automaticamente. */
-const SITE='';
+const SITE='https://liturgia-br.blogspot.com';
 const ACERVO=[
   {titulo:'Fundamentos',links:[
     ['Início','/'],['A Igreja Católica','/p/igreja-catolica.html'],['Os Sacramentos','/p/sacramentos.html'],
@@ -62,7 +63,7 @@ function renderAcervo(){
     const ul=document.createElement('ul');
     links.forEach(([nome,href])=>{
       const li=document.createElement('li'),a=document.createElement('a');
-      a.href=/^https?:/.test(href)?href:href.replace(/^\/p\//,'/').replace(/\.html(?:\?.*)?$/,'');a.textContent=nome;li.appendChild(a);ul.appendChild(li);
+      a.href=/^https?:/.test(href)?href:SITE+href;a.textContent=nome;li.appendChild(a);ul.appendChild(li);
     });
     grp.appendChild(ul);box.appendChild(grp);
   });
@@ -84,7 +85,7 @@ function filtrarAcervo(){
     g.querySelectorAll('li').forEach(li=>{const m=!f||norm(li.textContent).includes(f);li.style.display=m?'':'none';if(m){hit=true;total++}});
     g.style.display=hit?'':'none';
   });
-  const siteUrl=`/buscar?q=${encodeURIComponent(term)}`;
+  const siteUrl=`${SITE}/search?q=${encodeURIComponent(term)}`;
   $('searchStatus').innerHTML=term&&total?`Resultados do acervo para <strong>“${escapeHtml(term)}”</strong> · <a href="${siteUrl}">buscar também nos artigos →</a>`:'';
   const vz=$('acervoVazio');vz.hidden=!(term&&total===0);
   vz.innerHTML=term&&total===0?`Nenhuma página do acervo corresponde a “${escapeHtml(term)}”. <a href="${siteUrl}">Buscar nos artigos do site →</a>`:'';
@@ -96,7 +97,7 @@ function setupBusca(){
     const t=e.target.value.trim();if(!t)return;
     const vis=[...document.querySelectorAll('.cat-group li')].filter(li=>li.style.display!=='none');
     if(vis.length===1)location.href=vis[0].querySelector('a').href;
-    else if(!vis.length)location.href=`/buscar?q=${encodeURIComponent(t)}`;
+    else if(!vis.length)location.href=`${SITE}/search?q=${encodeURIComponent(t)}`;
   });
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleAcervo(false);fecharModalOracao(true)}});
@@ -208,7 +209,7 @@ const LIT_API='https://liturgia.up.railway.app/v2/',LIT_CK='liturgia_home_cache_
 const litUrl=d=>`${LIT_API}?dia=${d.getDate()}&mes=${d.getMonth()+1}&ano=${d.getFullYear()}`;
 const dayKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const isoDay=d=>{const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
-const liturgyDayUrl=d=>`/liturgia?data=${isoDay(d)}`;
+const liturgyDayUrl=d=>`${SITE}/p/liturgia.html?data=${isoDay(d)}`;
 let litNow=null,litPromise=null;
 
 /* Remove tags e decodifica entidades (&#8212; &amp; &nbsp; ...) sem executar HTML */
@@ -304,7 +305,7 @@ function loadHomeLiturgy(){
 function shareLiturgia(){
   const ev=readingItems(litNow,'evangelho')[0],d=new Date();
   const txt=`Liturgia de hoje — ${d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}\n${cleanText(litNow&&litNow.liturgia)||'Liturgia Diária'}${ev?'\nEvangelho: '+cleanText(ev.referencia):''}`;
-  const url=location.origin+'/liturgia';
+  const url='https://liturgia-br.blogspot.com/p/liturgia.html';
   if(navigator.share){navigator.share({title:'Liturgia.br',text:txt,url}).catch(()=>{});return}
   window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url),'_blank','noopener');
 }
@@ -319,7 +320,7 @@ async function shareLiturgiaImage(e){if(e)e.stopPropagation();const ev=readingIt
  x.fillStyle='#1a1714';x.font='500 58px Georgia';x.fillText(d.toLocaleDateString('pt-BR',{weekday:'long'}),W/2,275);x.fillStyle=color;x.font='700 48px Arial';x.fillText(d.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),W/2,355);
  x.fillStyle='#6b6560';x.font='600 30px Arial';x.fillText('COR LITÚRGICA',W/2,490);x.fillStyle=color;x.font='700 46px Georgia';x.fillText(cleanText(litNow&&litNow.cor)||'Litúrgica',W/2,555);
  x.fillStyle='#8a6d1f';x.font='600 30px Arial';x.fillText('EVANGELHO',W/2,700);x.fillStyle='#1a1714';x.font='700 52px Georgia';const ref=cleanText(ev.referencia)||'Evangelho do dia';const words=ref.split(' ');let lines=[''];for(const word of words){const i=lines.length-1,test=lines[i]?lines[i]+' '+word:word;if(x.measureText(test).width>850)lines.push(word);else lines[i]=test}lines.forEach((line,i)=>x.fillText(line,W/2,790+i*65));
- x.fillStyle='#6b6560';x.font='italic 30px Georgia';x.fillText('“A tua palavra é lâmpada para os meus pés.”',W/2,1030);x.font='500 24px Arial';x.fillText('liturgia.br',W/2,1160);
+ x.fillStyle='#6b6560';x.font='italic 30px Georgia';x.fillText('“A tua palavra é lâmpada para os meus pés.”',W/2,1030);x.font='500 24px Arial';x.fillText('liturgia-br.blogspot.com',W/2,1160);
  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob){alert('Não foi possível gerar a imagem.');return}const file=new File([blob],`liturgia-${isoDay(d)}.png`,{type:'image/png'});const shareData={title:'Liturgia do dia · Liturgia.br',text:`Evangelho: ${ref}`,files:[file]};
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share(shareData);return}catch(err){if(err.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);alert('Cartão baixado. Agora você pode publicá-lo no Instagram ou no status.');
@@ -359,7 +360,7 @@ $('latestPostsFeed').addEventListener('click',e=>{
   else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>{const i=b.querySelector('i');i.className='fas fa-check';setTimeout(()=>i.className='fas fa-link',2000)})}
 });
 function loadLatestPosts(){
-  fetchCached('liturgia_feed_summary_v1','https://liturgia.br/feeds/posts/summary?alt=json&max-results='+MAX_POSTS,108e5)
+  fetchCached('liturgia_feed_summary_v1','/api/blogger/posts',108e5)
     .then(t=>renderPosts(JSON.parse(t).feed.entry||[]))
     .catch(()=>{$('latestPostsFeed').innerHTML='<div style="color:var(--texto-sub);font-style:italic;padding:40px;text-align:center;width:100%">Não foi possível carregar os artigos no momento.</div>'});
 }
