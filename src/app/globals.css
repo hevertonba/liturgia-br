@@ -1,26 +1,260 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root{--fundo:#f7f5f0;--superficie:#fff;--superficie2:#f0ede8;--texto:#1a1714;--texto-sub:#6b6560;--borda:#e2ddd6;--sombra:rgba(0,0,0,.06);--sombra-hover:rgba(0,0,0,.14);--liturgica:#2e7d32;--liturgica-rgb:46,125,50;--ouro:#8a6d1f;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;--r-sm:6px;--r-md:12px;--r-lg:20px;--t:.3s ease;--tc:.8s ease}
+[data-theme=dark]{--fundo:#111009;--superficie:#1d1b17;--superficie2:#252320;--texto:#f0ede8;--texto-sub:#a19c96;--borda:#302e2a;--sombra:rgba(0,0,0,.3);--sombra-hover:rgba(0,0,0,.5);--ouro:#d4b25c}
+/* Blogger */
+.Header,.header-widget,.Navbar,.blog-title,.header-outer,.footer-outer,.attribution,.bg-photo-overlay,.date-header,.post-footer,.blog-pager,.sidebar,.feed-links{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);font-family:var(--sans);color:var(--texto);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background-color var(--tc),color var(--tc)}
+a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(var(--liturgica-rgb),.45);outline-offset:3px}
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+/* Topo */
+.top-bar{background:var(--superficie);border-bottom:2px solid var(--liturgica);position:sticky;top:0;z-index:1000;transition:border-color var(--tc),background-color var(--tc)}
+.navbar-content{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px}
+.logo-area h1{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1;letter-spacing:-.5px}
+.logo-area h1 span{color:var(--liturgica);font-style:italic;transition:color var(--tc)}
+.logo-subtitle{font-size:.64rem;color:var(--texto-sub);text-transform:uppercase;letter-spacing:3px;margin-top:4px;font-weight:500}
+.navbar-controls{display:flex;align-items:center;gap:10px}
+.search-box{display:flex;align-items:center;background:var(--fundo);border-radius:24px;padding:2px 14px;border:1px solid var(--borda);transition:var(--t)}
+.search-box:focus-within{border-color:var(--liturgica)}
+.search-box i{color:var(--texto-sub);font-size:.8rem}
+.search-box input{border:0;background:transparent;padding:7px 9px;outline:0;width:210px;font-size:.85rem;color:var(--texto)}
+.btn-acervo{background:transparent;border:1px solid var(--borda);font-weight:600;color:var(--texto);display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:.85rem;border-radius:24px;transition:var(--t)}
+.btn-acervo:hover,.btn-acervo.active{border-color:var(--liturgica);color:var(--liturgica)}
+.btn-acervo i{font-size:.7rem;transition:transform var(--t)}.btn-acervo.active i{transform:rotate(180deg)}
+.action-icons{display:flex;align-items:center;gap:6px}
+.icon-btn{min-width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--borda);background:transparent;color:var(--texto-sub);font-size:.9rem;transition:var(--t)}
+.icon-btn:hover,.icon-btn.active{background:var(--liturgica);color:#fff;border-color:var(--liturgica)}
+.icon-btn .lbl,.install-home-btn{display:none}
+/* Acervo */
+.acervo-dropdown{max-height:0;overflow:hidden;background:var(--superficie);border-bottom:1px solid var(--borda);transition:max-height .5s cubic-bezier(.4,0,.2,1),padding var(--t)}
+.acervo-dropdown.is-open{max-height:2000px;padding:30px 0}
+.acervo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:30px}
+.cat-group h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--liturgica);margin-bottom:12px;border-bottom:1px solid var(--borda);padding-bottom:7px}
+.cat-group ul{list-style:none}.cat-group li{margin-bottom:6px}
+.cat-group a{font-size:.86rem;color:var(--texto-sub);transition:var(--t);display:inline-block}
+.cat-group a:hover{color:var(--liturgica);transform:translateX(4px)}
+.search-status{padding:0 0 8px;color:var(--texto-sub);font-size:.72rem;grid-column:1/-1}.search-status strong{color:var(--liturgica)}
+/* Conteúdo */
+.main-content{padding:36px 24px 56px}
+.section-header{margin-bottom:22px}
+.section-title{font-family:var(--serif);font-size:1.6rem;font-weight:600;display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--borda)}
+.section-title i{color:var(--liturgica);font-size:1.05rem}
+.section-description{font-size:.88rem;color:var(--texto-sub);max-width:780px}
+.main-content>section{margin-bottom:52px}
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-md);box-shadow:0 2px 14px var(--sombra);overflow:hidden;margin-bottom:20px}
+.hero-date{padding:32px;border-left:5px solid var(--liturgica);transition:border-color var(--tc)}
+.weekday-text{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--texto-sub)}
+.date-row{display:flex;align-items:baseline;gap:10px;margin:2px 0 12px}
+.day-text{font-family:var(--serif);font-size:4.6rem;font-weight:300;line-height:1;color:var(--liturgica);transition:color var(--tc)}
+.month-text{font-size:1rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--texto-sub)}
+.season-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(var(--liturgica-rgb),.1);color:var(--liturgica);padding:4px 12px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.season-chip::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--liturgica)}
+.celebration-name{font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.15;margin-top:14px}
+.celebration-meta{font-size:.78rem;color:var(--texto-sub)}
+.countdown-row{margin-top:16px;padding-top:14px;border-top:1px solid var(--borda);font-size:.8rem;color:var(--texto-sub)}
+.countdown-row strong{color:var(--liturgica)}
+.hero-readings{padding:28px 32px;background:var(--superficie2);display:flex;flex-direction:column;transition:background-color var(--tc)}
+.readings-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.readings-head h2{font-family:var(--serif);font-size:1.7rem;line-height:1.1}
+.today-color{font-size:.7rem;color:var(--liturgica);font-weight:700;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.reading-row{padding:11px 0;border-top:1px solid var(--borda)}
+.reading-row strong{display:block;color:var(--liturgica);font-size:.66rem;text-transform:uppercase;letter-spacing:.09em}
+.reading-row p{font-size:.88rem;color:var(--texto);overflow-wrap:anywhere}
+.readings-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.readings-foot small{font-size:.68rem;color:var(--texto-sub)}
+.today-link,.widget-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:22px;background:var(--liturgica);color:#fff;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--t)}
+.today-link:hover,.widget-btn:hover{filter:brightness(1.15)}
+/* Acesso rápido */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:52px}
+.quick a{display:flex;align-items:center;gap:14px;background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-md);padding:16px 18px;transition:var(--t)}
+.quick a:hover{border-color:var(--liturgica);transform:translateY(-2px);box-shadow:0 8px 22px var(--sombra-hover)}
+.quick i{font-size:1.3rem;color:var(--ouro);width:26px;text-align:center}
+.quick b{display:block;font-family:var(--serif);font-size:1.1rem;line-height:1.2}
+.quick span{font-size:.74rem;color:var(--texto-sub);line-height:1.3;display:block}
+/* Festas */
+.feasts-strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.feasts-strip::-webkit-scrollbar{display:none}
+.feast-chip{flex-shrink:0;display:flex;align-items:center;gap:12px;background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-lg);padding:9px 18px 9px 14px;font-size:.82rem;white-space:nowrap}
+.feast-days{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--liturgica);min-width:28px;text-align:center;line-height:1}
+.feast-info{display:flex;flex-direction:column}.feast-name{font-weight:600}.feast-date{color:var(--texto-sub);font-size:.74rem}
+/* Horas */
+.clock-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.hour-card{background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-md);padding:14px 10px;text-align:center;opacity:.6;transition:var(--t);position:relative;overflow:hidden}
+.hour-card.is-active{opacity:1;border-color:var(--liturgica);box-shadow:0 4px 16px rgba(var(--liturgica-rgb),.18)}
+.hour-latin{font-family:var(--serif);font-size:1.15rem;font-weight:700;display:block}
+.hour-card.is-active .hour-latin{color:var(--liturgica)}
+.hour-pt{font-size:.68rem;font-weight:600;color:var(--texto-sub);text-transform:uppercase;letter-spacing:.5px;display:block}
+.hour-range{font-size:.68rem;color:var(--texto-sub);margin-top:6px;display:block}
+.hour-progress{position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--borda)}
+.hour-progress-fill{height:100%;width:0;background:var(--liturgica);transition:width 1s linear}
+/* Feed */
+.feed-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+.feed-top>div:first-child{flex:1;min-width:260px}
+.feed-arrows{display:flex;gap:8px;margin-bottom:22px}
+.arrow-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--borda);background:var(--superficie);color:var(--texto-sub);transition:var(--t)}
+.arrow-btn:hover{background:var(--liturgica);color:#fff;border-color:var(--liturgica)}
+.feed-grid{display:flex;overflow-x:auto;gap:20px;padding-bottom:16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--liturgica) var(--borda)}
+.skeleton{background:linear-gradient(90deg,var(--superficie2) 25%,var(--borda) 50%,var(--superficie2) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.feed-card-skeleton{flex:0 0 290px;height:340px;border-radius:var(--r-md)}
+.feed-card{flex:0 0 290px;scroll-snap-align:start;background:var(--superficie);border-radius:var(--r-md);overflow:hidden;border:1px solid var(--borda);transition:var(--t);display:flex;flex-direction:column;position:relative}
+.feed-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px var(--sombra-hover)}
+.feed-link{position:absolute;inset:0;z-index:1}
+.feed-img{height:170px;width:100%;object-fit:cover;background:var(--superficie2)}
+.feed-conteudo{padding:16px 18px 14px;display:flex;flex-direction:column;flex:1}
+.feed-meta{display:flex;justify-content:space-between;font-size:.68rem;color:var(--texto-sub);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.feed-tag{color:var(--ouro)}
+.feed-title{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.3;margin-bottom:6px}
+.feed-title,.feed-snippet{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.feed-title{-webkit-line-clamp:2}.feed-snippet{-webkit-line-clamp:3;font-size:.82rem;color:var(--texto-sub);line-height:1.5;margin-bottom:12px;flex:1}
+.feed-footer{display:flex;justify-content:space-between;align-items:center}
+.feed-readmore{font-size:.74rem;font-weight:700;color:var(--liturgica);text-transform:uppercase;letter-spacing:.5px}
+.share{position:relative;z-index:2;display:flex;gap:4px}
+.share button{width:30px;height:30px;border-radius:50%;border:1px solid var(--borda);background:transparent;color:var(--texto-sub);font-size:.78rem;transition:var(--t)}
+.share button:hover{background:var(--liturgica);color:#fff;border-color:var(--liturgica)}
+/* Flutuantes */
+.fab-group{position:fixed;bottom:22px;z-index:9997}.fab-group.left{left:22px}.fab-group.right{right:22px}
+.fab-btn{width:44px;height:44px;border-radius:50%;background:var(--superficie);border:1px solid var(--borda);box-shadow:0 4px 14px var(--sombra-hover);color:var(--liturgica);font-size:1rem;transition:var(--t)}
+.fab-btn:hover{background:var(--liturgica);color:#fff}
+.widget-base{position:fixed;bottom:80px;width:300px;background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-lg);box-shadow:0 16px 40px var(--sombra-hover);z-index:9999;transform:translateY(16px) scale(.96);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .35s ease}
+.widget-base.aberto{transform:none;opacity:1;pointer-events:all}
+.widget-liturgia-lateral{right:22px}.widget-santo-lateral{left:22px}
+.widget-header{border:0;width:100%;text-align:left;color:inherit;background:var(--superficie2);padding:13px 18px;border-bottom:1px solid var(--borda);border-radius:var(--r-lg) var(--r-lg) 0 0;display:flex;justify-content:space-between;align-items:center}
+.widget-header h4{font-family:var(--serif);font-size:1rem}.widget-header i{color:var(--texto-sub)}
+.widget-conteudo{padding:20px;text-align:center}
+.widget-titulo{font-family:var(--serif);font-size:1.1rem;color:var(--liturgica);margin-bottom:8px;font-style:italic}
+.widget-texto{font-size:.86rem;color:var(--texto-sub);margin-bottom:16px}
+.widget-santo-img{width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:3px solid var(--ouro)}
+.widget-btn.ouro{background:var(--ouro)}
+/* Player discreto */
+.player{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:var(--superficie);border:1px solid var(--borda);border-radius:30px;padding:3px;box-shadow:0 4px 14px var(--sombra-hover);z-index:9996;opacity:.78;transition:opacity var(--t)}
+.player:hover,.player:focus-within,.player.playing{opacity:1}
+.player .btn-ctrl{width:36px;height:36px;border:0;background:transparent;border-radius:50%;color:var(--texto-sub);font-size:.8rem;transition:var(--t);flex-shrink:0}
+.player .btn-ctrl:hover{color:var(--liturgica)}
+.player .main-play{background:var(--liturgica);color:#fff}.player .main-play:hover{color:#fff;filter:brightness(1.15)}
+.player-more{display:flex;align-items:center;max-width:0;overflow:hidden;opacity:0;transition:max-width .4s ease,opacity .3s ease}
+.player:hover .player-more,.player:focus-within .player-more,.player.playing .player-more{max-width:min(250px,calc(100vw - 220px));opacity:1}
+.player-info{min-width:0;margin:0 6px 0 10px;max-width:140px}
+.player-status{display:block;font-size:.58rem;text-transform:uppercase;font-weight:700;color:var(--liturgica);letter-spacing:1px;line-height:1.2}
+.player-title{display:block;font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Hoje na Igreja / acessibilidade */
+.skip-link{position:absolute;left:12px;top:-60px;background:var(--liturgica);color:#fff;padding:8px 14px;border-radius:0 0 8px 8px;z-index:100000;font-size:.8rem;font-weight:600;transition:top .2s}.skip-link:focus{top:0}
+.today-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.today-card{display:flex;align-items:center;gap:16px;background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-md);padding:16px 20px;transition:var(--t)}
+.today-card:hover{border-color:var(--liturgica);transform:translateY(-2px);box-shadow:0 8px 22px var(--sombra-hover)}
+.today-card>i{font-size:1.6rem;color:var(--ouro);width:56px;text-align:center;flex-shrink:0}
+.today-card img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--ouro);flex-shrink:0}
+.today-card img[hidden]{display:none}
+.today-card small{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--liturgica)}
+.today-card b{display:block;font-family:var(--serif);font-size:1.25rem;line-height:1.2}
+.today-card span{display:block;font-size:.76rem;color:var(--texto-sub);line-height:1.4}
+.font-ctrl{display:none}.prayer-mode .font-ctrl{display:inline-flex}
+.prayer-mode .reading-row p{font-size:calc(1rem*var(--fs,1))}
+/* Rodapé */
+.site-footer{background:var(--superficie);border-top:1px solid var(--borda);padding:40px 24px 28px;text-align:center}
+.site-footer .motto{font-family:var(--serif);font-size:1.3rem;color:var(--liturgica);font-style:italic}
+.footer-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:760px;margin:22px auto;text-align:left}
+.footer-column h4{font-family:var(--serif);color:var(--liturgica);font-size:1.05rem;margin-bottom:6px}
+.footer-column a,.footer-nav a{display:block;color:var(--texto-sub);font-size:.78rem;margin:4px 0;transition:color var(--t)}
+.footer-column a:hover,.footer-nav a:hover{color:var(--liturgica)}
+.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin-bottom:16px}
+.footer-nav a{text-transform:uppercase;letter-spacing:1px;font-size:.7rem}
+.footer-source{padding-top:16px;border-top:1px solid var(--borda);font-size:.72rem;color:var(--texto-sub)}
+/* Oração */
+#banner-oracao{background:var(--superficie);padding:10px 20px;border-bottom:2px solid var(--ouro);position:relative;z-index:1001;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.banner-content{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1120px;margin:0 auto}
+.banner-info{display:flex;align-items:center;gap:14px}.banner-info i{color:var(--ouro);font-size:1.3rem}
+.banner-info p{font-size:.8rem;color:var(--texto-sub);margin:0;line-height:1.3}
+.banner-info strong{font-family:var(--serif);font-size:1.2rem;color:var(--liturgica)}
+.btn-orar{background:var(--ouro);border:0;color:#fff;padding:8px 18px;border-radius:20px;font-weight:700;font-size:.82rem;transition:var(--t)}.btn-orar:hover{filter:brightness(1.1)}
+.btn-fechar-banner{background:none;border:0;color:var(--texto-sub);font-size:1.5rem}.btn-fechar-banner:hover{color:var(--liturgica)}
+.modal-liturgico{display:none;position:fixed;z-index:99999;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.modal-body{background:var(--superficie);color:var(--texto);margin:10vh auto;padding:30px;border-radius:var(--r-lg);max-width:500px;width:calc(100% - 32px);max-height:80vh;overflow-y:auto;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+#modal-titulo{font-family:var(--serif);color:var(--liturgica);font-size:2rem;text-align:center;margin-bottom:18px;border-bottom:1px solid var(--borda);padding-bottom:10px}
+.oracao-texto p{margin-bottom:14px;font-size:1.02rem}.oracao-texto b{color:var(--liturgica)}
+.btn-amem{background:var(--liturgica);color:#fff;border:0;padding:12px 20px;border-radius:30px;font-weight:700;width:100%;margin-top:16px;text-transform:uppercase;letter-spacing:1px}
+/* Modo oração */
+.prayer-mode .hp,.prayer-mode .acervo-dropdown,.prayer-mode .fab-group,.prayer-mode .widget-base,.prayer-mode .player,.prayer-mode .search-box,.prayer-mode .btn-acervo,.prayer-mode .social,.prayer-mode #darkToggle,.prayer-mode .site-footer{display:none!important}
+.prayer-mode .main-content{max-width:860px;padding-top:40px}
+.prayer-mode .hero{grid-template-columns:1fr}
+.prayer-mode #prayerModeBtn{width:auto;padding:0 14px;gap:8px;border-radius:24px;background:var(--liturgica);color:#fff;border-color:var(--liturgica)}
+.prayer-mode #prayerModeBtn .lbl{display:inline;font-size:.74rem;font-weight:700}
+/* Responsivo */
+@media(max-width:1000px){.clock-grid{grid-template-columns:repeat(4,1fr)}.quick{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
+@media(max-width:768px){.today-row{grid-template-columns:1fr}.navbar-content{flex-wrap:wrap;height:auto;padding:10px 0}.navbar-controls{width:100%;justify-content:space-between}.search-box{flex:1}.search-box input{width:100%;min-width:0}.install-home-btn:not([hidden]){display:inline-flex}.hero-date,.hero-readings{padding:22px}.footer-columns{grid-template-columns:1fr;text-align:center}.widget-base{width:calc(100vw - 32px)}.widget-liturgia-lateral{right:16px}.widget-santo-lateral{left:16px}.fab-group.left{left:16px}.fab-group.right{right:16px}.banner-content{flex-wrap:wrap;justify-content:center;text-align:center}.banner-info{width:100%;justify-content:center}.clock-grid{display:flex;overflow-x:auto}.hour-card{flex:0 0 120px}}
+@media(max-width:480px){.logo-area h1{font-size:1.7rem}.day-text{font-size:3.6rem}.btn-acervo span{display:none}.feed-card{flex-basis:260px}.quick{grid-template-columns:1fr}.main-content{padding-inline:16px}.container{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+/* ===== v3: Blogger, novos elementos e mobile ===== */
+html,body{min-width:0!important;max-width:100%!important}
+body{overflow-x:clip}
+.content-outer,.content-inner,.main-inner,.columns,.column-center-outer,.column-center-inner,.region-inner,.post-outer,.post,.post-body,.main,.content{width:auto!important;min-width:0!important;max-width:100%!important}
+.main-inner .column-center-inner,.main-inner .columns,.post-outer{padding-left:0!important;padding-right:0!important}
+.refrao{display:block;margin-top:3px;font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.4;color:var(--liturgica)}
+.reading-row .ref{display:block;font-weight:500}
+.reading-row[hidden]{display:none}
+.gospel-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.gospel-toggle,.share-image-btn{border:1px solid var(--borda);background:var(--superficie);color:var(--liturgica);border-radius:22px;padding:7px 13px;font-size:.72rem;font-weight:700;transition:var(--t)}
+.gospel-toggle:hover,.share-image-btn:hover{border-color:var(--liturgica);background:rgba(var(--liturgica-rgb),.08)}
+.gospel-panel{margin-top:12px;padding:16px 18px;border-left:3px solid var(--liturgica);background:var(--superficie);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:.92rem;white-space:pre-line;line-height:1.75}
+.gospel-panel[hidden]{display:none}
+#homeSantoHistoria{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.hero-readings[data-day-link]{cursor:pointer}
+.hero-readings[data-day-link]:focus-visible{outline:3px solid rgba(var(--liturgica-rgb),.45);outline-offset:3px}
+#todayLiturgia[aria-busy=true] .reading-row p{color:var(--texto-sub);font-style:italic}
+.hero-readings.is-stale .reading-row p{opacity:.6}
+.foot-actions{display:flex;align-items:center;gap:8px}
+#clockGrid{position:relative}
+.yt-wrap{position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+.bottom-bar,.now-strip{display:none}
+.social-row{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media(max-width:768px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .top-bar{position:static}
+  .navbar-content{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo icons" "search search";height:auto;padding:12px 0;gap:10px 12px;align-items:center}
+  .navbar-controls{display:contents}
+  .logo-area{grid-area:logo}.action-icons{grid-area:icons;justify-self:end}.search-box{grid-area:search}
+  .btn-acervo,.action-icons .social,.fab-group,.player{display:none}
+  .icon-btn{min-width:40px;height:40px}
+  .search-box{padding:3px 16px}.search-box input{font-size:16px;width:100%;min-width:0}
+  .main-content{padding:20px 16px 36px}
+  .main-content>section{margin-bottom:38px}
+  .section-title{font-size:1.35rem}
+  .hero-date,.hero-readings{padding:20px}
+  .day-text{font-size:3.6rem}
+  .readings-head h2{font-size:1.45rem}
+  .readings-foot{flex-wrap:wrap}
+  .quick{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:38px}
+  .quick a{flex-direction:column;text-align:center;padding:14px 8px;gap:6px}.quick span{display:none}
+  .today-card{padding:14px 16px}
+  .feed-arrows{display:none}
+  .feed-card{flex:0 0 78vw;max-width:300px}
+  .modal-body{margin:6vh auto}
+  .bottom-bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:9998;background:var(--superficie);border-top:1px solid var(--borda);padding:4px 6px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px var(--sombra)}
+  .bb-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--texto-sub);font-size:.64rem;font-weight:600;min-height:52px;transition:color var(--t)}
+  .bb-btn i{font-size:1.15rem}
+  .bb-btn:active,.bb-btn.on{color:var(--liturgica)}
+  .bb-play i{width:44px;height:44px;border-radius:50%;background:var(--liturgica);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-top:-20px;box-shadow:0 4px 12px var(--sombra-hover)}
+  .bb-play span{margin-top:-2px}
+  body.audio-on .now-strip{display:flex;align-items:center;gap:6px;position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9997;background:var(--superficie);border:1px solid var(--borda);border-radius:26px;padding:3px;box-shadow:0 4px 14px var(--sombra-hover)}
+  .now-strip .btn-ctrl{width:36px;height:36px;border:0;background:transparent;border-radius:50%;color:var(--texto-sub);flex-shrink:0}
+  .now-strip span{flex:1;min-width:0;font-size:.76rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .widget-base{left:12px!important;right:12px!important;width:auto;bottom:calc(78px + env(safe-area-inset-bottom))}
+  .prayer-mode{padding-bottom:0}
+  .prayer-mode .bottom-bar,.prayer-mode .now-strip{display:none!important}
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@media(max-width:480px){.quick{grid-template-columns:1fr 1fr}.feed-card{flex:0 0 78vw}}
+/* ===== v4: acervo ===== */
+.acervo-dropdown{visibility:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),padding var(--t),visibility 0s linear .5s}
+.acervo-dropdown.is-open{visibility:visible;transition-delay:0s,0s,0s}
+.acervo-vazio{grid-column:1/-1;font-size:.9rem;color:var(--texto-sub);padding:6px 0}
+.acervo-vazio a,.search-status a{color:var(--liturgica);font-weight:600}
+@media(max-width:768px){.acervo-grid{grid-template-columns:1fr 1fr;gap:22px 18px}.acervo-dropdown.is-open{padding:22px 0}}
+@media(max-width:340px){.acervo-grid{grid-template-columns:1fr}}
