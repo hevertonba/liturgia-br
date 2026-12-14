@@ -37,20 +37,20 @@ function toggleDark(){applyTheme(document.documentElement.getAttribute('data-the
 const SITE='https://liturgia-br.blogspot.com';
 const ACERVO=[
   {titulo:'Fundamentos',links:[
-    ['Início','/'],['A Igreja Católica','/p/igreja-catolica.html'],['Os Sacramentos','/p/sacramentos.html'],
-    ['Os Santos','/p/santo-do-dia.html'],['O Ano Litúrgico','/p/ano-liturgico.html'],['Doutrina Social da Igreja','/p/dsi.html'],
-    ['Latim Litúrgico','/p/latim.html'],['Apologética','/p/apologetica.html']]},
+    ['Início','/'],['A Igreja Católica','/igreja-catolica'],['Os Sacramentos','/sacramentos'],
+    ['Os Santos','/santo-do-dia'],['O Ano Litúrgico','/ano-liturgico'],['Doutrina Social da Igreja','/dsi'],
+    ['Latim Litúrgico','/latim'],['Apologética','/apologetica']]},
   {titulo:'A Santa Missa',links:[
-    ['A Eucaristia','/p/eucaristia.html'],['Estrutura da Missa','/p/santa-missa.html'],['Missal Romano','/p/missal-romano.html'],
-    ['Livros Litúrgicos','/p/livros-liturgicos.html'],['Objetos Sagrados','/p/objetos-liturgicos.html'],['Vestes Litúrgicas','/p/vestes.html'],
-    ['Posições e Gestos','/p/posicoes-liturgicas.html'],['Símbolos','/p/simbolos-liturgicos.html']]},
+    ['A Eucaristia','/eucaristia'],['Estrutura da Missa','/santa-missa'],['Missal Romano','/missal-romano'],
+    ['Livros Litúrgicos','/livros-liturgicos'],['Objetos Sagrados','/objetos-liturgicos'],['Vestes Litúrgicas','/vestes'],
+    ['Posições e Gestos','/posicoes-liturgicas'],['Símbolos','/simbolos-liturgicos']]},
   {titulo:'Espiritualidade',links:[
-    ['Bíblia','/p/biblia.html'],['Liturgia Diária','/p/liturgia.html'],['Guia de Confissão','/p/confissao.html'],
-    ['Lectio Divina','/p/lectio-divina.html'],['Orações','/p/oracoes_11.html'],['O Santo Rosário','/p/rosario.html'],['Via Sacra','/p/viasacra.html']]},
-  {titulo:'Música',links:[['Músicas para Missa','/p/musicas-para-missa.html'],['Música Sacra','/p/musica-sacra_01557338060.html']]},
+    ['Bíblia','/biblia'],['Liturgia Diária','/liturgia'],['Guia de Confissão','/confissao'],
+    ['Lectio Divina','/lectio-divina'],['Orações','/oracoes'],['O Santo Rosário','/rosario'],['Via Sacra','/via-sacra']]},
+  {titulo:'Música',links:[['Músicas para Missa','/musicas-para-missa'],['Música Sacra','/musica-sacra']]},
   {titulo:'Governo da Igreja',links:[
-    ['Ministério Petrino','/p/ministerio-petrino.html'],['O Conclave','/p/conclave-escolha-do-papa.html'],['O Episcopado','/p/episcopado.html'],
-    ['A Igreja Local','/p/igreja-local.html'],['Papa Leão XIV','/p/papa-leao-xiv.html']]}
+    ['Ministério Petrino','/ministerio-petrino'],['O Conclave','/conclave'],['O Episcopado','/episcopado'],
+    ['A Igreja Local','/igreja-local'],['Papa Leão XIV','/papa-leao-xiv']]}
 ];
 function renderAcervo(){
   const box=$('linkContainer');box.innerHTML='';
@@ -63,7 +63,7 @@ function renderAcervo(){
     const ul=document.createElement('ul');
     links.forEach(([nome,href])=>{
       const li=document.createElement('li'),a=document.createElement('a');
-      a.href=/^https?:/.test(href)?href:SITE+href;a.textContent=nome;li.appendChild(a);ul.appendChild(li);
+      a.href=/^https?:/.test(href)?href:href;a.textContent=nome;li.appendChild(a);ul.appendChild(li);
     });
     grp.appendChild(ul);box.appendChild(grp);
   });
@@ -305,7 +305,7 @@ function loadHomeLiturgy(){
 function shareLiturgia(){
   const ev=readingItems(litNow,'evangelho')[0],d=new Date();
   const txt=`Liturgia de hoje — ${d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}\n${cleanText(litNow&&litNow.liturgia)||'Liturgia Diária'}${ev?'\nEvangelho: '+cleanText(ev.referencia):''}`;
-  const url='https://liturgia-br.blogspot.com/p/liturgia.html';
+  const url=window.location.origin+'/liturgia';
   if(navigator.share){navigator.share({title:'Liturgia.br',text:txt,url}).catch(()=>{});return}
   window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url),'_blank','noopener');
 }
@@ -320,7 +320,7 @@ async function shareLiturgiaImage(e){if(e)e.stopPropagation();const ev=readingIt
  x.fillStyle='#1a1714';x.font='500 58px Georgia';x.fillText(d.toLocaleDateString('pt-BR',{weekday:'long'}),W/2,275);x.fillStyle=color;x.font='700 48px Arial';x.fillText(d.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),W/2,355);
  x.fillStyle='#6b6560';x.font='600 30px Arial';x.fillText('COR LITÚRGICA',W/2,490);x.fillStyle=color;x.font='700 46px Georgia';x.fillText(cleanText(litNow&&litNow.cor)||'Litúrgica',W/2,555);
  x.fillStyle='#8a6d1f';x.font='600 30px Arial';x.fillText('EVANGELHO',W/2,700);x.fillStyle='#1a1714';x.font='700 52px Georgia';const ref=cleanText(ev.referencia)||'Evangelho do dia';const words=ref.split(' ');let lines=[''];for(const word of words){const i=lines.length-1,test=lines[i]?lines[i]+' '+word:word;if(x.measureText(test).width>850)lines.push(word);else lines[i]=test}lines.forEach((line,i)=>x.fillText(line,W/2,790+i*65));
- x.fillStyle='#6b6560';x.font='italic 30px Georgia';x.fillText('“A tua palavra é lâmpada para os meus pés.”',W/2,1030);x.font='500 24px Arial';x.fillText('liturgia-br.blogspot.com',W/2,1160);
+ x.fillStyle='#6b6560';x.font='italic 30px Georgia';x.fillText('“A tua palavra é lâmpada para os meus pés.”',W/2,1030);x.font='500 24px Arial';x.fillText('liturgia.br',W/2,1160);
  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob){alert('Não foi possível gerar a imagem.');return}const file=new File([blob],`liturgia-${isoDay(d)}.png`,{type:'image/png'});const shareData={title:'Liturgia do dia · Liturgia.br',text:`Evangelho: ${ref}`,files:[file]};
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share(shareData);return}catch(err){if(err.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);alert('Cartão baixado. Agora você pode publicá-lo no Instagram ou no status.');

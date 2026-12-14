@@ -1,0 +1,222 @@
+<main class="app">
+<div class="barra-topo">
+<div class="site-nome">Liturgia.br</div>
+<div class="barra-links">
+<a href="https://www.cnbb.org.br/liturgia-diaria/" rel="noopener noreferrer" target="_blank">Fonte Oficial CNBB</a>
+</div>
+</div>
+<header class="cabecalho">
+<div class="cabecalho-inner">
+<div class="cabecalho-titulo">
+<h1>Liturgia Diária</h1>
+<div class="subtitulo" id="subtitulo-litur">Tempo Litúrgico</div>
+</div>
+<div class="cabecalho-data">
+<div class="data-display" id="data-civil">Carregando data...</div>
+<div class="controles-data">
+<button aria-label="Dia anterior" class="btn-nav-dia" onclick="navegarDia(-1)" title="Dia anterior"><i class="fas fa-chevron-left"></i></button>
+<input aria-label="Selecionar data" class="input-data" id="seletor-data" onchange="mudarDataManual()" type="date"/>
+<button aria-label="Próximo dia" class="btn-nav-dia" onclick="navegarDia(1)" title="Próximo dia"><i class="fas fa-chevron-right"></i></button>
+<button class="btn-hoje" onclick="irParaHoje()" title="Voltar para hoje">Hoje</button>
+</div>
+</div>
+</div>
+<div class="badge-liturgico">
+<span class="litur-grau" id="badge-grau">Féria</span>
+<span class="litur-nome" id="badge-nome">Buscando informações...</span>
+<span class="litur-cor">
+<span class="cor-circulo" id="cor-circulo"></span>
+<span id="cor-nome-badge">Verde</span>
+</span>
+<span class="barra-acoes-secundarias" style="margin-left:auto;">
+<button aria-label="Compartilhar liturgia do dia" class="btn-acao-icone" onclick="compartilharDia()" title="Compartilhar"><i class="fas fa-share-alt"></i></button>
+<button aria-label="Imprimir" class="btn-acao-icone" onclick="window.print()" title="Imprimir"><i class="fas fa-print"></i></button>
+</span>
+</div>
+<div class="seletor-celebracao-wrap" id="seletor-celebracao-wrap" style="display:none;">
+<div class="seletor-celebracao-info">
+<strong><i class="fas fa-church"></i> Celebração</strong>
+<span id="seletor-celebracao-ajuda">Escolha o formulário litúrgico deste dia.</span>
+</div>
+<select aria-label="Selecionar celebração" id="seletor-celebracao" onchange="selecionarCelebracao(this.value)"></select>
+</div>
+</header>
+<nav aria-label="Navegação principal" class="nav-abas hide-scrollbar">
+<button aria-label="Aba Leituras" class="btn-aba ativo" onclick="irAba('aba-leituras', this)">
+<i class="fas fa-book-open"></i><span>Leituras</span>
+</button>
+<button aria-label="Aba Missal" class="btn-aba" onclick="irAba('aba-missal', this)">
+<i class="fas fa-scroll"></i><span>Missal</span>
+</button>
+<button aria-label="Aba Oração Eucarística" class="btn-aba" onclick="irAba('aba-eucaristica', this)">
+<i class="fas fa-bread-slice"></i><span>Eucarística</span>
+</button>
+<button aria-label="Aba Ordo" class="btn-aba" onclick="irAba('aba-ordo', this)">
+<i class="fas fa-calendar-check"></i><span>Ordo</span>
+</button>
+<button aria-label="Aba Calendário" class="btn-aba" onclick="irAba('aba-calendario', this)">
+<i class="fas fa-calendar-alt"></i><span>Calendário</span>
+</button>
+</nav>
+<!-- ABA: LEITURAS -->
+<section class="aba ativo" id="aba-leituras">
+<div class="controles-leitura">
+<span class="badge-tempo-leitura" id="tempo-leitura-badge" style="display:none;"><i class="far fa-clock"></i><span></span></span>
+<button class="btn-ouvir" id="btn-ouvir-tudo" onclick="ouvirTudoToggle()" style="display:none;"><i class="fas fa-headphones-alt"></i><span>Ouvir Tudo</span></button>
+<label>Tamanho do texto:</label>
+<div class="botoes-fonte">
+<button aria-label="Diminuir fonte" class="btn-fonte" onclick="ajustarFonte(-0.1)">A−</button>
+<button aria-label="Aumentar fonte" class="btn-fonte" onclick="ajustarFonte(0.1)">A+</button>
+</div>
+</div>
+<div class="area-conteudo" id="area-leituras">
+<div class="loading"><i class="fas fa-circle-notch"></i>Abrindo o Lecionário Oficial...</div>
+</div>
+</section>
+<!-- ABA: MISSAL -->
+<section class="aba" id="aba-missal">
+<div class="controles-leitura">
+<label>Tamanho do texto:</label>
+<div class="botoes-fonte">
+<button aria-label="Diminuir fonte" class="btn-fonte" onclick="ajustarFonte(-0.1)">A−</button>
+<button aria-label="Aumentar fonte" class="btn-fonte" onclick="ajustarFonte(0.1)">A+</button>
+</div>
+</div>
+<div class="area-conteudo" id="area-missal">
+<div class="loading"><i class="fas fa-circle-notch"></i>Buscando orações do Missal...</div>
+</div>
+</section>
+<!-- ABA: OR. EUCARÍSTICA -->
+<section class="aba" id="aba-eucaristica">
+<div class="area-conteudo" id="area-eucaristica">
+<div class="loading"><i class="fas fa-circle-notch"></i>Calculando sugestão litúrgica...</div>
+</div>
+</section>
+<!-- ABA: ORDO -->
+<section class="aba" id="aba-ordo">
+<div class="area-dashboard" id="area-ordo">
+<div class="scroll-datas-wrap hide-scrollbar">
+<div id="scroll-datas"></div>
+</div>
+<div class="ordo-grid">
+<article class="ordo-card">
+<div class="ordo-card-titulo"><i class="far fa-calendar-alt"></i> O Dia Litúrgico</div>
+<div class="info-row"><span class="info-label">Dia da semana</span><span class="info-val" id="dia-semana"></span></div>
+<div class="info-row"><span class="info-label">Grau</span><span class="info-val" id="dia-grau"></span></div>
+<div class="info-row"><span class="info-label">Cor litúrgica</span>
+<span class="info-val" style="align-items: center; display: flex; gap: 8px;">
+<span class="cor-circulo" id="ordo-cor-dot"></span>
+<span id="ordo-cor-nome">Verde</span>
+</span>
+</div>
+<div style="border-top: 1px dashed var(--cor-borda); margin-top: 20px; padding-top: 16px;">
+<div style="color: var(--cor-secundario); font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">Santoral do Dia</div>
+<div id="santo-nome" style="color: var(--cor-texto); font-family: var(--fonte-liturgica); font-size: 1.1rem; font-weight: 600;">—</div>
+<div id="santo-desc" style="color: var(--cor-secundario); font-family: var(--fonte-ui); font-size: 0.85rem; margin-top: 4px;"></div>
+</div>
+</article>
+<article class="ordo-card">
+<div class="ordo-card-titulo"><i class="fas fa-hourglass-half"></i> Tempo Litúrgico</div>
+<div class="info-row"><span class="info-label">Tempo</span><span class="info-val" id="tempo-nome"></span></div>
+<div class="info-row"><span class="info-label">Semana</span><span class="info-val" id="semana-nome"></span></div>
+<div class="info-row"><span class="info-label">Saltério</span><span class="info-val" id="salterio"></span></div>
+<div class="prog-wrap">
+<div class="prog-label"><span>Progresso do Tempo</span><span id="prog-pct">0%</span></div>
+<div class="prog-bar"><div id="prog-fill"></div></div>
+</div>
+</article>
+<article class="ordo-card">
+<div class="ordo-card-titulo"><i class="fas fa-church"></i> Estrutura da Missa</div>
+<div class="missa-items">
+<div class="missa-item"><span class="mi-label">Glória</span><div class="mi-val" id="mg"></div></div>
+<div class="missa-item"><span class="mi-label">Credo</span><div class="mi-val" id="mc"></div></div>
+<div class="missa-item full"><span class="mi-label">Prefácio recomendado</span><div class="mi-val texto" id="mp"></div></div>
+</div>
+</article>
+<article class="ordo-card">
+<div class="ordo-card-titulo"><i class="fas fa-recycle"></i> Ciclos e Liturgia das Horas</div>
+<div class="info-row"><span class="info-label">Ciclo Dominical</span><span class="info-val" id="ciclo-d"></span></div>
+<div class="info-row"><span class="info-label">Ciclo Ferial</span><span class="info-val" id="ciclo-s"></span></div>
+<div style="border-top: 1px dashed var(--cor-borda); margin-top: 20px; padding-top: 16px;">
+<div class="ordo-card-titulo" style="border: none; font-size: 0.7rem; margin-bottom: 12px; padding: 0;">
+<i class="fas fa-clock"></i> Liturgia das Horas (Atual)
+ </div>
+<div class="horas-tags">
+<span class="hora-tag" id="h0">Ofício de Leituras</span>
+<span class="hora-tag" id="h1">Laudes</span>
+<span class="hora-tag" id="h2">Hora Média</span>
+<span class="hora-tag" id="h3">Vésperas</span>
+<span class="hora-tag" id="h4">Completas</span>
+</div>
+</div>
+</article>
+<article class="ordo-card" style="grid-column: 1 / -1;">
+<div class="ordo-card-titulo"><i class="fas fa-palette"></i> Panorama Litúrgico da Semana</div>
+<div id="semana-strip-container"><div class="semana-carregando"><i class="fas fa-circle-notch fa-spin"></i> Consultando cores reais dos próximos dias...</div></div>
+</article>
+<article class="ordo-card">
+<div class="ordo-card-titulo"><i class="fas fa-star"></i> Festas Móveis — <span id="moveis-ano"></span></div>
+<div id="moveis-lista"></div>
+</article>
+<article class="ordo-card">
+<div class="ordo-card-titulo"><i class="fas fa-info-circle"></i> Sobre a Celebração</div>
+<div id="sobre-celebracao" style="color: var(--cor-secundario); font-family: var(--fonte-ui); font-size: 0.9rem; line-height: 1.7;">Aguardando dados estruturais...</div>
+</article>
+</div>
+</div>
+</section>
+<!-- ABA: CALENDÁRIO -->
+<section class="aba" id="aba-calendario">
+<div class="area-dashboard" id="area-calendario">
+<div class="cal-header-row">
+<button class="btn-cal-nav" onclick="navMes(-1)"><i class="fas fa-chevron-left"></i> Anterior</button>
+<div class="cal-mes-nome" id="cal-mes-nome"></div>
+<button class="btn-cal-nav" onclick="navMes(1)">Próximo <i class="fas fa-chevron-right"></i></button>
+</div>
+<div class="cal-grid-semanas" id="cal-grid"></div>
+<div class="cal-legenda">
+<div class="leg-item"><div class="leg-dot" style="background: var(--cor-litur);"></div> Hoje</div>
+<div class="leg-item"><div class="leg-dot" style="background: var(--cor-rubrica);"></div> Domingo / Festa</div>
+<div class="leg-item"><div class="leg-dot" style="background: var(--cor-ouro);"></div> Solenidade móvel</div>
+</div>
+</div>
+</section>
+<footer class="footer-app">
+        Ad Maiorem Dei Gloriam  ·  
+ <span onclick="abrirModalAdmin()" style="cursor: pointer; opacity: 0.8; text-decoration: underline;">© liturgia.br</span>
+</footer>
+<!-- ENGINE DE ÁUDIO INVISÍVEL -->
+<div id="yt-voice-engine" style="left: -9999px; position: absolute; top: -9999px; visibility: hidden;"></div>
+<!-- PLAYER FLUTUANTE -->
+<div class="player-flutuante" id="player-flutuante">
+<div class="fp-info">
+<div id="fp-status">Ouvindo</div>
+<div id="fp-titulo">Carregando áudio...</div>
+</div>
+<div style="align-items: center; display: flex; gap: 12px;">
+<button aria-label="Pausar/Tocar" class="btn-fp-play" onclick="toggleAudioGlobal()"><i class="fas fa-pause" id="fp-btn-icon"></i></button>
+<button aria-label="Fechar player" class="btn-fp-close" onclick="fecharPlayer()"><i class="fas fa-times"></i></button>
+</div>
+</div>
+<!-- TOAST -->
+<div class="toast-copiado" id="toast-copiado">Link copiado para a área de transferência!</div>
+<!-- MODAL ADMIN -->
+<div class="modal-admin-bg" id="modalAdmin">
+<div class="modal-admin">
+<button aria-label="Fechar configurações" class="fechar-admin" onclick="fecharModalAdmin()">×</button>
+<h2>Voz da Liturgia</h2>
+<p class="subtitle">Gerenciador de Áudios (Links do YouTube)</p>
+<div class="form-grp"><label>Primeira Leitura</label><input id="adm-l1" placeholder="Ex: https://youtu.be/..." type="text"/></div>
+<div class="form-grp"><label>Salmo Responsorial</label><input id="adm-slm" placeholder="Ex: https://youtu.be/..." type="text"/></div>
+<div class="form-grp"><label>Segunda Leitura</label><input id="adm-l2" placeholder="Ex: https://youtu.be/..." type="text"/></div>
+<div class="form-grp"><label>Santo Evangelho</label><input id="adm-ev" placeholder="Ex: https://youtu.be/..." type="text"/></div>
+<div class="form-grp"><label>Antífona de Entrada</label><input id="adm-ae" placeholder="Ex: https://youtu.be/..." type="text"/></div>
+<div class="form-grp"><label>Antífona de Comunhão</label><input id="adm-ac" placeholder="Ex: https://youtu.be/..." type="text"/></div>
+<div class="form-grp" style="border-top: 1px solid var(--cor-borda); margin-top: 32px; padding-top: 24px;">
+<label style="color: var(--cor-rubrica);"><i class="fas fa-lock" style="margin-right: 6px;"></i> Senha Administrativa</label>
+<input id="adm-senha" type="password"/>
+</div>
+<button class="btn-salvar" onclick="salvarAudios()"><i class="fas fa-cloud-upload-alt" style="margin-right: 8px;"></i> Publicar Áudios do Dia</button>
+</div>
+</div>
+</main>

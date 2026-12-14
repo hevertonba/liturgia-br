@@ -1,0 +1,939 @@
+
+        /* =======================================================
+           VARIÁVEIS E RESET MODERNO
+           ======================================================= */
+        :root {
+            --cor-litur: #1a6b3a;
+            --cor-litur-leve: rgba(26,107,58,0.08);
+            --cor-rubrica: #9b2020;
+            --cor-ouro: #b5973a;
+            --cor-texto: #1c1c21;
+            --cor-secundario: #5a6472;
+            --cor-borda: #e2e6eb;
+            --cor-fundo: #f4f5f7;
+            --cor-branco: #ffffff;
+ 
+            --fonte-liturgica: 'EB Garamond', Georgia, serif;
+            --fonte-ui: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+ 
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+ 
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+ 
+            --fonte-leitura: 1.2rem;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        *, *::before, *::after { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body {
+            background: var(--cor-fundo);
+            font-family: var(--fonte-liturgica);
+            color: var(--cor-texto);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Ocultar barra de rolagem onde necessário mas manter funcionalidade */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* =======================================================
+           ESTRUTURA PRINCIPAL
+           ======================================================= */
+        .app {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: var(--cor-branco);
+            box-shadow: var(--shadow-lg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* BARRA TOPO */
+        .barra-topo {
+            background: var(--cor-litur);
+            color: #fff;
+            padding: 10px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--fonte-ui);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            transition: background-color 0.6s ease;
+        }
+        .barra-topo .site-nome { font-weight: 700; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; }
+        .barra-topo .barra-links { display: flex; gap: 24px; opacity: 0.9; }
+        .barra-topo .barra-links a { color: #fff; text-decoration: none; font-weight: 500; transition: opacity 0.2s; }
+        .barra-topo .barra-links a:hover { opacity: 1; text-decoration: underline; }
+
+        /* CABEÇALHO */
+        .cabecalho {
+            border-top: 6px solid var(--cor-litur);
+            padding: 36px 40px 24px;
+            background: var(--cor-branco);
+            border-bottom: 1px solid var(--cor-borda);
+            transition: border-color 0.6s ease;
+        }
+        .cabecalho-inner {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .cabecalho-titulo h1 {
+            font-family: var(--fonte-liturgica);
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--cor-texto);
+            line-height: 1.2;
+        }
+        .subtitulo {
+            font-family: var(--fonte-ui);
+            font-size: 0.85rem;
+            color: var(--cor-litur);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-top: 6px;
+            transition: color 0.6s ease;
+        }
+        .cabecalho-data { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: flex-end; 
+            gap: 12px; 
+        }
+        .data-display { 
+            font-family: var(--fonte-liturgica); 
+            font-size: 1.1rem; 
+            color: var(--cor-secundario); 
+            text-align: right; 
+            font-style: italic;
+        }
+        .controles-data { 
+            display: flex; 
+            gap: 8px; 
+            align-items: center; 
+        }
+        .input-data {
+            font-family: var(--fonte-ui); 
+            font-size: 0.9rem; 
+            padding: 8px 14px;
+            border: 1px solid var(--cor-borda); 
+            border-radius: var(--radius-sm);
+            color: var(--cor-texto); 
+            background: #fafaf9; 
+            outline: none; 
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .input-data:focus, .input-data:hover { 
+            border-color: var(--cor-litur); 
+            box-shadow: 0 0 0 3px var(--cor-litur-leve);
+        }
+        .btn-ir {
+            font-family: var(--fonte-ui); 
+            font-size: 0.85rem; 
+            font-weight: 700;
+            background: var(--cor-litur); 
+            color: #fff; 
+            border: none; 
+            padding: 9px 20px;
+            border-radius: var(--radius-sm); 
+            cursor: pointer; 
+            text-transform: uppercase;
+            letter-spacing: 1px; 
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-ir:hover { 
+            filter: brightness(1.1); 
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge-liturgico {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 20px;
+            background: var(--cor-litur-leve);
+            border-left: 4px solid var(--cor-litur);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            transition: background-color 0.6s ease, border-color 0.6s ease;
+            flex-wrap: wrap;
+        }
+        .litur-grau {
+            font-family: var(--fonte-ui); 
+            font-size: 0.75rem; 
+            font-weight: 700;
+            text-transform: uppercase; 
+            letter-spacing: 1.2px; 
+            padding: 4px 10px;
+            border-radius: 4px; 
+            background: var(--cor-litur); 
+            color: #fff; 
+            transition: background-color 0.6s ease;
+        }
+        .litur-nome { 
+            font-family: var(--fonte-liturgica); 
+            font-size: 1.15rem; 
+            font-weight: 600; 
+            color: var(--cor-texto); 
+        }
+        .litur-cor { 
+            font-family: var(--fonte-ui); 
+            font-size: 0.85rem; 
+            color: var(--cor-secundario); 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-weight: 500;
+        }
+        .cor-circulo {
+            width: 14px; 
+            height: 14px; 
+            border-radius: 50%; 
+            background: var(--cor-litur);
+            display: inline-block; 
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.8), 0 0 0 3px rgba(0,0,0,0.1); 
+            transition: background-color 0.6s ease;
+        }
+
+        /* NAVEGAÇÃO */
+        .nav-abas {
+            display: flex; 
+            background: #fdfdfc; 
+            border-bottom: 1px solid var(--cor-borda);
+            font-family: var(--fonte-ui); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            overflow-x: auto; 
+            scroll-behavior: smooth;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .btn-aba {
+            flex: 1; 
+            min-width: 110px; 
+            padding: 16px 12px; 
+            background: none;
+            border: none; 
+            border-bottom: 3px solid transparent; 
+            font-family: var(--fonte-ui);
+            font-size: 0.8rem; 
+            font-weight: 600; 
+            color: var(--cor-secundario); 
+            cursor: pointer;
+            text-transform: uppercase; 
+            letter-spacing: 0.8px; 
+            transition: var(--transition);
+            white-space: nowrap; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 6px;
+        }
+        .btn-aba i { font-size: 1.1rem; transition: transform 0.2s; }
+        .btn-aba.ativo { 
+            color: var(--cor-litur); 
+            border-bottom-color: var(--cor-litur); 
+            background: linear-gradient(to top, var(--cor-litur-leve) 0%, transparent 100%);
+        }
+        .btn-aba.ativo i { transform: translateY(-2px); }
+        .btn-aba:hover:not(.ativo) { 
+            color: var(--cor-texto); 
+            background: rgba(0,0,0,0.02); 
+        }
+
+        /* ABAS */
+        .aba { display: none; flex-grow: 1; animation: fadeIn 0.5s ease-out; }
+        .aba.ativo { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ESTILOS COMPLEMENTARES LEITURAS & MISSAL */
+        .controles-leitura {
+            display: flex; 
+            justify-content: flex-end; 
+            align-items: center; 
+            gap: 12px;
+            padding: 12px 40px; 
+            border-bottom: 1px solid var(--cor-borda); 
+            background: #fafaf9;
+        }
+        .controles-leitura label { 
+            font-family: var(--fonte-ui); 
+            font-size: 0.75rem; 
+            color: var(--cor-secundario); 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+        .botoes-fonte { display: flex; gap: 4px; }
+        .btn-fonte {
+            font-family: var(--fonte-ui); 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            padding: 6px 14px;
+            background: #fff; 
+            border: 1px solid var(--cor-borda); 
+            border-radius: var(--radius-sm);
+            cursor: pointer; 
+            color: var(--cor-secundario); 
+            transition: var(--transition);
+        }
+        .btn-fonte:hover { 
+            background: var(--cor-litur); 
+            color: #fff; 
+            border-color: var(--cor-litur); 
+        }
+
+        .area-conteudo { padding: 48px 10% 80px; }
+
+        /* TIPOGRAFIA LITÚRGICA */
+        .secao-nome {
+            font-family: var(--fonte-ui); 
+            font-size: 0.8rem; 
+            font-weight: 700;
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            color: var(--cor-rubrica);
+            text-align: center; 
+            margin: 60px 0 32px; 
+            display: flex; 
+            align-items: center; 
+            gap: 16px;
+        }
+        .secao-nome::before, .secao-nome::after { content: ''; height: 1px; flex-grow: 1; background: var(--cor-borda); }
+        .secao-nome:first-child { margin-top: 0; }
+
+        .cabecalho-leitura { 
+            margin-bottom: 28px; 
+            padding-bottom: 16px; 
+            border-bottom: 1px solid var(--cor-borda); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .titulo-livro { font-family: var(--fonte-liturgica); font-size: 1.25rem; font-weight: 600; color: var(--cor-texto); }
+        .ref-livro { font-family: var(--fonte-ui); font-size: 0.9rem; color: var(--cor-rubrica); font-weight: 600; margin-left: 12px; }
+
+        .leitura-paragrafo { display: flex; align-items: flex-start; margin-bottom: 12px; }
+        .v-num { 
+            font-family: var(--fonte-ui); 
+            font-size: 0.75rem; 
+            font-weight: 700; 
+            color: var(--cor-rubrica); 
+            min-width: 40px; 
+            flex-shrink: 0; 
+            padding-top: 6px; 
+            user-select: none; 
+            opacity: 0.85; 
+        }
+        .v-texto { 
+            font-family: var(--fonte-liturgica); 
+            font-size: var(--fonte-leitura); 
+            line-height: 1.8; 
+            color: var(--cor-texto); 
+            text-align: justify; 
+            flex-grow: 1; 
+            transition: font-size 0.3s ease;
+        }
+
+        .conclusao { 
+            margin-top: 32px; 
+            padding-top: 20px; 
+            border-top: 1px solid var(--cor-borda); 
+            font-family: var(--fonte-liturgica); 
+            font-size: calc(var(--fonte-leitura) * 0.95); 
+            line-height: 1.9; 
+            color: var(--cor-texto); 
+            padding-left: 40px; 
+        }
+        .r { color: var(--cor-rubrica); font-weight: 700; font-family: var(--fonte-ui); user-select: none; margin-right: 4px; }
+
+        .salmo-container { margin: 60px 0; }
+        .salmo-cabecalho { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;}
+        .salmo-titulo-principal { font-family: var(--fonte-liturgica); font-size: 1.25rem; font-weight: 600; color: var(--cor-texto); }
+        .salmo-ref { font-family: var(--fonte-ui); font-size: 0.9rem; color: var(--cor-rubrica); display: block; margin-top: 4px; font-weight: 500;}
+        .refrao {
+            font-family: var(--fonte-liturgica); 
+            font-size: calc(var(--fonte-leitura) * 1.05);
+            font-weight: 600; 
+            line-height: 1.7; 
+            text-align: center; 
+            padding: 20px 32px;
+            background: #fdfbf7; 
+            border: 1px solid rgba(181, 151, 58, 0.3); 
+            border-radius: var(--radius-md);
+            margin-bottom: 32px; 
+            color: var(--cor-texto);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .aclamacao-bloco {
+            margin: 48px 0; 
+            padding: 24px 32px 24px 40px;
+            border-left: 4px solid var(--cor-rubrica); 
+            background: #fffcfc;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .aclamacao-titulo { font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--cor-rubrica); margin-bottom: 8px; }
+        .aclamacao-ref { font-family: var(--fonte-ui); font-size: 0.85rem; color: var(--cor-secundario); display: block; margin-bottom: 16px; font-weight: 500;}
+        .aclamacao-texto { font-family: var(--fonte-liturgica); font-size: var(--fonte-leitura); line-height: 1.8; font-style: italic; color: var(--cor-texto); }
+
+        .dialogo-liturgico { 
+            font-family: var(--fonte-liturgica); 
+            font-size: calc(var(--fonte-leitura) * 0.95); 
+            line-height: 1.9; 
+            color: var(--cor-texto); 
+            padding-left: 40px; 
+            margin: 28px 0; 
+            background: #fafaf9;
+            padding: 20px 20px 20px 40px;
+            border-radius: var(--radius-md);
+        }
+        .evangelho-titulo-bloco { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--cor-borda); justify-content: space-between; flex-wrap: wrap;}
+        .cruz-evangelho { color: var(--cor-rubrica); font-size: 2.2rem; line-height: 1; flex-shrink: 0; margin-top: 4px; }
+        .ev-titulo { font-family: var(--fonte-liturgica); font-size: 1.3rem; font-weight: 600; color: var(--cor-texto); line-height: 1.3; }
+        .ev-ref { font-family: var(--fonte-ui); font-size: 0.9rem; color: var(--cor-rubrica); display: block; margin-top: 6px; font-weight: 500;}
+
+        .separador-ou {
+            text-align: center; color: var(--cor-secundario); font-family: var(--fonte-ui); font-size: 0.85rem;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; margin: 48px auto;
+            display: flex; align-items: center; gap: 16px;
+        }
+        .separador-ou::before, .separador-ou::after { content: ''; height: 1px; flex-grow: 1; background: var(--cor-borda); }
+
+        /* MISSAL ESPECÍFICO */
+        .oracao-bloco { margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px dashed var(--cor-borda); }
+        .oracao-bloco:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
+        .oracao-titulo-label {
+            font-family: var(--fonte-ui); font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; color: var(--cor-rubrica); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+            justify-content: space-between;
+        }
+        .oracao-titulo-label::after { content: ''; height: 1px; flex-grow: 1; background: var(--cor-borda); margin-left: 12px;}
+        .oracao-texto { font-family: var(--fonte-liturgica); font-size: var(--fonte-leitura); line-height: 1.8; color: var(--cor-texto); text-align: justify; }
+        .oracao-texto.antifona { font-style: italic; padding: 16px 24px; background: #fdfdfc; border-left: 3px solid var(--cor-ouro); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+        .oracao-texto p { margin-bottom: 16px; }
+        .oracao-texto p:last-child { margin-bottom: 0; }
+
+        /* =======================================================
+           ORDO E CALENDÁRIO (DASHBOARD)
+           ======================================================= */
+        .area-dashboard { padding: 40px; background: #fafaf9; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+ 
+        /* Scroll de Datas */
+        .scroll-datas-wrap { margin-bottom: 36px; position: relative; }
+        .scroll-datas-wrap::after {
+            content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 40px;
+            background: linear-gradient(to right, transparent, #fafaf9); pointer-events: none;
+        }
+        #scroll-datas { display: inline-flex; gap: 10px; padding: 4px 2px 12px; overflow-x: auto; scroll-behavior: smooth; width: 100%;}
+        .chip-data { 
+            min-width: 64px; 
+            padding: 12px 8px; 
+            border-radius: var(--radius-md); 
+            border: 1px solid var(--cor-borda); 
+            background: #fff; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: var(--transition); 
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            position: relative;
+        }
+        .chip-data:hover { border-color: var(--cor-litur); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+        .chip-data .dw { font-family: var(--fonte-ui); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cor-secundario); }
+        .chip-data .dd { font-family: var(--fonte-liturgica); font-size: 1.4rem; font-weight: 600; color: var(--cor-texto); margin-top: 4px; }
+        .chip-data.ativo { background: var(--cor-litur); border-color: var(--cor-litur); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .chip-data.ativo .dw, .chip-data.ativo .dd { color: #fff; }
+        .chip-cor-dot { width: 8px; height: 8px; border-radius: 50%; margin: 6px auto 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+        .chip-data.ativo .chip-cor-dot { box-shadow: 0 0 0 1px rgba(255,255,255,0.6); }
+
+        /* Grid do Ordo */
+        .ordo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .ordo-card { 
+            background: #fff; 
+            border: 1px solid var(--cor-borda); 
+            border-radius: var(--radius-md); 
+            padding: 24px; 
+            box-shadow: var(--shadow-sm); 
+            transition: var(--transition);
+        }
+        .ordo-card:hover { box-shadow: var(--shadow-md); border-color: rgba(0,0,0,0.1); }
+        .ordo-card-titulo { 
+            font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; 
+            letter-spacing: 2px; color: var(--cor-secundario); margin-bottom: 20px; padding-bottom: 12px; 
+            border-bottom: 1px solid var(--cor-borda); display: flex; align-items: center; gap: 10px; 
+        }
+        .ordo-card-titulo i { color: var(--cor-litur); font-size: 1rem;}
+
+        .info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-family: var(--fonte-ui); font-size: 0.9rem; }
+        .info-label { color: var(--cor-secundario); font-weight: 600; }
+        .info-val { color: var(--cor-texto); font-weight: 700; text-align: right; }
+
+        .prog-wrap { margin-top: 24px; }
+        .prog-label { font-family: var(--fonte-ui); font-size: 0.7rem; color: var(--cor-secundario); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .prog-bar { height: 6px; background: #e8e8e3; border-radius: 10px; overflow: hidden; }
+        #prog-fill { height: 100%; background: var(--cor-litur); width: 0%; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.6s ease; }
+
+        .missa-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .missa-item { background: #fafaf9; border: 1px solid var(--cor-borda); border-radius: var(--radius-sm); padding: 14px; text-align: center; }
+        .missa-item.full { grid-column: span 2; }
+        .mi-label { font-family: var(--fonte-ui); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--cor-secundario); font-weight: 700; display: block; margin-bottom: 6px; }
+        .mi-val { font-family: var(--fonte-ui); font-weight: 700; font-size: 1rem; }
+        .mi-val.sim { color: #1a6b3a; } .mi-val.nao { color: #9b2020; } 
+        .mi-val.texto { font-size: 0.9rem; color: var(--cor-texto); font-weight: 600; line-height: 1.4;}
+
+        .horas-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .hora-tag { font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 600; padding: 6px 14px; border-radius: 20px; background: #fff; color: var(--cor-secundario); border: 1px solid var(--cor-borda); transition: var(--transition);}
+        .hora-tag.atual { background: var(--cor-litur); color: #fff; border-color: var(--cor-litur); box-shadow: var(--shadow-sm);}
+
+        .movel-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--cor-borda); font-family: var(--fonte-ui); }
+        .movel-item:last-child { border-bottom: none; padding-bottom: 0;}
+        .movel-item.hoje-festa { font-weight: 700; color: var(--cor-litur); background: var(--cor-litur-leve); padding: 12px; border-radius: var(--radius-sm); border-bottom: none; margin-bottom: 8px;}
+        .movel-nome { font-weight: 600; font-size: 0.9rem;}
+        .movel-data { color: var(--cor-secundario); font-size: 0.85rem; font-weight: 500;}
+        .movel-diff { font-size: 0.75rem; color: var(--cor-rubrica); font-weight: 700; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px;}
+
+        /* PANORAMA DA SEMANA */
+        .semana-strip { display: flex; gap: 8px; margin-top: 4px; }
+        .semana-dia { flex: 1; text-align: center; border: 1px solid var(--cor-borda); border-radius: var(--radius-sm); padding: 10px 4px; background: #fafaf9; transition: var(--transition); }
+        .semana-dia.hoje-strip { border-color: var(--cor-litur); box-shadow: 0 0 0 1px var(--cor-litur) inset; }
+        .semana-dia .sd-dw { font-family: var(--fonte-ui); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--cor-secundario); }
+        .semana-dia .sd-dd { font-family: var(--fonte-ui); font-size: 0.9rem; font-weight: 700; color: var(--cor-texto); margin: 4px 0; }
+        .semana-dia .sd-dot { width: 10px; height: 10px; border-radius: 50%; margin: 0 auto; box-shadow: 0 0 0 1px rgba(0,0,0,0.1); }
+        .semana-carregando { font-family: var(--fonte-ui); font-size: 0.8rem; color: var(--cor-secundario); text-align: center; padding: 12px 0; }
+
+        /* ORAÇÃO EUCARÍSTICA */
+        .eu-intro { background: #fafaf9; border: 1px solid var(--cor-borda); border-radius: var(--radius-md); padding: 24px 32px; margin-bottom: 40px; }
+        .eu-intro p { font-family: var(--fonte-ui); font-size: 0.95rem; color: var(--cor-secundario); line-height: 1.7; }
+        .eu-intro strong { color: var(--cor-texto); font-weight: 600;}
+        .eu-aviso { margin-top: 16px; padding: 12px 16px; background: #fdf8ee; border-left: 4px solid var(--cor-ouro); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-family: var(--fonte-ui); font-size: 0.85rem; color: #7a6020; font-weight: 500;}
+
+        .eu-sugestao-card { background: var(--cor-litur); color: #fff; border-radius: var(--radius-lg); padding: 36px; margin-bottom: 32px; position: relative; overflow: hidden; transition: background-color 0.6s ease; box-shadow: var(--shadow-md);}
+        .eu-sugestao-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent); }
+        .eu-sugestao-principal { font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; opacity: 0.9; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;}
+        .eu-nome-principal { font-family: var(--fonte-liturgica); font-size: 2rem; font-weight: 600; margin-bottom: 8px; line-height: 1.2;}
+        .eu-motivo { font-family: var(--fonte-ui); font-size: 0.95rem; line-height: 1.7; opacity: 0.95; margin-top: 16px;}
+        .eu-badge { display: inline-flex; align-items: center; background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 20px; font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 20px; backdrop-filter: blur(4px);}
+
+        .eu-secao-titulo { font-family: var(--fonte-ui); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--cor-secundario); margin: 48px 0 24px; padding-bottom: 12px; border-bottom: 2px solid var(--cor-borda); }
+
+        .eu-alternativas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .eu-alt-card { background: #fff; border: 1px solid var(--cor-borda); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); transition: var(--transition); display: flex; flex-direction: column;}
+        .eu-alt-card:hover { border-color: var(--cor-litur); box-shadow: var(--shadow-md); transform: translateY(-2px);}
+        .eu-alt-nome { font-family: var(--fonte-liturgica); font-size: 1.2rem; font-weight: 600; color: var(--cor-texto); margin-bottom: 4px; }
+        .eu-alt-subtitulo { font-family: var(--fonte-ui); font-size: 0.75rem; color: var(--cor-rubrica); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+        .eu-alt-desc { font-family: var(--fonte-ui); font-size: 0.9rem; color: var(--cor-secundario); line-height: 1.6; flex-grow: 1;}
+        .eu-alt-quando { margin-top: 16px; font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 700; color: var(--cor-litur); text-transform: uppercase; letter-spacing: 1px; transition: color 0.6s ease; display: flex; align-items: center; gap: 6px;}
+
+        .eu-todas-lista { display: flex; flex-direction: column; gap: 16px; }
+        .eu-lista-item { border: 1px solid var(--cor-borda); border-radius: var(--radius-md); overflow: hidden; background: #fff; transition: var(--transition);}
+        .eu-lista-header { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background-color 0.2s; user-select: none; }
+        .eu-lista-header:hover { background: #fafaf9; }
+        .eu-lista-nome { font-family: var(--fonte-liturgica); font-size: 1.15rem; font-weight: 600; color: var(--cor-texto); }
+        .eu-lista-tag { font-family: var(--fonte-ui); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; border-radius: 20px; background: #f0f0eb; color: var(--cor-secundario); }
+        .eu-lista-tag.rec { background: var(--cor-litur-leve); color: var(--cor-litur); transition: background-color 0.6s ease, color 0.6s ease; box-shadow: inset 0 0 0 1px var(--cor-litur);}
+        .eu-lista-body { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; opacity: 0;}
+        .eu-lista-body.aberto { max-height: 800px; padding: 0 24px 24px; opacity: 1;}
+        .eu-lista-body p { font-family: var(--fonte-ui); font-size: 0.9rem; color: var(--cor-secundario); line-height: 1.6; margin-bottom: 12px; }
+        .eu-lista-body p:last-child { margin-bottom: 0; }
+        .eu-lista-body strong { color: var(--cor-texto); font-weight: 600;}
+        .eu-lista-tags-carr { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+        .eu-carr-tag { font-family: var(--fonte-ui); font-size: 0.75rem; padding: 4px 12px; border-radius: 20px; background: #f4f5f7; color: var(--cor-secundario); border: 1px solid var(--cor-borda); font-weight: 500;}
+
+        /* CALENDÁRIO */
+        .cal-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;}
+        .cal-mes-nome { font-family: var(--fonte-liturgica); font-size: 1.6rem; font-weight: 600; color: var(--cor-texto); text-transform: capitalize;}
+        .btn-cal-nav { font-family: var(--fonte-ui); font-size: 0.85rem; font-weight: 700; background: #fff; border: 1px solid var(--cor-borda); border-radius: var(--radius-sm); padding: 10px 20px; cursor: pointer; color: var(--cor-secundario); transition: var(--transition); display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px;}
+        .btn-cal-nav:hover { background: var(--cor-litur); color: #fff; border-color: var(--cor-litur); box-shadow: var(--shadow-sm);}
+
+        .cal-grid-semanas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 32px; }
+        .cal-dia-nome { font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cor-secundario); text-align: center; padding: 8px 0; border-bottom: 2px solid var(--cor-borda);}
+        .cal-dia { aspect-ratio: 1; min-height: 50px; background: #fff; border: 2px solid transparent; border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font-family: var(--fonte-ui); font-size: 1.1rem; font-weight: 600; color: var(--cor-texto); transition: var(--transition); position: relative; box-shadow: var(--shadow-sm);}
+        .cal-dia:hover { background: var(--cor-litur-leve); border-color: var(--cor-litur); transform: scale(1.05); z-index: 2;}
+        .cal-dia.hoje { background: var(--cor-litur); color: #fff; border-color: var(--cor-litur); box-shadow: var(--shadow-md);}
+        .cal-dia.outro-mes { opacity: 0.4; background: transparent; box-shadow: none;}
+        .cal-dia.dom { color: var(--cor-rubrica); }
+        .cal-dia.hoje.dom { color: #fff; }
+        .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cor-litur); position: absolute; bottom: 8px; transition: background-color 0.6s ease;}
+        .cal-dia.hoje .cal-dot { background: #fff; }
+
+        .cal-legenda { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding: 24px 0 0; border-top: 1px solid var(--cor-borda); margin-top: 16px; }
+        .leg-item { display: flex; align-items: center; gap: 10px; font-family: var(--fonte-ui); font-size: 0.85rem; color: var(--cor-secundario); font-weight: 500;}
+        .leg-dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5);}
+
+        /* SELETOR DE FORMULÁRIOS / CELEBRAÇÕES */
+        .seletor-celebracao-wrap {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border: 1px solid var(--cor-borda);
+            border-left: 4px solid var(--cor-ouro);
+            border-radius: var(--radius-md);
+            background: #fffdf7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .seletor-celebracao-info { display:flex; flex-direction:column; gap:3px; min-width:0; }
+        .seletor-celebracao-info strong { font-family:var(--fonte-ui); font-size:.9rem; color:var(--cor-texto); }
+        .seletor-celebracao-info strong i { color:var(--cor-ouro); margin-right:6px; }
+        .seletor-celebracao-info span { font-family:var(--fonte-ui); font-size:.76rem; color:var(--cor-secundario); line-height:1.4; }
+        #seletor-celebracao {
+            min-width:min(370px,48%); max-width:100%; padding:10px 38px 10px 12px;
+            border:1px solid var(--cor-borda); border-radius:var(--radius-sm); background:#fff;
+            color:var(--cor-texto); font:600 .9rem var(--fonte-ui); cursor:pointer;
+        }
+        #seletor-celebracao:focus { outline:2px solid var(--cor-litur); outline-offset:2px; }
+        .celebracao-api-aviso { margin:0 0 18px; padding:11px 14px; border-radius:var(--radius-sm); background:#f8f7f2; color:var(--cor-secundario); font: .82rem/1.5 var(--fonte-ui); }
+        .celebracao-api-aviso a { color:var(--cor-rubrica); font-weight:700; }
+
+        /* LOADING & ERROR */
+        .loading { text-align: center; padding: 80px 20px; color: var(--cor-secundario); font-family: var(--fonte-ui); font-size: 1rem; font-weight: 500;}
+        .loading i { display: block; font-size: 2.5rem; color: var(--cor-litur); margin-bottom: 20px; animation: girar 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+        @keyframes girar { 100% { transform: rotate(360deg); } }
+
+        /* FOOTER */
+        .footer-app { text-align: center; padding: 32px 24px; background: #fafaf9; border-top: 1px solid var(--cor-borda); border-radius: 0 0 var(--radius-lg) var(--radius-lg); font-family: var(--fonte-ui); font-size: 0.8rem; color: var(--cor-secundario); text-transform: uppercase; letter-spacing: 2px; font-weight: 600;}
+
+        /* =======================================================
+           ÁUDIO & ADMIN 
+           ======================================================= */
+        .btn-ouvir {
+            background: #fff; color: var(--cor-litur); border: 2px solid var(--cor-litur-leve);
+            border-radius: 30px; padding: 8px 16px; font-family: var(--fonte-ui); font-size: 0.75rem;
+            font-weight: 700; text-transform: uppercase; cursor: pointer; transition: var(--transition);
+            display: inline-flex; align-items: center; gap: 8px; letter-spacing: 1px;
+        }
+        .btn-ouvir:hover { background: var(--cor-litur-leve); border-color: var(--cor-litur); transform: translateY(-1px);}
+        .btn-ouvir.tocando { background: var(--cor-rubrica); color: #fff; border-color: var(--cor-rubrica); box-shadow: 0 4px 12px rgba(155, 32, 32, 0.2);}
+        .btn-ouvir.indisponivel { opacity: 0.5; cursor: not-allowed; background: transparent; color: var(--cor-secundario); border-color: var(--cor-borda);}
+        .btn-ouvir.indisponivel:hover { transform: none; background: transparent; border-color: var(--cor-borda);}
+
+        .player-flutuante {
+            position: fixed; bottom: -120px; left: 50%; transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid var(--cor-borda);
+            border-top: 4px solid var(--cor-litur); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            padding: 16px 24px; box-shadow: 0 -8px 30px rgba(0,0,0,0.15); display: flex;
+            align-items: center; gap: 20px; transition: bottom 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000; width: 92%; max-width: 450px; justify-content: space-between;
+        }
+        .player-flutuante.ativo { bottom: 0; }
+        .fp-info { flex-grow: 1; overflow: hidden; }
+        #fp-status { font-family: var(--fonte-ui); font-size: 0.7rem; color: var(--cor-litur); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;}
+        #fp-status::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--cor-litur); animation: pulse 2s infinite;}
+        @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } 100% { opacity: 1; transform: scale(1); } }
+        #fp-titulo { font-family: var(--fonte-liturgica); font-size: 1.1rem; font-weight: 600; color: var(--cor-texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+ 
+        .btn-fp-play { background: var(--cor-litur); color: white; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: var(--transition); box-shadow: var(--shadow-sm); flex-shrink: 0;}
+        .btn-fp-play:hover { filter: brightness(1.1); transform: scale(1.08); box-shadow: var(--shadow-md);}
+        .btn-fp-close { background: #f0f0eb; border: none; width: 32px; height: 32px; border-radius: 50%; color: var(--cor-secundario); font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition);}
+        .btn-fp-close:hover { background: #e2e2dd; color: var(--cor-texto);}
+
+        /* Modal Admin */
+        .modal-admin-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px); z-index: 9999; display: none; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-admin-bg.show { display: flex; opacity: 1; }
+        .modal-admin {
+            background: #fff; width: 90%; max-width: 500px; padding: 40px; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); border-top: 6px solid var(--cor-litur); position: relative;
+            transform: translateY(20px); transition: transform 0.3s ease; max-height: 90vh; overflow-y: auto;
+        }
+        .modal-admin-bg.show .modal-admin { transform: translateY(0); }
+        .modal-admin h2 { font-family: var(--fonte-liturgica); font-size: 1.8rem; margin-bottom: 8px; color: var(--cor-texto);}
+        .modal-admin p.subtitle { font-family: var(--fonte-ui); font-size: 0.9rem; color: var(--cor-secundario); margin-bottom: 24px; border-bottom: 1px solid var(--cor-borda); padding-bottom: 16px;}
+ 
+        .form-grp { margin-bottom: 20px; text-align: left; }
+        .form-grp label { display: block; font-family: var(--fonte-ui); font-size: 0.8rem; font-weight: 700; color: var(--cor-secundario); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;}
+        .form-grp input { width: 100%; padding: 12px 16px; border: 2px solid var(--cor-borda); border-radius: var(--radius-sm); font-family: var(--fonte-ui); font-size: 0.95rem; outline: none; transition: var(--transition);}
+        .form-grp input:focus { border-color: var(--cor-litur); background: #fdfdfc;}
+ 
+        .btn-salvar { width: 100%; background: var(--cor-litur); color: #fff; border: none; padding: 16px; font-family: var(--fonte-ui); font-size: 0.95rem; font-weight: 700; border-radius: var(--radius-sm); cursor: pointer; text-transform: uppercase; letter-spacing: 1px; margin-top: 16px; transition: var(--transition); box-shadow: var(--shadow-sm);}
+        .btn-salvar:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: var(--shadow-md);}
+        .fechar-admin { position: absolute; top: 20px; right: 20px; background: #f0f0eb; width: 36px; height: 36px; border-radius: 50%; border: none; font-size: 1.2rem; cursor: pointer; color: var(--cor-secundario); display: flex; align-items: center; justify-content: center; transition: var(--transition);}
+        .fechar-admin:hover { background: #e2e2dd; color: var(--cor-texto); transform: rotate(90deg);}
+
+        /* =======================================================
+           CONTROLES EXTRAS (NAVEGAÇÃO / AÇÕES)
+           ======================================================= */
+        .btn-nav-dia {
+            background: #fff; border: 1px solid var(--cor-borda); color: var(--cor-secundario);
+            width: 38px; height: 38px; border-radius: var(--radius-sm); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+            transition: var(--transition); flex-shrink: 0;
+        }
+        .btn-nav-dia:hover { background: var(--cor-litur); color: #fff; border-color: var(--cor-litur); }
+        .btn-hoje {
+            font-family: var(--fonte-ui); font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; background: #fff; border: 1px solid var(--cor-borda); color: var(--cor-litur);
+            padding: 9px 14px; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); flex-shrink: 0;
+        }
+        .btn-hoje:hover { background: var(--cor-litur-leve); border-color: var(--cor-litur); }
+        .barra-acoes-secundarias { display: flex; gap: 8px; }
+        .btn-acao-icone {
+            background: #fff; border: 1px solid var(--cor-borda); color: var(--cor-secundario);
+            width: 34px; height: 34px; border-radius: var(--radius-sm); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .btn-acao-icone:hover { background: var(--cor-litur); color: #fff; border-color: var(--cor-litur); }
+        .badge-tempo-leitura {
+            font-family: var(--fonte-ui); font-size: 0.75rem; color: var(--cor-secundario); font-weight: 600;
+            display: flex; align-items: center; gap: 6px; margin-right: auto;
+        }
+        .toast-copiado {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: var(--cor-texto); color: #fff; padding: 12px 22px; border-radius: 30px;
+            font-family: var(--fonte-ui); font-size: 0.85rem; font-weight: 600; box-shadow: var(--shadow-lg);
+            opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 2000;
+        }
+        .toast-copiado.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media print {
+            .barra-topo, .nav-abas, .controles-leitura, .player-flutuante, .modal-admin-bg,
+            .footer-app, .btn-ouvir, .controles-data, .badge-tempo-leitura, .barra-acoes-secundarias { display: none !important; }
+            .aba { display: none !important; }
+            .aba.ativo { display: block !important; }
+            .app { box-shadow: none; max-width: 100%; }
+            body { background: #fff; }
+            .area-conteudo { padding: 0; }
+        }
+
+        /* =======================================================
+           RESPONSIVIDADE OTIMIZADA
+           ======================================================= */
+        @media (max-width: 768px) {
+            .app { border-radius: 0; box-shadow: none; }
+            .barra-topo { padding: 12px 20px; }
+            .barra-topo .barra-links { display: none; } /* Esconde links extras no mobile para focar no app */
+ 
+            .cabecalho { padding: 24px 20px 20px; }
+            .cabecalho-inner { flex-direction: column; gap: 16px; }
+            .cabecalho-titulo h1 { font-size: 1.8rem; }
+            .cabecalho-data { align-items: flex-start; width: 100%; border-top: 1px solid var(--cor-borda); padding-top: 16px; margin-top: 8px;}
+            .data-display { text-align: left; }
+ 
+            .badge-liturgico { width: 100%; border-radius: var(--radius-md); border-left: none; border-top: 4px solid var(--cor-litur); justify-content: center;}
+ 
+            .btn-aba { min-width: auto; padding: 12px 8px; }
+            .btn-aba span { font-size: 0.7rem; }
+ 
+            .controles-leitura { padding: 12px 20px; justify-content: space-between; flex-wrap: wrap; row-gap: 10px;}
+            .area-conteudo, .area-dashboard { padding: 32px 20px 60px; }
+ 
+            .cabecalho-leitura { flex-direction: column; align-items: flex-start; gap: 12px;}
+            .salmo-cabecalho { flex-direction: column; align-items: flex-start;}
+ 
+            .ordo-grid { grid-template-columns: 1fr; }
+            .cal-grid-semanas { gap: 4px; }
+ 
+            .dialogo-liturgico, .conclusao { padding-left: 20px; border-left: 3px solid var(--cor-borda); }
+            .eu-alternativas { grid-template-columns: 1fr; }
+ 
+            .player-flutuante { width: 96%; border-radius: 16px 16px 0 0; padding: 12px 20px; bottom: -150px;}
+ 
+            .modal-admin { width: 95%; padding: 24px; }
+            .semana-dia .sd-dw { font-size: 0.6rem; }
+        }
+
+
+        /* =======================================================
+           AJUSTES RESPONSIVOS FINAIS &#8212; CELULAR E TABLET
+           Mantém o layout desktop e evita largura excedente em telas pequenas.
+           ======================================================= */
+        /* O tema clássico do Blogger fixa o documento em 1107px. Corrigir só em telas mobile. */
+        @media (max-width: 768px) {
+            html, body {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+            }
+            .content-outer, .content-fauxcolumn-outer, .region-inner,
+            .main-outer, .main-inner, .columns, .column-center-outer,
+            .column-center-inner, .post, .post-outer, .post-body,
+            .post-body.entry-content {
+                box-sizing: border-box !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+            }
+            .content-outer, .content-fauxcolumn-outer, .region-inner {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+            .post-body { overflow-x: clip !important; }
+        }
+
+        html {
+            width: 100%;
+            min-width: 0;
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            width: 100%;
+            min-width: 0;
+            overflow-x: clip;
+        }
+        .app {
+            width: 100%;
+            min-width: 0;
+        }
+        .site-nome { display: none !important; }
+        img, video, iframe, table { max-width: 100%; }
+        button, input { max-width: 100%; }
+        .area-conteudo *, .area-dashboard * { min-width: 0; }
+
+        @media (max-width: 768px) {
+            .app { max-width: 100%; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+            .nav-abas {
+                position: fixed;
+                top: auto;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100%;
+                max-width: 768px;
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+                border-top: 1px solid var(--cor-borda);
+                box-shadow: 0 -5px 20px rgba(0,0,0,.10);
+                z-index: 1100;
+                background: rgba(255,255,255,.98);
+                backdrop-filter: blur(12px);
+            }
+            .nav-abas .btn-aba { min-height: 58px; }
+            .barra-topo {
+                min-height: 0;
+                padding: 8px 16px;
+                justify-content: flex-end;
+            }
+            .cabecalho {
+                padding: 20px 16px 18px;
+                border-top-width: 4px;
+            }
+            .cabecalho-inner { gap: 12px; }
+            .cabecalho-titulo h1 {
+                font-size: clamp(1.55rem, 7vw, 1.9rem);
+                overflow-wrap: anywhere;
+            }
+            .subtitulo { font-size: .75rem; letter-spacing: 1.5px; }
+            .cabecalho-data { gap: 10px; }
+            .data-display { font-size: 1rem; }
+            .controles-data {
+                display: grid;
+                grid-template-columns: 40px minmax(0, 1fr) 40px auto;
+                width: 100%;
+                gap: 6px;
+            }
+            .input-data { width: 100%; min-width: 0; padding: 9px 8px; }
+            .btn-nav-dia { width: 40px; height: 40px; }
+            .btn-hoje { min-height: 40px; padding: 8px 10px; }
+            .seletor-celebracao-wrap { align-items:stretch; flex-direction:column; gap:10px; padding:12px; }
+            #seletor-celebracao { width:100%; min-width:0; }
+            .badge-liturgico {
+                justify-content: flex-start;
+                gap: 8px 10px;
+                padding: 12px;
+            }
+            .litur-nome { flex: 1 1 100%; font-size: 1.05rem; overflow-wrap: anywhere; }
+            .litur-cor { font-size: .8rem; }
+            .barra-acoes-secundarias { margin-left: auto !important; }
+            .nav-abas { width: 100%; }
+            .btn-aba {
+                flex: 1 0 20%;
+                min-width: 68px;
+                padding: 11px 5px;
+                gap: 4px;
+                letter-spacing: .3px;
+            }
+            .btn-aba i { font-size: 1rem; }
+            .btn-aba span { font-size: .66rem; }
+            .controles-leitura {
+                padding: 10px 14px;
+                gap: 8px;
+            }
+            .controles-leitura label { font-size: .68rem; letter-spacing: .5px; }
+            .area-conteudo, .area-dashboard {
+                padding: 26px 16px 44px;
+            }
+            .v-texto, .oracao-texto, .aclamacao-texto, .dialogo-liturgico {
+                font-size: max(1.05rem, var(--fonte-leitura));
+                line-height: 1.72;
+                text-align: left;
+                overflow-wrap: anywhere;
+            }
+            .v-num { min-width: 30px; padding-top: 5px; }
+            .conclusao { padding-left: 14px; }
+            .dialogo-liturgico { padding: 16px; }
+            .refrao { padding: 16px; }
+            .aclamacao-bloco { padding: 18px 16px; }
+            .cabecalho-leitura, .salmo-cabecalho, .evangelho-titulo-bloco {
+                align-items: flex-start;
+            }
+            .ref-livro { display: block; margin: 4px 0 0; }
+            .ordo-grid { grid-template-columns: minmax(0, 1fr); }
+            .ordo-card { padding: 18px 16px; }
+            .ordo-card[style*="grid-column"] { grid-column: auto !important; }
+            .missa-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .eu-alternativas { grid-template-columns: minmax(0, 1fr); }
+            .eu-sugestao-card { padding: 24px 18px; }
+            .eu-nome-principal { font-size: 1.65rem; }
+            .eu-lista-header { padding: 16px; gap: 12px; }
+            .eu-lista-body.aberto { padding: 0 16px 18px; }
+            .cal-grid-semanas { gap: 4px; }
+            .cal-dia { min-height: 0; border-radius: 8px; font-size: .95rem; }
+            .cal-dia-nome { font-size: .62rem; letter-spacing: 0; }
+            .cal-header-row { gap: 10px; margin-bottom: 22px; }
+            .cal-mes-nome { font-size: 1.2rem; text-align: center; }
+            .btn-cal-nav { padding: 9px 10px; font-size: .7rem; letter-spacing: .3px; }
+            .cal-legenda { gap: 12px; justify-content: flex-start; }
+            .leg-item { font-size: .75rem; }
+            .semana-strip { gap: 5px; }
+            .semana-dia { padding: 8px 2px; }
+            .player-flutuante { width: calc(100% - 16px); }
+            .player-flutuante.ativo { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 1200; }
+            .modal-admin { width: calc(100% - 24px); max-height: 90dvh; overflow-y: auto; }
+            .footer-app { padding: 24px 16px; font-size: .7rem; letter-spacing: 1px; }
+        }
+
+        @media (max-width: 380px) {
+            .cabecalho, .area-conteudo, .area-dashboard { padding-left: 12px; padding-right: 12px; }
+            .controles-data { grid-template-columns: 36px minmax(0, 1fr) 36px auto; gap: 4px; }
+            .btn-nav-dia { width: 36px; height: 38px; }
+            .btn-hoje { padding: 7px 8px; font-size: .68rem; }
+            .btn-aba { min-width: 62px; }
+            .btn-aba span { font-size: .61rem; }
+            .litur-grau { font-size: .66rem; }
+            .cal-grid-semanas { gap: 3px; }
+            .cal-dia { font-size: .85rem; }
+        }
+
+ 

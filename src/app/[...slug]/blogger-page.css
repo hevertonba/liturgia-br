@@ -1,0 +1,76 @@
+.blogger-page {
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+  padding: 32px 20px 64px;
+}
+
+.blogger-page__shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.blogger-page__content {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.blogger-page__content h1,
+.blogger-page__content h2,
+.blogger-page__content h3,
+.blogger-page__content h4 {
+  font-family: var(--serif);
+  color: var(--texto);
+  line-height: 1.18;
+  margin: 0.8em 0 0.45em;
+}
+
+.blogger-page__content h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  color: var(--liturgica);
+}
+
+.blogger-page__content h2 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  color: var(--liturgica);
+}
+
+.blogger-page__content p,
+.blogger-page__content ul,
+.blogger-page__content ol,
+.blogger-page__content blockquote,
+.blogger-page__content table {
+  margin: 0 0 1rem;
+}
+
+.blogger-page__content a {
+  color: var(--liturgica);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blogger-page__content img,
+.blogger-page__content video,
+.blogger-page__content iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+.blogger-page__content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.blogger-page__content th,
+.blogger-page__content td {
+  border: 1px solid var(--borda);
+  padding: 10px;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .blogger-page {
+    padding: 12px 12px 40px;
+  }
+}
