@@ -1,13 +1,24 @@
-export const revalidate = 3600;
 
 export async function GET() {
-  const url = "https://liturgia-br.blogspot.com/feeds/posts/summary?alt=json&max-results=12";
+  const url =
+    "https://liturgia-br.blogspot.com/feeds/posts/summary?alt=json&max-results=12";
+
   try {
-    const response = await fetch(url, { next: { revalidate: 3600 } });
-    if (!response.ok) throw new Error(`Blogger respondeu ${response.status}`);
+    const response = await fetch(url, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Blogger respondeu ${response.status}`);
+    }
+
     const data = await response.json();
-    return Response.json(data, { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } });
+
+    return Response.json(data);
   } catch {
-    return Response.json({ error: "Feed do Blogger indisponível" }, { status: 502 });
+    return Response.json(
+      { error: "Feed do Blogger temporariamente indisponível." },
+      { status: 502 }
+    );
   }
 }
