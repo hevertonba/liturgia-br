@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Canal, Perfil } from "@/lib/comunidade";
+import { TercoEmGrupo, type Terco } from "./TercoEmGrupo";
 
 // Sala de voz com transmissão de tela. Cada participante se conecta diretamente a cada um dos
 // outros (WebRTC em malha, bom para salas pequenas). O servidor do site só repassa as ofertas e
@@ -58,6 +59,8 @@ export function SalaDeVoz({
   const [falando, setFalando] = useState<Set<string>>(new Set());
   const [permissoes, setPermissoes] = useState({ podeFalar: false, podeTela: false, moderador: false });
   const [destaque, setDestaque] = useState<string | null>(null);
+  const [terco, setTerco] = useState<Terco | null>(null);
+  const tercoMexido = useRef(0);
 
   const pares = useRef(new Map<string, Par>());
   const microfone = useRef<MediaStream | null>(null);
@@ -200,8 +203,10 @@ export function SalaDeVoz({
 
     async function sincronizar() {
       try {
-        const r = await pedirVoz<{ presentes: Presente[]; sinais: Sinal[] }>({ acao: "sync", canal: canal.id, mudo: mudoRef.current, tela: !!telaRef.current });
+        const r = await pedirVoz<{ presentes: Presente[]; sinais: Sinal[]; terco: Terco | null }>({ acao: "sync", canal: canal.id, mudo: mudoRef.current, tela: !!telaRef.current });
         if (!vivo) return;
+        // Uma mudança feita aqui há pouco vale mais que a resposta que já estava a caminho.
+        if (Date.now() - tercoMexido.current > 2500) setTerco(r.terco);
         for (const s of r.sinais) await tratarSinal(s);
         const outros = r.presentes.filter((p) => p.uid !== eu.uid);
         const ids = new Set(outros.map((p) => p.uid));
@@ -220,7 +225,7 @@ export function SalaDeVoz({
 
     (async () => {
       try {
-        const r = await pedirVoz<{ presentes: Presente[]; ice: RTCIceServer[]; podeFalar: boolean; podeTela: boolean; moderador: boolean }>({ acao: "entrar", canal: canal.id });
+        const r = await pedirVoz<{ presentes: Presente[]; ice: RTCIceServer[]; podeFalar: boolean; podeTela: boolean; moderador: boolean; terco: Terco | null }>({ acao: "entrar", canal: canal.id });
         if (!vivo) return;
         ice.current = r.ice;
         audioCtx.current = new AudioContext();
@@ -243,6 +248,7 @@ export function SalaDeVoz({
         mudoRef.current = !falar;
         setMudo(!falar);
         setPresentes(r.presentes);
+        setTerco(r.terco);
         setEstado("dentro");
         await sincronizar();
         relogio = setInterval(sincronizar, SINCRONIZAR_A_CADA);
@@ -315,6 +321,20 @@ export function SalaDeVoz({
       /* a pessoa cancelou a escolha da tela */
     }
   }
+  function agirTerco(op: "iniciar" | "mover" | "assumir" | "encerrar", extra: Record<string, unknown> = {}) {
+    tercoMexido.current = Date.now();
+    if (op === "mover") setTerco((t) => (t ? { ...t, ...(extra as { passo: number; conta: number }) } : t));
+    if (op === "encerrar") setTerco(null);
+    pedirVoz<{ terco: Terco | null }>({ acao: "terco", canal: canal.id, op, ...extra })
+      .then((r) => {
+        tercoMexido.current = Date.now();
+        setTerco(r.terco);
+      })
+      .catch((e: Error) => {
+        tercoMexido.current = 0;
+        avisar(e.message);
+      });
+  }
   async function expulsar(p: Presente) {
     if (!confirm(`Tirar ${p.nome} da sala de voz?`)) return;
     await pedirVoz({ acao: "expulsar", canal: canal.id, uid: p.uid }).then(() => avisar(`${p.nome} saiu da sala.`)).catch((e: Error) => avisar(e.message));
@@ -343,7 +363,7 @@ export function SalaDeVoz({
         {audios}
         <span className="cm-voz-mini__ponto" aria-hidden="true" />
         <button type="button" className="cm-voz-mini__nome" onClick={aoVoltar}>
-          {canal.emoji} {canal.nome} <small>{presentes.length} na sala</small>
+          {canal.emoji} {canal.nome} <small>{presentes.length} na sala{terco ? " · 📿 Terço" : ""}</small>
         </button>
         {permissoes.podeFalar ? (
           <button type="button" className="cm-icone" onClick={alternarMudo} aria-pressed={mudo} aria-label={mudo ? "Ativar microfone" : "Silenciar microfone"}>
@@ -397,6 +417,14 @@ export function SalaDeVoz({
               </figcaption>
             </figure>
           ) : null}
+          <TercoEmGrupo
+            terco={terco}
+            euUid={eu.uid}
+            podeConduzir={permissoes.podeFalar}
+            moderador={permissoes.moderador}
+            condutorNaSala={!!terco && presentes.some((p) => p.uid === terco.condutor)}
+            agir={agirTerco}
+          />
           <ul className="cm-voz-grade" aria-label="Participantes">
             {presentes.map((p) => {
               const conectado = p.uid === eu.uid || conectados.has(p.uid);

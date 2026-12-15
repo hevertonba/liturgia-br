@@ -166,6 +166,24 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button,inp
 .community-card:hover .community-cta i{transform:translateX(3px)}
 .community-cta i{transition:transform .2s}
 @media(max-width:768px){.community-card{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:20px}.community-icon{width:48px;height:48px;font-size:1.2rem}.community-body b{font-size:1.25rem}.community-cta{grid-column:1/-1;justify-content:center}}
+/* Destaques da página inicial (novena e encontros) */
+.destaques:has(#destaques-inicio:empty){display:none}
+.destaques-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.destaque-card{display:flex;gap:16px;padding:18px 20px;color:var(--texto);background:var(--superficie);border:1px solid var(--borda);border-top:3px solid var(--ouro);border-radius:var(--r-lg);transition:var(--t)}
+.destaque-card:hover{border-color:var(--liturgica);transform:translateY(-2px);box-shadow:0 10px 26px var(--sombra-hover)}
+.destaque-card[data-vivo]{border-top-color:#c62828;background:linear-gradient(140deg,rgba(198,40,40,.06),var(--superficie) 60%)}
+.destaque-icone{display:grid;place-items:center;flex:0 0 auto;width:46px;height:46px;font-size:1.1rem;color:#fff;background:var(--liturgica);border-radius:50%;box-shadow:0 0 0 5px rgba(var(--liturgica-rgb),.12)}
+.destaque-card[data-vivo] .destaque-icone{background:#c62828;box-shadow:0 0 0 5px rgba(198,40,40,.14)}
+.destaque-corpo{display:grid;gap:3px;min-width:0}
+.destaque-corpo small{display:flex;align-items:center;gap:6px;font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--liturgica)}
+.destaque-card[data-vivo] .destaque-corpo small{color:#c62828}
+.destaque-corpo b{font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.2}
+.destaque-corpo>span{font-size:.88rem;line-height:1.45;color:var(--texto-sub)}
+.destaque-corpo .destaque-acao{margin-top:4px;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--liturgica)}
+.destaque-acao i{transition:transform .2s}.destaque-card:hover .destaque-acao i{transform:translateX(3px)}
+.destaque-ponto{width:8px;height:8px;background:#c62828;border-radius:50%;animation:destaque-pulsar 1.6s infinite}
+@keyframes destaque-pulsar{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.destaque-ponto{animation:none}}
 .font-ctrl{display:none}.prayer-mode .font-ctrl{display:inline-flex}
 .prayer-mode .reading-row p{font-size:calc(1rem*var(--fs,1))}
 /* Rodapé */

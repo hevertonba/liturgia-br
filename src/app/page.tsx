@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { DestaquesDaInicio } from "./DestaquesDaInicio";
 
 const homepageMarkup = `
 
@@ -77,6 +79,8 @@ const homepageMarkup = `
     </div>
   </section>
 
+  <section class="hp destaques" aria-label="Destaques de oração"><div id="destaques-inicio"></div></section>
+
   <section class="hp" aria-labelledby="comunidadeTitulo">
     <a class="community-card" href="/comunidade">
       <span class="community-icon" aria-hidden="true"><i class="fas fa-people-group"></i></span>
@@ -130,7 +134,7 @@ const homepageMarkup = `
     <div class="motto">Ad Maiorem Dei Gloriam</div>
     <div class="footer-columns">
       <div class="footer-column"><h4>Liturgia</h4><a href="/liturgia">Liturgia Diária</a><a href="/ano-liturgico">Ano Litúrgico</a><a href="/santa-missa">Estrutura da Missa</a></div>
-          <div class="footer-column"><h4>Espiritualidade</h4><a href="/santo-do-dia">Santo do Dia</a><a href="/oracoes">Orações</a><a href="/vela-virtual">Vela Virtual</a><a href="/comunidade">Comunidade</a></div>
+          <div class="footer-column"><h4>Espiritualidade</h4><a href="/santo-do-dia">Santo do Dia</a><a href="/oracoes">Orações</a><a href="/novenas">Novenas</a><a href="/vela-virtual">Vela Virtual</a><a href="/comunidade">Comunidade</a></div>
           <div class="footer-column"><h4>Música</h4><a href="/musicas-para-missa">Músicas para Missa</a><a href="/musica-sacra">Música Sacra</a><a href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">Fonte oficial CNBB</a></div>
     </div>
     <nav class="footer-nav"><a href="/sobre-nos">Sobre Nós</a><a href="/politica-de-privacidade">Política de Privacidade</a><a href="/termos-e-condicoes-gerais-de-uso">Termos de Uso</a></nav>
@@ -186,14 +190,22 @@ const homepageMarkup = `
 
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
+  const [destaques, setDestaques] = useState<Element | null>(null);
   useEffect(() => {
     if (!root.current) return;
     root.current.innerHTML = homepageMarkup;
+    // Os destaques (novena e encontros) são React, montados dentro da marcação da página.
+    setDestaques(root.current.querySelector("#destaques-inicio"));
     const script = document.createElement("script");
     script.src = "/liturgia-home.js";
     script.async = false;
     document.body.appendChild(script);
     return () => { script.remove(); };
   }, []);
-  return <div ref={root} />;
+  return (
+    <>
+      <div ref={root} />
+      {destaques ? createPortal(<DestaquesDaInicio />, destaques) : null}
+    </>
+  );
 }

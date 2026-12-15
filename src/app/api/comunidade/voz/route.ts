@@ -1,6 +1,6 @@
 import { mesmaOrigem, resposta, sessaoAtual } from "@/lib/conta";
 import { canais, perfil, pode, podeModerar, podeVer } from "@/lib/comunidade";
-import { presentes, sair, sinalizar, sincronizar } from "@/lib/comunidade-voz";
+import { COROAS_DO_TERCO, encerrarTerco, gravarTerco, presentes, sair, sinalizar, sincronizar, terco } from "@/lib/comunidade-voz";
 
 // Salas de voz: presença e troca de sinais WebRTC. Permissões conferidas a cada pedido.
 
@@ -60,7 +60,50 @@ export async function POST(pedido: Request) {
       }
       case "sair": {
         await sair(canal.id, s.uid, s.token);
+        // Sala vazia: encerra o Terço em grupo que estivesse aberto.
+        if (!(await presentes(canal.id)).length) await encerrarTerco(canal.id, s.token).catch(() => {});
         return resposta({ ok: true });
+      }
+      case "terco": {
+        const naSala = await presentes(canal.id);
+        if (!naSala.some((p) => p.uid === s.uid)) return resposta({ erro: "Entre na sala primeiro." }, 409);
+        const atual = await terco(canal.id);
+        const condutorPresente = !!atual && naSala.some((p) => p.uid === atual.condutor);
+        const souCondutor = atual?.condutor === s.uid;
+        const moderador = podeModerar(eu.papel);
+        switch (c.op) {
+          case "iniciar": {
+            if (!podeFalar) return resposta({ erro: "Só quem pode falar nesta sala conduz o Terço." }, 403);
+            if (atual && condutorPresente && !souCondutor && !moderador) return resposta({ erro: `${atual.nome} já está conduzindo um Terço.` }, 409);
+            const coroa = COROAS_DO_TERCO.find((x) => x === c.coroa);
+            if (!coroa) return resposta({ erro: "Escolha os mistérios." }, 422);
+            await gravarTerco(canal.id, { condutor: s.uid, nome: eu.nome, coroa, fatima: c.fatima === true, passo: 0, conta: 0 }, s.token);
+            break;
+          }
+          case "mover": {
+            if (!atual) return resposta({ erro: "Não há Terço em andamento." }, 404);
+            if (!souCondutor && !moderador) return resposta({ erro: "Só quem conduz avança as partes." }, 403);
+            const passo = Math.trunc(Number(c.passo));
+            const conta = Math.trunc(Number(c.conta));
+            if (!(passo >= 0 && passo <= 300) || !(conta >= 0 && conta <= 10)) return resposta({ erro: "Parte inválida." }, 422);
+            await gravarTerco(canal.id, { ...atual, passo, conta }, s.token);
+            break;
+          }
+          case "assumir": {
+            if (!atual) return resposta({ erro: "Não há Terço em andamento." }, 404);
+            if (!podeFalar || (condutorPresente && !moderador)) return resposta({ erro: `${atual.nome} continua conduzindo.` }, 409);
+            await gravarTerco(canal.id, { ...atual, condutor: s.uid, nome: eu.nome }, s.token);
+            break;
+          }
+          case "encerrar": {
+            if (atual && !souCondutor && !moderador && condutorPresente) return resposta({ erro: "Só quem conduz encerra o Terço." }, 403);
+            await encerrarTerco(canal.id, s.token);
+            break;
+          }
+          default:
+            return resposta({ erro: "Ação desconhecida." }, 400);
+        }
+        return resposta({ ok: true, terco: await terco(canal.id) });
       }
       default:
         return resposta({ erro: "Ação desconhecida." }, 400);

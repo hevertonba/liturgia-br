@@ -1,5 +1,5 @@
 import { dentroDoLimite, mesmaOrigem, resposta, sessaoAtual } from "@/lib/conta";
-import { enviarTeste, lerInscricao, pushConfigurado, removerInscricao, salvarInscricao, validarInscricao } from "@/lib/push";
+import { enviarTeste, extrasDe, lerInscricao, pushConfigurado, removerInscricao, salvarExtras, salvarInscricao, validarInscricao } from "@/lib/push";
 
 // Lembretes no celular: o aparelho envia a própria inscrição de push e as preferências.
 // Sem cadastro; a conta só é usada (se houver) para os avisos da Comunidade.
@@ -20,7 +20,12 @@ export async function POST(pedido: Request) {
     switch (c.acao) {
       case "ler": {
         const i = endpoint ? await lerInscricao(endpoint) : null;
-        return resposta({ prefs: i?.prefs ?? null, comConta: !!i?.uid });
+        return resposta({ prefs: i?.prefs ?? null, comConta: !!i?.uid, extras: extrasDe(i) });
+      }
+      case "extras": {
+        const r = await salvarExtras(c);
+        if (!r.ok) return resposta({ erro: r.erro }, 422);
+        return resposta({ ok: true, extras: r.extras });
       }
       case "salvar": {
         const v = validarInscricao(c);

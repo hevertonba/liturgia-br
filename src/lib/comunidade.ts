@@ -1,6 +1,7 @@
 import "server-only";
 import { ADMINS } from "@/lib/conta";
 import { acrescentar, apagar, atualizar, gravar, ler, lerUltimos, temCredencialDoServidor } from "@/lib/firebase-rest";
+import { semAcento } from "@/lib/texto";
 
 // Comunidade do Liturgia.br, refeita. Tudo passa pelo servidor do site:
 // - quem é a pessoa vem da sessão (Firebase Authentication), nunca do navegador;
@@ -45,8 +46,10 @@ export type Mensagem = {
   resposta: { id: string; nome: string; trecho: string; uid?: string } | null;
   reacoes: Record<string, string[]>;
   imagem: { id: string; w: number; h: number } | null;
+  /** Pessoas mencionadas com @nome (uid → nome). */
+  mencoes: Record<string, string> | null;
 };
-export type Aviso = { id: string; tipo: "resposta" | "privada"; local: string; msg: string; de: string; deNome: string; trecho: string; ts: number };
+export type Aviso = { id: string; tipo: "resposta" | "privada" | "mencao"; local: string; msg: string; de: string; deNome: string; trecho: string; ts: number };
 export type Denuncia = { id: string; tipo: "mensagem" | "usuario"; local: string; msg: string; alvo: string; alvoNome: string; trecho: string; por: string; porNome: string; motivo: string; ts: number };
 
 export const CONFIG_PADRAO: ConfigCanal = { nome: "", descricao: "", emoji: "💬", tipo: "texto", quemVe: "todos", quemEscreve: "todos", imagens: true, intervalo: 0, limite: 6, quemTransmite: "todos" };
@@ -237,8 +240,20 @@ function lerMensagem(id: string, m: Bruto): Mensagem {
     sistema: m.uid === "sistema",
     resposta: r && typeof r.id === "string" ? { id: txt(r.id, 40), nome: txt(r.nome, 40), trecho: txt(r.trecho, 120), uid: txt(r.uid, 128) || undefined } : null,
     reacoes,
+    mencoes: lerMencoes(m.mencoes),
     imagem: m.imagem && typeof m.imagem === "object" && idImg((m.imagem as Bruto).id) ? { id: idImg((m.imagem as Bruto).id)!, w: Number((m.imagem as Bruto).w) || 0, h: Number((m.imagem as Bruto).h) || 0 } : null,
   };
+}
+
+function lerMencoes(v: unknown): Record<string, string> | null {
+  if (!v || typeof v !== "object") return null;
+  const r = Object.fromEntries(
+    Object.entries(v as Bruto)
+      .slice(0, 10)
+      .filter(([uid]) => /^[\w-]{1,128}$/.test(uid))
+      .map(([uid, nome]) => [uid, txt(nome, 40)]),
+  );
+  return Object.keys(r).length ? r : null;
 }
 
 export async function mensagens(caminho: string, quantas = 100): Promise<Mensagem[]> {
@@ -251,9 +266,13 @@ export async function mensagem(caminho: string, id: string): Promise<Mensagem | 
   const m = await ler<Bruto>(`${caminho}/${id}`);
   return m ? lerMensagem(id, m) : null;
 }
-export async function enviar(caminho: string, m: { uid: string; nome: string; texto: string; resposta: Mensagem["resposta"]; imagem?: Mensagem["imagem"] }, token: string, chaveDeAtividade?: string) {
+export async function enviar(caminho: string, m: { uid: string; nome: string; texto: string; resposta: Mensagem["resposta"]; imagem?: Mensagem["imagem"]; mencoes?: Record<string, string> | null }, token: string, chaveDeAtividade?: string) {
   const ts = Date.now();
-  const id = await acrescentar(caminho, { uid: m.uid, nome: m.nome, texto: m.texto, ts, ...(m.resposta ? { resposta: m.resposta } : {}), ...(m.imagem ? { imagem: m.imagem } : {}) }, token);
+  const id = await acrescentar(
+    caminho,
+    { uid: m.uid, nome: m.nome, texto: m.texto, ts, ...(m.resposta ? { resposta: m.resposta } : {}), ...(m.imagem ? { imagem: m.imagem } : {}), ...(m.mencoes && Object.keys(m.mencoes).length ? { mencoes: m.mencoes } : {}) },
+    token,
+  );
   if (chaveDeAtividade) await gravar(`${RAIZ}/atividade/${chaveDeAtividade}`, ts, token).catch(() => {});
   return id;
 }
@@ -278,7 +297,7 @@ export async function avisos(uid: string): Promise<{ avisos: Aviso[]; lidos: num
   const lista = Object.entries(brutos)
     .map(([id, a]) => ({
       id,
-      tipo: a.tipo === "privada" ? ("privada" as const) : ("resposta" as const),
+      tipo: a.tipo === "privada" ? ("privada" as const) : a.tipo === "mencao" ? ("mencao" as const) : ("resposta" as const),
       local: txt(a.local, 80),
       msg: txt(a.msg, 40),
       de: txt(a.de, 128),
@@ -326,3 +345,32 @@ export async function denuncias(): Promise<Denuncia[]> {
     .sort((a, b) => b.ts - a.ts);
 }
 export const resolverDenuncia = (id: string, token: string) => apagar(`${RAIZ}/denuncias/${id}`, token);
+
+/* ---------- menções e busca ---------- */
+/** Membros cujo nome começa (ou tem uma palavra que começa) com o termo, para o @nome. */
+export async function pessoas(termo: string, limite = 8) {
+  const t = semAcento(termo.trim()).toLowerCase();
+  const todos = (await ler<Record<string, Bruto>>(`${RAIZ}/perfis`)) ?? {};
+  return Object.entries(todos)
+    .map(([uid, p]) => ({ uid, nome: txt(p?.nome, 40) || "Membro" }))
+    .filter((p) => {
+      if (!t) return true;
+      const n = semAcento(p.nome).toLowerCase();
+      return n.startsWith(t) || n.split(/\s+/).some((w) => w.startsWith(t));
+    })
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+    .slice(0, limite);
+}
+
+/** Procura um termo (sem acento, sem diferenciar maiúsculas) nas últimas mensagens dos locais dados. */
+export async function buscarMensagens(locais: { local: string; caminho: string }[], termo: string, porLocal = 300, limite = 60) {
+  const t = semAcento(termo.trim()).toLowerCase();
+  if (t.length < 2) return [];
+  const listas = await Promise.all(locais.map(async (l) => ({ l, msgs: await mensagens(l.caminho, porLocal).catch(() => []) })));
+  return listas
+    .flatMap(({ l, msgs }) =>
+      msgs.filter((m) => !m.sistema && (semAcento(m.texto).toLowerCase().includes(t) || semAcento(m.nome).toLowerCase().includes(t))).map((m) => ({ local: l.local, id: m.id, uid: m.uid, nome: m.nome, texto: m.texto.slice(0, 240), ts: m.ts, imagem: !!m.imagem })),
+    )
+    .sort((a, b) => b.ts - a.ts)
+    .slice(0, limite);
+}

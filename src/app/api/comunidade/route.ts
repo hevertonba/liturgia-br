@@ -3,7 +3,7 @@ import {
   EMOJIS, LIMITE_TEXTO, apagarMensagem, caminhoDoLocal, canais, conversas, criarCanal, denunciar, editar, enviar, fixada, fixar,
   garantirPerfil, mensagem, mensagens, perfil, podeModerar, privadasDisponiveis, reagir, registrarConversa, salvarPerfil,
   atividade, avisos, marcarAvisosLidos, registrarAviso, idDaConversa, pode, podeVer, normalizarConfig, editarCanal, moverCanal,
-  fotos, definirImagemDoPerfil, type Canal,
+  fotos, definirImagemDoPerfil, pessoas, buscarMensagens, type Canal,
 } from "@/lib/comunidade";
 import { apagarImagem, infoImagem } from "@/lib/comunidade-imagens";
 import { gravar, ler } from "@/lib/firebase-rest";
@@ -54,6 +54,21 @@ export async function GET(pedido: Request) {
         }
       }
       return resposta({ eu: { ...eu, email: s.email }, canais: lista, conversas: conv, privadas: privadasDisponiveis(), emojis: EMOJIS, atividade: porLocal, fotos: fts, ...av });
+    }
+    if (q.has("pessoas")) return resposta({ pessoas: await pessoas(String(q.get("pessoas") ?? "").slice(0, 40)) });
+    if (q.has("buscar")) {
+      if (!dentroDoLimite(`busca:${s.uid}`, 20, 60_000)) return resposta({ erro: "Muitas buscas seguidas. Aguarde um pouco." }, 429);
+      const termo = String(q.get("buscar") ?? "").slice(0, 60);
+      const onde = String(q.get("local") ?? "todos");
+      const visiveis = (await canais()).filter((c) => c.tipo === "texto" && podeVer(eu.papel, c));
+      let locais: { local: string; caminho: string }[];
+      if (onde === "todos") locais = visiveis.map((c) => ({ local: `c:${c.id}`, caminho: caminhoDoLocal(`c:${c.id}`, s.uid)!.caminho }));
+      else {
+        const l = caminhoDoLocal(onde, s.uid);
+        if (!l || (l.tipo === "canal" && !visiveis.some((c) => c.id === l.id))) return resposta({ erro: "Local inválido." }, 400);
+        locais = [{ local: onde, caminho: l.caminho }];
+      }
+      return resposta({ resultados: await buscarMensagens(locais, termo) });
     }
     if (q.has("perfil")) {
       const p = await perfil(String(q.get("perfil")));
@@ -196,19 +211,28 @@ export async function POST(pedido: Request) {
           destinatario = outro.uid;
         }
         const chave = local.tipo === "canal" ? local.id : `p_${idDaConversa(s.uid, local.id)}`;
-        const novo = await enviar(local.caminho, { uid: s.uid, nome: eu.nome, texto: t, resposta: resp, imagem }, s.token, chave);
+        // Menções (@nome): só em canais, até 10 pessoas que existem, veem o canal e estão no texto.
+        const mencoes: Record<string, string> = {};
+        if (canal && Array.isArray(c.mencoes) && t) {
+          const ids = [...new Set((c.mencoes as unknown[]).map(String))].filter((u) => /^[\w-]{1,128}$/.test(u) && u !== s.uid).slice(0, 10);
+          const perfis = await Promise.all(ids.map((u) => perfil(u).catch(() => null)));
+          for (const p of perfis)
+            if (p && !p.suspenso && podeVer(p.papel, canal) && t.toLowerCase().includes(`@${p.nome.toLowerCase()}`)) mencoes[p.uid] = p.nome;
+        }
+        const novo = await enviar(local.caminho, { uid: s.uid, nome: eu.nome, texto: t, resposta: resp, imagem, mencoes }, s.token, chave);
         if (canal && canal.intervalo > 0) await gravar(`comunidade/ultimoEnvio/${canal.id}/${s.uid}`, Date.now(), s.token).catch(() => {});
 
         // Avisos: quem foi respondido e quem recebeu mensagem privada (no site e, se ativou, no celular).
         const trecho = (t || "📷 Imagem").slice(0, 140);
-        const alvos: { uid: string; tipo: "resposta" | "privada"; localDoAlvo: string }[] = [];
+        const alvos: { uid: string; tipo: "resposta" | "privada" | "mencao"; localDoAlvo: string }[] = [];
         if (destinatario) alvos.push({ uid: destinatario, tipo: "privada", localDoAlvo: `p:${s.uid}` });
         if (autorOriginal && autorOriginal !== destinatario) alvos.push({ uid: autorOriginal, tipo: "resposta", localDoAlvo: String(c.local) });
+        for (const uid of Object.keys(mencoes)) if (!alvos.some((a) => a.uid === uid)) alvos.push({ uid, tipo: "mencao", localDoAlvo: String(c.local) });
         await Promise.all(
           alvos.map(async (a) => {
             await registrarAviso(a.uid, { tipo: a.tipo, local: a.localDoAlvo, msg: novo, de: s.uid, deNome: eu.nome, trecho }, s.token).catch(() => {});
             await notificar(a.uid, "comunidade", {
-              titulo: a.tipo === "privada" ? `Mensagem de ${eu.nome}` : `${eu.nome} respondeu você`,
+              titulo: a.tipo === "privada" ? `Mensagem de ${eu.nome}` : a.tipo === "mencao" ? `${eu.nome} mencionou você` : `${eu.nome} respondeu você`,
               corpo: trecho,
               url: `/comunidade?local=${encodeURIComponent(a.localDoAlvo)}&msg=${novo}`,
               tag: `comunidade-${a.localDoAlvo}`,

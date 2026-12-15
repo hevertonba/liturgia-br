@@ -7,6 +7,7 @@ import type { Aviso, Canal, Denuncia, Mensagem, Papel, Perfil, Permissao } from 
 import { enviarImagem, prepararImagem, urlDaImagem } from "./imagens";
 import { SalaDeVoz } from "./SalaDeVoz";
 import { ConfigCanais } from "./ConfigCanais";
+import { Agenda, carregarAgenda } from "./Agenda";
 import { UFS } from "@/lib/velas";
 import { EvangelhoNoCanal } from "./EvangelhoNoCanal";
 
@@ -32,7 +33,7 @@ type Inicio = {
 const pode = (papel: Papel, perm: Permissao) => perm === "todos" || (perm === "moderacao" ? papel !== "membro" : papel === "admin");
 /** Foto de perfil de cada membro (uid → id da imagem). */
 const FotosContexto = createContext<Record<string, string>>({});
-type EnvioExtra = { vela?: { cidade: string; uf: string }; imagem?: string };
+type EnvioExtra = { vela?: { cidade: string; uf: string }; imagem?: string; mencoes?: string[] };
 const CHAVE_VISTOS = "liturgia:comunidade:vistos";
 function lerVistos(): Record<string, number> {
   try {
@@ -80,7 +81,27 @@ function rotuloDoDia(ts: number, hoje: string) {
 }
 
 /** Texto com links clicáveis (sem HTML: o React escapa tudo). */
-function ComLinks({ texto }: { texto: string }) {
+const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function ComMencoes({ texto, mencoes, euUid }: { texto: string; mencoes?: Record<string, string> | null; euUid?: string }) {
+  const pares = Object.entries(mencoes ?? {}).sort((a, b) => b[1].length - a[1].length);
+  if (!pares.length) return <>{texto}</>;
+  const re = new RegExp(`(${pares.map(([, n]) => "@" + escapar(n)).join("|")})`, "gi");
+  return (
+    <>
+      {texto.split(re).map((p, i) => {
+        const dono = p.startsWith("@") ? pares.find(([, n]) => "@" + n.toLowerCase() === p.toLowerCase()) : null;
+        return dono ? (
+          <span key={i} className="cm-mencao" data-eu={dono[0] === euUid || undefined}>
+            {p}
+          </span>
+        ) : (
+          <Fragment key={i}>{p}</Fragment>
+        );
+      })}
+    </>
+  );
+}
+function ComLinks({ texto, mencoes, euUid }: { texto: string; mencoes?: Record<string, string> | null; euUid?: string }) {
   const partes = texto.split(/(https?:\/\/[^\s<>"']+)/g);
   return (
     <>
@@ -90,7 +111,7 @@ function ComLinks({ texto }: { texto: string }) {
             {p}
           </a>
         ) : (
-          <Fragment key={i}>{p}</Fragment>
+          <ComMencoes key={i} texto={p} mencoes={mencoes} euUid={euUid} />
         ),
       )}
     </>
@@ -172,6 +193,22 @@ function Sala({ aoSair }: { aoSair: () => void }) {
   const [menuAberto, setMenuAberto] = useState(false);
   const [filtro, setFiltro] = useState("");
   const [buscaNaConversa, setBuscaNaConversa] = useState<string | null>(null);
+  type Resultado = { local: string; id: string; uid: string; nome: string; texto: string; ts: number; imagem: boolean };
+  const [resultados, setResultados] = useState<{ onde: string; lista: Resultado[] } | null>(null);
+  const [procurando, setProcurando] = useState(false);
+  async function procurarNoHistorico(onde: string) {
+    const termo = (buscaNaConversa ?? "").trim();
+    if (termo.length < 2) return setAviso("Digite pelo menos 2 letras para procurar.");
+    setProcurando(true);
+    try {
+      const r = await pedir<{ resultados: Resultado[] }>(`/api/comunidade?buscar=${encodeURIComponent(termo)}&local=${encodeURIComponent(onde)}`);
+      setResultados({ onde, lista: r.resultados });
+    } catch (e) {
+      setAviso((e as Error).message);
+    } finally {
+      setProcurando(false);
+    }
+  }
   const [aviso, setAviso] = useState<string | null>(null);
   const [versao, setVersao] = useState(0); // força recarregar as mensagens após uma ação
   const [versaoInicio, setVersaoInicio] = useState(0);
@@ -208,7 +245,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
           const novo = j.avisos[0];
           if (ultimoAviso.current !== null && novo && novo.ts > ultimoAviso.current && novo.ts > j.lidos && document.visibilityState !== "visible")
             if ("Notification" in window && Notification.permission === "granted")
-              new Notification(novo.tipo === "privada" ? `Mensagem de ${novo.deNome}` : `${novo.deNome} respondeu você`, { body: novo.trecho, tag: `cm-${novo.id}`, icon: "/icones/icone-192.png" });
+              new Notification(novo.tipo === "privada" ? `Mensagem de ${novo.deNome}` : novo.tipo === "mencao" ? `${novo.deNome} mencionou você` : `${novo.deNome} respondeu você`, { body: novo.trecho, tag: `cm-${novo.id}`, icon: "/icones/icone-192.png" });
           ultimoAviso.current = Math.max(ultimoAviso.current ?? 0, novo?.ts ?? 0);
         })
         .catch((e: Error & { status?: number }) => {
@@ -279,7 +316,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
         el.scrollIntoView({ block: "center", behavior: "smooth" });
         el.classList.add("cm-destacada");
         setTimeout(() => el.classList.remove("cm-destacada"), 2500);
-      }
+      } else setAviso("Essa mensagem é mais antiga que as que aparecem na conversa.");
       setFocoMsg(null);
     }, 150);
     return () => clearTimeout(t);
@@ -336,6 +373,22 @@ function Sala({ aoSair }: { aoSair: () => void }) {
     }
   }
   const janelaModeracao = useRef<HTMLDialogElement>(null);
+  const janelaAgenda = useRef<HTMLDialogElement>(null);
+  const [abrirAgenda, setAbrirAgenda] = useState(0);
+  const [aoVivo, setAoVivo] = useState<string | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    const ver = () =>
+      carregarAgenda()
+        .then((a) => vivo && setAoVivo(a.eventos.find((e) => e.agora)?.titulo ?? null))
+        .catch(() => {});
+    void ver();
+    const t = setInterval(ver, 60_000);
+    return () => {
+      vivo = false;
+      clearInterval(t);
+    };
+  }, []);
   const [abrirModeracao, setAbrirModeracao] = useState(0);
 
   const termo = semAcento(filtro.trim());
@@ -365,6 +418,11 @@ function Sala({ aoSair }: { aoSair: () => void }) {
           <input id={`${ids}-f`} type="search" placeholder="Buscar…" value={filtro} onChange={(e) => setFiltro(e.target.value)} />
         </div>
         <nav className="cm-lado__lista">
+          <button type="button" className="cm-item cm-item--agenda" onClick={() => { setAbrirAgenda((n) => n + 1); janelaAgenda.current?.showModal(); }}>
+            <span className="cm-item__emoji" aria-hidden="true">📅</span>
+            <span className="cm-item__nome">Agenda de encontros</span>
+            {aoVivo ? <span className="cm-etiqueta cm-etiqueta--vivo" title={aoVivo}>ao vivo</span> : null}
+          </button>
           <p className="cm-lado__titulo">Canais</p>
           {canaisVisiveis.map((c) => (
             <Fragment key={c.id}>
@@ -493,7 +551,53 @@ function Sala({ aoSair }: { aoSair: () => void }) {
         {local === "c:liturgia" ? <EvangelhoNoCanal /> : null}
         {buscaNaConversa !== null ? (
           <div className="cm-busca">
-            <input autoFocus type="search" aria-label="Buscar nesta conversa" placeholder="Buscar nas mensagens…" value={buscaNaConversa} onChange={(e) => setBuscaNaConversa(e.target.value)} />
+            <input
+              autoFocus
+              type="search"
+              aria-label="Buscar nesta conversa"
+              placeholder="Buscar nas mensagens…"
+              value={buscaNaConversa}
+              onChange={(e) => {
+                setBuscaNaConversa(e.target.value);
+                setResultados(null);
+              }}
+              onKeyDown={(e) => e.key === "Enter" && void procurarNoHistorico(canal ? "todos" : local)}
+            />
+            <div className="cm-busca__mais">
+              <button type="button" className="cm-botao" disabled={procurando} onClick={() => void procurarNoHistorico(local)}>
+                Procurar no histórico desta conversa
+              </button>
+              {canal ? (
+                <button type="button" className="cm-botao" disabled={procurando} onClick={() => void procurarNoHistorico("todos")}>
+                  Em todos os canais
+                </button>
+              ) : null}
+            </div>
+            {procurando ? <p className="cm-lado__nota">Procurando…</p> : null}
+            {resultados ? (
+              <div className="cm-resultados">
+                <p className="cm-lado__nota">
+                  {resultados.lista.length ? `${resultados.lista.length} ${resultados.lista.length === 1 ? "mensagem encontrada" : "mensagens encontradas"}` : "Nenhuma mensagem encontrada."}
+                  {resultados.lista.length ? " · as mais recentes primeiro" : ""}
+                </p>
+                <ul>
+                  {resultados.lista.map((r) => {
+                    const c = inicio.canais.find((x) => `c:${x.id}` === r.local);
+                    return (
+                      <li key={r.local + r.id}>
+                        <button type="button" onClick={() => { abrir(r.local, undefined, r.id); setResultados(null); }}>
+                          <small>
+                            {c ? `${c.emoji} ${c.nome} · ` : ""}
+                            {r.nome} · {new Date(r.ts).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                          </small>
+                          <span>{r.texto || (r.imagem ? "📷 Imagem" : "")}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : null}
           </div>
         ) : null}
         {atual?.fixada ? (
@@ -530,8 +634,9 @@ function Sala({ aoSair }: { aoSair: () => void }) {
           }
           imagens={canal ? canal.imagens : true}
           avisar={setAviso}
+          mencionar={!!canal}
           intencoes={local === "c:oracoes"}
-          enviar={(texto, resposta, extra) => agir({ acao: "enviar", texto, resposta, ...(extra?.imagem ? { imagem: extra.imagem } : {}), ...(extra?.vela ? { vela: true, ...extra.vela } : {}) })}
+          enviar={(texto, resposta, extra) => agir({ acao: "enviar", texto, resposta, ...(extra?.imagem ? { imagem: extra.imagem } : {}), ...(extra?.mencoes?.length ? { mencoes: extra.mencoes } : {}), ...(extra?.vela ? { vela: true, ...extra.vela } : {}) })}
           editar={(id, texto) => agir({ acao: "editar", id, texto }, "Mensagem editada.")}
         />
         </>
@@ -622,7 +727,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
                 >
                   <Avatar uid={a.de} nome={a.deNome} />
                   <span>
-                    <strong>{a.tipo === "privada" ? `Mensagem de ${a.deNome}` : `${a.deNome} respondeu você`}</strong>
+                    <strong>{a.tipo === "privada" ? `Mensagem de ${a.deNome}` : a.tipo === "mencao" ? `${a.deNome} mencionou você` : `${a.deNome} respondeu você`}</strong>
                     <small>{a.trecho}</small>
                     <time dateTime={new Date(a.ts).toISOString()}>{new Date(a.ts).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</time>
                   </span>
@@ -645,6 +750,24 @@ function Sala({ aoSair }: { aoSair: () => void }) {
             Receber no celular mesmo com o site fechado →
           </a>
         </div>
+      </dialog>
+
+      <dialog ref={janelaAgenda} className="cm-janela cm-janela--larga" aria-labelledby={`${ids}-ag`} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
+        <button type="button" className="cm-fechar" onClick={() => janelaAgenda.current?.close()} aria-label="Fechar">
+          ×
+        </button>
+        {abrirAgenda ? (
+          <Agenda
+            key={abrirAgenda}
+            idTitulo={`${ids}-ag`}
+            canais={inicio.canais}
+            avisar={setAviso}
+            abrirCanal={(id) => {
+              janelaAgenda.current?.close();
+              abrir(`c:${id}`);
+            }}
+          />
+        ) : null}
       </dialog>
 
       {moderador ? (
@@ -746,7 +869,7 @@ function Mensagens({
                   {m.texto}
                 </p>
               ) : (
-                <article className="cm-msg" data-minha={minha || undefined} id={`m-${m.id}`} tabIndex={-1}>
+                <article className="cm-msg" data-minha={minha || undefined} data-mencao={(eu && m.mencoes?.[eu.uid] && !minha) || undefined} id={`m-${m.id}`} tabIndex={-1}>
                   <button type="button" className="cm-msg__avatar" onClick={() => verPerfil(m.uid)} aria-label={`Perfil de ${m.nome}`}>
                     <Avatar uid={m.uid} nome={m.nome} />
                   </button>
@@ -765,7 +888,7 @@ function Mensagens({
                     ) : null}
                     {m.texto ? (
                       <p className="cm-msg__texto">
-                        <ComLinks texto={m.texto} />
+                        <ComLinks texto={m.texto} mencoes={m.mencoes} euUid={eu?.uid} />
                       </p>
                     ) : null}
                     {m.imagem ? (
@@ -841,8 +964,9 @@ function Mensagens({
 
 /* ---------- caixa de escrever ---------- */
 function Composicao({
-  bloqueio, enviar, editar, intencoes = false, imagens = true, avisar,
+  bloqueio, enviar, editar, intencoes = false, imagens = true, avisar, mencionar = false,
 }: {
+  mencionar?: boolean;
   bloqueio: string | null;
   enviar: (texto: string, resposta?: string, extra?: EnvioExtra) => Promise<boolean>;
   editar: (id: string, texto: string) => Promise<boolean>;
@@ -879,6 +1003,45 @@ function Composicao({
   const [edicao, setEdicao] = useState<Mensagem | null>(null);
   const [enviando, setEnviando] = useState(false);
   const campo = useRef<HTMLTextAreaElement>(null);
+  // @nome: sugestões de membros enquanto se digita
+  const [mencionados, setMencionados] = useState<Record<string, string>>({});
+  const [sugestao, setSugestao] = useState<{ termo: string; inicio: number; lista: { uid: string; nome: string }[]; ativo: number } | null>(null);
+  const termoAtual = useRef("");
+  function procurarMencao(valor: string, cursor: number) {
+    if (!mencionar) return;
+    const m = /(?:^|\s)@([\p{L}\p{N}_]{0,20})$/u.exec(valor.slice(0, cursor));
+    if (!m) {
+      termoAtual.current = "";
+      setSugestao(null);
+      return;
+    }
+    const termo = m[1];
+    const inicio = cursor - termo.length - 1;
+    termoAtual.current = termo;
+    setTimeout(async () => {
+      if (termoAtual.current !== termo) return;
+      const r = await pedir<{ pessoas: { uid: string; nome: string }[] }>(`/api/comunidade?pessoas=${encodeURIComponent(termo)}`).catch(() => ({ pessoas: [] }));
+      if (termoAtual.current !== termo) return;
+      // Nome digitado por inteiro (sem escolher na lista) também vale como menção.
+      const exato = r.pessoas.find((p) => p.nome.toLowerCase() === termo.toLowerCase());
+      if (exato) setMencionados((x) => ({ ...x, [exato.uid]: exato.nome }));
+      setSugestao(r.pessoas.length ? { termo, inicio, lista: r.pessoas, ativo: 0 } : null);
+    }, 180);
+  }
+  function escolherMencao(p: { uid: string; nome: string }) {
+    if (!sugestao) return;
+    const fim = sugestao.inicio + 1 + sugestao.termo.length;
+    const novo = `${texto.slice(0, sugestao.inicio)}@${p.nome} ${texto.slice(fim)}`;
+    setTexto(novo);
+    setMencionados((x) => ({ ...x, [p.uid]: p.nome }));
+    setSugestao(null);
+    termoAtual.current = "";
+    const pos = sugestao.inicio + p.nome.length + 2;
+    requestAnimationFrame(() => {
+      campo.current?.focus();
+      campo.current?.setSelectionRange(pos, pos);
+    });
+  }
 
   useEffect(() => {
     const aoResponder = (e: Event) => {
@@ -916,17 +1079,39 @@ function Composicao({
     if ((!t && !imagem) || enviando) return;
     setEnviando(true);
     const vela = !edicao && intencoes && comVela && t ? { cidade: cidade.trim(), uf } : undefined;
-    const ok = edicao ? await editar(edicao.id, t) : await enviar(t, resposta?.id, { vela, imagem });
+    const mencoes = Object.entries(mencionados)
+      .filter(([, nome]) => t.toLowerCase().includes(`@${nome.toLowerCase()}`))
+      .map(([uid]) => uid);
+    const ok = edicao ? await editar(edicao.id, t) : await enviar(t, resposta?.id, { vela, imagem, mencoes });
     setEnviando(false);
     if (ok) {
       setTexto("");
       setResposta(null);
       setEdicao(null);
       setComVela(false);
+      setMencionados({});
       if (imagem) setAnexo(null);
     }
   }
   function tecla(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (sugestao) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const n = sugestao.lista.length;
+        setSugestao({ ...sugestao, ativo: (sugestao.ativo + (e.key === "ArrowDown" ? 1 : n - 1)) % n });
+        return;
+      }
+      if (e.key === "Enter" || e.key === "Tab") {
+        e.preventDefault();
+        escolherMencao(sugestao.lista[sugestao.ativo]);
+        return;
+      }
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setSugestao(null);
+        return;
+      }
+    }
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       void mandar();
@@ -991,10 +1176,28 @@ function Composicao({
           maxLength={LIMITE}
           placeholder="Escreva uma mensagem…"
           value={texto}
-          onChange={(e) => setTexto(e.target.value)}
+          onChange={(e) => {
+            setTexto(e.target.value);
+            procurarMencao(e.target.value, e.target.selectionStart ?? e.target.value.length);
+          }}
           onKeyDown={tecla}
           onPaste={colar}
+          onBlur={() => setTimeout(() => setSugestao(null), 150)}
+          aria-autocomplete={mencionar ? "list" : undefined}
+          aria-controls={sugestao ? "cm-mencoes" : undefined}
         />
+        {sugestao ? (
+          <ul className="cm-sugestoes" id="cm-mencoes" role="listbox" aria-label="Mencionar alguém">
+            {sugestao.lista.map((p, i) => (
+              <li key={p.uid} role="option" aria-selected={i === sugestao.ativo}>
+                <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => escolherMencao(p)}>
+                  <Avatar uid={p.uid} nome={p.nome} />
+                  {p.nome}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <button type="submit" className="cm-enviar" disabled={(!texto.trim() && anexo?.estado !== "pronta") || anexo?.estado === "enviando" || enviando} aria-label={edicao ? "Salvar edição" : "Enviar"}>
           {edicao ? "✓" : "➤"}
         </button>

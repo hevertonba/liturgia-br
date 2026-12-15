@@ -1,0 +1,57 @@
+/* Novenas */
+.pg-novenas .nv-estado { text-align: center; color: var(--texto-sub); }
+.pg-novenas .nv-emoji { margin: 0; font-size: 2.6rem; }
+.pg-novenas .nv-festa { margin: 6px 0 0; font: 700 .72rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--liturgica); }
+
+.pg-novenas .nv-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; max-width: 980px; margin: 0 auto 48px; padding: 0; list-style: none; }
+.pg-novenas .nv-lista a { display: flex; gap: 14px; height: 100%; padding: 20px; color: var(--texto); text-decoration: none; background: var(--superficie); border: 1px solid var(--borda); border-top: 3px solid var(--ouro); border-radius: var(--r-md); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.pg-novenas .nv-lista a:hover { border-color: var(--liturgica); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .08); }
+.pg-novenas .nv-lista li[data-agora] a { border-top-color: var(--liturgica); background: linear-gradient(160deg, rgba(var(--liturgica-rgb), .08), var(--superficie) 60%); }
+.pg-novenas .nv-lista__emoji { font-size: 1.8rem; line-height: 1; }
+.pg-novenas .nv-lista__corpo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pg-novenas .nv-lista__corpo strong { font: 600 1.15rem var(--serif, Georgia, serif); }
+.pg-novenas .nv-lista__corpo small { font: 700 .7rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--texto-sub); }
+.pg-novenas .nv-lista__corpo > span:not(.nv-selos) { font-size: .9rem; color: var(--texto-sub); }
+.pg-novenas .nv-selos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pg-novenas .nv-selo { padding: 2px 10px; font: 600 .72rem var(--sans); color: var(--texto-sub); background: rgba(var(--liturgica-rgb), .06); border-radius: 999px; }
+.pg-novenas .nv-selo--agora { color: #fff; background: var(--liturgica); }
+.pg-novenas .nv-selo--minha { color: #6b4e00; background: rgba(201, 162, 39, .18); }
+
+.pg-novenas .nv-rezar { max-width: 760px; margin: 0 auto 56px; }
+.pg-novenas .nv-comecar, .pg-novenas .nv-andamento { display: grid; gap: 10px; margin-bottom: 22px; padding: 18px 20px; background: var(--superficie); border: 1px solid var(--borda); border-left: 4px solid var(--ouro); border-radius: var(--r-md); }
+.pg-novenas .nv-comecar p, .pg-novenas .nv-andamento p { margin: 0; }
+.pg-novenas .nv-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pg-novenas .nv-nota { font-size: .82rem; color: var(--texto-sub); }
+.pg-novenas .nv-botao { padding: 9px 16px; font: 600 .85rem var(--sans); color: var(--liturgica); background: none; border: 1px solid var(--liturgica); border-radius: 999px; cursor: pointer; }
+.pg-novenas .nv-link { justify-self: start; padding: 0; font: 600 .85rem var(--sans); color: var(--liturgica); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.pg-novenas .nv-lembrete { display: grid; gap: 6px; padding-top: 10px; border-top: 1px dashed var(--borda); }
+.pg-novenas .nv-lembrete select { padding: 4px 6px; font: inherit; color: var(--texto); background: var(--fundo, transparent); border: 1px solid var(--borda); border-radius: 6px; }
+
+.pg-novenas .nv-dias { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin-bottom: 22px; }
+.pg-novenas .nv-dias button { display: grid; justify-items: center; gap: 2px; padding: 8px 2px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); cursor: pointer; }
+.pg-novenas .nv-dias span { font: 700 1rem var(--sans); }
+.pg-novenas .nv-dias small { font-size: .62rem; color: var(--texto-sub); }
+.pg-novenas .nv-dias button[data-feito] { color: #fff; background: var(--liturgica); border-color: var(--liturgica); }
+.pg-novenas .nv-dias button[data-feito] small { color: rgba(255, 255, 255, .8); }
+.pg-novenas .nv-dias button[data-hoje] { box-shadow: 0 0 0 2px var(--ouro); }
+.pg-novenas .nv-dias button[aria-current] { outline: 2px solid var(--liturgica); outline-offset: 2px; }
+
+.pg-novenas .nv-dia { padding: 28px clamp(18px, 4vw, 40px); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); }
+.pg-novenas .nv-dia__rubrica { margin: 0; font: 700 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ouro); }
+.pg-novenas .nv-dia h2 { display: block; margin: 4px 0 18px; }
+.pg-novenas .nv-dia h2::after { content: none; }
+.pg-novenas .nv-parte { margin: 0 0 18px; }
+.pg-novenas .nv-parte h3 { margin: 0 0 4px; font: 700 .78rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--liturgica); }
+.pg-novenas .nv-parte p { margin: 0; font-size: 1.05rem; line-height: 1.7; }
+.pg-novenas .nv-parte small { display: block; margin-top: 2px; font-size: .8rem; color: var(--texto-sub); }
+.pg-novenas .nv-parte--pedido { padding: 14px 16px; background: rgba(var(--liturgica-rgb), .05); border-radius: var(--r-sm); }
+.pg-novenas .nv-rubrica { margin-top: 6px !important; font-size: .88rem !important; font-style: italic; color: #b3261e; }
+.pg-novenas .nv-leitura { font-weight: 700; color: var(--liturgica); }
+.pg-novenas .nv-comuns { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-novenas .nv-comuns summary { font: 600 .9rem var(--sans); cursor: pointer; }
+.pg-novenas .nv-comuns p { margin: 10px 0 0; line-height: 1.65; }
+.pg-novenas .nv-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--borda); }
+
+@media (max-width: 560px) {
+  .pg-novenas .nv-dias { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

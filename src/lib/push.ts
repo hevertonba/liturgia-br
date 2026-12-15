@@ -4,6 +4,8 @@ import webpush from "web-push";
 import { apagar, atualizar, gravar, ler } from "@/lib/firebase-rest";
 import { diaLiturgico } from "@/lib/calendario-liturgico";
 import { evangelhoDoDia, hojeNoBrasil, semNumeros } from "@/lib/evangelho";
+import { novenaPorId } from "@/lib/novenas";
+import { eventos, evento as lerEvento } from "@/lib/agenda";
 
 // Lembretes no celular (Web Push). Cada aparelho que ativa os lembretes guarda aqui a sua
 // inscrição (endereço do serviço de push do navegador + chaves) e o que quer receber.
@@ -23,7 +25,21 @@ export const HORARIOS_EVANGELHO = [5, 6, 7, 8, 9];
 export const HORARIOS_ANGELUS = [6, 12, 18];
 
 export type Preferencias = { evangelho: number | null; angelus: number[]; horas: Hora[]; comunidade: boolean };
-export type Inscricao = { endpoint: string; keys: { p256dh: string; auth: string }; prefs: Preferencias; uid?: string };
+export const HORARIOS_NOVENA = Array.from({ length: 18 }, (_, i) => i + 5); // 5h às 22h
+export type LembreteDeNovena = { id: string; inicio: string; hora: number };
+export type Inscricao = {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
+  prefs: Preferencias;
+  uid?: string;
+  /** Novena em andamento neste aparelho (lembrete diário por 9 dias). */
+  novena?: LembreteDeNovena;
+  /** Encontros da agenda da Comunidade com lembrete. */
+  agenda?: Record<string, true>;
+};
+const PREFS_VAZIAS: Preferencias = { evangelho: null, angelus: [], horas: [], comunidade: false };
+const semNada = (i: Pick<Inscricao, "prefs" | "novena" | "agenda">) =>
+  !i.prefs.evangelho && !i.prefs.angelus?.length && !i.prefs.horas?.length && !i.prefs.comunidade && !i.novena && !Object.keys(i.agenda ?? {}).length;
 export type Mensagem = { titulo: string; corpo: string; url: string; tag: string };
 
 export function pushConfigurado() {
@@ -41,7 +57,7 @@ function configurar() {
 export const idDaInscricao = (endpoint: string) => createHash("sha256").update(endpoint).digest("hex").slice(0, 32);
 
 /* ---------- validação ---------- */
-export function validarInscricao(c: Record<string, unknown>): { ok: true; i: Inscricao } | { ok: false; erro: string } {
+function validarDestino(c: Record<string, unknown>): { ok: true; endpoint: string; keys: Inscricao["keys"] } | { ok: false; erro: string } {
   const sub = (c.inscricao ?? {}) as { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };
   const endpoint = String(sub.endpoint ?? "");
   // Só serviços de push conhecidos (evita usar o site para mandar pedidos a endereços quaisquer).
@@ -57,26 +73,73 @@ export function validarInscricao(c: Record<string, unknown>): { ok: true; i: Ins
   if (!conhecidos.some((r) => r.test(host)) || endpoint.length > 1000) return { ok: false, erro: "Serviço de notificação não reconhecido." };
   const p256dh = String(sub.keys?.p256dh ?? ""), auth = String(sub.keys?.auth ?? "");
   if (!/^[\w-]{20,200}$/.test(p256dh) || !/^[\w-]{10,100}$/.test(auth)) return { ok: false, erro: "Inscrição inválida." };
-
+  return { ok: true, endpoint, keys: { p256dh, auth } };
+}
+export function validarInscricao(c: Record<string, unknown>): { ok: true; i: Inscricao } | { ok: false; erro: string } {
+  const d = validarDestino(c);
+  if (!d.ok) return d;
+  const { endpoint } = d;
   const p = (c.prefs ?? {}) as Record<string, unknown>;
   const evangelho = HORARIOS_EVANGELHO.includes(Number(p.evangelho)) ? Number(p.evangelho) : null;
   const angelus = Array.isArray(p.angelus) ? HORARIOS_ANGELUS.filter((h) => (p.angelus as unknown[]).map(Number).includes(h)) : [];
   const horas = Array.isArray(p.horas) ? (Object.keys(HORAS) as Hora[]).filter((h) => (p.horas as unknown[]).includes(h)) : [];
-  return { ok: true, i: { endpoint, keys: { p256dh, auth }, prefs: { evangelho, angelus, horas, comunidade: p.comunidade === true } } };
+  return { ok: true, i: { endpoint, keys: d.keys, prefs: { evangelho, angelus, horas, comunidade: p.comunidade === true } } };
 }
 
 /* ---------- inscrições ---------- */
 export async function salvarInscricao(i: Inscricao, uid: string | null) {
   const id = idDaInscricao(i.endpoint);
-  const anterior = await ler<{ uid?: string; criada?: number }>(`${RAIZ}/inscricoes/${id}`);
-  const nada = !i.prefs.evangelho && !i.prefs.angelus.length && !i.prefs.horas.length && !i.prefs.comunidade;
-  if (nada) return removerInscricao(i.endpoint);
+  const anterior = await ler<{ uid?: string; criada?: number; novena?: LembreteDeNovena; agenda?: Record<string, true> }>(`${RAIZ}/inscricoes/${id}`);
+  // A página de lembretes não mexe na novena nem nos encontros escolhidos em outras páginas.
+  const extras = { ...(anterior?.novena ? { novena: anterior.novena } : {}), ...(anterior?.agenda ? { agenda: anterior.agenda } : {}) };
+  if (semNada({ prefs: i.prefs, ...extras })) return removerInscricao(i.endpoint);
   const dono = i.prefs.comunidade && uid ? uid : undefined;
-  await gravar(`${RAIZ}/inscricoes/${id}`, { ...i, ...(dono ? { uid: dono } : {}), criada: anterior?.criada ?? Date.now(), atualizada: Date.now() });
+  await gravar(`${RAIZ}/inscricoes/${id}`, { ...i, ...extras, ...(dono ? { uid: dono } : {}), criada: anterior?.criada ?? Date.now(), atualizada: Date.now() });
   if (anterior?.uid && anterior.uid !== dono) await apagar(`${RAIZ}/porUsuario/${anterior.uid}/${id}`).catch(() => {});
   if (dono) await gravar(`${RAIZ}/porUsuario/${dono}/${id}`, true);
   return id;
 }
+export const extrasDe = (i: Pick<Inscricao, "novena" | "agenda"> | null) => ({ novena: i?.novena ?? null, agenda: Object.keys(i?.agenda ?? {}) });
+
+/** Novena e encontros com lembrete neste aparelho (criando a inscrição, se ainda não existir). */
+export async function salvarExtras(c: Record<string, unknown>) {
+  const d = validarDestino(c);
+  if (!d.ok) return d;
+  const id = idDaInscricao(d.endpoint);
+  const anterior = await ler<Inscricao & { criada?: number }>(`${RAIZ}/inscricoes/${id}`);
+  const atual: Inscricao & { criada?: number } = anterior
+    ? { ...anterior, prefs: { ...PREFS_VAZIAS, ...anterior.prefs }, keys: d.keys }
+    : { endpoint: d.endpoint, keys: d.keys, prefs: { ...PREFS_VAZIAS } };
+  if ("novena" in c) {
+    const n = c.novena as { id?: unknown; inicio?: unknown; hora?: unknown } | null;
+    if (!n) delete atual.novena;
+    else {
+      const inicio = String(n.inicio ?? "");
+      const hora = Number(n.hora);
+      if (!novenaPorId(String(n.id)) || !/^\d{4}-\d{2}-\d{2}$/.test(inicio) || !HORARIOS_NOVENA.includes(hora)) return { ok: false as const, erro: "Lembrete de novena inválido." };
+      atual.novena = { id: String(n.id), inicio, hora };
+    }
+  }
+  if (c.agenda) {
+    const a = c.agenda as { id?: unknown; ativo?: unknown };
+    const ev = String(a.id ?? "");
+    const lista = { ...(atual.agenda ?? {}) };
+    if (a.ativo) {
+      if (!(await lerEvento(ev))) return { ok: false as const, erro: "Encontro não encontrado." };
+      if (Object.keys(lista).length >= 30) return { ok: false as const, erro: "Limite de encontros com lembrete atingido." };
+      lista[ev] = true;
+    } else delete lista[ev];
+    if (Object.keys(lista).length) atual.agenda = lista;
+    else delete atual.agenda;
+  }
+  if (semNada(atual)) {
+    await removerInscricao(d.endpoint);
+    return { ok: true as const, extras: extrasDe(null) };
+  }
+  await gravar(`${RAIZ}/inscricoes/${id}`, { ...atual, criada: atual.criada ?? Date.now(), atualizada: Date.now() });
+  return { ok: true as const, extras: extrasDe(atual) };
+}
+
 export async function lerInscricao(endpoint: string) {
   return ler<Inscricao & { uid?: string }>(`${RAIZ}/inscricoes/${idDaInscricao(endpoint)}`);
 }
@@ -162,18 +225,50 @@ export async function enviarLembretes(agora = new Date()) {
   const { hora, minuto } = agoraNoBrasil(agora);
   const enviados = (await ler<Record<string, true>>(`${RAIZ}/enviados/${data}`)) ?? {};
   const horas = new Set<number>([...HORARIOS_EVANGELHO, ...HORARIOS_ANGELUS, ...Object.values(HORAS).map((h) => h.hora)]);
-  const devidas = [...horas].filter((h) => !enviados[h] && hora * 60 + minuto >= h * 60 && hora * 60 + minuto - h * 60 <= 90);
-  if (!devidas.length) return { data, hora, enviados: 0, horarios: [] };
+  const naHora = (h: number) => hora * 60 + minuto >= h * 60 && hora * 60 + minuto - h * 60 <= 90;
+  const devidas = [...horas].filter((h) => !enviados[h] && naHora(h));
+  const novenaDevidas = HORARIOS_NOVENA.filter((h) => !enviados[`n${h}`] && naHora(h));
+  // Encontros da agenda que começam nos próximos 20 minutos.
+  const encontros = (await eventos(agora.getTime()).catch(() => []))
+    .map((e) => ({ e, chave: `a_${e.id}_${e.proximo}` }))
+    .filter(({ e, chave }) => !e.agora && e.proximo - agora.getTime() <= 20 * 60_000 && !enviados[chave]);
+  if (!devidas.length && !novenaDevidas.length && !encontros.length) return { data, hora, enviados: 0, horarios: [] };
 
   // Marca antes de enviar, para duas chamadas seguidas não mandarem em dobro.
-  await atualizar(`${RAIZ}/enviados/${data}`, Object.fromEntries(devidas.map((h) => [h, true])));
+  await atualizar(`${RAIZ}/enviados/${data}`, Object.fromEntries([...devidas.map((h) => [h, true]), ...novenaDevidas.map((h) => [`n${h}`, true]), ...encontros.map((x) => [x.chave, true])]));
   const inscricoes = (await ler<Record<string, Inscricao>>(`${RAIZ}/inscricoes`)) ?? {};
+  let total = 0;
+
+  // Novenas: um lembrete por dia, na hora escolhida, durante os nove dias.
+  for (const [id, i] of Object.entries(inscricoes)) {
+    if (!i?.novena || !novenaDevidas.includes(i.novena.hora)) continue;
+    const novena = novenaPorId(i.novena.id);
+    const n = Math.round((Date.parse(data) - Date.parse(i.novena.inicio)) / 86_400_000) + 1;
+    if (!novena || n > 9) {
+      await apagar(`${RAIZ}/inscricoes/${id}/novena`).catch(() => {});
+      continue;
+    }
+    if (n < 1) continue;
+    const d = novena.dias[n - 1];
+    if (await enviarPara(id, i, { titulo: `${novena.nome} · ${n}º dia`, corpo: `${d.tema}. ${d.pedido}`, url: `/novenas/${novena.id}?dia=${n}`, tag: `novena-${novena.id}` })) total++;
+  }
+  // Encontros: lembrete pouco antes de começar.
+  for (const { e } of encontros) {
+    const hm = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }).format(e.proximo);
+    const msg: Mensagem = {
+      titulo: `Daqui a pouco: ${e.titulo}`,
+      corpo: `Começa às ${hm}.${e.descricao ? " " + e.descricao.slice(0, 100) : ""}`,
+      url: e.canal ? `/comunidade?local=${encodeURIComponent(`c:${e.canal}`)}` : "/comunidade",
+      tag: `agenda-${e.id}`,
+    };
+    for (const [id, i] of Object.entries(inscricoes)) if (i?.agenda?.[e.id] && (await enviarPara(id, i, msg))) total++;
+  }
+  if (!devidas.length) return { data, hora, enviados: total, horarios: [], novena: novenaDevidas, encontros: encontros.length };
   const [a, m, d] = data.split("-").map(Number);
   const pascal = diaLiturgico(new Date(a, m - 1, d)).tempo === "pascal";
   const precisaEvangelho = devidas.some((h) => HORARIOS_EVANGELHO.includes(h));
   const ev = precisaEvangelho ? await evangelhoDoDia(data) : null;
 
-  let total = 0;
   for (const h of devidas) {
     const mensagens: { quer: (p: Preferencias) => boolean; m: Mensagem }[] = [];
     if (HORARIOS_EVANGELHO.includes(h))
@@ -199,7 +294,7 @@ export async function enviarLembretes(agora = new Date()) {
     for (const [id, i] of Object.entries(inscricoes)) {
       if (!i?.prefs) continue;
       // O banco não guarda listas vazias: completa o que faltar.
-      const prefs = { ...i.prefs, angelus: i.prefs.angelus ?? [], horas: i.prefs.horas ?? [], evangelho: i.prefs.evangelho ?? null } as Preferencias;
+      const prefs = { ...PREFS_VAZIAS, ...i.prefs, angelus: i.prefs.angelus ?? [], horas: i.prefs.horas ?? [], evangelho: i.prefs.evangelho ?? null } as Preferencias;
       for (const { quer, m: msg } of mensagens) if (quer(prefs) && (await enviarPara(id, i, msg))) total++;
     }
   }

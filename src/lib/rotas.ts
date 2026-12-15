@@ -77,6 +77,16 @@ export const ROTAS: Rota[] = [
   // Páginas novas, sem equivalente no Blogger.
   { blogger: "", caminho: "/plano-de-leitura", titulo: "Plano de Leitura da Bíblia", migrada: true },
   { blogger: "", caminho: "/lembretes", titulo: "Lembretes de Oração", migrada: true },
+  { blogger: "", caminho: "/novenas", titulo: "Novenas", migrada: true },
+  // Uma por novena (mesmos ids de src/lib/novenas.ts).
+  { blogger: "", caminho: "/novenas/sao-jose", titulo: "Novena a São José", migrada: true },
+  { blogger: "", caminho: "/novenas/divina-misericordia", titulo: "Novena da Divina Misericórdia", migrada: true },
+  { blogger: "", caminho: "/novenas/espirito-santo", titulo: "Novena ao Espírito Santo", migrada: true },
+  { blogger: "", caminho: "/novenas/santo-antonio", titulo: "Novena a Santo Antônio", migrada: true },
+  { blogger: "", caminho: "/novenas/sagrado-coracao", titulo: "Novena ao Sagrado Coração de Jesus", migrada: true },
+  { blogger: "", caminho: "/novenas/nossa-senhora-aparecida", titulo: "Novena a Nossa Senhora Aparecida", migrada: true },
+  { blogger: "", caminho: "/novenas/imaculada-conceicao", titulo: "Novena da Imaculada Conceição", migrada: true },
+  { blogger: "", caminho: "/novenas/natal", titulo: "Novena de Natal", migrada: true },
 ];
 
 const PORTAL = /^https?:\/\/liturgia-br\.blogspot\.com/i;

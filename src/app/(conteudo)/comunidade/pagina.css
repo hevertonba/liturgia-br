@@ -244,3 +244,59 @@
 .pg-comunidade .cm-voz-sair { color: #b3261e; }
 @keyframes cm-pulsar { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .pg-comunidade .cm-voz-mini__ponto { animation: none; } }
+
+/* ---------- agenda ---------- */
+.pg-comunidade .cm-item--agenda { margin-bottom: 6px; border: 1px dashed rgba(var(--liturgica-rgb), .35); }
+.pg-comunidade .cm-etiqueta--vivo { color: #fff !important; background: #c62828; }
+.pg-comunidade .cm-agenda h2 { margin-top: 0; }
+.pg-comunidade .cm-agenda__novo { margin: 0 0 12px; }
+.pg-comunidade .cm-agenda__lista { display: grid; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+.pg-comunidade .cm-agenda__lista li { display: grid; gap: 4px; padding: 12px 14px; background: rgba(var(--liturgica-rgb), .04); border: 1px solid var(--borda); border-left: 3px solid var(--ouro); border-radius: var(--r-sm); }
+.pg-comunidade .cm-agenda__lista li[data-agora] { border-left-color: #c62828; }
+.pg-comunidade .cm-agenda__lista p { margin: 0; font-size: .88rem; color: var(--texto-sub); }
+.pg-comunidade .cm-agenda__quando { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font: 700 .75rem var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--liturgica); }
+.pg-comunidade .cm-agenda__quando small { font-weight: 600; color: var(--texto-sub); text-transform: none; letter-spacing: 0; }
+.pg-comunidade .cm-agenda__ao-vivo { color: #c62828; }
+.pg-comunidade .cm-agenda .cm-linha { flex-wrap: wrap; margin-top: 6px; }
+.pg-comunidade .cm-botao[aria-pressed="true"] { color: #fff; background: var(--liturgica); border-color: var(--liturgica); }
+.pg-comunidade .cm-form__linha--meio { grid-template-columns: 1fr 1fr; }
+
+/* ---------- menções e busca ---------- */
+.pg-comunidade .cm-escrever__linha { position: relative; }
+.pg-comunidade .cm-sugestoes { position: absolute; left: 48px; right: 48px; bottom: calc(100% + 6px); z-index: 5; max-height: 260px; margin: 0; padding: 4px; overflow-y: auto; list-style: none; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); box-shadow: 0 10px 28px rgba(0, 0, 0, .14); }
+.pg-comunidade .cm-sugestoes button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; font: 500 .9rem var(--sans); color: var(--texto); text-align: left; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.pg-comunidade .cm-sugestoes .cm-avatar { width: 24px; height: 24px; font-size: .6rem; }
+.pg-comunidade .cm-sugestoes li[aria-selected="true"] button, .pg-comunidade .cm-sugestoes button:hover { background: rgba(var(--liturgica-rgb), .1); }
+.pg-comunidade .cm-mencao { padding: 0 3px; font-weight: 600; color: var(--liturgica); background: rgba(var(--liturgica-rgb), .1); border-radius: 4px; }
+.pg-comunidade .cm-mencao[data-eu] { color: #6b4e00; background: rgba(201, 162, 39, .25); }
+.pg-comunidade .cm-msg[data-mencao] { background: rgba(201, 162, 39, .08); box-shadow: inset 3px 0 0 var(--ouro); }
+.pg-comunidade .cm-busca__mais { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pg-comunidade .cm-resultados { margin-top: 8px; }
+.pg-comunidade .cm-resultados ul { display: grid; gap: 4px; max-height: 40dvh; margin: 6px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.pg-comunidade .cm-resultados button { display: grid; gap: 2px; width: 100%; padding: 8px 10px; font: inherit; color: var(--texto); text-align: left; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); cursor: pointer; }
+.pg-comunidade .cm-resultados button:hover { border-color: var(--liturgica); }
+.pg-comunidade .cm-resultados small { font-size: .72rem; color: var(--texto-sub); }
+.pg-comunidade .cm-resultados span { display: -webkit-box; overflow: hidden; font-size: .88rem; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* ---------- Terço em grupo ---------- */
+.pg-comunidade .cm-terco { display: grid; gap: 10px; padding: 14px 16px; background: linear-gradient(160deg, rgba(var(--liturgica-rgb), .07), var(--superficie) 70%); border: 1px solid var(--borda); border-top: 3px solid var(--ouro); border-radius: var(--r-md); }
+.pg-comunidade .cm-terco--vazio { display: flex; justify-content: center; padding: 10px; background: none; border: 1px dashed var(--borda); }
+.pg-comunidade .cm-terco__escolha { display: grid; gap: 10px; width: 100%; max-width: 420px; }
+.pg-comunidade .cm-terco__escolha label { display: grid; gap: 4px; font-size: .85rem; }
+.pg-comunidade .cm-terco__escolha .cm-marca { display: flex; align-items: center; gap: 6px; }
+.pg-comunidade .cm-terco__escolha select { padding: 7px; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 6px; }
+.pg-comunidade .cm-terco__escolha small { font-size: .75rem; color: var(--texto-sub); }
+.pg-comunidade .cm-terco__topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
+.pg-comunidade .cm-terco__topo small { font-size: .78rem; color: var(--texto-sub); }
+.pg-comunidade .cm-terco__progresso { height: 5px; overflow: hidden; background: var(--borda); border-radius: 999px; }
+.pg-comunidade .cm-terco__progresso span { display: block; height: 100%; background: linear-gradient(90deg, var(--liturgica), var(--ouro)); transition: width .3s; }
+.pg-comunidade .cm-terco__parte small { font: 700 .7rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ouro); }
+.pg-comunidade .cm-terco__parte h3 { margin: 2px 0 6px; font-size: 1.3rem; }
+.pg-comunidade .cm-terco__parte p { max-height: 34dvh; margin: 0; overflow-y: auto; font-size: 1.08rem; line-height: 1.65; white-space: pre-line; }
+.pg-comunidade .cm-terco__contas { display: flex; gap: 7px; margin-top: 10px; }
+.pg-comunidade .cm-terco__contas span { width: 16px; height: 16px; border: 2px solid var(--liturgica); border-radius: 50%; transition: background .2s; }
+.pg-comunidade .cm-terco__contas span[data-feita] { background: var(--liturgica); }
+.pg-comunidade .cm-terco__controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pg-comunidade .cm-terco__onde { margin-left: auto; font-size: .75rem; color: var(--texto-sub); }
+.pg-comunidade .cm-voz-botao--forte { color: #fff; background: var(--liturgica); border-color: var(--liturgica); }
+.pg-comunidade .cm-voz-botao--discreto { color: var(--texto-sub); background: none; }

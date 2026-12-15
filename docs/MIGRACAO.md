@@ -467,3 +467,26 @@ Dados gravados: `lembretes/inscricoes/<hash>` (endereço de push do navegador, c
     `TURN_USUARIO` e `TURN_SENHA` na Vercel. Sem elas, usa só o STUN público do Google.
   - Testado com duas abas e microfone/tela simulados: áudio nos dois sentidos, tela recebida pelo outro lado,
     chamada minimizada e saída da sala. Ainda não testado com dois aparelhos reais pela internet.
+
+### Novenas, agenda, menções, busca e Terço em grupo
+
+- **Novenas guiadas** (`/novenas` e `/novenas/<id>`): São José, Divina Misericórdia, Espírito Santo,
+  Santo Antônio, Sagrado Coração, Nossa Senhora Aparecida, Imaculada Conceição e Natal. As datas saem do
+  calendário litúrgico (as móveis, da Páscoa). Cada dia tem tema, leitura (link para a Bíblia do site),
+  meditação, pedido e a oração da novena. **Os textos de meditação, pedidos e orações próprias foram
+  escritos para o site** (as orações comuns são as da tradição) e merecem uma revisão do dono do projeto.
+  O progresso fica só no aparelho (`liturgia:novenas`). Lembrete diário opcional, na hora escolhida,
+  guardado na inscrição de push do aparelho (`lembretes/inscricoes/<id>/novena`), por nove dias.
+- **Agenda de encontros** (Comunidade → 📅 Agenda): a equipe (moderação e administração) marca encontros
+  únicos ou semanais, ligados a um canal, em horário de Brasília (`comunidade/agenda`). Leitura aberta em
+  `/api/comunidade/agenda`. Quem quiser ativa um lembrete, que chega uns 15 minutos antes pelo mesmo
+  agendador dos lembretes (`lembretes/inscricoes/<id>/agenda`).
+- **Menções com @nome**: ao digitar @, aparecem sugestões de membros; a pessoa mencionada recebe um aviso
+  no sino da Comunidade e, se ativou os avisos, no celular. Só em canais e para quem pode ver o canal.
+- **Busca nas mensagens**: além do filtro das mensagens carregadas, procura nas últimas 300 mensagens da
+  conversa ou de todos os canais de texto visíveis, sem acento.
+- **Terço em grupo** nas salas de voz: quem pode falar inicia e conduz (mistérios e jaculatória de Fátima
+  opcionais); todos na sala veem a mesma parte e a contagem das Ave-Marias (`comunidade/voz/<canal>/terco`).
+  A moderação, ou qualquer um se quem conduz sair, pode assumir. Encerra sozinho quando a sala esvazia.
+- **Página inicial**: bloco de destaques com a novena pessoal em andamento, a novena que a Igreja reza
+  (ou a próxima, até 14 dias antes) e o próximo encontro da Comunidade (com aviso de "ao vivo").
