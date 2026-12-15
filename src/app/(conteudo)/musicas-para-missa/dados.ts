@@ -111,3 +111,30 @@ export function transpor(texto: string, s: number) {
     })
     .join("\n");
 }
+
+/* ---------- administração ---------- */
+export const SITUACOES = { active: "Ativa", draft: "Rascunho", review: "Em revisão", archived: "Arquivada" } as const;
+export type Situacao = keyof typeof SITUACOES;
+
+/** Música como o painel a edita (inclui rascunhos e a cifra mesmo quando oculta ao público). */
+export type MusicaCompleta = Omit<Musica, "cifra" | "cifraMelodica"> & {
+  cifra: string;
+  cifraMelodica: string;
+  mostrarCifra: boolean;
+  situacao: Situacao;
+  atualizada: number;
+};
+export type AgendaCompleta = {
+  data: string;
+  titulo: string;
+  tempo: string;
+  ciclo: string;
+  descricao: string;
+  leituras: string;
+  cantos: Record<string, string[]>;
+  especial: { nome: string; cantos: string[] } | null;
+  ordem: string[];
+};
+
+export const LIMITES_MUSICA = { titulo: 200, autor: 120, subautor: 120, descricao: 2000, letra: 20000, cifra: 20000 } as const;
+export const ORDEM_PADRAO = [...PARTES_DA_AGENDA.map(chaveDaParte), "_especial"];

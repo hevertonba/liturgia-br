@@ -1,0 +1,138 @@
+/* Comunidade: sala de conversa no estilo do site. */
+.pg-comunidade .cm-abertura p { max-width: 60ch; color: var(--texto-sub); }
+.pg-comunidade .cm-carregando, .pg-comunidade .cm-vazio { padding: 40px 16px; text-align: center; color: var(--texto-sub); }
+.pg-comunidade .cm-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pg-comunidade .cm-linha--centro { justify-content: center; }
+.pg-comunidade .cm-botao { min-height: 36px; padding: 6px 14px; font: 600 .85rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.pg-comunidade .cm-botao:hover { border-color: var(--liturgica); color: var(--liturgica); }
+.pg-comunidade .cm-botao--perigo { color: var(--rubrica); }
+.pg-comunidade .cm-botao--perigo:hover { color: #fff; background: var(--rubrica); border-color: var(--rubrica); }
+.pg-comunidade .cm-icone { display: inline-grid; place-items: center; flex: 0 0 auto; width: 38px; height: 38px; font-size: 1.1rem; color: var(--texto-sub); background: none; border: 1px solid transparent; border-radius: 50%; cursor: pointer; }
+.pg-comunidade .cm-icone:hover, .pg-comunidade .cm-icone[aria-pressed=true] { color: var(--liturgica); background: rgba(var(--liturgica-rgb), .08); }
+.pg-comunidade .cm-avatar { display: inline-grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; font: 700 .8rem var(--sans); color: #fff; border-radius: 50%; }
+
+/* boas-vindas (sem sessão) */
+.pg-comunidade .cm-boas-vindas { max-width: 620px; margin: 10px auto 40px; padding: 36px 28px; text-align: center; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); }
+.pg-comunidade .cm-boas-vindas__simbolo { font-size: 2.2rem; color: var(--ouro); }
+.pg-comunidade .cm-boas-vindas h2 { display: block; margin: 6px 0 10px; }
+.pg-comunidade .cm-boas-vindas h2::after { margin-inline: auto; }
+.pg-comunidade .cm-boas-vindas > p { margin: 0 auto 22px; max-width: 48ch; color: var(--texto-sub); }
+.pg-comunidade .cm-regras { margin: 26px 0 0; padding: 16px 0 0; list-style: none; font-size: .88rem; color: var(--texto-sub); border-top: 1px solid var(--borda); }
+.pg-comunidade .cm-regras li { padding: 3px 0; }
+.pg-comunidade .cm-regras li::before { content: "✦ "; color: var(--ouro); }
+
+/* sala */
+.pg-comunidade .cm-app { position: relative; display: grid; grid-template-columns: 270px minmax(0, 1fr); height: min(78vh, 820px); min-height: 480px; overflow: hidden; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); }
+.pg-comunidade .cm-veu { display: none; }
+.pg-comunidade .cm-lado { display: flex; flex-direction: column; min-height: 0; background: var(--fundo); border-right: 1px solid var(--borda); }
+.pg-comunidade .cm-lado__busca { padding: 12px; }
+.pg-comunidade .cm-lado__busca input, .pg-comunidade .cm-busca input, .pg-comunidade .cm-mod-busca { width: 100%; min-height: 38px; padding: 7px 12px; font: .9rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+.pg-comunidade .cm-lado__lista { flex: 1; overflow-y: auto; padding: 0 8px 12px; }
+.pg-comunidade .cm-lado__titulo { margin: 14px 8px 6px; font: 700 .7rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--texto-sub); }
+.pg-comunidade .cm-lado__nota { margin: 0 8px; font-size: .8rem; color: var(--texto-sub); }
+.pg-comunidade .cm-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; font: 500 .93rem var(--sans); text-align: left; color: var(--texto); background: none; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+.pg-comunidade .cm-item:hover { background: rgba(var(--liturgica-rgb), .06); }
+.pg-comunidade .cm-item[aria-current] { font-weight: 700; color: var(--liturgica); background: rgba(var(--liturgica-rgb), .1); }
+.pg-comunidade .cm-item__emoji { width: 24px; text-align: center; }
+.pg-comunidade .cm-item__nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-comunidade .cm-item .cm-avatar { width: 26px; height: 26px; font-size: .65rem; }
+.pg-comunidade .cm-etiqueta { padding: 1px 7px; font-size: .65rem; font-weight: 700; color: var(--ouro); border: 1px solid currentColor; border-radius: 999px; }
+.pg-comunidade .cm-eu { display: flex; align-items: center; gap: 4px; padding: 10px; border-top: 1px solid var(--borda); }
+.pg-comunidade .cm-eu__perfil { display: flex; flex: 1; min-width: 0; align-items: center; gap: 10px; padding: 4px; text-align: left; color: var(--texto); background: none; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+.pg-comunidade .cm-eu__perfil:hover { background: rgba(var(--liturgica-rgb), .06); }
+.pg-comunidade .cm-eu__perfil span:last-child { display: grid; min-width: 0; }
+.pg-comunidade .cm-eu__perfil strong { overflow: hidden; font-size: .9rem; text-overflow: ellipsis; white-space: nowrap; }
+.pg-comunidade .cm-eu__perfil small { font-size: .72rem; color: var(--texto-sub); }
+
+.pg-comunidade .cm-conversa { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pg-comunidade .cm-topo { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--borda); }
+.pg-comunidade .cm-topo__titulo { flex: 1; min-width: 0; }
+.pg-comunidade .cm-topo h2 { display: block; margin: 0; overflow: hidden; font-size: 1.2rem; text-overflow: ellipsis; white-space: nowrap; }
+.pg-comunidade .cm-topo h2::after { content: none; }
+.pg-comunidade .cm-topo small { display: block; overflow: hidden; font-size: .8rem; color: var(--texto-sub); text-overflow: ellipsis; white-space: nowrap; }
+.pg-comunidade .cm-so-celular { display: none; }
+.pg-comunidade .cm-busca { padding: 8px 14px; border-bottom: 1px solid var(--borda); }
+.pg-comunidade .cm-fixada { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 14px; overflow: hidden; font: .85rem var(--sans); text-align: left; color: var(--texto); background: rgba(var(--liturgica-rgb), .05); border: 0; border-bottom: 1px solid var(--borda); cursor: pointer; }
+.pg-comunidade .cm-fixada span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.pg-comunidade .cm-mensagens { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 6px 16px; overscroll-behavior: contain; }
+.pg-comunidade .cm-dia { display: flex; align-items: center; gap: 10px; margin: 14px 10px 6px; font: 700 .7rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-sub); }
+.pg-comunidade .cm-dia::before, .pg-comunidade .cm-dia::after { content: ""; flex: 1; border-top: 1px solid var(--borda); }
+.pg-comunidade .cm-sistema { margin: 8px auto; padding: 4px 12px; width: fit-content; max-width: 90%; font-size: .82rem; text-align: center; color: var(--texto-sub); background: rgba(var(--liturgica-rgb), .06); border-radius: 999px; }
+.pg-comunidade .cm-msg { position: relative; display: flex; gap: 10px; padding: 6px 10px; border-radius: var(--r-sm); scroll-margin: 60px; }
+.pg-comunidade .cm-msg:hover, .pg-comunidade .cm-msg:focus-within { background: rgba(var(--liturgica-rgb), .04); }
+.pg-comunidade .cm-msg:target { background: rgba(var(--liturgica-rgb), .1); }
+.pg-comunidade .cm-msg__avatar { align-self: flex-start; padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.pg-comunidade .cm-msg__corpo { flex: 1; min-width: 0; }
+.pg-comunidade .cm-msg__cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.pg-comunidade .cm-msg__nome { padding: 0; font: 700 .92rem var(--sans); color: var(--texto); background: none; border: 0; cursor: pointer; }
+.pg-comunidade .cm-msg__nome:hover { color: var(--liturgica); text-decoration: underline; }
+.pg-comunidade .cm-msg[data-minha] .cm-msg__nome { color: var(--liturgica); }
+.pg-comunidade .cm-msg__cabeca time, .pg-comunidade .cm-msg__editada { font-size: .72rem; color: var(--texto-sub); }
+.pg-comunidade .cm-msg__texto { margin: 2px 0 0; font-size: .97rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pg-comunidade .cm-msg__texto a { color: var(--liturgica); }
+.pg-comunidade .cm-msg__citacao { display: block; max-width: 100%; margin: 4px 0; padding: 4px 10px; overflow: hidden; font: .82rem var(--sans); text-align: left; text-overflow: ellipsis; white-space: nowrap; color: var(--texto-sub); background: rgba(var(--liturgica-rgb), .05); border: 0; border-left: 3px solid var(--liturgica); border-radius: 4px; cursor: pointer; }
+.pg-comunidade .cm-msg__citacao strong { color: var(--texto); }
+.pg-comunidade .cm-reacoes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.pg-comunidade .cm-reacoes button { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: .85rem; color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.pg-comunidade .cm-reacoes button[aria-pressed=true] { border-color: var(--liturgica); background: rgba(var(--liturgica-rgb), .1); }
+.pg-comunidade .cm-reacoes span { font-size: .75rem; font-weight: 700; }
+.pg-comunidade .cm-reacoes--escolha { padding: 4px; background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; width: fit-content; box-shadow: var(--ed-sombra); }
+.pg-comunidade .cm-reacoes--escolha button { font-size: 1.1rem; border: 0; background: none; }
+.pg-comunidade .cm-msg__acoes { position: absolute; top: -12px; right: 10px; display: none; gap: 2px; padding: 2px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); box-shadow: var(--ed-sombra); }
+.pg-comunidade .cm-msg:hover .cm-msg__acoes, .pg-comunidade .cm-msg:focus-within .cm-msg__acoes { display: flex; }
+.pg-comunidade .cm-msg__acoes button { width: 30px; height: 30px; font-size: .9rem; color: var(--texto-sub); background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.pg-comunidade .cm-msg__acoes button:hover { color: var(--liturgica); background: rgba(var(--liturgica-rgb), .08); }
+
+.pg-comunidade .cm-escrever { padding: 10px 12px 12px; border-top: 1px solid var(--borda); }
+.pg-comunidade .cm-escrever__contexto { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; padding: 6px 10px; font-size: .82rem; color: var(--texto-sub); background: rgba(var(--liturgica-rgb), .06); border-left: 3px solid var(--liturgica); border-radius: 4px; }
+.pg-comunidade .cm-escrever__contexto span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-comunidade .cm-escrever__contexto button { font-size: 1.1rem; color: var(--texto-sub); background: none; border: 0; cursor: pointer; }
+.pg-comunidade .cm-escrever__linha { display: flex; align-items: flex-end; gap: 8px; }
+.pg-comunidade .cm-escrever textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 160px; padding: 11px 16px; font: 1rem/1.4 var(--sans); color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: 22px; resize: none; }
+.pg-comunidade .cm-escrever textarea:focus-visible { outline: 2px solid var(--liturgica); outline-offset: 0; }
+.pg-comunidade .cm-enviar { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; font-size: 1.1rem; color: #fff; background: var(--liturgica); border: 0; border-radius: 50%; cursor: pointer; }
+.pg-comunidade .cm-enviar:disabled { opacity: .4; cursor: default; }
+.pg-comunidade .cm-contador { display: block; margin-top: 4px; font-size: .75rem; text-align: right; color: var(--texto-sub); }
+.pg-comunidade .cm-bloqueio { margin: 0; padding: 14px; font-size: .88rem; text-align: center; color: var(--texto-sub); border-top: 1px solid var(--borda); }
+
+/* janelas */
+.pg-comunidade .cm-janela { width: min(440px, calc(100vw - 24px)); max-height: 90dvh; padding: 26px 24px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra-alta); }
+.pg-comunidade .cm-janela--larga { width: min(760px, calc(100vw - 24px)); }
+.pg-comunidade .cm-janela::backdrop { background: rgba(10, 8, 6, .6); }
+.pg-comunidade .cm-janela h2 { display: block; margin: 0 0 6px; font-size: 1.4rem; }
+.pg-comunidade .cm-janela h2::after { content: none; }
+.pg-comunidade .cm-fechar { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; font-size: 1.5rem; line-height: 1; color: var(--texto-sub); background: none; border: 0; cursor: pointer; }
+.pg-comunidade .cm-perfil { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.pg-comunidade .cm-perfil__avatar { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 6px; font: 700 1.5rem var(--sans); color: #fff; border-radius: 50%; }
+.pg-comunidade .cm-sub { margin: 0 0 12px; font-size: .85rem; color: var(--texto-sub); }
+.pg-comunidade .cm-perfil__bio { margin: 0 0 16px; }
+.pg-comunidade .cm-form { display: grid; gap: 12px; width: 100%; text-align: left; }
+.pg-comunidade .cm-form label { display: grid; gap: 4px; font-size: .8rem; font-weight: 700; color: var(--texto-sub); }
+.pg-comunidade .cm-form :is(input:not([type=checkbox]), textarea), .pg-comunidade .cm-mod-lista select { width: 100%; min-height: 40px; padding: 8px 12px; font: 400 .95rem var(--sans); color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-comunidade .cm-form .cm-marca { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.pg-comunidade .cm-mod-lista select { width: auto; min-height: 36px; }
+.pg-comunidade .cm-abas { display: flex; gap: 4px; margin: 8px 0 14px; border-bottom: 1px solid var(--borda); }
+.pg-comunidade .cm-abas button { padding: 8px 12px; font: 600 .9rem var(--sans); color: var(--texto-sub); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.pg-comunidade .cm-abas button[aria-selected=true] { color: var(--liturgica); border-bottom-color: var(--liturgica); }
+.pg-comunidade .cm-mod-busca { margin-bottom: 8px; }
+.pg-comunidade .cm-mod-lista { margin: 12px 0 0; padding: 0; list-style: none; }
+.pg-comunidade .cm-mod-lista > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--borda); }
+.pg-comunidade .cm-mod-lista blockquote { margin: 6px 0; padding: 4px 10px; font-size: .9rem; border-left: 3px solid var(--ouro); }
+.pg-comunidade .cm-mod-lista small { color: var(--texto-sub); }
+
+.pg-comunidade .cm-aviso { position: fixed; bottom: 24px; left: 50%; z-index: 60; max-width: calc(100vw - 32px); padding: 10px 18px; font-size: .9rem; color: #fff; background: #222; border-radius: 999px; opacity: 0; pointer-events: none; transform: translate(-50%, 10px); transition: opacity .2s, transform .2s; }
+.pg-comunidade .cm-aviso[data-visivel] { opacity: 1; transform: translate(-50%, 0); }
+
+/* celular: canais viram gaveta; a sala ocupa a tela */
+@media (max-width: 760px) {
+  .pg-comunidade .cm-app { grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 90px); min-height: 420px; margin-inline: -8px; border-radius: var(--r-md); }
+  .pg-comunidade .cm-so-celular { display: inline-grid; }
+  .pg-comunidade .cm-lado { position: absolute; inset: 0 auto 0 0; z-index: 5; width: min(300px, 86%); transform: translateX(-102%); transition: transform .22s ease; box-shadow: var(--ed-sombra-alta); }
+  .pg-comunidade .cm-app[data-menu] .cm-lado { transform: none; }
+  .pg-comunidade .cm-app[data-menu] .cm-veu { display: block; position: absolute; inset: 0; z-index: 4; background: rgba(0, 0, 0, .35); }
+  /* sem hover no toque: ações aparecem ao tocar na mensagem (foco) */
+  .pg-comunidade .cm-msg__acoes { top: auto; bottom: -14px; z-index: 2; }
+  .pg-comunidade .cm-msg { padding-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .pg-comunidade .cm-lado, .pg-comunidade .cm-aviso { transition: none; } }

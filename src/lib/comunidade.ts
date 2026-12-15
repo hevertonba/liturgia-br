@@ -1,0 +1,211 @@
+import "server-only";
+import { ADMINS } from "@/lib/conta";
+import { acrescentar, apagar, atualizar, gravar, ler, lerUltimos, temCredencialDoServidor } from "@/lib/firebase-rest";
+
+// Comunidade do Liturgia.br, refeita. Tudo passa pelo servidor do site:
+// - quem é a pessoa vem da sessão (Firebase Authentication), nunca do navegador;
+// - papel (membro, moderador, administrador) e suspensões ficam em nós que só o servidor grava;
+// - cada ação confere permissão aqui antes de tocar no banco.
+// Os dados ficam num nó novo, `comunidade`, separado do antigo (lbr_*_v5), que guardava senhas.
+
+const RAIZ = "comunidade";
+export const LIMITE_TEXTO = 1000;
+export const EMOJIS = ["🙏", "❤️", "🕊️", "📖", "🙌", "😭", "✝️", "🌟"];
+
+export type Papel = "membro" | "moderador" | "admin";
+export type Perfil = { uid: string; nome: string; bio: string; desde: number; papel: Papel; suspenso: boolean };
+export type Canal = { id: string; nome: string; descricao: string; emoji: string; soAdmins: boolean; fixo: boolean };
+export type Mensagem = {
+  id: string;
+  uid: string;
+  nome: string;
+  texto: string;
+  ts: number;
+  editado: boolean;
+  sistema: boolean;
+  resposta: { id: string; nome: string; trecho: string } | null;
+  reacoes: Record<string, string[]>;
+};
+export type Denuncia = { id: string; tipo: "mensagem" | "usuario"; local: string; msg: string; alvo: string; alvoNome: string; trecho: string; por: string; porNome: string; motivo: string; ts: number };
+
+export const CANAIS_FIXOS: Canal[] = [
+  { id: "global", nome: "Praça Global", descricao: "O espaço central da comunidade", emoji: "🏛️", soAdmins: false, fixo: true },
+  { id: "oracoes", nome: "Intenções e Orações", descricao: "Compartilhe intenções de oração", emoji: "🙏", soAdmins: false, fixo: true },
+  { id: "liturgia", nome: "Liturgia do Dia", descricao: "Reflexões sobre as leituras diárias", emoji: "📖", soAdmins: false, fixo: true },
+  { id: "avisos", nome: "Avisos", descricao: "Comunicados da equipe", emoji: "📢", soAdmins: true, fixo: true },
+];
+
+type Bruto = Record<string, unknown>;
+const txt = (v: unknown, max = 500) => (typeof v === "string" ? v : "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, max);
+
+/* ---------- pessoas ---------- */
+export async function papelDe(uid: string): Promise<Papel> {
+  if (ADMINS.has(uid)) return "admin";
+  const p = await ler<string>(`${RAIZ}/papeis/${uid}`);
+  return p === "admin" || p === "moderador" ? p : "membro";
+}
+export const podeModerar = (p: Papel) => p === "admin" || p === "moderador";
+
+export async function perfil(uid: string): Promise<Perfil | null> {
+  const [p, papel, ban] = await Promise.all([ler<Bruto>(`${RAIZ}/perfis/${uid}`), papelDe(uid), ler<unknown>(`${RAIZ}/suspensos/${uid}`)]);
+  if (!p) return null;
+  return { uid, nome: txt(p.nome, 40) || "Membro", bio: txt(p.bio, 200), desde: Number(p.desde) || 0, papel, suspenso: !!ban };
+}
+
+/** Perfil da pessoa conectada; cria na primeira visita (e avisa na Praça Global). */
+export async function garantirPerfil(uid: string, nome: string, email: string, token: string): Promise<Perfil> {
+  const existente = await perfil(uid);
+  if (existente) return existente;
+  const nomeInicial = txt(nome, 40) || email.split("@")[0].slice(0, 40) || "Membro";
+  await gravar(`${RAIZ}/perfis/${uid}`, { nome: nomeInicial, bio: "", desde: Date.now() }, token);
+  await acrescentar(`${RAIZ}/mensagens/global`, { uid: "sistema", nome: "Comunidade", texto: `🎉 ${nomeInicial} entrou na comunidade!`, ts: Date.now() }, token);
+  return { uid, nome: nomeInicial, bio: "", desde: Date.now(), papel: await papelDe(uid), suspenso: false };
+}
+
+export async function salvarPerfil(uid: string, nome: string, bio: string, token: string) {
+  await atualizar(`${RAIZ}/perfis/${uid}`, { nome, bio }, token);
+}
+
+export async function membros(): Promise<Perfil[]> {
+  const [perfis, papeis, suspensos] = await Promise.all([
+    ler<Record<string, Bruto>>(`${RAIZ}/perfis`),
+    ler<Record<string, string>>(`${RAIZ}/papeis`),
+    ler<Record<string, unknown>>(`${RAIZ}/suspensos`),
+  ]);
+  return Object.entries(perfis ?? {})
+    .map(([uid, p]) => ({
+      uid,
+      nome: txt(p?.nome, 40) || "Membro",
+      bio: txt(p?.bio, 200),
+      desde: Number(p?.desde) || 0,
+      papel: (ADMINS.has(uid) ? "admin" : papeis?.[uid] === "admin" || papeis?.[uid] === "moderador" ? papeis[uid] : "membro") as Papel,
+      suspenso: !!suspensos?.[uid],
+    }))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
+export const definirPapel = (uid: string, papel: Papel, token: string) =>
+  papel === "membro" ? apagar(`${RAIZ}/papeis/${uid}`, token) : gravar(`${RAIZ}/papeis/${uid}`, papel, token);
+export const suspender = (uid: string, por: string, token: string) => gravar(`${RAIZ}/suspensos/${uid}`, { por, ts: Date.now() }, token);
+export const reativar = (uid: string, token: string) => apagar(`${RAIZ}/suspensos/${uid}`, token);
+
+/* ---------- canais e conversas ---------- */
+export async function canais(): Promise<Canal[]> {
+  const extras = await ler<Record<string, Bruto>>(`${RAIZ}/canais`);
+  return [
+    ...CANAIS_FIXOS,
+    ...Object.entries(extras ?? {})
+      .map(([id, c]) => ({ id, nome: txt(c.nome, 40), descricao: txt(c.descricao, 120), emoji: txt(c.emoji, 8) || "💬", soAdmins: c.soAdmins === true, fixo: false, ts: Number(c.ts) || 0 }))
+      .sort((a, b) => a.ts - b.ts)
+      .map((c) => ({ id: c.id, nome: c.nome, descricao: c.descricao, emoji: c.emoji, soAdmins: c.soAdmins, fixo: false })),
+  ];
+}
+export async function criarCanal(c: Omit<Canal, "id" | "fixo">, uid: string, token: string) {
+  const id = c.nome.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "canal";
+  const existentes = new Set((await canais()).map((x) => x.id));
+  let final = id;
+  for (let i = 2; existentes.has(final); i++) final = `${id}-${i}`;
+  await gravar(`${RAIZ}/canais/${final}`, { ...c, criadoPor: uid, ts: Date.now() }, token);
+  return final;
+}
+export async function apagarCanal(id: string, token: string) {
+  await apagar(`${RAIZ}/canais/${id}`, token);
+  await apagar(`${RAIZ}/mensagens/${id}`, token);
+  await apagar(`${RAIZ}/fixadas/${id}`, token);
+}
+
+/** Mensagens privadas só existem quando o servidor tem credencial própria (banco fechado ao público). */
+export const privadasDisponiveis = temCredencialDoServidor;
+export const idDaConversa = (a: string, b: string) => [a, b].sort().join("__");
+
+/** Onde ficam as mensagens de um local: "c:<canal>" ou "p:<outroUid>". */
+export function caminhoDoLocal(local: string, uid: string): { caminho: string; tipo: "canal" | "privada"; id: string } | null {
+  const [tipo, id] = [local.slice(0, 2), local.slice(2)];
+  if (!/^[\w-]{1,64}$/.test(id)) return null;
+  if (tipo === "c:") return { caminho: `${RAIZ}/mensagens/${id}`, tipo: "canal", id };
+  if (tipo === "p:" && id !== uid) return { caminho: `${RAIZ}/privadas/${idDaConversa(uid, id)}`, tipo: "privada", id };
+  return null;
+}
+
+export async function conversas(uid: string) {
+  const c = await ler<Record<string, Bruto>>(`${RAIZ}/conversas/${uid}`);
+  return Object.entries(c ?? {})
+    .map(([outro, v]) => ({ uid: outro, nome: txt(v.nome, 40) || "Membro", ts: Number(v.ts) || 0 }))
+    .sort((a, b) => b.ts - a.ts);
+}
+export async function registrarConversa(de: { uid: string; nome: string }, para: { uid: string; nome: string }, token: string) {
+  const ts = Date.now();
+  await atualizar(`${RAIZ}/conversas`, { [`${de.uid}/${para.uid}`]: { nome: para.nome, ts }, [`${para.uid}/${de.uid}`]: { nome: de.nome, ts } }, token);
+}
+
+/* ---------- mensagens ---------- */
+function lerMensagem(id: string, m: Bruto): Mensagem {
+  const reacoes: Record<string, string[]> = {};
+  for (const [emoji, quem] of Object.entries((m.reacoes ?? {}) as Bruto)) {
+    if (!EMOJIS.includes(emoji)) continue;
+    const lista = Object.keys((quem ?? {}) as Bruto);
+    if (lista.length) reacoes[emoji] = lista;
+  }
+  const r = m.resposta as Bruto | undefined;
+  return {
+    id,
+    uid: txt(m.uid, 128),
+    nome: txt(m.nome, 40) || "Membro",
+    texto: txt(m.texto, LIMITE_TEXTO),
+    ts: Number(m.ts) || 0,
+    editado: m.editado === true,
+    sistema: m.uid === "sistema",
+    resposta: r && typeof r.id === "string" ? { id: txt(r.id, 40), nome: txt(r.nome, 40), trecho: txt(r.trecho, 120) } : null,
+    reacoes,
+  };
+}
+
+export async function mensagens(caminho: string, quantas = 100): Promise<Mensagem[]> {
+  const brutas = await lerUltimos<Bruto>(caminho, quantas);
+  return Object.entries(brutas)
+    .filter(([, m]) => m && typeof m === "object")
+    .map(([id, m]) => lerMensagem(id, m));
+}
+export async function mensagem(caminho: string, id: string): Promise<Mensagem | null> {
+  const m = await ler<Bruto>(`${caminho}/${id}`);
+  return m ? lerMensagem(id, m) : null;
+}
+export async function enviar(caminho: string, m: { uid: string; nome: string; texto: string; resposta: Mensagem["resposta"] }, token: string) {
+  return acrescentar(caminho, { uid: m.uid, nome: m.nome, texto: m.texto, ts: Date.now(), ...(m.resposta ? { resposta: m.resposta } : {}) }, token);
+}
+export const editar = (caminho: string, id: string, texto: string, token: string) => atualizar(`${caminho}/${id}`, { texto, editado: true }, token);
+export const apagarMensagem = (caminho: string, id: string, token: string) => apagar(`${caminho}/${id}`, token);
+export async function reagir(caminho: string, id: string, emoji: string, uid: string, token: string) {
+  const alvo = `${caminho}/${id}/reacoes/${encodeURIComponent(emoji)}/${uid}`;
+  if (await ler<boolean>(alvo)) await apagar(alvo, token);
+  else await gravar(alvo, true, token);
+}
+
+export async function fixada(canal: string) {
+  const f = await ler<Bruto>(`${RAIZ}/fixadas/${canal}`);
+  return f ? { id: txt(f.id, 40), nome: txt(f.nome, 40), texto: txt(f.texto, 300) } : null;
+}
+export const fixar = (canal: string, m: Mensagem | null, token: string) =>
+  m ? gravar(`${RAIZ}/fixadas/${canal}`, { id: m.id, nome: m.nome, texto: m.texto.slice(0, 300), ts: Date.now() }, token) : apagar(`${RAIZ}/fixadas/${canal}`, token);
+
+/* ---------- denúncias ---------- */
+export const denunciar = (d: Omit<Denuncia, "id" | "ts">, token: string) => acrescentar(`${RAIZ}/denuncias`, { ...d, ts: Date.now() }, token);
+export async function denuncias(): Promise<Denuncia[]> {
+  const d = await ler<Record<string, Bruto>>(`${RAIZ}/denuncias`);
+  return Object.entries(d ?? {})
+    .map(([id, x]) => ({
+      id,
+      tipo: x.tipo === "usuario" ? ("usuario" as const) : ("mensagem" as const),
+      local: txt(x.local, 80),
+      msg: txt(x.msg, 40),
+      alvo: txt(x.alvo, 128),
+      alvoNome: txt(x.alvoNome, 40),
+      trecho: txt(x.trecho, 300),
+      por: txt(x.por, 128),
+      porNome: txt(x.porNome, 40),
+      motivo: txt(x.motivo, 300),
+      ts: Number(x.ts) || 0,
+    }))
+    .sort((a, b) => b.ts - a.ts);
+}
+export const resolverDenuncia = (id: string, token: string) => apagar(`${RAIZ}/denuncias/${id}`, token);

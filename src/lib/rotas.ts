@@ -73,7 +73,7 @@ export const ROTAS: Rota[] = [
   { blogger: "santo-do-dia", caminho: "/santo-do-dia", titulo: "Santo do Dia", migrada: true },
   { blogger: "vela-virtual", caminho: "/vela-virtual", titulo: "Vela Virtual", migrada: true },
   { blogger: "musicas-para-missa", caminho: "/musicas-para-missa", titulo: "Músicas para Missa", migrada: true },
-  { blogger: "chat", caminho: "/chat", titulo: "Comunidade", migrada: false },
+  { blogger: "chat", caminho: "/comunidade", titulo: "Comunidade", migrada: true },
 ];
 
 const PORTAL = /^https?:\/\/liturgia-br\.blogspot\.com/i;

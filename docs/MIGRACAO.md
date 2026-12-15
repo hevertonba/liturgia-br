@@ -314,6 +314,76 @@ O navegador não carrega mais o SDK do Firebase nessas páginas: o servidor do s
   `/api/santo-do-dia/02-29` devolve os dois santos, `/api/velas` responde 200 e recusa origem externa (403), links
   (422) e corpo inválido (400).
 
+### Lote 5b: Comunidade e administração das Músicas (concluído)
+
+- **Login seguro** (`src/lib/conta.ts`, `/api/conta`, `src/components/conta`): Firebase Authentication pela API REST,
+  chamada só pelo servidor. A senha nunca é gravada no banco; a sessão fica em cookies `httpOnly` (`lbr_sessao` com
+  o ID token, verificado com os certificados do Google; `lbr_renovacao` com o refresh token, 30 dias). Pedidos de
+  outra origem são recusados; entrar, criar conta e recuperar senha têm limite por IP. A recuperação de senha não
+  revela se o e-mail existe.
+- **Administração das Músicas para Missa**: botão "Administração" na barra de atalhos (aparece também no celular).
+  Sem sessão abre a janela de login; com conta de administrador vira "Painel". O painel reproduz o do Blogger: músicas
+  (busca, filtro por status, cadastro/edição com todos os campos, importação de letra .txt, exclusão que também tira a
+  música das agendas), agenda (montar a Missa de um dia, parte por parte, categoria especial, ordem das partes,
+  duplicar para outra data), ferramentas (backup JSON compatível com o do Blogger, restauração, verificação de
+  pendências). Em dia sem sugestões, administradores veem "Montar esta Missa". No celular o painel ocupa a tela toda.
+  Toda gravação passa por `/api/musicas/admin`, que confere a sessão e se o uid está em `ADMIN_UIDS`, valida os
+  campos e atualiza o catálogo público na hora (`revalidateTag`).
+- **Comunidade** (`/comunidade`; `/chat` e `/p/chat.html` redirecionam): refeita do zero. Conta própria (e-mail e
+  senha, Firebase Auth), canais fixos (Praça Global, Intenções e Orações, Liturgia do Dia, Avisos só para a
+  administração) e canais criados pela administração; respostas, edição, reações, mensagens fixadas, busca, perfil
+  (nome e "sobre mim", avatar por iniciais), denúncia de mensagens e perfis, moderação (denúncias, suspensão, papéis
+  membro/moderação/administração, apagar canais). Atualiza a cada 4 s com a aba visível. No celular os canais viram
+  uma gaveta lateral.
+  - Segurança: o navegador não fala com o Firebase. Quem é a pessoa vem do cookie de sessão; papel e suspensão ficam
+    em `comunidade/papeis` e `comunidade/suspensos`, que só o servidor grava; cada ação confere permissão no servidor.
+    O texto é exibido como texto (sem HTML); links abrem com `rel="nofollow ugc noopener"`. Limites de envio por pessoa.
+  - Dados novos em `comunidade/*`. Os dados antigos (`lbr_*_v5`, com as senhas) **não** foram migrados.
+  - Mensagens privadas e a moderação de conversas privadas só ficam ativas quando o servidor tem credencial própria
+    (`FIREBASE_SERVICE_ACCOUNT`): sem isso o banco precisaria ficar aberto e as conversas seriam legíveis por qualquer um.
+  - Não reproduzido do original: chamadas de voz/vídeo simuladas, envio de imagens e áudio, status "online",
+    "digitando" e confirmação de leitura.
+- Testado: sem sessão, `/api/conta` devolve `usuario: null`, `/api/musicas/admin` e `/api/comunidade/moderacao`
+  devolvem 403 e `/api/comunidade` 401; login com senha errada devolve "E-mail ou senha incorretos". As telas (login,
+  painel das Músicas, sala, gaveta, perfil, moderação) foram testadas a 375 px e 1280 px com respostas simuladas no
+  navegador de teste. **Nada foi gravado no banco real e nenhuma conta foi criada**; o fluxo com uma conta de verdade
+  precisa ser conferido pelo dono do projeto.
+
+- **Rota genérica removida:** com todas as páginas migradas, saíram `src/app/[...slug]`, `src/lib/blogger.ts` e a
+  dependência `sanitize-html`. Endereço desconhecido agora dá 404. Conferido em produção: `/chat` e `/p/chat.html`
+  → `/comunidade` (308), `/p/vestes.html` → `/vestes`, sitemap com 55 endereços. Continua existindo
+  `/api/blogger/posts`, que traz as **postagens** (não as páginas) do Blogger para a página inicial.
+
+#### Variáveis de ambiente (Vercel)
+
+| Variável | Para quê | Obrigatória? |
+|---|---|---|
+| `ADMIN_UIDS` | uids (separados por vírgula) com acesso à administração das Músicas e da Comunidade | Não: padrão é o uid que criou as músicas atuais |
+| `FIREBASE_SERVICE_ACCOUNT` | JSON da conta de serviço do Firebase; o servidor passa a gravar com credencial própria | Recomendada: permite fechar o banco e ativa as mensagens privadas |
+| `FIREBASE_DATABASE_AUTH` | alternativa antiga (segredo do banco) | Não |
+| `FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID` | chave web pública e projeto (`decide-brasil`) | Não: já têm padrão |
+
+#### Regras do Realtime Database recomendadas (com `FIREBASE_SERVICE_ACCOUNT` configurada)
+
+```json
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "velas_v4_final": { ".read": true },
+    "musicasParaMissa": { ".read": true },
+    "agendaMissa": { ".read": true },
+    "liturgia_diaria_audios": { ".read": true }
+  }
+}
+```
+
+A conta de serviço ignora as regras; tudo o que é escrito passa pelo servidor do site. Enquanto o painel e a
+comunidade do Blogger estiverem no ar, eles deixam de gravar com essas regras: desativar as páginas antigas junto.
+Sem conta de serviço, o servidor grava com o token da pessoa e as regras precisam permitir escrita a usuários
+autenticados (`"auth != null"`) em `musicasParaMissa`, `agendaMissa` e `comunidade`; nesse caso alguém com conta
+poderia gravar direto pela API do Firebase, sem passar pelas checagens do site.
+
 ### Decisões que dependem do dono do projeto
 
 1. **Senha exposta da Comunidade:** trocar essa senha onde quer que ela também seja usada e apagar o campo `senha` de

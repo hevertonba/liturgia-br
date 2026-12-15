@@ -2,6 +2,9 @@
 
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { flushSync } from "react-dom";
+import { useRouter } from "next/navigation";
+import { JanelaDeEntrada, useConta } from "@/components/conta/Conta";
+import { PainelAdministrativo, type PedidoDoPainel } from "./PainelAdministrativo";
 import { useArmazenado } from "@/lib/armazenamento";
 import { semAcento } from "@/lib/texto";
 import {
@@ -96,6 +99,48 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
     const t = setTimeout(() => setAviso(null), 3200);
     return () => clearTimeout(t);
   }, [aviso]);
+
+  /* ---------- administração ---------- */
+  const router = useRouter();
+  const { usuario, setUsuario, sair } = useConta();
+  const janelaEntrada = useRef<HTMLDialogElement>(null);
+  const janelaPainel = useRef<HTMLDialogElement>(null);
+  const [pedidoPainel, setPedidoPainel] = useState<PedidoDoPainel>(null);
+  function abrirAdministracao(pedido: PedidoDoPainel = { aba: "musicas" }) {
+    if (!usuario) {
+      janelaEntrada.current?.showModal();
+      return;
+    }
+    if (!usuario.admin) {
+      setAviso("Esta conta não tem acesso à administração.");
+      return;
+    }
+    setPedidoPainel(pedido);
+    janelaPainel.current?.showModal();
+  }
+  // Logo depois de entrar o painel ainda não existe na página: abre assim que ele aparecer.
+  const [abrirAoEntrar, setAbrirAoEntrar] = useState(false);
+  useEffect(() => {
+    if (abrirAoEntrar && usuario?.admin && janelaPainel.current && !janelaPainel.current.open) {
+      janelaPainel.current.showModal();
+      setAbrirAoEntrar(false);
+    }
+  }, [abrirAoEntrar, usuario]);
+
+  /* menus de atalho: fecham ao tocar fora ou com Esc */
+  const atalhos = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const fechar = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !atalhos.current?.contains(e.target as Node))
+        atalhos.current?.querySelectorAll("details[open]").forEach((d) => d.removeAttribute("open"));
+    };
+    document.addEventListener("pointerdown", fechar);
+    document.addEventListener("keydown", fechar);
+    return () => {
+      document.removeEventListener("pointerdown", fechar);
+      document.removeEventListener("keydown", fechar);
+    };
+  }, []);
 
   /* ---------- agenda ---------- */
   const dataDaUrl = valida(parametros.get("data"));
@@ -341,9 +386,16 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
         </aside>
       </section>
 
-      <nav className="mm-atalhos" aria-label="Atalhos do catálogo">
+      <nav ref={atalhos} className="mm-atalhos" aria-label="Atalhos do catálogo">
         {ATALHOS.map((grupo) => (
-          <details key={grupo.rotulo} className="mm-atalho">
+          <details
+            key={grupo.rotulo}
+            className="mm-atalho"
+            onToggle={(e) => {
+              // um menu aberto por vez
+              if (e.currentTarget.open) atalhos.current?.querySelectorAll("details[open]").forEach((d) => d !== e.currentTarget && d.removeAttribute("open"));
+            }}
+          >
             <summary>{grupo.rotulo}</summary>
             <div>
               {grupo.itens.map((it) => (
@@ -356,6 +408,12 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
         ))}
         <button type="button" className="mm-atalho-botao" onClick={() => rolarAte(`${ids}-agenda`)}>
           Agenda
+        </button>
+        <button type="button" className="mm-atalho-botao mm-admin-botao" onClick={() => abrirAdministracao()}>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d={usuario?.admin ? "M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25Zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83Z" : "M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z"} />
+          </svg>
+          {usuario?.admin ? "Painel" : "Administração"}
         </button>
       </nav>
 
@@ -426,6 +484,13 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                     !agendaSel ? (
                       <div className="mm-vazio">
                         <strong>Sem sugestões publicadas para este dia</strong>Escolha outro dia no calendário ou procure um canto no catálogo.
+                        {usuario?.admin ? (
+                          <div>
+                            <button type="button" className="ed-botao" onClick={() => abrirAdministracao({ aba: "agenda", data: dataSel })}>
+                              Montar esta Missa
+                            </button>
+                          </div>
+                        ) : null}
                       </div>
                     ) : (
                       <>
@@ -760,6 +825,33 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
           </section>
         ))}
       </div>
+
+      <JanelaDeEntrada
+        janela={janelaEntrada}
+        titulo="Administração"
+        explicacao="Acesso restrito à equipe que mantém o catálogo e a agenda."
+        aoEntrar={(u) => {
+          setUsuario(u);
+          if (u.admin) {
+            setPedidoPainel({ aba: "musicas" });
+            setAbrirAoEntrar(true);
+          } else setAviso("Esta conta não tem acesso à administração.");
+        }}
+      />
+      {usuario?.admin ? (
+        <PainelAdministrativo
+          janela={janelaPainel}
+          email={usuario.email}
+          pedido={pedidoPainel}
+          aoMudar={() => router.refresh()}
+          aoSair={() => {
+            janelaPainel.current?.close();
+            void sair();
+            setAviso("Você saiu da administração.");
+          }}
+          avisar={setAviso}
+        />
+      ) : null}
 
       <p className="mm-aviso" role="status" aria-live="polite" data-visivel={aviso ? "" : undefined}>
         {aviso}

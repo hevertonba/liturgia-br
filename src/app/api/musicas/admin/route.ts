@@ -1,0 +1,94 @@
+import { revalidateTag } from "next/cache";
+import { ADMINS, mesmaOrigem, resposta, sessaoAtual } from "@/lib/conta";
+import { ErroDoBanco, novaChave } from "@/lib/firebase-rest";
+import {
+  TAG, carregarParaPainel, excluirAgenda, excluirMusica, restaurar, salvarAgenda, salvarMusica, validarAgenda, validarMusica,
+} from "@/lib/musicas";
+
+// Painel administrativo de Músicas para Missa. Só administradores (lista ADMIN_UIDS, conferida aqui
+// no servidor a partir da sessão). As gravações usam o token da própria pessoa, então as regras do
+// Firebase continuam valendo como no Blogger.
+
+async function administrador() {
+  const s = await sessaoAtual();
+  return s && ADMINS.has(s.uid) ? s : null;
+}
+
+export async function GET() {
+  const s = await administrador();
+  if (!s) return resposta({ erro: "Acesso restrito à administração." }, 403);
+  try {
+    const { musicas, agenda, brutos } = await carregarParaPainel(s.token);
+    return resposta({ musicas, agenda, backup: { version: 3, exportedAt: new Date().toISOString(), ...brutos } });
+  } catch {
+    return resposta({ erro: "Não foi possível ler o banco." }, 502);
+  }
+}
+
+export async function POST(pedido: Request) {
+  if (!mesmaOrigem(pedido)) return resposta({ erro: "Origem não permitida." }, 403);
+  const s = await administrador();
+  if (!s) return resposta({ erro: "Acesso restrito à administração." }, 403);
+  let c: Record<string, unknown>;
+  try {
+    c = (await pedido.json()) as Record<string, unknown>;
+  } catch {
+    return resposta({ erro: "Pedido inválido." }, 400);
+  }
+  try {
+    const { musicas, agenda, brutos } = await carregarParaPainel(s.token);
+    const idsExistentes = new Set(musicas.map((m) => m.id));
+    let retorno: Record<string, unknown> = { ok: true };
+    switch (c.acao) {
+      case "salvarMusica": {
+        const v = validarMusica((c.musica ?? {}) as Record<string, unknown>);
+        if (!v.ok) return resposta({ erro: "Preencha ou corrija:", erros: v.erros }, 422);
+        const idPedido = String(c.id ?? "");
+        if (idPedido && !idsExistentes.has(idPedido)) return resposta({ erro: "Música não encontrada." }, 404);
+        const id = idPedido || novaChave();
+        await salvarMusica(id, v.m, brutos.musicasParaMissa[id] as Record<string, unknown> | undefined, s.uid, s.token);
+        retorno = { ok: true, id };
+        break;
+      }
+      case "excluirMusica": {
+        const id = String(c.id ?? "");
+        if (!idsExistentes.has(id)) return resposta({ erro: "Música não encontrada." }, 404);
+        await excluirMusica(id, agenda, brutos.agendaMissa as Record<string, Record<string, unknown>>, s.token);
+        break;
+      }
+      case "salvarAgenda": {
+        const v = validarAgenda((c.agenda ?? {}) as Record<string, unknown>, idsExistentes);
+        if (!v.ok) return resposta({ erro: "Preencha ou corrija:", erros: v.erros }, 422);
+        const anterior = /^\d{4}-\d{2}-\d{2}$/.test(String(c.anterior ?? "")) ? String(c.anterior) : null;
+        const bruto = (brutos.agendaMissa[v.a.data] ?? (anterior ? brutos.agendaMissa[anterior] : undefined)) as Record<string, unknown> | undefined;
+        await salvarAgenda(v.a, anterior, bruto, s.uid, s.email, s.token);
+        break;
+      }
+      case "excluirAgenda": {
+        const data = String(c.data ?? "");
+        if (!agenda.some((a) => a.data === data)) return resposta({ erro: "Agenda não encontrada." }, 404);
+        await excluirAgenda(data, s.token);
+        break;
+      }
+      case "restaurar": {
+        const b = (c.backup ?? {}) as Record<string, unknown>;
+        const m = b.musicasParaMissa, a = b.agendaMissa;
+        const objeto = (x: unknown) => !!x && typeof x === "object" && !Array.isArray(x);
+        if (!objeto(m) || !objeto(a)) return resposta({ erro: "Arquivo de backup em formato inválido." }, 422);
+        const chaveValida = (k: string) => /^[\w-]{1,64}$/.test(k);
+        if (!Object.keys(m as object).every(chaveValida) || !Object.keys(a as object).every((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)))
+          return resposta({ erro: "Arquivo de backup com chaves inválidas." }, 422);
+        await restaurar(m as Record<string, unknown>, a as Record<string, unknown>, s.token);
+        break;
+      }
+      default:
+        return resposta({ erro: "Ação desconhecida." }, 400);
+    }
+    revalidateTag(TAG, { expire: 0 });
+    return resposta(retorno);
+  } catch (e) {
+    if (e instanceof ErroDoBanco && (e.status === 401 || e.status === 403))
+      return resposta({ erro: "O Firebase recusou a gravação. Confira as regras do banco para esta conta." }, 403);
+    return resposta({ erro: "Não foi possível salvar. Tente novamente." }, 502);
+  }
+}

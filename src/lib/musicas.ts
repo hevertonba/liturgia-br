@@ -1,11 +1,18 @@
 import "server-only";
-import { cacheLife } from "next/cache";
-import { lerUltimos } from "@/lib/firebase-rest";
-import { PARTES_DA_AGENDA, chaveDaParte, type Agenda, type GrupoDaAgenda, type Musica } from "@/app/(conteudo)/musicas-para-missa/dados";
+import { cacheLife, cacheTag } from "next/cache";
+import { apagar, atualizar, gravar, lerUltimos } from "@/lib/firebase-rest";
+import {
+  LIMITES_MUSICA, ORDEM_PADRAO, PARTES, PARTES_DA_AGENDA, SITUACOES, TEMPOS, chaveDaParte, idDoYoutube,
+  type Agenda, type AgendaCompleta, type GrupoDaAgenda, type Musica, type MusicaCompleta, type Situacao,
+} from "@/app/(conteudo)/musicas-para-missa/dados";
 
-// Catálogo de Músicas para Missa e agenda de celebrações, lidos do mesmo banco do Blogger
-// (musicasParaMissa e agendaMissa). O servidor só repassa ao navegador as músicas publicadas e os
-// campos públicos (sem ids de usuários nem e-mails de quem editou).
+// Catálogo de Músicas para Missa e agenda de celebrações, no mesmo banco e com os mesmos campos do
+// Blogger (musicasParaMissa e agendaMissa). O público recebe só as músicas publicadas e os campos
+// públicos; o painel (só administradores, conferido no servidor) recebe e grava tudo.
+
+const MUSICAS = "musicasParaMissa";
+const AGENDA = "agendaMissa";
+export const TAG = "musicas-para-missa";
 
 type Bruto = Record<string, unknown>;
 const txt = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -14,8 +21,8 @@ const lista = (v: unknown): string[] =>
     (x): x is string => typeof x === "string" && x !== "",
   );
 
-function lerMusica(id: string, m: Bruto): Musica {
-  const mostrarCifra = m.showChords === true;
+/* ---------- leitura: formato do banco → formato do site ---------- */
+function completa(id: string, m: Bruto): MusicaCompleta {
   return {
     id,
     titulo: txt(m.title) || "Sem título",
@@ -25,50 +32,212 @@ function lerMusica(id: string, m: Bruto): Musica {
     tempo: txt(m.season),
     descricao: txt(m.description),
     letra: typeof m.lyrics === "string" ? m.lyrics : "",
-    cifra: mostrarCifra && typeof m.chords === "string" ? m.chords : "",
-    cifraMelodica: mostrarCifra && typeof m.melodicChords === "string" ? m.melodicChords : "",
+    cifra: typeof m.chords === "string" ? m.chords : "",
+    cifraMelodica: typeof m.melodicChords === "string" ? m.melodicChords : "",
+    mostrarCifra: m.showChords === true,
     youtube: txt(m.youtube),
     parteFixa: m.fixed === true,
     solenidade: m.solemnity === true,
     memoria: m.memory === true,
     antifona: m.antiphon === true,
+    situacao: (txt(m.status) in SITUACOES ? txt(m.status) : "active") as Situacao,
+    atualizada: Number(m.updatedAt) || 0,
   };
 }
-
-function lerAgenda(data: string, s: Bruto, publicas: Set<string>): Agenda {
-  const cantos = (s.songs ?? {}) as Bruto;
+function publica(m: MusicaCompleta): Musica {
+  return {
+    id: m.id, titulo: m.titulo, autor: m.autor, subautor: m.subautor, parte: m.parte, tempo: m.tempo, descricao: m.descricao, letra: m.letra,
+    cifra: m.mostrarCifra ? m.cifra : "", cifraMelodica: m.mostrarCifra ? m.cifraMelodica : "", youtube: m.youtube,
+    parteFixa: m.parteFixa, solenidade: m.solenidade, memoria: m.memoria, antifona: m.antifona,
+  };
+}
+function agendaCompleta(data: string, s: Bruto): AgendaCompleta {
+  const brutos = (s.songs ?? {}) as Bruto;
+  const cantos: Record<string, string[]> = {};
+  for (const parte of PARTES_DA_AGENDA) {
+    const ids = lista(brutos[chaveDaParte(parte)] ?? brutos[parte]);
+    if (ids.length) cantos[chaveDaParte(parte)] = ids;
+  }
+  const esp = s.specialCategory as Bruto | undefined;
+  return {
+    data,
+    titulo: txt(s.title),
+    tempo: txt(s.season),
+    ciclo: txt(s.cycle),
+    descricao: txt(s.description),
+    leituras: txt(s.readings),
+    cantos,
+    especial: esp && txt(esp.name) ? { nome: txt(esp.name), cantos: lista(esp.songs) } : null,
+    ordem: lista(s.order),
+  };
+}
+function agendaPublica(a: AgendaCompleta, publicas: Set<string>): Agenda {
   const grupos: GrupoDaAgenda[] = [];
   for (const parte of PARTES_DA_AGENDA) {
-    const ids = lista(cantos[chaveDaParte(parte)] ?? cantos[parte]).filter((id) => publicas.has(id));
+    const ids = (a.cantos[chaveDaParte(parte)] ?? []).filter((id) => publicas.has(id));
     if (ids.length) grupos.push({ chave: chaveDaParte(parte), nome: parte, ids });
   }
-  const especial = s.specialCategory as Bruto | undefined;
-  if (especial && txt(especial.name)) {
-    const ids = lista(especial.songs).filter((id) => publicas.has(id));
-    if (ids.length) grupos.push({ chave: "_especial", nome: txt(especial.name), ids, especial: true });
+  if (a.especial) {
+    const ids = a.especial.cantos.filter((id) => publicas.has(id));
+    if (ids.length) grupos.push({ chave: "_especial", nome: a.especial.nome, ids, especial: true });
   }
-  const ordem = lista(s.order);
-  if (ordem.length) {
-    const pos = (k: string) => (ordem.indexOf(k) < 0 ? 99 : ordem.indexOf(k));
-    grupos.sort((a, b) => pos(a.chave) - pos(b.chave));
+  if (a.ordem.length) {
+    const pos = (k: string) => (a.ordem.indexOf(k) < 0 ? 99 : a.ordem.indexOf(k));
+    grupos.sort((x, y) => pos(x.chave) - pos(y.chave));
   }
-  return { data, titulo: txt(s.title), tempo: txt(s.season), ciclo: txt(s.cycle), descricao: txt(s.description), leituras: txt(s.readings), grupos };
+  return { data: a.data, titulo: a.titulo, tempo: a.tempo, ciclo: a.ciclo, descricao: a.descricao, leituras: a.leituras, grupos };
+}
+
+async function lerTudo(token?: string) {
+  const [m, a] = await Promise.all([lerUltimos<Bruto>(MUSICAS, 5000, token), lerUltimos<Bruto>(AGENDA, 5000, token)]);
+  const musicas = Object.entries(m)
+    .filter(([, v]) => v && typeof v === "object")
+    .map(([id, v]) => completa(id, v))
+    .sort((x, y) => x.titulo.localeCompare(y.titulo, "pt-BR"));
+  const agenda = Object.entries(a)
+    .filter(([data, v]) => /^\d{4}-\d{2}-\d{2}$/.test(data) && v && typeof v === "object")
+    .map(([data, v]) => agendaCompleta(data, v))
+    .sort((x, y) => x.data.localeCompare(y.data));
+  return { musicas, agenda, brutos: { musicasParaMissa: m, agendaMissa: a } };
 }
 
 export type Acervo = { musicas: Musica[]; agenda: Agenda[] };
 
+/** Para a página pública (em cache; o painel invalida a tag ao salvar). */
 export async function carregarAcervo(): Promise<Acervo> {
   "use cache";
   cacheLife("minutes");
-  const [brutoMusicas, brutoAgenda] = await Promise.all([lerUltimos<Bruto>("musicasParaMissa", 2000), lerUltimos<Bruto>("agendaMissa", 1000)]);
-  const musicas = Object.entries(brutoMusicas)
-    .filter(([, m]) => m && typeof m === "object" && (!m.status || m.status === "active"))
-    .map(([id, m]) => lerMusica(id, m))
-    .sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
-  const publicas = new Set(musicas.map((m) => m.id));
-  const agenda = Object.entries(brutoAgenda)
-    .filter(([data, s]) => /^\d{4}-\d{2}-\d{2}$/.test(data) && s && typeof s === "object")
-    .map(([data, s]) => lerAgenda(data, s, publicas))
-    .sort((a, b) => a.data.localeCompare(b.data));
-  return { musicas, agenda };
+  cacheTag(TAG);
+  const { musicas, agenda } = await lerTudo();
+  const publicadas = musicas.filter((m) => m.situacao === "active");
+  const ids = new Set(publicadas.map((m) => m.id));
+  return { musicas: publicadas.map(publica), agenda: agenda.map((a) => agendaPublica(a, ids)) };
+}
+
+/** Para o painel: tudo, inclusive rascunhos, e o formato bruto para o backup. */
+export const carregarParaPainel = (token: string) => lerTudo(token);
+
+/* ---------- validação e gravação ---------- */
+const campo = (v: unknown, max: number) => String(v ?? "").replace(/\r\n/g, "\n").trim().slice(0, max);
+const marca = (v: unknown) => v === true;
+
+export function validarMusica(c: Bruto): { ok: true; m: Omit<MusicaCompleta, "id" | "atualizada"> } | { ok: false; erros: string[] } {
+  const m = {
+    titulo: campo(c.titulo, LIMITES_MUSICA.titulo),
+    autor: campo(c.autor, LIMITES_MUSICA.autor),
+    subautor: campo(c.subautor, LIMITES_MUSICA.subautor),
+    parte: campo(c.parte, 60),
+    tempo: campo(c.tempo, 60),
+    descricao: campo(c.descricao, LIMITES_MUSICA.descricao),
+    letra: campo(c.letra, LIMITES_MUSICA.letra),
+    cifra: campo(c.cifra, LIMITES_MUSICA.cifra),
+    cifraMelodica: campo(c.cifraMelodica, LIMITES_MUSICA.cifra),
+    mostrarCifra: marca(c.mostrarCifra),
+    youtube: campo(c.youtube, 300),
+    parteFixa: marca(c.parteFixa),
+    solenidade: marca(c.solenidade),
+    memoria: marca(c.memoria),
+    antifona: marca(c.antifona),
+    situacao: (String(c.situacao) in SITUACOES ? String(c.situacao) : "active") as Situacao,
+  };
+  const erros: string[] = [];
+  if (!m.titulo) erros.push("Nome da música");
+  if (!PARTES.includes(m.parte)) erros.push("Parte da Missa");
+  if (!m.autor) erros.push("Autor");
+  if (!m.letra) erros.push("Letra");
+  if (m.tempo && !TEMPOS.includes(m.tempo)) erros.push("Tempo litúrgico");
+  if (m.youtube && !idDoYoutube(m.youtube)) erros.push("Link válido do YouTube");
+  if (m.mostrarCifra && !m.cifra && !m.cifraMelodica) erros.push("Cifra ou cifra melódica para exibição");
+  return erros.length ? { ok: false, erros } : { ok: true, m };
+}
+
+export async function salvarMusica(id: string, m: Omit<MusicaCompleta, "id" | "atualizada">, anterior: Bruto | undefined, uid: string, token: string) {
+  const agora = Date.now();
+  await gravar(
+    `${MUSICAS}/${id}`,
+    {
+      title: m.titulo, part: m.parte, author: m.autor, subauthor: m.subautor, season: m.tempo, youtube: m.youtube, status: m.situacao,
+      fixed: m.parteFixa, solemnity: m.solenidade, memory: m.memoria, antiphon: m.antifona, description: m.descricao,
+      chords: m.cifra, melodicChords: m.cifraMelodica, showChords: m.mostrarCifra, lyrics: m.letra,
+      createdAt: Number(anterior?.createdAt) || agora, updatedAt: agora, createdBy: txt(anterior?.createdBy) || uid, updatedBy: uid,
+    },
+    token,
+  );
+}
+
+/** Exclui a música e a tira de todas as agendas (como o original). */
+export async function excluirMusica(id: string, agenda: AgendaCompleta[], brutos: Record<string, Bruto>, token: string) {
+  const mudancas: Record<string, unknown> = {};
+  for (const a of agenda) {
+    const bruta = brutos[a.data] ?? {};
+    const cantos = { ...((bruta.songs ?? {}) as Bruto) };
+    let mudou = false;
+    for (const k of Object.keys(cantos)) {
+      const v = lista(cantos[k]);
+      if (v.includes(id)) {
+        cantos[k] = v.filter((x) => x !== id);
+        mudou = true;
+      }
+    }
+    if (mudou) mudancas[`${AGENDA}/${a.data}/songs`] = cantos;
+    if (a.especial?.cantos.includes(id)) mudancas[`${AGENDA}/${a.data}/specialCategory/songs`] = a.especial.cantos.filter((x) => x !== id);
+  }
+  if (Object.keys(mudancas).length) await atualizar("", mudancas, token);
+  await apagar(`${MUSICAS}/${id}`, token);
+}
+
+export function validarAgenda(c: Bruto, existentes: Set<string>): { ok: true; a: AgendaCompleta } | { ok: false; erros: string[] } {
+  const data = campo(c.data, 10);
+  const erros: string[] = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || Number.isNaN(new Date(`${data}T12:00:00`).getTime())) erros.push("Data da celebração");
+  const validas = new Set(PARTES_DA_AGENDA.map(chaveDaParte));
+  const cantos: Record<string, string[]> = {};
+  for (const [k, v] of Object.entries((c.cantos ?? {}) as Bruto)) {
+    if (!validas.has(k)) continue;
+    const ids = lista(v).filter((id) => existentes.has(id));
+    if (ids.length) cantos[k] = [...new Set(ids)];
+  }
+  const e = c.especial as Bruto | null | undefined;
+  const nomeEsp = campo(e?.nome, 80);
+  const cantosEsp = lista(e?.cantos).filter((id) => existentes.has(id));
+  const ordem = lista(c.ordem).filter((k) => ORDEM_PADRAO.includes(k));
+  const a: AgendaCompleta = {
+    data,
+    titulo: campo(c.titulo, 200),
+    tempo: TEMPOS.includes(campo(c.tempo, 60)) ? campo(c.tempo, 60) : "",
+    ciclo: campo(c.ciclo, 60),
+    descricao: campo(c.descricao, 2000),
+    leituras: campo(c.leituras, 500),
+    cantos,
+    especial: nomeEsp && cantosEsp.length ? { nome: nomeEsp, cantos: [...new Set(cantosEsp)] } : null,
+    ordem: [...new Set(ordem)],
+  };
+  if (!a.titulo) erros.push("Título da celebração");
+  return erros.length ? { ok: false, erros } : { ok: true, a };
+}
+
+export async function salvarAgenda(a: AgendaCompleta, anterior: string | null, brutoAnterior: Bruto | undefined, uid: string, email: string, token: string) {
+  const agora = Date.now();
+  if (anterior && anterior !== a.data) await apagar(`${AGENDA}/${anterior}`, token);
+  await gravar(
+    `${AGENDA}/${a.data}`,
+    {
+      title: a.titulo, season: a.tempo, cycle: a.ciclo, description: a.descricao, readings: a.leituras,
+      songs: Object.keys(a.cantos).length ? a.cantos : { _vazio: "" },
+      order: a.ordem,
+      specialCategory: a.especial ? { name: a.especial.nome, songs: a.especial.cantos } : null,
+      createdAt: Number(brutoAnterior?.createdAt) || agora, updatedAt: agora,
+      createdBy: txt(brutoAnterior?.createdBy) || uid, updatedBy: uid,
+      createdByEmail: txt(brutoAnterior?.createdByEmail) || email, updatedByEmail: email,
+    },
+    token,
+  );
+}
+
+export const excluirAgenda = (data: string, token: string) => apagar(`${AGENDA}/${data}`, token);
+
+/** Restaura um backup exportado pelo painel (do site novo ou do Blogger): mesmo formato bruto. */
+export async function restaurar(musicas: Bruto, agenda: Bruto, token: string) {
+  await gravar(MUSICAS, musicas, token);
+  await gravar(AGENDA, agenda, token);
 }
