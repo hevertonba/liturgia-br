@@ -1,0 +1,125 @@
+/* O Ano Litúrgico. O destaque acompanha o tempo de hoje (--tempo, posto por SeloTempoLiturgico),
+   como fazia setLiturgicalTheme() no Blogger; sem JavaScript, fica o verde do site. */
+.pg-ano { --destaque: var(--tempo, var(--liturgica)); }
+[data-theme=dark] .pg-ano { --destaque: color-mix(in srgb, var(--tempo, var(--liturgica)) 55%, #fff); }
+.pg-ano .ano-abertura h1 em { color: var(--destaque); }
+.pg-ano .ano-abertura .ed-lead { max-width: 62ch; }
+.ano-abertura__selos { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
+.ano-abertura__selos li { padding: 4px 12px; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-sub); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+
+.pg-ano .secao { padding: 38px 0; border-top: 1px solid var(--borda); scroll-margin-top: 100px; }
+.pg-ano .section-label { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); margin-bottom: 4px; }
+.pg-ano .secao h2 { margin-top: 0; }
+.pg-ano .secao h2 em, .pg-ano .cta-section h2 em { color: var(--destaque); }
+.pg-ano .section-lead { font-family: var(--serif); font-size: 1.18rem; font-style: italic; color: var(--texto-sub); }
+
+/* O que é */
+.pg-ano .intro-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(220px, 2fr); gap: 30px; align-items: start; }
+.pg-ano .intro-stats { display: grid; gap: 12px; }
+.pg-ano .stat-card { padding: 16px 18px; background: var(--superficie); border: 1px solid var(--borda); border-left: 4px solid var(--destaque); border-radius: var(--r-md); }
+.pg-ano .stat-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--destaque); }
+.pg-ano .stat-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 4px 0; }
+.pg-ano .stat-desc { font-size: .88rem; color: var(--texto-sub); }
+
+/* A roda */
+.pg-ano .wheel-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: center; }
+.pg-ano .wheel-img { width: 100%; max-width: 440px; margin: 0 auto; display: block; }
+.pg-ano .wheel-legend { display: grid; gap: 10px; }
+.pg-ano .wheel-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-ano .wheel-dot { flex: 0 0 14px; height: 14px; margin-top: 5px; border-radius: 50%; box-shadow: 0 0 0 3px var(--fundo), 0 0 0 4px var(--borda); }
+.pg-ano .wheel-item-title { font-weight: 700; }
+.pg-ano .wheel-item-sub { font-size: .86rem; color: var(--texto-sub); }
+
+/* Os tempos */
+.pg-ano .tempos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 24px; }
+.pg-ano .tempo-card { display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--ed-sombra); }
+.pg-ano .tempo-header { padding: 22px 22px 18px; color: #fff; }
+.pg-ano .tempo-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(255, 255, 255, .16); border-radius: 999px; }
+.pg-ano .tempo-cor { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .6); }
+.pg-ano .tempo-name { margin-top: 10px; font-family: var(--serif); font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
+.pg-ano .tempo-latin { font-family: var(--serif); font-style: italic; opacity: .85; }
+.pg-ano .tempo-body { padding: 18px 22px 22px; }
+.pg-ano .tempo-desc { margin-top: 0; font-size: .95em; }
+.pg-ano .tempo-info-list { display: grid; gap: 8px; font-size: .88rem; }
+.pg-ano .info-item { display: grid; grid-template-columns: 20px 1fr; gap: 0 6px; }
+.pg-ano .info-item i { grid-row: span 2; margin-top: 4px; color: var(--ouro); }
+.pg-ano .info-item strong { margin-right: 4px; }
+.pg-ano .tempo-semanas { margin-top: 14px; font-size: .78rem; font-weight: 600; color: var(--texto-sub); }
+
+/* As cores */
+.pg-ano .cores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+.pg-ano .cor-card { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); overflow: hidden; }
+.pg-ano .cor-swatch { height: 70px; border-bottom: 1px solid var(--borda); }
+.pg-ano .cor-body { padding: 14px 16px; }
+.pg-ano .cor-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; }
+.pg-ano .cor-usos { margin-top: 6px; font-size: .86rem; color: var(--texto-sub); }
+
+/* As festas */
+.pg-ano .festas-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 20px; }
+.pg-ano .festas-col h3 { font-size: 1.35rem; }
+.pg-ano .festas-col h3 em { font-size: .8em; color: var(--texto-sub); }
+.pg-ano .feast-list { display: grid; gap: 8px; }
+.pg-ano .feast-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-ano .feast-date-badge { flex: 0 0 50px; padding: 6px 4px; text-align: center; background: var(--fundo); border-radius: var(--r-sm); }
+.pg-ano .fd-day { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1; color: var(--ouro); }
+.pg-ano .fd-month { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-sub); }
+.pg-ano .feast-name { font-weight: 700; }
+.pg-ano .feast-desc { font-size: .86rem; color: var(--texto-sub); }
+
+/* Os ciclos */
+.pg-ano .ciclos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+.pg-ano .ciclo-card { position: relative; padding: 24px 22px; text-align: center; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); }
+.pg-ano .ciclo-card:has(.ciclo-badge) { border-color: var(--destaque); box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 18%, transparent); }
+.pg-ano .ciclo-letra { font-family: var(--serif); font-size: 3.4rem; font-weight: 700; line-height: 1; color: var(--ouro); }
+.pg-ano .ciclo-nome { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; }
+.pg-ano .ciclo-evangelista { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--destaque); margin-bottom: 10px; }
+.pg-ano .ciclo-desc { font-size: .9rem; color: var(--texto-sub); text-align: left; }
+.pg-ano .ciclo-badge { display: inline-block; margin-top: 14px; padding: 4px 12px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--destaque); border-radius: 999px; }
+[data-theme=dark] .pg-ano .ciclo-badge { color: #111; }
+
+/* Ofício divino e saltério */
+.pg-ano .oficio-grid, .pg-ano .salterio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+.pg-ano .oficio-card, .pg-ano .salterio-card { padding: 18px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-ano .oficio-hora { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--destaque); }
+.pg-ano .oficio-pt { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pg-ano .oficio-range { font-size: .8rem; color: var(--ouro); margin: 2px 0 8px; }
+.pg-ano .oficio-desc, .pg-ano .salterio-desc { font-size: .88rem; color: var(--texto-sub); }
+.pg-ano .salterio-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--ouro); margin-bottom: 6px; }
+
+/* Devoções */
+.pg-ano .devocoes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+.pg-ano .devocao-card { padding: 18px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-ano .devocao-icon { font-size: 1.5rem; color: var(--ouro); margin-bottom: 8px; }
+.pg-ano .devocao-nome { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
+.pg-ano .devocao-desc { font-size: .88rem; color: var(--texto-sub); }
+
+/* Calendário calculado (Calendario.tsx) */
+.pg-ano .tabela-resumo { margin: 0 0 14px; }
+.pg-ano .tabela-carregando { padding: 20px; text-align: center; color: var(--texto-sub); font-style: italic; }
+.pg-ano .tabela-wrap { overflow-x: auto; margin: 10px 0 24px; border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-ano .tabela-wrap:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-ano .lit-table { width: 100%; min-width: 640px; margin: 0; border-collapse: collapse; font-size: .88rem; }
+.pg-ano .lit-table th, .pg-ano .lit-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--borda); vertical-align: top; }
+.pg-ano .lit-table thead th { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-sub); background: var(--fundo); }
+.pg-ano .lit-table tbody th { font-weight: 600; }
+.pg-ano .lit-table tr:last-child > * { border-bottom: 0; }
+.pg-ano .td-tempo { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pg-ano .td-dot { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; border: 1px solid rgba(0, 0, 0, .15); }
+.pg-ano .td-hoje { background: color-mix(in srgb, var(--destaque) 9%, transparent); }
+.pg-ano .td-selo { padding: 1px 8px; font-size: .64rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--destaque); background: color-mix(in srgb, var(--destaque) 14%, transparent); border-radius: 999px; }
+.pg-ano .td-obs { color: var(--texto-sub); }
+.pg-ano .td-semana { text-transform: capitalize; }
+.pg-ano .tabela-subtitulo { font-size: 1.35rem; }
+
+/* Chamada final */
+.pg-ano .cta-section { margin-top: 20px; padding: 34px 28px; text-align: center; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); }
+.pg-ano .cta-section h2 { margin-top: 0; }
+.pg-ano .cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.pg-ano .cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; font: 600 .78rem var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-radius: 999px; border: 1px solid var(--liturgica); }
+.pg-ano .cta-btn.primary { color: #fff; background: var(--liturgica); }
+.pg-ano .cta-btn.secondary { color: var(--liturgica); background: transparent; }
+
+@media (max-width: 760px) {
+  .pg-ano .intro-grid, .pg-ano .wheel-layout { grid-template-columns: minmax(0, 1fr); }
+  .pg-ano .tempos-grid { grid-template-columns: minmax(0, 1fr); }
+}

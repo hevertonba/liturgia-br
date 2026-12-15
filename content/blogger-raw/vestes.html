@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vestes e Paramentos | Vestes Litúrgicas</title>
+<style>
+    /* =========================================
+       1. ESTÉTICA VATICANO (BULA PONTIFÍCIA)
+       ========================================= */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&display=swap');
+
+    :root {
+        --papel-fundo: #fdfbf7;      /* Creme suave */
+        --papel-card: #ffffff;
+        --texto-preto: #1a1a1a;
+        --texto-cinza: #555555;
+        --vermelho-cardeal: #8a1c1c; 
+        --dourado-vaticano: #c5a059;
+        --borda-fina: 1px solid #e0e0e0;
+        
+        /* Cores Litúrgicas */
+        --lit-verde: #2d5a27;
+        --lit-roxo: #4b0082;
+        --lit-vermelho: #b22222;
+        --lit-branco: #f0f0f0;
+        --lit-rosa: #ffc0cb;
+        --lit-preto: #000000;
+        --lit-azul: #4169e1; /* Azul mariano (privilégio ibérico) */
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        background-color: var(--papel-fundo);
+        color: var(--texto-preto);
+        font-family: 'Lora', serif;
+        line-height: 1.8;
+        font-size: 18px;
+    }
+
+    #navbar-iframe, .navbar { display: none !important; }
+
+    /* =========================================
+       2. LAYOUT & GRID
+       ========================================= */
+    .layout-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        max-width: 1400px;
+        margin: 0 auto;
+        min-height: 100vh;
+        box-shadow: 0 0 60px rgba(0,0,0,0.05);
+    }
+
+    /* SIDEBAR */
+    aside.sidebar {
+        background-color: #faf9f6;
+        border-right: 1px solid #dcdcdc;
+        padding: 40px 20px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    aside.sidebar::-webkit-scrollbar { width: 4px; }
+    aside.sidebar::-webkit-scrollbar-thumb { background: var(--dourado-vaticano); }
+
+    .menu-cat {
+        font-family: 'Cinzel', serif;
+        font-size: 0.85rem;
+        color: var(--vermelho-cardeal);
+        margin-top: 30px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--dourado-vaticano);
+        padding-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .menu-link {
+        display: block;
+        padding: 8px 10px;
+        text-decoration: none;
+        color: #444;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+        border-left: 3px solid transparent;
+    }
+
+    .menu-link:hover {
+        background: #f0eee6;
+        color: #000;
+        border-left-color: var(--vermelho-cardeal);
+        padding-left: 15px;
+    }
+
+    /* CONTEÚDO */
+    main.conteudo {
+        padding: 60px 80px;
+        background-color: var(--papel-card);
+    }
+
+    /* =========================================
+       3. TIPOGRAFIA & HERO
+       ========================================= */
+    header.hero {
+        text-align: center;
+        padding-bottom: 40px;
+        border-bottom: 4px solid var(--vermelho-cardeal);
+        margin-bottom: 60px;
+    }
+
+    .simbolo-topo {
+        font-size: 4rem;
+        color: var(--dourado-vaticano);
+        margin-bottom: 10px;
+        line-height: 1;
+    }
+
+    h1 {
+        font-family: 'Cinzel', serif;
+        font-size: 3.5rem;
+        color: var(--vermelho-cardeal);
+        margin: 0;
+        line-height: 1.1;
+    }
+
+    .subtitulo-latim {
+        font-family: 'Pinyon Script', cursive;
+        font-size: 2rem;
+        color: #555;
+        margin-top: 10px;
+    }
+
+    h2 {
+        font-family: 'Cinzel', serif;
+        color: #222;
+        font-size: 2.2rem;
+        border-bottom: 1px solid var(--dourado-vaticano);
+        padding-bottom: 10px;
+        margin-top: 60px;
+        margin-bottom: 30px;
+    }
+
+    h3 {
+        font-family: 'Cinzel', serif;
+        color: var(--vermelho-cardeal);
+        font-size: 1.5rem;
+        margin-top: 40px;
+        display: flex;
+        align-items: center;
+    }
+    
+    h3::before { content: '☩'; margin-right: 15px; color: var(--dourado-vaticano); }
+
+    p { margin-bottom: 25px; text-align: justify; }
+
+    /* =========================================
+       4. CARDS DE VESTES (SACRISTIA)
+       ========================================= */
+    .veste-container {
+        border: 1px solid #e0e0e0;
+        margin-bottom: 40px;
+        background: #fff;
+    }
+
+    .veste-header {
+        background: #fcfcfc;
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .veste-nome {
+        font-family: 'Cinzel', serif;
+        font-size: 1.4rem;
+        color: var(--texto-preto);
+        font-weight: bold;
+    }
+
+    .veste-latim {
+        font-style: italic;
+        color: #888;
+        font-family: 'Lora', serif;
+    }
+
+    .veste-body {
+        padding: 30px;
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 40px;
+        align-items: start;
+    }
+
+    .oracao-box {
+        background: #faf9f6;
+        border-left: 4px solid var(--vermelho-cardeal);
+        padding: 20px;
+        margin-top: 25px;
+        font-size: 0.95rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .oracao-titulo {
+        font-weight: bold;
+        color: var(--vermelho-cardeal);
+        font-family: 'Cinzel', serif;
+        margin-bottom: 10px;
+        display: block;
+        font-size: 1.1rem;
+    }
+
+    .simbolo-visual {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #fdfdfd;
+        border: 1px dashed #ccc;
+        padding: 15px;
+        height: 100%;
+        min-height: 250px;
+        position: relative;
+    }
+    
+    .simbolo-visual img {
+        max-width: 100%;
+        max-height: 300px;
+        object-fit: contain;
+    }
+
+    .legenda-imagem {
+        font-size: 0.8rem;
+        color: #777;
+        margin-top: 10px;
+        text-align: center;
+        font-style: italic;
+    }
+
+    /* =========================================
+       5. CORES LITÚRGICAS
+       ========================================= */
+    .grid-cores {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin: 30px 0;
+    }
+
+    .card-cor {
+        border: 1px solid #ddd;
+        text-align: center;
+        padding-bottom: 15px;
+        background: #fff;
+    }
+
+    .amostra-cor {
+        height: 80px;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .nome-cor { font-family: 'Cinzel', serif; font-weight: bold; margin-bottom: 5px; display: block; font-size: 1.1rem; }
+    .desc-cor { font-size: 0.85rem; color: #666; padding: 0 10px; line-height: 1.4; }
+
+    /* Notas Históricas */
+    .nota-historica {
+        background: #f4f1ea;
+        padding: 15px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        border-left: 3px solid var(--dourado-vaticano);
+    }
+
+    /* Rodapé */
+    footer {
+        background: #111;
+        color: #888;
+        padding: 60px;
+        text-align: center;
+        border-top: 4px solid var(--dourado-vaticano);
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+        .layout-grid { grid-template-columns: 1fr; }
+        aside.sidebar { height: auto; border-right: none; border-bottom: 1px solid #ccc; padding: 20px;}
+        main.conteudo { padding: 40px 20px; }
+        .veste-body { grid-template-columns: 1fr; }
+        h1 { font-size: 2.8rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="layout-grid">
+
+    <aside class="sidebar">
+        <div style="text-align: center; margin-bottom: 20px; font-size: 2.5rem; color: var(--vermelho-cardeal);">☧</div>
+        
+        <div class="menu-cat">Introdução</div>
+        <a href="#sentido" class="menu-link">O Sentido Sagrado</a>
+        <a href="#cores" class="menu-link">As Cores Litúrgicas</a>
+        
+        <div class="menu-cat">Vestes Interiores</div>
+        <a href="#amito" class="menu-link">1. Amito (Capacete)</a>
+        <a href="#alva" class="menu-link">2. Alva (Pureza)</a>
+        <a href="#cingulo" class="menu-link">3. Cíngulo (Castidade)</a>
+
+        <div class="menu-cat">Insígnias & Extras</div>
+        <a href="#estola" class="menu-link">4. Estola (Autoridade)</a>
+        <a href="#manipulo" class="menu-link">O Manípulo (Trad.)</a>
+
+        <div class="menu-cat">Vestes Exteriores</div>
+        <a href="#casula" class="menu-link">5. Casula (Caridade)</a>
+        <a href="#dalmatica" class="menu-link">Dalmática (Diácono)</a>
+        <a href="#pluvial" class="menu-link">Pluvial (Capa)</a>
+        <a href="#veu" class="menu-link">Véu Umeral</a>
+
+        <div class="menu-cat">Hábito Coral</div>
+        <a href="#batina" class="menu-link">Batina & Sobrepeliz</a>
+    </aside>
+
+    <main class="conteudo">
+
+        <header class="hero">
+            <div class="simbolo-topo"></div>
+            <h1>Vestes e Paramentos</h1>
+            <div class="subtitulo-latim">Sacerdos in Aeternum</div>
+            <p style="color: #777; margin-top: 20px; font-size: 0.95rem; letter-spacing: 2px;">O TRATADO DAS VESTES LITÚRGICAS</p>
+        </header>
+
+        <section id="sentido">
+            <h2>I. A Teologia da Paramentação</h2>
+            <p>
+                Ao entrar na sacristia, o sacerdote inicia uma transformação espiritual e visível. Ele deixa de lado o homem velho, com sua identidade profana e pessoal, para revestir-se do "Homem Novo", que é o próprio Cristo. As vestes sagradas não são "uniformes de trabalho" ou adornos estéticos vazios, mas <strong>sacramentais</strong>.
+            </p>
+            <p>
+                A paramentação esconde a humanidade falha do padre (suas roupas civis desaparecem) para que, no altar, os fiéis não vejam o "Padre João" ou o "Padre Pedro", mas vejam <em>Alter Christus</em> (um outro Cristo) agindo <em>in persona Christi capitis</em> (na pessoa de Cristo Cabeça).
+            </p>
+            <div class="nota-historica">
+                <strong>Nota Histórica:</strong> A maioria das vestes litúrgicas deriva das roupas civis usadas no Império Romano Greco-Romano (séc. I a IV). Enquanto a moda secular mudou com as invasões bárbaras (que trouxeram calças e túnicas curtas), a Igreja "congelou" o vestuário antigo no presbitério, sacralizando-o com o passar dos séculos.
+            </div>
+        </section>
+
+        <section id="cores">
+            <h2>II. As Cores Litúrgicas</h2>
+            <p>
+                A Igreja, como sábia pedagoga, utiliza as cores para expressar visualmente o caráter dos mistérios da fé celebrados, guiando a alma do fiel desde a penitência até a glória da ressurreição.
+            </p>
+            
+            <div class="grid-cores">
+                <div class="card-cor">
+                    <div class="amostra-cor" style="background: var(--lit-branco); border-bottom:1px solid #eee;"></div>
+                    <span class="nome-cor">Branco ou Dourado</span>
+                    <div class="desc-cor">Páscoa, Natal, Festas do Senhor, Virgem Maria e Santos não-mártires. Simboliza a luz, glória, alegria e pureza.</div>
+                </div>
+                <div class="card-cor">
+                    <div class="amostra-cor" style="background: var(--lit-vermelho);"></div>
+                    <span class="nome-cor" style="color:var(--lit-vermelho);">Vermelho</span>
+                    <div class="desc-cor">Domingo de Ramos, Sexta-feira Santa, Pentecostes e Festas de Mártires. Simboliza o fogo do Espírito e o sangue derramado.</div>
+                </div>
+                <div class="card-cor">
+                    <div class="amostra-cor" style="background: var(--lit-verde);"></div>
+                    <span class="nome-cor" style="color:var(--lit-verde);">Verde</span>
+                    <div class="desc-cor">Tempo Comum. Simboliza a esperança, o crescimento da Igreja e a peregrinação cotidiana rumo ao Céu.</div>
+                </div>
+                <div class="card-cor">
+                    <div class="amostra-cor" style="background: var(--lit-roxo);"></div>
+                    <span class="nome-cor" style="color:var(--lit-roxo);">Roxo / Violáceo</span>
+                    <div class="desc-cor">Advento, Quaresma e Ofício dos Defuntos. Simboliza a penitência, a espera e a purificação.</div>
+                </div>
+                <div class="card-cor">
+                    <div class="amostra-cor" style="background: var(--lit-rosa);"></div>
+                    <span class="nome-cor" style="color:var(--lit-rosa);">Rosa (Opcional)</span>
+                    <div class="desc-cor">Domingos <em>Gaudete</em> (Advento) e <em>Laetare</em> (Quaresma). Uma breve interrupção de alegria no meio da penitência.</div>
+                </div>
+                <div class="card-cor">
+                    <div class="amostra-cor" style="background: var(--lit-preto);"></div>
+                    <span class="nome-cor">Preto (Opcional)</span>
+                    <div class="desc-cor">Missas de Requiem (Finados e Exéquias). Simboliza o luto profundo e a morte. (Substituído frequentemente pelo roxo hoje).</div>
+                </div>
+            </div>
+            <p style="font-size: 0.9rem; color: #666; text-align: center;">
+                * O <strong>Azul</strong> é um privilégio papal concedido apenas a alguns países (como Espanha, Portugal e Brasil) para a Solenidade da Imaculada Conceição.
+            </p>
+        </section>
+
+        <section>
+            <h2>III. O Rito de Paramentação</h2>
+            <p>
+                Abaixo segue a ordem cronológica e correta da vestição do celebrante antes da Santa Missa, do interior para o exterior. Cada veste possui uma oração própria.
+            </p>
+
+            <div class="veste-container" id="amito">
+                <div class="veste-header">
+                    <span class="veste-nome">1. O Amito</span>
+                    <span class="veste-latim">Amictus</span>
+                </div>
+                <div class="veste-body">
+                    <div>
+                        <p>
+                            Um retângulo de linho branco colocado primeiro sobre a cabeça e depois baixado sobre os ombros e pescoço, amarrado com fitas. 
+                        </p>
+                        <p>
+                            <strong>Função Prática:</strong> Cobrir o colarinho clerical ou a roupa civil, além de absorver o suor do pescoço para proteger as ricas vestes exteriores.
+                        </p>
+                        <p>
+                            <strong>Simbolismo:</strong> É o "Capacete da Salvação" (Ef 6,17). Protege a mente do sacerdote contra pensamentos profanos, distrações e ataques do demônio durante o Sacrifício. Recorda também o pano com o qual vendaram os olhos de Cristo na Paixão.
+                        </p>
+                        <div class="oracao-box">
+                            <span class="oracao-titulo">Oratio ad Amictum</span>
+                            <em>Impone, Domine, capiti meo galeam salutis, ad expugnandos diabolicos incursus.</em><br><br>
+                            Colocai, Senhor, sobre a minha cabeça o capacete da salvação, para repelir os ataques diabólicos.
+                        </div>
+                    </div>
+                    <div class="simbolo-visual">
+                        <img src="https://apostoladoliturgico.com.br/wp-content/uploads/2022/09/Amito-Bordado-Cruz-4.jpg" alt="O Amito Litúrgico">
+                        <div class="legenda-imagem">O Amito de linho com a cruz central e as fitas.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="veste-container" id="alva">
+                <div class="veste-header">
+                    <span class="veste-nome">2. A Alva (Túnica)</span>
+                    <span class="veste-latim">Alba</span>
+                </div>
+                <div class="veste-body">
+                    <div>
+                        <p>
+                            Veste longa e ampla de tecido branco que desce do pescoço até os tornozelos, cobrindo todo o corpo do ministro. É a veste básica para todos os ministros do altar (padres, diáconos e acólitos).
+                        </p>
+                        <p>
+                            <strong>Simbolismo:</strong> Simboliza a pureza da alma lavada pelo Batismo e a inocência necessária para aproximar-se do Altar de Deus. Historicamente, recorda a veste branca com que Herodes vestiu Cristo para ridicularizá-lo e tratá-lo como louco (Lc 23,11).
+                        </p>
+                        <div class="oracao-box">
+                            <span class="oracao-titulo">Oratio ad Albam</span>
+                            <em>Dealba me, Domine, et munda cor meum; ut, in sanguine Agni dealbatus, gaudiis perfruar sempiternis.</em><br><br>
+                            Purificai-me, Senhor, e limpai o meu coração, para que, lavado no Sangue do Cordeiro, eu goze das alegrias eternas.
+                        </div>
+                    </div>
+                    <div class="simbolo-visual">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFEqHBOZoIrZ-IqaSVoxzUW8EcJ8GGm650dg&s" alt="A Alva">
+                        <div class="legenda-imagem">Alva branca, frequentemente ornada com rendas na barra (roquete).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="veste-container" id="cingulo">
+                <div class="veste-header">
+                    <span class="veste-nome">3. O Cíngulo</span>
+                    <span class="veste-latim">Cingulum</span>
+                </div>
+                <div class="veste-body">
+                    <div>
+                        <p>
+                            Um cordão longo, geralmente branco ou na cor litúrgica do dia, com borlas nas pontas, utilizado para ajustar a alva à cintura do sacerdote, evitando que ela arraste no chão.
+                        </p>
+                        <p>
+                            <strong>Simbolismo:</strong> Bíblicamente, "cingir os rins" significa preparar-se para o trabalho árduo ou para uma viagem. Espiritualmente, o cíngulo amarra e mortifica os "rins" (sede bíblica das paixões e da luxúria), simbolizando a castidade, a continência e o domínio sobre os desejos carnais. Recorda também as cordas com as quais Cristo foi açoitado.
+                        </p>
+                        <div class="oracao-box">
+                            <span class="oracao-titulo">Oratio ad Cingulum</span>
+                            <em>Praecinge me, Domine, cingulo puritatis, et exstingue in lumbis meis humorem libidinis; ut maneat in me virtus continentiae et castitatis.</em><br><br>
+                            Cingi-me, Senhor, com o cíngulo da pureza e extingui nos meus rins o ardor da concupiscência, para que permaneça em mim a virtude da continência e da castidade.
+                        </div>
+                    </div>
+                    <div class="simbolo-visual">
+                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI-hlKThyaNFNZS0Qyvf0dYjlY3ihXo40uRw&s" alt="O Cíngulo">
+                        <div class="legenda-imagem">O cíngulo com suas borlas nas extremidades.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="veste-container" id="manipulo">
+                <div class="veste-header">
+                    <span class="veste-nome">O Manípulo (Forma Extraordinária)</span>
+                    <span class="veste-latim">Manipulus</span>
+                </div>
+                <div class="veste-body">
+                    <div>
+                        <p>
+                            Uma faixa de tecido na cor litúrgica, pendurada no antebraço esquerdo do celebrante, subdiácono e diácono. No Rito Romano Ordinário (Pós-Vaticano II) seu uso tornou-se opcional e caiu em desuso, mas é estritamente obrigatório no Rito Tridentino.
+                        </p>
+                        <p>
+                            <strong>Simbolismo:</strong> Originalmente, era um lenço de linho (*mappula*) que os cônsules romanos usavam para enxugar o suor do rosto. Na liturgia, passou a simbolizar o trabalho árduo, o suor, as lágrimas e as dores suportadas pelo sacerdote na vinha do Senhor, na esperança da colheita eterna. Recorda as cordas que ataram as mãos de Cristo.
+                        </p>
+                        <div class="oracao-box">
+                            <span class="oracao-titulo">Oratio ad Manipulum</span>
+                            <em>Merear, Domine, portare manipulum fletus et doloris; ut cum exsultatione recipiam mercedem laboris.</em><br><br>
+                            Mereça eu, Senhor, trazer o manípulo de lágrimas e de dor, para que com alegria receba o prêmio do meu trabalho.
+                        </div>
+                    </div>
+                    <div class="simbolo-visual">
+                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLZyCyenf0G3bzJAUAuukcFOtiVA_39GgkhQ&s" alt="O manípulo">
+                        <div class="legenda-imagem">O manípulo, usado no braço esquerdo.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="veste-container" id="estola">
+                <div class="veste-header">
+                    <span class="veste-nome">4. A Estola</span>
+                    <span class="veste-latim">Stola</span>
+                </div>
+                <div class="veste-body">
+                    <div>
+                        <p>
+                            A insígnia máxima da <strong>Ordem Sacra</strong>. Uma longa faixa de tecido na cor litúrgica, colocada sobre o pescoço. Nenhum ato sacramental (Missa, Confissão, Unção, Batismo) pode ser realizado sem a estola.
+                        </p>
+                        <p>
+                            <strong>Uso por Grau:</strong>
+                        </p>
+                        <ul>
+                            <li><strong>Diácono:</strong> Usa atravessada (do ombro esquerdo descendo para o lado direito), pois não possui a plenitude do sacerdócio.</li>
+                            <li><strong>Padre:</strong> Usa em torno do pescoço. No rito antigo, os padres cruzam a estola sobre o peito e a prendem com o cíngulo, simbolizando a cruz que devem carregar.</li>
+                            <li><strong>Bispo:</strong> Sempre usa pendente reta, pois como sumo sacerdote, não cruza a estola.</li>
+                        </ul>
+                        <p>
+                            <strong>Simbolismo:</strong> Simboliza o jugo de Cristo ("Meu jugo é suave", Mt 11,30) e a autoridade espiritual. É também a "veste da imortalidade", a graça santificante perdida por Adão e Eva e restaurada por Cristo.
+                        </p>
+                        <div class="oracao-box">
+                            <span class="oracao-titulo">Oratio ad Stolam</span>
+                            <em>Redde mihi, Domine, stolam immortalitatis, quam perdidi in praevaricatione primi parentis...</em><br><br>
+                            Restitui-me, Senhor, a estola da imortalidade, que perdi na prevaricação do primeiro pai; e, embora me aproxime indigno dos Vossos sagrados mistérios, possa contudo merecer a alegria eterna.
+                        </div>
+                    </div>
+                    <div class="simbolo-visual">
+                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXEeHufOyO_bLVM9r_LpMyLAQZ_9uqWhDlLw&s" alt="Estola">
+                        <div class="legenda-imagem">Estola sacerdotal, com a cruz central beijada pelo padre ao vesti-la.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="veste-container" id="casula">
+                <div class="veste-header">
+                    <span class="veste-nome">5. A Casula</span>
+                    <span class="veste-latim">Casula / Planeta</span>
+                </div>
+                <div class="veste-body">
+                    <div>
+                        <p>
+                            A veste suprema do Sacerdote celebrante da Missa. Colocada sobre todas as outras (do latim *casula*, pequena casa/tenda).
+                        </p>
+                        <p>
+                            <strong>Evolução:</strong> Nos primeiros séculos, era um manto circular amplo (Casula Gótica ou Cônica). Na Idade Média, para facilitar o movimento dos braços ao elevar a Hóstia, as laterais foram cortadas, criando a "Casula Romana" (formato de violão). Após o Vaticano II, retornou-se ao formato gótico mais amplo.
+                        </p>
+                        <p>
+                            <strong>Simbolismo:</strong> Representa a <strong>Caridade</strong>, que é "o vínculo da perfeição" e deve cobrir tudo (Col 3,14). Por não ter mangas separadas, lembra ao padre que ele não tem "braços próprios" para agir, mas age na Pessoa de Cristo. Recorda a túnica inconsútil (sem costura) de Jesus, sorteada pelos soldados na cruz.
+                        </p>
+                        <div class="oracao-box">
+                            <span class="oracao-titulo">Oratio ad Casulam</span>
+                            <em>Domine, qui dixisti: Iugum meum suave est et onus meum leve: fac, ut istud portare sic valeam, quod consequar tuam gratiam. Amen.</em><br><br>
+                            Senhor, que dissestes: O meu jugo é suave e o meu fardo é leve: fazei que eu o possa levar de modo a alcançar a vossa graça. Amém.
+                        </div>
+                    </div>
+                    <div class="simbolo-visual">
+                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSimFjgwmOpFs4SlaVxBTUro21b84CLMwlGrg&s" alt="Casula">
+                        <div class="legenda-imagem">Casula (geralmente ornamentada com a Cruz nas costas).</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section>
+            <h2>IV. Vestes Auxiliares e Diaconais</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="veste-container" id="dalmatica">
+                    <div class="veste-header">
+                        <span class="veste-nome">Dalmática</span>
+                    </div>
+                    <div class="veste-body" style="grid-template-columns: 1fr;">
+                        <p>
+                            A veste exterior própria do <strong>Diácono</strong>. Diferencia-se da casula por possuir mangas (largas e curtas) e costuras laterais (às vezes abertas). 
+                        </p>
+                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTppqHKskqVJX6mipQDjwaTktcAf6t_WPnulg&s" alt="Dalmática">
+                        <p>
+                            <strong>Simbolismo:</strong> As mangas simbolizam que o diácono tem os braços livres para o serviço prático (a *diakonia*, o serviço da mesa e dos pobres). A dalmática é chamada a "veste da alegria e da justiça".
+                        </p>
+                        
+                    </div>
+                </div>
+
+                <div class="veste-container" id="pluvial">
+                    <div class="veste-header">
+                        <span class="veste-nome">Pluvial (Capa de Asperges)</span>
+                    </div>
+                    <div class="veste-body" style="grid-template-columns: 1fr;">
+                        <p>
+                            Uma longa capa redonda, aberta na frente e presa ao peito por um fecho (o *racional* ou *morse*). Originalmente era usada para proteger da chuva (*pluvia*) nas procissões.
+                        </p>
+                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHJWGVFfkQeCN9dN9u8KH3f0B-U1LhywOTiA&s" alt="Pluvial">
+                        <p>
+                            <strong>Uso:</strong> <strong>Não é usada para celebrar a Missa</strong>. É usada em Procissões (Corpus Christi), Bênçãos do Santíssimo Sacramento, Asperges e Ofício Divino solene. Simboliza a dignidade régia da Igreja.
+                        </p>
+                        
+                    </div>
+                </div>
+
+                <div class="veste-container" id="veu">
+                    <div class="veste-header">
+                        <span class="veste-nome">Véu Umeral</span>
+                    </div>
+                    <div class="veste-body" style="grid-template-columns: 1fr;">
+                        <p>
+                            Um xale longo e retangular, ornamentado, colocado sobre os ombros (*úmeros*) do sacerdote ou diácono. Possui pequenos bolsos internos para colocar as mãos.
+                        </p>
+                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOBTynRgw9XIewyQfjS-8o7cvCr6aXdj8z0A&s" alt="Véu">
+                        <p>
+                            <strong>Uso:</strong> Usado exclusivamente para pegar a Custódia (Ostensório) ou a Âmbula com o Santíssimo Sacramento. Indica profunda reverência: as mãos humanas nuas não tocam diretamente a morada do Rei dos Reis.
+                        </p>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>V. O Hábito Coral (Clérigos e Bispos)</h2>
+            <p>Fora da celebração da Missa (na administração de sacramentos rápidos, assistência em coro ou vida diária), os clérigos usam outras vestes de fundação.</p>
+
+            <div class="veste-container" id="batina">
+                <div class="veste-body" style="grid-template-columns: 1fr;">
+                    <h3>Batina (Talar) e Sobrepeliz</h3>
+                    <p>
+                        A <strong>Batina</strong> é a veste preta com 33 botões (os anos de Cristo) que cobre todo o corpo do padre. Lembra ao sacerdote sua morte para o mundo. O Papa usa branca; os Bispos, violácea; e os Cardeais, escarlate (vermelha).
+                    </p>
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlqoIrlzYrxRfJzsOUuKVLXZDXQ-VdD66umQ&s" alt="Batina">
+                    <p>
+                        Para administrar sacramentos fora da Missa, coloca-se a <strong>Sobrepeliz</strong>: uma túnica branca de mangas largas que vai até os joelhos, vestida <em>sobre as peles</em> (originalmente, roupas de frio na Europa), encimada pela Estola.
+                      
+                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV1lSbmjMD9oPO7MTQ6lKv3hauxfVXobZINw&s" alt="Sobrepeliz">
+                    </p>
+                    
+                    <h3>Insígnias Episcopais (O Bispo)</h3>
+                    <p>O Bispo, possuindo a plenitude do Sacerdócio, adiciona símbolos ao celebrar a Missa Pontifical:</p>
+                    <ul>
+                        <li><strong>Mitra:</strong> O "chapéu" litúrgico alto e pontudo. Símbolo do esplendor da santidade e do "capacete da defesa" da fé. (Possui duas faixas pendentes atrás, as ínfulas).</li>
+                        <li><strong>Báculo:</strong> O cajado de pastor. Símbolo do cuidado com as ovelhas (guiar, puxar e defender). A parte curva aponta para o povo (jurisdição).</li>
+                        <li><strong>Solidéu:</strong> O pequeno barrete de seda no topo da cabeça. Só é retirado diante do Santíssimo Sacramento (<em>Soli Deo tollitur</em> - "Só a Deus é tirado").</li>
+                        <li><strong>Anel Episcopal:</strong> Símbolo da fidelidade e do "casamento" do Bispo com a sua Diocese (Igreja local).</li>
+                        <li><strong>Cruz Peitoral:</strong> Cruz usada sobre o peito, próxima ao coração.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    <p style="font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--dourado-vaticano);">Ad Maiorem Dei Gloriam</p>
+    <p>© Liturgia.br - Compêndio Litúrgico e Sagrado</p>
+</footer>
+
+</body>
+</html>

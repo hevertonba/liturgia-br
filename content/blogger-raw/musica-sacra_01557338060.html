@@ -1,0 +1,448 @@
+<!--
+  MÚSICA SACRA · LITURGIA.BR
+  Fragmento autocontido para inserir no HTML da página /p/musica-sacra.html do Blogger.
+  As classes e os estilos são escopados em #lb-musica para conviver com o tema do Blogger.
+  Afinador: o sinal do microfone é processado localmente no navegador e não é gravado nem enviado.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+#lb-musica{--lm-green:#2e7d32;--lm-green-rgb:46,125,50;--lm-gold:#8a6d1f;--lm-bg:#f7f5f0;--lm-surface:#fff;--lm-surface2:#f0ede8;--lm-text:#1a1714;--lm-sub:#6b6560;--lm-border:#e2ddd6;--lm-shadow:rgba(0,0,0,.08);font-family:'Outfit',system-ui,sans-serif;color:var(--lm-text);background:var(--lm-bg);line-height:1.65;font-size:16px;isolation:isolate}
+#lb-musica *{box-sizing:border-box}#lb-musica button,#lb-musica input,#lb-musica select,#lb-musica textarea{font:inherit}#lb-musica button{cursor:pointer}#lb-musica a{color:inherit;text-decoration:none}#lb-musica img,#lb-musica svg{max-width:100%}#lb-musica [hidden]{display:none!important}#lb-musica :focus-visible{outline:3px solid rgba(var(--lm-green-rgb),.48);outline-offset:3px}
+#lb-musica .lm-wrap{width:min(1120px,100% - 32px);margin-inline:auto}#lb-musica .lm-eyebrow{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--lm-gold)}#lb-musica .lm-serif{font-family:'Cormorant Garamond',Georgia,serif}#lb-musica .lm-hero{position:relative;overflow:hidden;padding:clamp(30px,6vw,72px) clamp(22px,5vw,64px);margin:20px auto 28px;background:linear-gradient(115deg,#fff 0%,#fff 58%,#f3f0e8 100%);border:1px solid var(--lm-border);border-left:5px solid var(--lm-green);border-radius:14px;box-shadow:0 8px 28px var(--lm-shadow)}#lb-musica .lm-hero:after{content:'♫';position:absolute;right:4%;top:-46px;color:rgba(var(--lm-green-rgb),.08);font-family:Georgia,serif;font-size:clamp(12rem,30vw,22rem);line-height:1;pointer-events:none}#lb-musica .lm-hero-inner{position:relative;z-index:1;max-width:760px}#lb-musica h1,#lb-musica h2,#lb-musica h3,#lb-musica h4{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.12;margin:0 0 .5em}#lb-musica h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:600;letter-spacing:-.025em}#lb-musica h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:600}#lb-musica h3{font-size:1.55rem;font-weight:600}#lb-musica h4{font-size:1.2rem}#lb-musica p{margin:.45em 0 1em}#lb-musica .lm-lede{max-width:680px;font-size:clamp(1rem,2vw,1.16rem);color:var(--lm-sub)}#lb-musica .lm-hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#lb-musica .lm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--lm-green);border-radius:999px;padding:10px 17px;background:var(--lm-green);color:#fff;font-weight:700;font-size:.84rem;transition:transform .2s,filter .2s,background .2s}#lb-musica .lm-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}#lb-musica .lm-btn.alt{background:transparent;color:var(--lm-green)}#lb-musica .lm-btn.gold{background:var(--lm-gold);border-color:var(--lm-gold)}#lb-musica .lm-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+#lb-musica .lm-nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;margin-bottom:22px;scrollbar-width:thin}#lb-musica .lm-nav a{flex:0 0 auto;border:1px solid var(--lm-border);border-radius:999px;padding:7px 13px;background:var(--lm-surface);font-size:.78rem;font-weight:600;color:var(--lm-sub)}#lb-musica .lm-nav a:hover{color:var(--lm-green);border-color:var(--lm-green)}#lb-musica .lm-section{margin:44px auto;scroll-margin-top:20px}#lb-musica .lm-section-head{display:flex;align-items:end;gap:14px;margin-bottom:18px}#lb-musica .lm-section-head>div{max-width:800px}#lb-musica .lm-rule{flex:1;min-width:28px;height:1px;background:var(--lm-border);margin-bottom:12px}#lb-musica .lm-sub{color:var(--lm-sub);font-size:.9rem;max-width:780px}
+#lb-musica .lm-grid{display:grid;gap:16px}#lb-musica .lm-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}#lb-musica .lm-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}#lb-musica .lm-card{background:var(--lm-surface);border:1px solid var(--lm-border);border-radius:13px;padding:20px 22px;box-shadow:0 3px 14px var(--lm-shadow)}#lb-musica .lm-card p:last-child{margin-bottom:0}#lb-musica .lm-card h3{color:var(--lm-green)}#lb-musica .lm-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-bottom:12px;background:rgba(138,109,31,.11);color:var(--lm-gold);font-size:1.25rem}#lb-musica .lm-callout{border-left:4px solid var(--lm-gold);background:var(--lm-surface2);padding:14px 17px;border-radius:0 10px 10px 0;color:var(--lm-sub);font-size:.9rem}#lb-musica .lm-tag{display:inline-block;border-radius:999px;background:rgba(var(--lm-green-rgb),.1);color:var(--lm-green);padding:4px 9px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#lb-musica .lm-tool{background:var(--lm-surface);border:1px solid var(--lm-border);border-radius:16px;overflow:hidden;box-shadow:0 8px 26px var(--lm-shadow)}#lb-musica .lm-tool-head{padding:18px 22px;background:var(--lm-surface2);border-bottom:1px solid var(--lm-border)}#lb-musica .lm-tool-body{padding:22px}#lb-musica .lm-tuner-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:24px;align-items:center}#lb-musica .lm-readout{border-radius:16px;background:#17251a;color:#fff;text-align:center;padding:24px 14px}#lb-musica .lm-note{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(4rem,12vw,7rem);font-weight:600;line-height:1;color:#e4c66d}#lb-musica .lm-frequency{font-size:1rem;color:#e6e3db;margin-top:4px}#lb-musica .lm-meter{height:12px;border-radius:8px;background:linear-gradient(90deg,#cf6b65 0%,#e7bd69 35%,#65ad70 48%,#65ad70 52%,#e7bd69 65%,#cf6b65 100%);position:relative;margin:25px 8px 12px}#lb-musica .lm-needle{position:absolute;top:-7px;left:50%;width:4px;height:26px;border-radius:4px;background:white;box-shadow:0 1px 6px #0008;transform:translateX(-50%);transition:left .12s}#lb-musica .lm-meter-labels{display:flex;justify-content:space-between;font-size:.65rem;color:#ddd}#lb-musica .lm-status{font-size:.82rem;color:var(--lm-sub);margin-top:12px;min-height:1.5em}#lb-musica .lm-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}#lb-musica .lm-select,#lb-musica .lm-input,#lb-musica .lm-textarea{width:100%;padding:10px 12px;border:1px solid var(--lm-border);border-radius:9px;background:#fff;color:var(--lm-text)}#lb-musica .lm-select{max-width:180px}#lb-musica .lm-small{font-size:.75rem;color:var(--lm-sub)}#lb-musica .lm-meter-hint{margin-top:10px;color:var(--lm-sub);font-size:.76rem}
+#lb-musica .lm-breath{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}#lb-musica .lm-breath-step{text-align:center;padding:12px 8px;border:1px solid var(--lm-border);border-radius:10px;background:var(--lm-surface)}#lb-musica .lm-breath-step b{display:block;color:var(--lm-green);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem}#lb-musica .lm-exercise{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid var(--lm-border);padding:13px 0}#lb-musica .lm-exercise:first-of-type{border-top:0}#lb-musica .lm-exercise-desc{flex:1;min-width:180px}#lb-musica .lm-exercise-desc b{display:block;font-size:.9rem}#lb-musica .lm-exercise-desc small{color:var(--lm-sub)}
+#lb-musica .lm-svg-wrap{padding:10px;background:#fff;border:1px solid var(--lm-border);border-radius:12px;overflow:auto}#lb-musica .lm-svg-wrap svg{display:block;min-width:500px;width:100%;height:auto}#lb-musica .lm-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#lb-musica .lm-term{padding:13px;border-radius:10px;background:var(--lm-surface2)}#lb-musica .lm-term b{display:block;color:var(--lm-green);margin-bottom:3px}#lb-musica .lm-term span{font-size:.83rem;color:var(--lm-sub)}
+#lb-musica .lm-steps{counter-reset:steps;list-style:none;padding:0;display:grid;gap:12px}#lb-musica .lm-steps li{counter-increment:steps;position:relative;padding:4px 0 4px 48px;min-height:38px}#lb-musica .lm-steps li:before{content:counter(steps);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--lm-green-rgb),.12);color:var(--lm-green);font-weight:700}
+#lb-musica .lm-editor{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);gap:18px}#lb-musica .lm-textarea{min-height:230px;font: .81rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}#lb-musica .lm-score{min-height:190px;padding:18px 12px;border:1px solid var(--lm-border);border-radius:10px;background:#fff;overflow:auto}#lb-musica .lm-score svg{max-width:none}#lb-musica .lm-editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#lb-musica .lm-speed{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--lm-sub)}#lb-musica .lm-speed input{width:120px}#lb-musica .lm-player-status{font-size:.78rem;color:var(--lm-sub);min-height:1.3em;margin:7px 0}#lb-musica .lm-table{width:100%;border-collapse:collapse;font-size:.86rem}#lb-musica .lm-table th,#lb-musica .lm-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--lm-border);vertical-align:top}#lb-musica .lm-table th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--lm-green)}#lb-musica .lm-checklist{list-style:none;padding:0;display:grid;gap:9px}#lb-musica .lm-checklist li{display:flex;gap:9px;align-items:flex-start}#lb-musica .lm-checklist li:before{content:'✓';font-weight:700;color:var(--lm-green)}#lb-musica .lm-refs{font-size:.76rem;color:var(--lm-sub);border-top:1px solid var(--lm-border);padding-top:16px;margin-top:32px}#lb-musica .lm-refs a{text-decoration:underline;text-underline-offset:3px;color:var(--lm-green)}#lb-musica .lm-footnote{font-size:.72rem;color:var(--lm-sub)}
+@media(max-width:780px){#lb-musica .lm-grid.three{grid-template-columns:1fr 1fr}#lb-musica .lm-tuner-grid,#lb-musica .lm-editor{grid-template-columns:1fr}#lb-musica .lm-hero{margin-top:12px}}@media(max-width:560px){#lb-musica .lm-grid.two,#lb-musica .lm-grid.three,#lb-musica .lm-terms{grid-template-columns:1fr}#lb-musica .lm-wrap{width:min(100% - 24px,1120px)}#lb-musica .lm-tool-body{padding:16px}#lb-musica .lm-breath{grid-template-columns:repeat(2,1fr)}#lb-musica .lm-nav{margin-inline:-4px}#lb-musica .lm-btn{padding:9px 13px;font-size:.78rem}#lb-musica .lm-table{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){#lb-musica *,#lb-musica *:before,#lb-musica *:after{scroll-behavior:auto!important;transition-duration:.001ms!important;animation-duration:.001ms!important}}
+
+#lb-musica .lm-home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 34px}
+#lb-musica .lm-home-card{display:flex;align-items:flex-start;gap:14px;text-align:left;width:100%;min-height:125px;padding:18px;background:var(--lm-surface);border:1px solid var(--lm-border);border-radius:13px;color:var(--lm-text);box-shadow:0 3px 14px var(--lm-shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
+#lb-musica .lm-home-card:hover{transform:translateY(-2px);border-color:var(--lm-green);box-shadow:0 8px 22px var(--lm-shadow)}
+#lb-musica .lm-home-card .lm-icon{flex:0 0 42px;margin:0}
+#lb-musica .lm-home-card strong{display:block;color:var(--lm-green);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.27rem;line-height:1.15;margin-bottom:5px}
+#lb-musica .lm-home-card small{display:block;color:var(--lm-sub);font-size:.77rem;line-height:1.4}
+#lb-musica .lm-back{margin:2px 0 18px;border:1px solid var(--lm-border);background:var(--lm-surface);color:var(--lm-green);border-radius:999px;padding:8px 14px;font-size:.79rem;font-weight:700}
+#lb-musica .lm-back:hover{border-color:var(--lm-green);background:rgba(var(--lm-green-rgb),.06)}
+#lb-musica .lm-panel[hidden],#lb-musica .lm-home[hidden]{display:none!important}
+#lb-musica .lm-range-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#lb-musica .lm-range-box{padding:14px;background:var(--lm-surface2);border-radius:10px}
+#lb-musica .lm-range-box b{display:block;color:var(--lm-green);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+#lb-musica .lm-range-note{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:700}
+#lb-musica .lm-iframe-wrap{border:1px solid var(--lm-border);border-radius:12px;overflow:hidden;background:#15151d}
+#lb-musica .lm-iframe-wrap iframe{display:block;width:100%;height:min(78vh,820px);min-height:620px;border:0;background:#15151d}
+#lb-musica .lm-external-note{font-size:.78rem;color:var(--lm-sub)}
+@media(max-width:780px){#lb-musica .lm-home-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#lb-musica .lm-home-grid{grid-template-columns:1fr}#lb-musica .lm-home-card{min-height:0}#lb-musica .lm-iframe-wrap iframe{min-height:68vh;height:720px}}
+
+#lb-musica .lm-lab-card{margin-top:20px;border:1px solid var(--lm-border);border-radius:14px;padding:20px;background:linear-gradient(135deg,#fff,#f7f5f0)}
+#lb-musica .lm-click-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:14px 0}
+#lb-musica .lm-click-toolbar label{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--lm-sub)}
+#lb-musica .lm-click-toolbar select{min-width:150px;padding:9px 11px;border:1px solid var(--lm-border);border-radius:9px;background:#fff;color:var(--lm-text)}
+#lb-musica .lm-click-staff-scroll{overflow-x:auto;border:1px solid var(--lm-border);border-radius:12px;background:#fff;padding:8px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+#lb-musica #lmClickStaff{display:block;width:900px;height:230px;max-width:none;cursor:crosshair;touch-action:pan-x pan-y}
+#lb-musica #lmClickStaff .lm-staff-line{stroke:#8d877d;stroke-width:1.25}
+#lb-musica #lmClickStaff .lm-click-note{fill:#2e7d32;stroke:#1c5120;stroke-width:1.3}#lb-musica #lmClickStaff .lm-click-note.lm-hollow{fill:#fff}
+#lb-musica #lmClickStaff .lm-note-stem{stroke:#1c5120;stroke-width:2}
+#lb-musica #lmClickStaff .lm-note-label{font:12px Outfit,Arial,sans-serif;fill:#6b6560;text-anchor:middle}
+#lb-musica #lmClickStaff .lm-cursor{stroke:#c18d2c;stroke-width:2;stroke-dasharray:4 4}
+#lb-musica .lm-composer-status{min-height:1.5em;margin:8px 0;color:var(--lm-sub);font-size:.8rem}
+#lb-musica .lm-note-chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#lb-musica .lm-note-chip{padding:5px 9px;border-radius:999px;background:rgba(var(--lm-green-rgb),.1);color:var(--lm-green);font-size:.75rem;font-weight:700}
+#lb-musica .lm-tuner-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#lb-musica .lm-tuner-extra .lm-range-box{background:rgba(255,255,255,.08);color:#fff}
+#lb-musica .lm-tuner-extra .lm-range-box b{color:#e4c66d}
+#lb-musica .lm-tuner-extra span{font-size:.78rem;color:#e6e3db}
+#lb-musica .lm-stability{font-size:.79rem;font-weight:700;color:#e6e3db;min-height:1.3em;margin-top:5px}
+#lb-musica .lm-calibration{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+#lb-musica .lm-calibration label{display:grid;gap:4px;font-size:.78rem;font-weight:700}
+#lb-musica .lm-calibration select{width:100%;padding:9px;border:1px solid var(--lm-border);border-radius:8px;background:#fff}
+#lb-musica .lm-learning-plan{counter-reset:learning;display:grid;gap:11px;list-style:none;padding:0}
+#lb-musica .lm-learning-plan li{counter-increment:learning;position:relative;border:1px solid var(--lm-border);border-radius:10px;padding:12px 14px 12px 48px;background:#fff}
+#lb-musica .lm-learning-plan li:before{content:counter(learning);position:absolute;left:12px;top:12px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(var(--lm-green-rgb),.12);color:var(--lm-green);font-weight:700}
+#lb-musica .lm-mobile-only{display:none}
+@media(max-width:760px){
+ #lb-musica .lm-wrap{width:min(100% - 24px,1120px)}
+ #lb-musica .lm-hero{padding:28px 20px;margin:10px auto 18px;border-radius:12px}
+ #lb-musica h1{font-size:clamp(2.35rem,11vw,3.3rem)}
+ #lb-musica .lm-hero:after{right:-8%;top:-20px;font-size:13rem}
+ #lb-musica .lm-home-grid{grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 22px}
+ #lb-musica .lm-home-card{min-height:112px;padding:13px;gap:9px;border-radius:11px}
+ #lb-musica .lm-home-card .lm-icon{width:34px;height:34px;flex-basis:34px;font-size:1rem}
+ #lb-musica .lm-home-card strong{font-size:1.08rem}
+ #lb-musica .lm-home-card small{font-size:.72rem}
+ #lb-musica .lm-section{margin:24px auto}
+ #lb-musica .lm-section-head{display:block;margin-bottom:14px}
+ #lb-musica .lm-rule{display:none}
+ #lb-musica .lm-section-head h2{font-size:2rem}
+ #lb-musica .lm-tool-head{padding:15px 16px}
+ #lb-musica .lm-tool-body{padding:14px}
+ #lb-musica .lm-tuner-grid{grid-template-columns:1fr;gap:14px}
+ #lb-musica .lm-readout{padding:17px 12px}
+ #lb-musica .lm-note{font-size:4.5rem}
+ #lb-musica .lm-meter{margin-top:19px}
+ #lb-musica .lm-controls{gap:8px}
+ #lb-musica .lm-controls .lm-btn{flex:1 1 auto}
+ #lb-musica .lm-calibration{grid-template-columns:1fr 1fr}
+ #lb-musica .lm-editor{grid-template-columns:1fr}
+ #lb-musica .lm-editor .lm-textarea{min-height:180px}
+ #lb-musica .lm-click-toolbar{align-items:stretch}
+ #lb-musica .lm-click-toolbar label{flex:1 1 42%}
+ #lb-musica .lm-click-toolbar select{width:100%;min-width:0}
+ #lb-musica .lm-click-staff-scroll{margin-inline:-3px;padding:5px}
+ #lb-musica .lm-card{padding:16px}
+ #lb-musica .lm-grid.two,#lb-musica .lm-grid.three,#lb-musica .lm-terms{grid-template-columns:1fr}
+ #lb-musica .lm-breath{grid-template-columns:1fr 1fr}
+ #lb-musica .lm-iframe-wrap iframe{min-height:68vh;height:720px}
+ #lb-musica .lm-mobile-only{display:block}
+}
+@media(max-width:420px){
+ #lb-musica .lm-home-grid{grid-template-columns:1fr}
+ #lb-musica .lm-home-card{min-height:0;align-items:center}
+ #lb-musica .lm-hero-acts{display:grid;grid-template-columns:1fr}
+ #lb-musica .lm-calibration{grid-template-columns:1fr}
+ #lb-musica .lm-tuner-extra{grid-template-columns:1fr 1fr}
+ #lb-musica .lm-btn{min-height:42px}
+}
+
+</style>
+
+<div id="lb-musica">
+  <div class="lm-wrap">
+    <header class="lm-hero">
+      <div class="lm-hero-inner">
+        <span class="lm-eyebrow">Formação · oração · prática</span>
+        <h1>Música Sacra</h1>
+        <p class="lm-lede">Um espaço para aprender a servir com a voz: conheça a técnica vocal, descubra a notação gregoriana, leia partituras e pratique ouvindo a própria música.</p>
+        <div class="lm-hero-acts"><button class="lm-btn lm-open-panel" type="button" data-panel="afinador">♫ Afinar a voz</button><button class="lm-btn alt lm-open-panel" type="button" data-panel="partitura">Abrir o laboratório de partitura</button></div>
+      </div>
+    </header>
+
+    <section class="lm-home" id="lmHome" aria-labelledby="lmHomeTitle">
+      <span class="lm-eyebrow">Seu espaço de estudo musical</span>
+      <h2 id="lmHomeTitle" tabindex="-1">O que vamos estudar hoje?</h2>
+      <p class="lm-sub">Escolha um tema para abrir a subpágina dentro do Liturgia.br. O material fica recolhido no menu para a navegação ser mais leve.</p>
+      <div class="lm-home-grid">
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="afinador"><span class="lm-icon">◉</span><span><strong>Afinador vocal</strong><small>Afine uma nota e ouça referências em tempo real.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="voz"><span class="lm-icon">♩</span><span><strong>Descobrir minha voz</strong><small>Explore sua extensão com cuidado e escolha uma linha para estudar.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="tecnica"><span class="lm-icon">♧</span><span><strong>Técnica vocal</strong><small>Respiração, aquecimento e vocalizes guiados.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="formacao"><span class="lm-icon">✎</span><span><strong>Formar um grupo</strong><small>Roteiro de ensaio, escuta e aprendizagem em comunidade.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="gregoriano"><span class="lm-icon">✠</span><span><strong>Canto gregoriano</strong><small>Entenda a tradição, o texto e a oração cantada.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="notacao"><span class="lm-icon">▤</span><span><strong>Notação gregoriana</strong><small>Clave, notas quadradas, neumas e custos.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="leitura"><span class="lm-icon">𝄞</span><span><strong>Aprender a ler partitura</strong><small>Alturas, claves, armaduras, ritmo e fraseado.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="partitura"><span class="lm-icon">♫</span><span><strong>Praticar e ouvir</strong><small>Escreva notação ABC, desenhe e reproduza a partitura.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="transcritor"><span class="lm-icon">▧</span><span><strong>Transcrever PDF ou imagem</strong><small>Abra o scanner OMR para converter partitura em notação editável.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="liturgia-musical"><span class="lm-icon">⌂</span><span><strong>Música na liturgia</strong><small>Princípios pastorais e serviço do canto.</small></span></button>
+        <button class="lm-home-card lm-open-panel" type="button" data-panel="fontes"><span class="lm-icon">↗</span><span><strong>Repertório e fontes</strong><small>Materiais de referência e cantos para aprender sua voz.</small></span></button>
+      </div>
+      <div class="lm-callout"><b>Comece com calma:</b> nenhuma ferramenta substitui o ensaio, a orientação de um regente ou o cuidado com a saúde vocal. Use o microfone apenas quando desejar; ele pode ser desligado a qualquer momento.</div>
+    </section>
+<section class="lm-section lm-panel" id="page-afinador" data-page="afinador" hidden><button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Ferramenta · usa o microfone do seu dispositivo</span><h2>Afinador vocal</h2><p class="lm-sub">Cante uma nota sustentada e veja a altura aproximada, a frequência e se ela está abaixo ou acima da referência temperada mais próxima.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-tool">
+        <div class="lm-tool-head"><span class="lm-tag">Processamento local</span><h3 style="margin:8px 0 0">Encontre sua nota</h3></div>
+        <div class="lm-tool-body">
+          <div class="lm-tuner-grid">
+            <div class="lm-readout" aria-live="polite">
+              <div class="lm-note" id="lmTunerNote">—</div><div class="lm-frequency" id="lmTunerHz">0 Hz</div>
+              <div class="lm-meter" aria-label="Indicador de afinação"><span class="lm-needle" id="lmTunerNeedle"></span></div>
+              <div class="lm-meter-labels"><span>♭ grave</span><span>afinada</span><span>aguda ♯</span></div>
+              <div class="lm-meter-hint" id="lmTunerCents">Aguardando uma nota</div><div class="lm-stability" id="lmTunerStability" aria-live="polite">A estabilidade aparece durante a leitura.</div><div class="lm-tuner-extra"><div class="lm-range-box"><b>Centro atual</b><span id="lmTunerTarget">Lá 4 · 440 Hz</span></div><div class="lm-range-box"><b>Desvio</b><span id="lmTunerOffset">— cents</span></div></div>
+            </div>
+            <div>
+              <p>Use um ambiente tranquilo. Segure a vogal “u” ou “a” por alguns segundos, em volume confortável. A agulha se desloca conforme a nota se afasta do temperamento igual.</p>
+              <div class="lm-controls"><button type="button" class="lm-btn" id="lmMicStart">Ativar microfone</button><button type="button" class="lm-btn alt" id="lmMicStop" disabled>Parar</button></div>
+              <p class="lm-status" id="lmMicStatus" role="status">O navegador pedirá permissão para usar o microfone.</p>
+              <div class="lm-calibration"><label for="lmTuning">Afinação de referência (Lá 4)<select id="lmTuning"><option value="432">432 Hz</option><option value="440" selected>440 Hz · padrão comum</option><option value="442">442 Hz</option></select></label><label for="lmReferenceNote">Nota para comparar<select id="lmReferenceNote" aria-label="Nota de referência"></select></label></div>
+              <div class="lm-controls"><button type="button" class="lm-btn gold" id="lmPlayReference">Tocar nota de referência</button></div>
+              <p class="lm-small">Ajuste o Lá de referência se sua comunidade usar outra afinação. O afinador mostra a nota mais próxima e o desvio em cents; a leitura depende do microfone, do ambiente e da estabilidade da voz.</p>
+            </div>
+          </div>
+          <div class="lm-callout" style="margin-top:18px"><b>Como usar melhor:</b> mantenha o microfone a uma distância confortável, reduza música de fundo e sustente uma vogal sem vibrato por alguns segundos. Verde indica proximidade da nota-alvo; o texto de estabilidade ajuda a perceber se a leitura deixou de oscilar. Pare se sentir cansaço ou desconforto.</div>
+          <div class="lm-callout" style="margin-top:10px"><b>Privacidade:</b> o sinal de áudio é analisado temporariamente pelo navegador para estimar a frequência. O site não grava, não armazena e não envia sua voz. Você pode interromper o microfone a qualquer momento.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lm-section lm-panel" id="page-tecnica" data-page="tecnica" hidden><button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Cuidados para cantar</span><h2>Técnica vocal: servir sem forçar</h2><p class="lm-sub">A técnica dá liberdade e estabilidade à voz. Para o canto litúrgico, clareza, escuta e equilíbrio coletivo importam mais do que volume ou virtuosismo.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-grid two">
+        <article class="lm-card"><h3>Postura e respiração</h3><p>Mantenha os pés estáveis, joelhos soltos e pescoço livre. Inspire sem levantar os ombros; deixe as costelas se expandirem naturalmente. Solte o ar com regularidade, sem empurrar a garganta.</p><ol class="lm-steps"><li>Relaxe mandíbula, língua e ombros.</li><li>Inspire em silêncio e sem pressa.</li><li>Solte o ar num “sss” confortável, sem esvaziar até o limite.</li><li>Repita falando uma vogal leve; pare se houver tensão.</li></ol></article>
+        <article class="lm-card"><h3>Aquecimento de 4 minutos</h3><p>Comece no meio da extensão e só avance se a voz estiver confortável. O objetivo é preparar, não testar o limite.</p><div class="lm-breath"><div class="lm-breath-step"><b>1 min</b><span>soltar ombros e respirar</span></div><div class="lm-breath-step"><b>1 min</b><span>vibração leve de lábios</span></div><div class="lm-breath-step"><b>1 min</b><span>“mmm” em notas próximas</span></div><div class="lm-breath-step"><b>1 min</b><span>vogais em volume moderado</span></div></div><p class="lm-footnote">Desconforto, dor ou rouquidão persistente são sinais para parar e procurar orientação profissional de saúde vocal.</p></article>
+      </div>
+      <div class="lm-card" style="margin-top:16px"><h3>Três vocalizes simples</h3><p class="lm-sub">Ouça a nota inicial e cante em região confortável. Os tons de referência são gerados no dispositivo.</p>
+        <div class="lm-exercise"><div class="lm-exercise-desc"><b>Vibração de lábios</b><small>Deslize suavemente por três notas vizinhas; mantenha mandíbula relaxada.</small></div><button class="lm-btn alt lm-tone-seq" data-notes="60,62,64,62,60" type="button">Ouvir notas</button></div>
+        <div class="lm-exercise"><div class="lm-exercise-desc"><b>Vogal “u”</b><small>Cante cinco notas ascendentes e retorne, sem aumentar o volume ao subir.</small></div><button class="lm-btn alt lm-tone-seq" data-notes="60,62,64,65,67,65,64,62,60" type="button">Ouvir notas</button></div>
+        <div class="lm-exercise"><div class="lm-exercise-desc"><b>“Mmm–á”</b><small>Comece com a ressonância suave de “mmm” e abra a vogal sem apertar a garganta.</small></div><button class="lm-btn alt lm-tone-seq" data-notes="60,64,67,64,60" type="button">Ouvir notas</button></div>
+      </div>
+    </section>
+
+    <section class="lm-section lm-panel" id="page-gregoriano" data-page="gregoriano" hidden><button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Uma tradição viva de oração cantada</span><h2>Canto gregoriano</h2><p class="lm-sub">O canto gregoriano é canto litúrgico monódico, tradicionalmente associado à liturgia romana e transmitido em repertórios e livros próprios. A Constituição <i>Sacrosanctum Concilium</i> reconhece sua especial adequação à liturgia romana e lhe dá lugar de honra, sem excluir outras formas de música sacra que se harmonizem com a ação litúrgica.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-grid three">
+        <article class="lm-card"><span class="lm-tag">Monodia</span><h3>Uma linha melódica</h3><p>Todos cantam a mesma melodia, em uníssono. A atenção se volta para o texto e para o fluxo da oração, não para a exibição individual.</p></article>
+        <article class="lm-card"><span class="lm-tag">Texto e rito</span><h3>A palavra conduz</h3><p>O texto litúrgico e sua função ajudam a compreender o caráter do canto. A escolha de repertório deve considerar o momento ritual e as normas da Igreja.</p></article>
+        <article class="lm-card"><span class="lm-tag">Escuta</span><h3>Respirar em conjunto</h3><p>A schola sustenta a oração comum com precisão e serenidade. A clareza das sílabas e a unidade do fraseado ajudam a assembleia a participar.</p></article>
+      </div>
+      <div class="lm-callout" style="margin-top:16px">O canto gregoriano não é simplesmente “música antiga” nem uma melodia qualquer em latim. Seu repertório, seus textos, sua notação e sua relação com o rito formam uma tradição específica.</div>
+    </section>
+
+    <section class="lm-section lm-panel" id="page-notacao" data-page="notacao" hidden><button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Ler os sinais quadrados</span><h2>Primeiros passos na notação gregoriana</h2><p class="lm-sub">Os livros de canto gregoriano usam pauta de quatro linhas, claves de Dó ou Fá e neumas. A notação registra a altura relativa e os gestos melódicos; sinais adicionais orientam articulação, agrupamento e leitura do texto.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-grid two">
+        <div class="lm-card"><h3>Uma pauta de exemplo</h3><div class="lm-svg-wrap" role="img" aria-label="Ilustração didática de pauta gregoriana com clave de Dó, notas quadradas, texto e custos">
+          <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="760" height="220" fill="#fff"/>
+            <g stroke="#5d554a" stroke-width="1.6"><path d="M40 45H720M40 75H720M40 105H720M40 135H720"/></g>
+            <text x="54" y="136" font-family="Georgia,serif" font-size="100" fill="#2e7d32">C</text>
+            <g fill="#28231e"><rect x="205" y="102" width="24" height="13"/><rect x="252" y="87" width="24" height="13"/><rect x="299" y="72" width="24" height="13"/><rect x="346" y="87" width="24" height="13"/><rect x="393" y="102" width="24" height="13"/><rect x="487" y="117" width="24" height="13"/><rect x="534" y="102" width="24" height="13"/></g>
+            <g stroke="#28231e" stroke-width="2"><path d="M299 66v20M346 81v20M393 96v20M487 111v21M534 96v20"/></g>
+            <path d="M626 140l14 -13 14 13" fill="none" stroke="#8a6d1f" stroke-width="3"/>
+            <g font-family="Georgia,serif" font-size="24" fill="#1a1714"><text x="195" y="184">Do</text><text x="249" y="184">mi</text><text x="296" y="184">nus</text><text x="355" y="184">vo</text><text x="397" y="184">bis</text><text x="488" y="184">cum</text></g>
+            <text x="598" y="45" font-family="Georgia,serif" font-size="20" fill="#8a6d1f">custos</text>
+          </svg>
+        </div><p class="lm-footnote">Esquema ilustrativo criado para esta página; não é uma transcrição de edição litúrgica. A posição real das notas depende da clave e da edição utilizada.</p></div>
+        <div class="lm-card"><h3>O que observar primeiro</h3><div class="lm-terms">
+          <div class="lm-term"><b>Clave de Dó ou Fá</b><span>Marca a linha que representa a nota de referência. Leia a altura a partir dela.</span></div>
+          <div class="lm-term"><b>Punctum</b><span>Nota quadrada básica. A posição na pauta indica a altura.</span></div>
+          <div class="lm-term"><b>Pes e clivis</b><span>Grupos de duas notas: movimento ascendente e descendente, respectivamente.</span></div>
+          <div class="lm-term"><b>Custos</b><span>Sinal no fim da linha que antecipa a altura da nota seguinte.</span></div>
+          <div class="lm-term"><b>Texto e sílabas</b><span>As notas acompanham as sílabas; observe onde começa e termina cada grupo.</span></div>
+          <div class="lm-term"><b>Barra e respiração</b><span>As divisões ajudam a organizar as frases. Não trate cada marca como compasso moderno.</span></div>
+        </div></div>
+      </div>
+      <div class="lm-callout" style="margin-top:16px"><b>Sobre ritmo:</b> a notação gregoriana não usa compassos e figuras de duração como a partitura moderna. Edições e escolas de interpretação podem propor sinais rítmicos diferentes. Comece pela leitura da clave, dos neumas, das sílabas e da frase; para estudar um repertório, siga a edição e a orientação do responsável musical.</div>
+    </section>
+
+    <section class="lm-section lm-panel" id="page-leitura" data-page="leitura" hidden><button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Partitura moderna · do papel ao som</span><h2>Como ler uma partitura</h2><p class="lm-sub">Para compreender uma linha melódica, siga uma ordem simples: descubra a clave, localize as notas, entenda a pulsação e só então cante a frase.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-grid two">
+        <article class="lm-card"><ol class="lm-steps"><li><b>Clave:</b> define o nome das linhas. Na clave de Sol, a segunda linha de baixo é Sol; na clave de Fá, a quarta é Fá.</li><li><b>Altura:</b> as notas sobem e descem alternando linhas e espaços. Acidentes podem alterar a altura indicada.</li><li><b>Armadura:</b> sustenidos ou bemóis depois da clave indicam alterações recorrentes da tonalidade.</li><li><b>Compasso e ritmo:</b> a fórmula de compasso organiza pulsos e durações. Conte com calma antes de acelerar.</li><li><b>Fraseado e texto:</b> observe ligaduras, respirações, acentos e a divisão silábica para cantar com sentido.</li></ol></article>
+        <article class="lm-card"><h3>Mapa básico das notas</h3><div class="lm-svg-wrap" role="img" aria-label="Pauta em clave de Sol com nomes das notas nas linhas e espaços">
+          <svg viewBox="0 0 650 235" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="650" height="235" fill="#fff"/><g stroke="#aaa39a" stroke-width="1.4"><path d="M65 45H620M65 75H620M65 105H620M65 135H620M65 165H620"/></g><text x="18" y="166" font-size="130" font-family="Georgia,serif" fill="#2e7d32">𝄞</text><g font-family="Georgia,serif" font-size="19" fill="#1a1714" text-anchor="middle"><text x="135" y="170">Mi</text><text x="198" y="155">Fá</text><text x="261" y="140">Sol</text><text x="324" y="125">Lá</text><text x="387" y="110">Si</text><text x="450" y="95">Dó</text><text x="513" y="80">Ré</text><text x="576" y="65">Mi</text></g><g fill="#8a6d1f"><circle cx="135" cy="165" r="7"/><circle cx="198" cy="150" r="7"/><circle cx="261" cy="135" r="7"/><circle cx="324" cy="120" r="7"/><circle cx="387" cy="105" r="7"/><circle cx="450" cy="90" r="7"/><circle cx="513" cy="75" r="7"/><circle cx="576" cy="60" r="7"/></g><text x="70" y="207" font-family="Arial,sans-serif" font-size="14" fill="#6b6560">Linhas da clave de Sol, da mais grave à mais aguda: Mi – Sol – Si – Ré – Fá</text></svg>
+        </div><p class="lm-footnote">O mapa mostra notas diatônicas em sequência; acidentes e armadura podem modificar a altura sonora.</p></article>
+      </div>
+      <div class="lm-card" style="margin-top:16px"><h3>Conheça as figuras rítmicas</h3><div style="overflow:auto"><table class="lm-table"><thead><tr><th>Figura</th><th>Nome</th><th>Valor comum em 4/4</th><th>Como contar</th></tr></thead><tbody><tr><td>𝅝</td><td>Semibreve</td><td>4 tempos</td><td>1 — 2 — 3 — 4</td></tr><tr><td>𝅗𝅥</td><td>Mínima</td><td>2 tempos</td><td>1 — 2</td></tr><tr><td>♩</td><td>Semínima</td><td>1 tempo</td><td>1</td></tr><tr><td>♫</td><td>Colcheia</td><td>meio tempo</td><td>1 e</td></tr></tbody></table></div><p class="lm-footnote">Os valores relativos mudam conforme a fórmula de compasso. A tabela é um ponto de partida, não substitui a leitura do compasso da peça.</p></div>
+    </section>
+
+    <section class="lm-section lm-panel" id="page-partitura" data-page="partitura" hidden><button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Laboratório interativo</span><h2>Pratique uma partitura e ouça a leitura</h2><p class="lm-sub">A notação ABC é uma maneira textual compacta de escrever música. Aqui, o abcjs transforma essa notação em pauta e sintetiza as notas no navegador. O exercício carregado é um estudo original simples, não um canto litúrgico nem uma transcrição gregoriana.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-tool">
+        <div class="lm-tool-head"><span class="lm-tag">Escreva · visualize · escute</span><h3 style="margin:8px 0 0">Leitor e reprodutor de partitura</h3></div>
+        <div class="lm-tool-body">
+          <div class="lm-editor">
+            <div><label for="lmAbcInput"><b>Notação ABC</b></label><textarea class="lm-textarea" id="lmAbcInput" spellcheck="false" aria-describedby="lmAbcHelp">X:1
+T:Exercício de leitura — Liturgia.br
+M:4/4
+L:1/4
+Q:1/4=72
+K:C
+C D E G | G E D C | E F G A | G E D2 |</textarea>
+              <div class="lm-editor-actions"><button class="lm-btn" type="button" id="lmRenderScore">Desenhar partitura</button><button class="lm-btn alt" type="button" id="lmPlayScore">▶ Ouvir</button><button class="lm-btn alt" type="button" id="lmStopScore" disabled>■ Parar</button></div>
+              <label class="lm-speed" for="lmTempo">Andamento <input id="lmTempo" type="range" min="45" max="120" value="72"><output id="lmTempoValue">72</output> BPM</label>
+              <p class="lm-small" id="lmAbcHelp">Edite as notas após <code>K:C</code>. Exemplos: C D E são Dó–Ré–Mi; z é pausa; | separa compassos. Para começar, preserve os cabeçalhos X, T, M, L, Q e K.</p>
+              <p class="lm-player-status" id="lmScoreStatus" role="status">Carregando o leitor de partitura…</p>
+            </div>
+            <div><b>Partitura desenhada</b><div class="lm-score" id="lmScoreVisual" aria-label="Partitura gerada a partir da notação ABC"></div><p class="lm-small">A reprodução usa um timbre sintético de estudo. Não substitui a interpretação vocal nem a orientação de um regente.</p></div>
+          </div>
+
+          <div class="lm-lab-card" aria-labelledby="lmClickComposerTitle">
+            <span class="lm-tag">Composição visual · por toque ou clique</span>
+            <h3 id="lmClickComposerTitle" style="margin-top:8px">Desenhe notas na pauta</h3>
+            <p class="lm-small">Escolha uma figura e toque na altura desejada. Cada toque acrescenta a próxima nota; a posição vertical define a altura. Esta ferramenta didática começa em clave de Sol, compasso 4/4 e Dó maior. A edição ABC acima continua disponível e independente.</p>
+            <div class="lm-click-toolbar">
+              <label for="lmClickDuration">Figura rítmica<select id="lmClickDuration"><option value="4">Semibreve · 4 tempos</option><option value="2">Mínima · 2 tempos</option><option value="1" selected>Semínima · 1 tempo</option><option value="0.5">Colcheia · meio tempo</option><option value="0.25">Semicolcheia · ¼ de tempo</option></select></label>
+              <label for="lmClickAccidental">Alteração da nota<select id="lmClickAccidental"><option value="">Natural</option><option value="^">Sustenido</option><option value="_">Bemol</option></select></label>
+              <button class="lm-btn alt" type="button" id="lmUndoClickNote">Desfazer última</button><button class="lm-btn alt" type="button" id="lmClearClickScore">Limpar pauta</button>
+            </div>
+            <div class="lm-click-staff-scroll"><svg id="lmClickStaff" viewBox="0 0 900 230" role="img" aria-label="Pauta de clave de Sol clicável. Toque numa altura para acrescentar uma nota. As linhas são Mi, Sol, Si, Ré e Fá de baixo para cima." tabindex="0"><g id="lmClickStaffBase"></g><g id="lmClickNotes"></g><line id="lmClickCursor" class="lm-cursor" x1="120" y1="48" x2="120" y2="151"/></svg></div>
+            <p class="lm-composer-status" id="lmClickStatus" role="status">Pauta pronta. Escolha a figura e toque numa linha ou espaço para acrescentar uma nota.</p>
+            <div class="lm-note-chips" id="lmClickNoteList" aria-label="Notas criadas"></div>
+            <div class="lm-editor-actions"><button class="lm-btn" type="button" id="lmUseClickScore">Carregar no leitor e ouvir</button><button class="lm-btn alt" type="button" id="lmCopyClickScore">Copiar notação ABC</button></div>
+            <p class="lm-footnote">A leitura por clique não substitui a entrada ABC para fórmulas de compasso, armaduras, várias vozes e ritmos complexos. Confira a partitura desenhada antes de usar em ensaio.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lm-grid two" style="margin-top:16px">
+        <article class="lm-card"><h3>Um roteiro de prática em cinco passagens</h3><ol class="lm-steps"><li>Leia os cabeçalhos, a clave, a fórmula de compasso e a tonalidade.</li><li>Marque uma pulsação lenta e bata o ritmo sem cantar.</li><li>Ouça a frase e acompanhe cada nota com os olhos.</li><li>Cante em vogal confortável; depois acrescente o texto e as respirações.</li><li>Repita sem o áudio e confira apenas os trechos que ainda não estão seguros.</li></ol><p class="lm-footnote">Uma meta por vez ajuda: primeiro ritmo, depois alturas, depois texto e expressão. Evite tentar corrigir tudo em uma repetição.</p></article>
+        <article class="lm-card"><h3>Como escrever notas ABC</h3><p>As letras A–G representam Lá–Sol. Maiúsculas indicam uma oitava média e minúsculas, a oitava acima. O número após a nota alonga sua duração; uma barra vertical marca o compasso.</p><div class="lm-callout"><code>C D E F | G A B c | c2 B A G | E2 D2 C2 |</code><br>Leia: Dó–Ré–Mi–Fá | Sol–Lá–Si–Dó agudo | Dó longo–Si–Lá–Sol | Mi longo–Ré longo–Dó longo.</div><p class="lm-footnote">A sintaxe ABC tem recursos adicionais para armaduras, acidentes, pausas, ligaduras e mais de uma voz. Este editor foi preparado para exercícios melódicos básicos.</p></article>
+      </div>
+    </section>
+
+    <section class="lm-section lm-panel" id="page-liturgia-musical" data-page="liturgia-musical" hidden><button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Formação litúrgica</span><h2>Música a serviço da oração da Igreja</h2><p class="lm-sub">A música não é um intervalo artístico dentro da liturgia: ela serve à ação celebrada e ao texto que a Igreja reza. A formação musical fica mais completa quando une técnica, escuta do rito e fidelidade ao repertório.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-grid three">
+        <article class="lm-card"><h3>Religiosa, sacra e litúrgica</h3><p>Uma música pode ter tema religioso sem ser adequada a qualquer momento da Missa. A música sacra reúne formas musicais a serviço do culto; o canto litúrgico deve respeitar o texto e a função do rito.</p></article>
+        <article class="lm-card"><h3>Texto e momento ritual</h3><p>Considere o que a celebração pede em cada momento. Nos textos fixos do Ordinário, siga o texto litúrgico aprovado; nos cantos próprios, escolha repertório coerente com a ação celebrada.</p></article>
+        <article class="lm-card"><h3>Assembleia e schola</h3><p>O coro sustenta e enriquece o canto comum, sem transformar a celebração em apresentação. A escolha de partes para o coro e para a assembleia deve favorecer a participação de cada uma.</p></article>
+      </div>
+      <div class="lm-grid two" style="margin-top:16px">
+        <article class="lm-card"><h3>Antes de escolher um canto</h3><ul class="lm-checklist"><li>O texto é fiel à função litúrgica daquele momento?</li><li>A música favorece oração, unidade e participação?</li><li>Os textos do Ordinário foram preservados integralmente?</li><li>O arranjo sustenta a voz e não encobre a assembleia?</li><li>A escolha respeita as orientações da Igreja local?</li></ul></article>
+        <article class="lm-card"><h3>Instrumentos e estilo</h3><p>O instrumento deve apoiar o canto e servir à celebração. A Constituição sobre a Sagrada Liturgia menciona o órgão de tubos com estima especial e admite outros instrumentos quando forem adequados ao uso sagrado e à edificação dos fiéis, segundo as normas e a autoridade competente.</p><p class="lm-small">Na prática pastoral, consulte o Missal, os documentos da Igreja e as orientações da diocese.</p></article>
+      </div>
+    </section>
+
+
+
+    <section class="lm-section lm-panel" id="page-formacao" data-page="formacao" hidden>
+      <button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Formação de cantores e equipes</span><h2>Ensinar música para que mais pessoas possam cantar</h2><p class="lm-sub">Uma boa formação não começa cobrando leitura fluente. Ela constrói escuta, confiança e autonomia em passos pequenos, com metas possíveis para crianças, jovens e adultos iniciantes.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-grid two">
+        <article class="lm-card"><h3>Uma sequência simples de aprendizagem</h3><ol class="lm-learning-plan"><li><b>Ouvir:</b> o formador apresenta a frase inteira, em tom confortável e sem pressa.</li><li><b>Imitar:</b> o grupo repete trechos curtos, primeiro em vogal e depois com o texto.</li><li><b>Perceber:</b> todos identificam se a melodia sobe, desce ou repete; marcam respirações e sílabas importantes.</li><li><b>Ler:</b> relacionam o som à pauta, ao ritmo e às palavras — sem interromper o sentido musical.</li><li><b>Rezar e avaliar:</b> cantam no contexto do rito e conversam sobre clareza, participação e conforto.</li></ol></article>
+        <article class="lm-card"><h3>Roteiro de ensaio de 30 minutos</h3><div class="lm-breath"><div class="lm-breath-step"><b>3 min</b><span>acolhida, objetivo e postura</span></div><div class="lm-breath-step"><b>5 min</b><span>aquecimento leve em grupo</span></div><div class="lm-breath-step"><b>8 min</b><span>aprender uma frase por imitação</span></div><div class="lm-breath-step"><b>8 min</b><span>ler ritmo, texto e entradas</span></div><div class="lm-breath-step"><b>4 min</b><span>cantar a peça completa</span></div><div class="lm-breath-step"><b>2 min</b><span>recapitular e combinar prática</span></div></div><p class="lm-footnote">Ajuste a duração à idade, experiência e energia do grupo. Faça pausas e não transforme o ensaio em teste de extensão vocal.</p></article>
+      </div>
+      <div class="lm-grid three" style="margin-top:16px">
+        <article class="lm-card"><h3>Para quem está começando</h3><p>Ensine uma coisa de cada vez. Demonstre antes de explicar; use frases curtas e repita sem constranger quem ainda está aprendendo. Deixe a pessoa escolher uma região confortável.</p></article>
+        <article class="lm-card"><h3>Para quem conduz</h3><p>Dê a entrada com clareza, mantenha pulsação previsível e modele a respiração. Corrija primeiro o que ajuda todo o grupo — texto, ritmo ou nota de referência — em vez de apontar erros individuais em público.</p></article>
+        <article class="lm-card"><h3>Para avaliar o progresso</h3><p>Observe se o grupo inicia junto, mantém a pulsação, pronuncia o texto e canta sem tensão. Registre uma meta por ensaio e reconheça avanços pequenos e concretos.</p></article>
+      </div>
+      <div class="lm-callout" style="margin-top:16px"><b>Prática pastoral:</b> a equipe musical serve à oração da assembleia. Combine estudo técnico com escuta do texto litúrgico, compreensão do momento ritual e orientação do responsável pela música na comunidade.</div>
+    </section>
+
+    <section class="lm-section lm-panel" id="page-voz" data-page="voz" hidden>
+      <button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Descoberta vocal · estudo por linha</span><h2>Aprender e descobrir a voz</h2><p class="lm-sub">Conhecer uma linha confortável ajuda a estudar um canto com mais segurança. A classificação vocal é feita considerando tessitura, timbre, passagens e conforto — não apenas a nota mais grave ou mais aguda que se consegue alcançar.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-grid two">
+        <article class="lm-card"><h3>Registre uma extensão confortável</h3><p>Ative o afinador vocal primeiro. Cante uma nota confortável no limite grave e depois no limite agudo, sempre sem esforço. Marque cada nota detectada aqui.</p>
+          <div class="lm-range-grid"><div class="lm-range-box"><b>Nota grave confortável</b><span class="lm-range-note" id="lmVoiceLow">Ainda não marcada</span><br><button class="lm-btn alt" type="button" id="lmMarkLow">Marcar nota atual como grave</button></div><div class="lm-range-box"><b>Nota aguda confortável</b><span class="lm-range-note" id="lmVoiceHigh">Ainda não marcada</span><br><button class="lm-btn alt" type="button" id="lmMarkHigh">Marcar nota atual como aguda</button></div></div>
+          <p id="lmVoiceRangeResult" class="lm-callout" role="status">As notas marcadas aparecerão aqui. O teste é apenas um registro pessoal e não define sua classificação vocal.</p><button class="lm-btn alt" type="button" id="lmResetRange">Limpar marcações</button>
+        </article>
+        <article class="lm-card"><h3>Escolha uma linha para estudar</h3><p>Use esta seleção para organizar sua prática. A divisão em naipes varia conforme a obra e a edição.</p><label for="lmVoicePart"><b>Minha linha de estudo</b></label><select class="lm-select" id="lmVoicePart" style="display:block;margin:8px 0 14px"><option value="Soprano">Soprano</option><option value="Contralto">Contralto</option><option value="Tenor">Tenor</option><option value="Baixo">Baixo</option></select><div class="lm-callout" id="lmVoiceTip">Escolha uma linha e use as partituras por voz do repertório indicado ao lado.</div><p class="lm-small">O nome do naipe não substitui uma avaliação individual. Regente ou professor pode ajudar a escolher a tonalidade e a linha adequadas.</p></article>
+      </div>
+      <div class="lm-card" style="margin-top:16px"><h3>Como praticar sua voz</h3><ol class="lm-steps"><li>Ouça uma vez a melodia ou a linha escolhida antes de cantar.</li><li>Marque a pulsação e leia o texto em voz alta.</li><li>Cante trechos curtos em andamento lento; faça pausas para respirar.</li><li>Depois de firmar sua linha, experimente cantar junto com o arranjo completo.</li></ol><a class="lm-btn" href="https://hinariocatolico.com.br/vozes.html" target="_blank" rel="noopener">Abrir repertório Aprenda sua voz ↗</a><p class="lm-external-note">Partituras, gravações e direitos permanecem na plataforma de origem. O Liturgia.br indica os materiais, sem copiar ou hospedar as faixas.</p></div>
+    </section>
+
+    <section class="lm-section lm-panel" id="page-transcritor" data-page="transcritor" hidden>
+      <button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+      <div class="lm-section-head"><div><span class="lm-eyebrow">Reconhecimento óptico de partituras</span><h2>Transcritor de partitura · PDF ou imagem</h2><p class="lm-sub">O scanner incorporado permite selecionar PDF ou imagem, reconhecer a notação e abrir o resultado editável e reproduzível no próprio ambiente do serviço.</p></div><span class="lm-rule"></span></div>
+      <div class="lm-tool"><div class="lm-tool-head"><span class="lm-tag">Ferramenta externa incorporada</span><h3 style="margin:8px 0 0">Digitalizar uma partitura</h3></div><div class="lm-tool-body">
+        <div class="lm-iframe-wrap"><iframe src="https://www.quickstave.app/?action=scan" title="QuickStave: scanner de partitura em PDF ou imagem" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; fullscreen"></iframe></div>
+        <p style="margin-top:14px"><a class="lm-btn" href="https://www.quickstave.app/?action=scan" target="_blank" rel="noopener">Abrir o transcritor em nova aba ↗</a></p>
+        <p class="lm-external-note"><b>Como usar:</b> dentro da janela acima, escolha “Browse files” ou arraste um arquivo PDF, PNG ou JPG. O app mostra a notação reconhecida para correção e reprodução. Se o navegador bloquear a incorporação, use o botão acima; o scanner informa que processa o material no próprio dispositivo. Consulte a <a href="https://www.quickstave.com/privacy" target="_blank" rel="noopener">política de privacidade</a> e os <a href="https://www.quickstave.com/terms" target="_blank" rel="noopener">termos do QuickStave</a> antes de usar o serviço. O fornecedor descreve o reconhecimento como uma versão inicial; confira alturas, ritmos e símbolos no resultado.</p>
+        <p class="lm-small">O Liturgia.br não recebe nem armazena o arquivo selecionado no app externo. Arquivos, resultado e eventuais opções de exportação são regidos pelo serviço QuickStave e podem mudar conforme suas condições. <a href="https://www.quickstave.com/optical-music-recognition" target="_blank" rel="noopener">Sobre o transcritor ↗</a></p>
+      </div></div>
+    </section>
+    <section class="lm-section lm-panel" id="page-fontes" data-page="fontes" hidden>
+      <button type="button" class="lm-back" data-home>← Voltar ao menu Música Sacra</button>
+    <aside class="lm-card" style="margin:42px auto;padding:24px;border-left:4px solid var(--lm-green)"><p class="lm-eyebrow">Para continuar</p><h2 style="font-size:1.8rem">Música, estudo e serviço</h2><p>Use estas ferramentas como apoio de formação. Para repertório litúrgico, confirme sempre os textos, as edições musicais e as orientações pastorais da sua comunidade.</p><a class="lm-btn" href="https://liturgia-br.blogspot.com/p/home.html">Voltar à página inicial do Liturgia.br</a></aside>
+
+    <div class="lm-card" style="margin:18px 0"><h3>Cantos para aprender sua voz</h3><p>Estas partituras e gravações permanecem no acervo original. Abra a obra na plataforma de origem para escolher a linha e ouvir o material disponível.</p><div class="lm-grid three"><a class="lm-btn alt" href="https://hinariocatolico.com.br/vozes.html?c=en-a-vos-meu-deus-i-domingo-do-advento" target="_blank" rel="noopener">A vós, meu Deus ↗</a><a class="lm-btn alt" href="https://hinariocatolico.com.br/vozes.html?c=en-o-povo-eleito-ii-domingo-do-advento" target="_blank" rel="noopener">Ó povo eleito ↗</a><a class="lm-btn alt" href="https://hinariocatolico.com.br/vozes.html?c=en-batizado-jesus-no-jordao-batismo-do-senhor" target="_blank" rel="noopener">Batizado Jesus no Jordão ↗</a></div><p class="lm-external-note">Créditos, partituras e gravações pertencem ao Hinário Católico; esses links abrem as páginas originais. Nenhum áudio ou partitura desse catálogo foi copiado para o Liturgia.br.</p></div>
+    <footer class="lm-refs"><b>Fontes e ferramentas</b><br><a href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_en.html" target="_blank" rel="noopener">Concílio Vaticano II · Sacrosanctum Concilium, capítulo VI, especialmente nn. 112–121</a> · <a href="https://docs.abcjs.net/" target="_blank" rel="noopener">Documentação do abcjs</a> · <a href="https://hinariocatolico.com.br/indice-biblico.html" target="_blank" rel="noopener">Referência de navegação e ferramentas: Hinário Católico</a>. A página e os exercícios interativos acima são conteúdo original do Liturgia.br.</footer>
+    </section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('lb-musica'); if(!root)return;
+  const $=id=>document.getElementById(id);
+  function openPanel(name){
+    const home=$('lmHome');if(!home)return;
+    home.hidden=true;root.querySelectorAll('.lm-panel').forEach(panel=>{panel.hidden=panel.dataset.page!==name});
+    const active=root.querySelector('.lm-panel[data-page="'+name+'"]');if(active){if(name==='partitura')setTimeout(()=>renderScore(),0);window.scrollTo({top:Math.max(0,root.getBoundingClientRect().top+window.scrollY-10),behavior:'smooth'});const h=active.querySelector('h2');if(h){h.setAttribute('tabindex','-1');setTimeout(()=>h.focus({preventScroll:true}),250)}}
+  }
+  function showHome(){root.querySelectorAll('.lm-panel').forEach(panel=>panel.hidden=true);$('lmHome').hidden=false;window.scrollTo({top:Math.max(0,root.getBoundingClientRect().top+window.scrollY-10),behavior:'smooth'});$('lmHomeTitle').focus({preventScroll:true})}
+  root.querySelectorAll('.lm-open-panel').forEach(btn=>btn.addEventListener('click',()=>openPanel(btn.dataset.panel)));
+  root.querySelectorAll('[data-home]').forEach(btn=>btn.addEventListener('click',showHome));
+  // Blogger pode salvar uma entidade HTML já escapada como texto literal (&amp;#8212;).
+  // Decodifica uma ou duas camadas apenas nos nós de texto visíveis; não altera código nem campos.
+  function decodeVisibleEntities(value){
+    let out=String(value),box=document.createElement('textarea');
+    for(let i=0;i<6&&/&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]+);/i.test(out);i++){
+      box.innerHTML=out;const next=box.value;if(next===out)break;out=next;
+    }
+    return out;
+  }
+  function normalizeVisibleEntities(scope){
+    scope=scope||document.body;if(!scope)return;
+    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let node;
+    while((node=walker.nextNode())){
+      if(node.parentElement&&node.parentElement.closest('script,style,textarea'))continue;
+      const clean=decodeVisibleEntities(node.nodeValue);if(clean!==node.nodeValue)node.nodeValue=clean;
+    }
+  }
+  normalizeVisibleEntities(document.body);
+  // Blogger pode inserir widgets após a primeira pintura; vigia somente nós de texto visíveis.
+  if(document.body&&window.MutationObserver){
+    const entityObserver=new MutationObserver(records=>records.forEach(record=>{
+      if(record.type==='characterData'){
+        const n=record.target;if(n.parentElement&&!n.parentElement.closest('script,style,textarea')){const clean=decodeVisibleEntities(n.nodeValue);if(clean!==n.nodeValue)n.nodeValue=clean}
+      }else record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE){const clean=decodeVisibleEntities(node.nodeValue);if(clean!==node.nodeValue)node.nodeValue=clean}else if(node.nodeType===Node.ELEMENT_NODE)normalizeVisibleEntities(node)})
+    }));
+    entityObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  const status=$('lmMicStatus'); let audioContext=null,stream=null,source=null,analyser=null,timer=null,currentMidi=null,rangeLow=null,rangeHigh=null;
+  const noteNames=['Dó','Dó♯/Ré♭','Ré','Ré♯/Mi♭','Mi','Fá','Fá♯/Sol♭','Sol','Sol♯/Lá♭','Lá','Lá♯/Si♭','Si'];
+  let referenceA4=440;const frequencyTrail=[],centsTrail=[];
+  function midiHz(m){return referenceA4*Math.pow(2,(m-69)/12)}
+  function midiName(m){const n=((m%12)+12)%12,oct=Math.floor(m/12)-1;return noteNames[n]+' '+oct}
+  function noteNumber(freq){return Math.round(69+12*Math.log2(freq/referenceA4))}
+  const select=$('lmReferenceNote'),tuning=$('lmTuning');
+  function updateReferenceList(){const previous=select.value||'69';select.textContent='';for(let m=48;m<=83;m++){const o=document.createElement('option');o.value=String(m);o.textContent=midiName(m)+' · '+midiHz(m).toFixed(1)+' Hz';select.appendChild(o)}select.value=previous;const target=midiHz(69);$('lmTunerTarget').textContent='Lá 4 · '+target.toFixed(1)+' Hz'}
+  tuning.addEventListener('change',()=>{referenceA4=Number(tuning.value)||440;updateReferenceList();frequencyTrail.length=0;centsTrail.length=0;status.textContent='Referência ajustada para Lá 4 = '+referenceA4+' Hz.'});updateReferenceList();
+  function playTone(freq,duration=.85){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioContext=audioContext||new C();audioContext.resume();const osc=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.04);gain.gain.setTargetAtTime(.0001,now+duration-.12,.04);osc.connect(gain).connect(audioContext.destination);osc.start(now);osc.stop(now+duration)}catch(e){}}
+  $('lmPlayReference').addEventListener('click',()=>playTone(midiHz(Number(select.value)),1.05));
+  root.querySelectorAll('.lm-tone-seq').forEach(btn=>btn.addEventListener('click',()=>{const notes=btn.dataset.notes.split(',').map(Number);notes.forEach((m,i)=>setTimeout(()=>playTone(midiHz(m),.46),i*520))}));
+  function estimatePitch(buf,sampleRate){
+    let mean=0;for(let i=0;i<buf.length;i++)mean+=buf[i];mean/=buf.length;
+    let energy=0;for(let i=0;i<buf.length;i++){const v=buf[i]-mean;energy+=v*v}const rms=Math.sqrt(energy/buf.length);if(rms<.01)return null;
+    const minLag=Math.max(2,Math.floor(sampleRate/1000)),maxLag=Math.min(Math.floor(sampleRate/65),Math.floor(buf.length/2)),diff=new Float32Array(maxLag+1),cmnd=new Float32Array(maxLag+1);let running=0;
+    for(let tau=1;tau<=maxLag;tau++){let sum=0;for(let i=0;i<buf.length-maxLag;i+=2){const a=buf[i]-mean,b=buf[i+tau]-mean,d=a-b;sum+=d*d}diff[tau]=sum;if(tau>=minLag){running+=sum;cmnd[tau]=running?tau*sum/running:1}}
+    let lag=-1;for(let tau=minLag+1;tau<maxLag;tau++){if(cmnd[tau]<.18&&cmnd[tau]<=cmnd[tau+1]){lag=tau;while(lag+1<maxLag&&cmnd[lag+1]<cmnd[lag])lag++;break}}
+    if(lag<0){let best=Infinity;for(let tau=minLag;tau<=maxLag;tau++)if(cmnd[tau]<best){best=cmnd[tau];lag=tau}if(best>.42)return null}
+    let refined=lag;if(lag>minLag&&lag<maxLag){const a=cmnd[lag-1],b=cmnd[lag],c=cmnd[lag+1],den=a-2*b+c;if(Math.abs(den)>1e-9)refined=lag+(a-c)/(2*den)}
+    const freq=sampleRate/refined;return freq>=65&&freq<=1000?{freq,rms,clarity:1-cmnd[lag]}:null
+  }
+  function median(values){const sorted=values.slice().sort((a,b)=>a-b);return sorted[Math.floor(sorted.length/2)]}
+  function showPitch(freq){const m=noteNumber(freq);currentMidi=m;const ideal=midiHz(m),cents=Math.round(1200*Math.log2(freq/ideal)),pos=Math.max(2,Math.min(98,50+cents*.88));$('lmTunerNote').textContent=midiName(m);$('lmTunerHz').textContent=freq.toFixed(1)+' Hz';$('lmTunerNeedle').style.left=pos+'%';$('lmTunerCents').textContent=(cents===0?'No centro':(cents>0?`${cents} cents acima`: `${Math.abs(cents)} cents abaixo`))+' da referência';$('lmTunerCents').style.color=Math.abs(cents)<=10?'#a8e3aa':'#f2d69a';$('lmTunerOffset').textContent=(cents>0?'+':'')+cents+' cents';centsTrail.push({m,cents});if(centsTrail.length>8)centsTrail.shift();const same=centsTrail.filter(x=>x.m===m).map(x=>x.cents);if(same.length>=4){const spread=Math.max(...same)-Math.min(...same);$('lmTunerStability').textContent=spread<=12?'Leitura estável · mantenha a vogal':'Leitura oscilando · sustente sem forçar';$('lmTunerStability').style.color=spread<=12?'#a8e3aa':'#f2d69a'}else{$('lmTunerStability').textContent='Estabilizando a leitura…';$('lmTunerStability').style.color='#e6e3db'}}
+  function listen(){if(!analyser)return;const buf=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(buf);const pitch=estimatePitch(buf,audioContext.sampleRate);if(pitch){frequencyTrail.push(pitch.freq);if(frequencyTrail.length>5)frequencyTrail.shift();showPitch(median(frequencyTrail))}else{frequencyTrail.length=0;centsTrail.length=0;currentMidi=null;$('lmTunerNote').textContent='—';$('lmTunerHz').textContent='0 Hz';$('lmTunerCents').textContent='Cante uma nota sustentada, sem forçar.';$('lmTunerOffset').textContent='— cents';$('lmTunerStability').textContent='Aguardando uma nota estável.';$('lmTunerStability').style.color='#e6e3db'}timer=setTimeout(listen,90)}
+  $('lmMicStart').addEventListener('click',async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='Este navegador não oferece acesso ao microfone. Abra a página em HTTPS num navegador atualizado.';return}try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error('Web Audio indisponível');audioContext=audioContext||new C();await audioContext.resume();source=audioContext.createMediaStreamSource(stream);analyser=audioContext.createAnalyser();analyser.fftSize=4096;analyser.smoothingTimeConstant=.15;source.connect(analyser);$('lmMicStart').disabled=true;$('lmMicStop').disabled=false;status.textContent='Microfone ativo — canto processado apenas neste dispositivo.';listen()}catch(e){status.textContent=e&&e.name==='NotAllowedError'?'Permissão negada. Autorize o microfone nas configurações do navegador e tente novamente.':'Não foi possível iniciar o afinador. Verifique a permissão do microfone e a conexão segura (HTTPS).'}});
+  function stopMic(){if(timer)clearTimeout(timer);timer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(source){try{source.disconnect()}catch(e){}source=null}analyser=null;$('lmMicStart').disabled=false;$('lmMicStop').disabled=true;status.textContent='Microfone desligado. Nenhum áudio foi gravado.';currentMidi=null;frequencyTrail.length=0;centsTrail.length=0;$('lmTunerNote').textContent='—';$('lmTunerHz').textContent='0 Hz';$('lmTunerNeedle').style.left='50%';$('lmTunerCents').textContent='Aguardando uma nota';$('lmTunerOffset').textContent='— cents';$('lmTunerStability').textContent='A estabilidade aparece durante a leitura.'}
+  $('lmMicStop').addEventListener('click',stopMic);window.addEventListener('pagehide',stopMic);
+  function refreshRange(){
+    $('lmVoiceLow').textContent=rangeLow===null?'Ainda não marcada':midiName(rangeLow);
+    $('lmVoiceHigh').textContent=rangeHigh===null?'Ainda não marcada':midiName(rangeHigh);
+    const box=$('lmVoiceRangeResult');
+    if(rangeLow===null||rangeHigh===null){box.textContent='Marque as duas notas com o afinador ligado. O teste é apenas um registro pessoal e não define sua classificação vocal.';return}
+    const semis=Math.abs(rangeHigh-rangeLow);box.textContent=`Extensão registrada: ${Math.min(rangeLow,rangeHigh)}–${Math.max(rangeLow,rangeHigh)} (${semis} semitons). Isso é somente uma observação do seu alcance confortável; a classificação vocal exige avaliação musical e não deve ser deduzida de um teste automático.`;
+  }
+  $('lmMarkLow').addEventListener('click',()=>{if(currentMidi===null){$('lmVoiceRangeResult').textContent='Ative o afinador, cante uma nota grave confortável e tente novamente.';return}rangeLow=currentMidi;refreshRange()});
+  $('lmMarkHigh').addEventListener('click',()=>{if(currentMidi===null){$('lmVoiceRangeResult').textContent='Ative o afinador, cante uma nota aguda confortável e tente novamente.';return}rangeHigh=currentMidi;refreshRange()});
+  $('lmResetRange').addEventListener('click',()=>{rangeLow=rangeHigh=null;refreshRange()});
+  $('lmVoicePart').addEventListener('change',e=>{$('lmVoiceTip').textContent=`Linha selecionada: ${e.target.value}. Compare a tonalidade e a extensão da partitura com sua zona confortável; se houver tensão, escolha outra linha ou consulte um regente.`});
+  const abcInput=$('lmAbcInput'),scoreBox=$('lmScoreVisual'),scoreStatus=$('lmScoreStatus'),tempo=$('lmTempo');let visual=null,synth=null;
+  $('lmTempoValue').value=tempo.value;tempo.addEventListener('input',()=>{$('lmTempoValue').value=tempo.value});
+  function abcWithTempo(){return abcInput.value.replace(/^Q:.*$/m,'Q:1/4='+tempo.value)}
+  function renderScore(){if(!window.ABCJS||!ABCJS.renderAbc){scoreStatus.textContent='A biblioteca de partitura não carregou. Confira sua conexão e recarregue a página.';return false}try{scoreBox.innerHTML='';const rendered=ABCJS.renderAbc(scoreBox,abcWithTempo(),{responsive:'resize',add_classes:true,staffwidth:700,wrap:{minSpacing:1.6,maxSpacing:2.7,preferredMeasuresPerLine:4}});visual=rendered&&rendered[0];if(!visual)throw new Error('Nenhuma pauta foi reconhecida');scoreStatus.textContent='Partitura pronta. Você pode estudar a leitura ou ouvir a síntese.';synth=null;$('lmPlayScore').disabled=false;return true}catch(e){scoreStatus.textContent='Não foi possível ler a notação. Verifique os cabeçalhos e as notas do exemplo.';return false}}
+  $('lmRenderScore').addEventListener('click',renderScore);
+  $('lmPlayScore').addEventListener('click',async()=>{if(!visual&&!renderScore())return;if(!window.ABCJS||!ABCJS.synth){scoreStatus.textContent='O sintetizador ainda não está disponível. Recarregue a página e tente novamente.';return}try{$('lmPlayScore').disabled=true;$('lmStopScore').disabled=false;scoreStatus.textContent='Preparando timbre de estudo…';if(!synth)synth=new ABCJS.synth.CreateSynth();await synth.init({visualObj:visual,options:{}});await synth.prime();scoreStatus.textContent='Reproduzindo a partitura…';synth.start();const duration=(visual&&visual.getTotalTime)?visual.getTotalTime():12;setTimeout(()=>{$('lmPlayScore').disabled=false;$('lmStopScore').disabled=true;scoreStatus.textContent='Reprodução concluída.'},Math.min(180000,duration*1000+800))}catch(e){$('lmPlayScore').disabled=false;$('lmStopScore').disabled=true;scoreStatus.textContent='Não foi possível gerar o áudio. Confirme a conexão e tente novamente.';synth=null}});
+  $('lmStopScore').addEventListener('click',()=>{try{if(synth&&synth.stop)synth.stop();else if(synth&&synth.pause)synth.pause()}catch(e){}$('lmPlayScore').disabled=false;$('lmStopScore').disabled=true;scoreStatus.textContent='Reprodução interrompida.'});
+
+  // Compositor visual: altura pelo toque na pauta, duração pelo menu e envio explícito ao editor ABC.
+  const clickStaff=$('lmClickStaff'),clickBase=$('lmClickStaffBase'),clickNotesGroup=$('lmClickNotes'),clickDuration=$('lmClickDuration'),clickAccidental=$('lmClickAccidental');
+  const clickNotes=[];const stepMidi=step=>{const names=['C','D','E','F','G','A','B'],pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11};const diatonic=2+step,octave=4+Math.floor(diatonic/7),letter=names[((diatonic%7)+7)%7];return {letter,octave,midi:12*(octave+1)+pc[letter]}};
+  function abcNote(n){let prefix=n.accidental||'',letter=n.letter;if(n.octave>=5)letter=letter.toLowerCase()+"'".repeat(Math.max(0,n.octave-5));else if(n.octave<4)letter=letter.toUpperCase()+','.repeat(4-n.octave);else letter=letter.toUpperCase();let suffix=n.duration===4?'4':n.duration===2?'2':n.duration===1?'':n.duration===.5?'/2':'/4';return prefix+letter+suffix}
+  function durationName(d){return d===4?'semibreve':d===2?'mínima':d===1?'semínima':d===.5?'colcheia':'semicolcheia'}
+  function noteLabel(n){const accidental=n.accidental==='^'?' sustenido':n.accidental==='_'?' bemol':'';return noteNames[((n.midi%12)+12)%12]+(n.octave)+' · '+durationName(n.duration)+accidental}
+  function renderClickStaff(){if(!clickStaff)return;clickBase.textContent='';clickNotesGroup.textContent='';const ns='http://www.w3.org/2000/svg';const width=Math.max(900,170+clickNotes.length*52);clickStaff.setAttribute('viewBox',`0 0 ${width} 230`);clickStaff.style.width=width+'px';const clef=document.createElementNS(ns,'text');clef.setAttribute('x','25');clef.setAttribute('y','143');clef.setAttribute('font-size','98');clef.setAttribute('font-family','serif');clef.setAttribute('fill','#2e7d32');clef.textContent='𝄞';clickBase.appendChild(clef);for(let y=60;y<=140;y+=20){const line=document.createElementNS(ns,'line');line.setAttribute('x1','84');line.setAttribute('x2',String(width-24));line.setAttribute('y1',y);line.setAttribute('y2',y);line.setAttribute('class','lm-staff-line');clickBase.appendChild(line)}let beats=0;clickNotes.forEach((n,i)=>{const x=120+i*52,y=140-n.step*10;const ledger=document.createElementNS(ns,'line');if(y<60||y>140){const ly=y<60?60-Math.ceil((60-y)/20)*20:140+Math.ceil((y-140)/20)*20;ledger.setAttribute('x1',x-16);ledger.setAttribute('x2',x+16);ledger.setAttribute('y1',ly);ledger.setAttribute('y2',ly);ledger.setAttribute('class','lm-staff-line');clickNotesGroup.appendChild(ledger)}const stem=document.createElementNS(ns,'line');if(n.duration<=1){stem.setAttribute('x1',x+6);stem.setAttribute('x2',x+6);stem.setAttribute('y1',y);stem.setAttribute('y2',y-38);stem.setAttribute('class','lm-note-stem');clickNotesGroup.appendChild(stem)}const head=document.createElementNS(ns,'ellipse');head.setAttribute('cx',x);head.setAttribute('cy',y);head.setAttribute('rx',n.duration>=2?8:7);head.setAttribute('ry',n.duration>=2?5:6);head.setAttribute('transform',`rotate(-18 ${x} ${y})`);head.setAttribute('class','lm-click-note'+(n.duration>=2?' lm-hollow':''));clickNotesGroup.appendChild(head);if(n.duration===.5||n.duration===.25){const flag=document.createElementNS(ns,'path');flag.setAttribute('d',`M ${x+6} ${y-38} q 18 10 1 21`);flag.setAttribute('fill','none');flag.setAttribute('stroke','#1c5120');flag.setAttribute('stroke-width','2');clickNotesGroup.appendChild(flag);if(n.duration===.25){const flag2=flag.cloneNode();flag2.setAttribute('transform','translate(0 8)');clickNotesGroup.appendChild(flag2)}}const label=document.createElementNS(ns,'text');label.setAttribute('x',x);label.setAttribute('y','203');label.setAttribute('class','lm-note-label');label.textContent=(n.accidental==='^'?'♯':n.accidental==='_'?'♭':'')+n.letter+n.octave;clickNotesGroup.appendChild(label);beats+=n.duration;if(Math.abs(beats-Math.round(beats/4)*4)<.001&&beats>0){const bar=document.createElementNS(ns,'line');bar.setAttribute('x1',x+24);bar.setAttribute('x2',x+24);bar.setAttribute('y1','60');bar.setAttribute('y2','140');bar.setAttribute('stroke','#8d877d');bar.setAttribute('stroke-width','1.4');clickNotesGroup.appendChild(bar)}});const cursor=$('lmClickCursor');cursor.setAttribute('x1',String(120+clickNotes.length*52));cursor.setAttribute('x2',String(120+clickNotes.length*52));const chips=$('lmClickNoteList');chips.textContent='';clickNotes.forEach((n,i)=>{const chip=document.createElement('span');chip.className='lm-note-chip';chip.textContent=(i+1)+'. '+noteLabel(n);chips.appendChild(chip)});$('lmClickStatus').textContent=clickNotes.length?`${clickNotes.length} nota${clickNotes.length===1?'':'s'} na pauta. Próximo toque acrescenta a nota seguinte.`:'Pauta pronta. Escolha a figura e toque numa linha ou espaço para acrescentar uma nota.'}
+  function addClickNote(event){const rect=clickStaff.getBoundingClientRect(),y=(event.clientY-rect.top)*(230/rect.height),step=Math.max(-4,Math.min(12,Math.round((140-y)/10))),n=stepMidi(step),acc=clickAccidental.value;let midi=n.midi+(acc==='^'?1:acc==='_'?-1:0);clickNotes.push({step,letter:n.letter,octave:n.octave,midi,accidental:acc,duration:Number(clickDuration.value)});renderClickStaff()}
+  function clickScoreAbc(){let body='',beats=0;clickNotes.forEach(n=>{if(beats>0&&beats+n.duration>4.001){body+='| ';beats=0}body+=abcNote(n)+' ';beats+=n.duration;if(beats>=3.999){body+='| ';beats=0}});return `X:1
+T:Partitura criada na pauta · Liturgia.br
+M:4/4
+L:1/4
+Q:1/4=${tempo.value}
+K:C
+${body||'z |'}`}
+  clickStaff.addEventListener('click',addClickNote);clickStaff.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const box=clickStaff.getBoundingClientRect();addClickNote({clientX:box.left+box.width*.45,clientY:box.top+box.height*.5})}});
+  $('lmUndoClickNote').addEventListener('click',()=>{clickNotes.pop();renderClickStaff()});$('lmClearClickScore').addEventListener('click',()=>{clickNotes.length=0;renderClickStaff()});
+  $('lmUseClickScore').addEventListener('click',()=>{if(!clickNotes.length){$('lmClickStatus').textContent='Toque na pauta para colocar pelo menos uma nota.';return}abcInput.value=clickScoreAbc();renderScore();scoreStatus.textContent='Partitura visual carregada no leitor ABC. Use Ouvir para reproduzi-la.';scoreBox.scrollIntoView({behavior:'smooth',block:'center'})});
+  $('lmCopyClickScore').addEventListener('click',async()=>{const value=clickScoreAbc();try{await navigator.clipboard.writeText(value);$('lmClickStatus').textContent='Notação ABC copiada. Você pode colá-la e editá-la no campo acima.'}catch(e){$('lmClickStatus').textContent=value}});
+  renderClickStaff();
+  function waitForAbc(tries=0){if(window.ABCJS&&ABCJS.renderAbc){renderScore();return}if(tries<30)setTimeout(()=>waitForAbc(tries+1),200);else scoreStatus.textContent='O leitor de partituras não carregou. Verifique a conexão com a internet.'}waitForAbc();
+})();
+</script>

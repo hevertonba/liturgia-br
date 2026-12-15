@@ -1,0 +1,34 @@
+/* Episcopado: graus do episcopado e insígnias (abas). */
+.pg-episcopado .graus-titulo { margin-top: 2.4em; text-align: center; color: var(--ouro); }
+.pg-episcopado .graus-intro { text-align: center; color: var(--texto-sub); font-size: .95em; max-width: 60ch; margin: 0 auto 26px; }
+.pg-episcopado .hierarchy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.pg-episcopado .hier-card { padding: 24px; background: var(--superficie); border: 1px solid var(--borda); border-top: 4px solid #8e24aa; border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-episcopado .hier-card.cardinal { border-top-color: #b3261e; }
+.pg-episcopado .hier-card.pope { border-top-color: #e8c547; }
+.pg-episcopado .hier-card h4 { margin: 0 0 10px; font-family: var(--serif); font-size: 1.35rem; color: #8e24aa; }
+.pg-episcopado .hier-card.cardinal h4 { color: #b3261e; }
+.pg-episcopado .hier-card.pope h4 { color: #a8861e; }
+[data-theme=dark] .pg-episcopado .hier-card h4 { color: #d7a6ea; }
+[data-theme=dark] .pg-episcopado .hier-card.cardinal h4 { color: #f08a80; }
+[data-theme=dark] .pg-episcopado .hier-card.pope h4 { color: #e8c547; }
+.pg-episcopado .hier-card p { margin: 0; font-size: .95em; color: var(--texto-sub); }
+
+.pg-episcopado .insignia-section { margin-top: 3em; }
+.pg-episcopado .insignia-section > p { color: var(--texto-sub); font-style: italic; }
+.pg-episcopado .insignias .abas__lista { margin-top: 26px; }
+.pg-episcopado .insignia:not([hidden]) { display: grid; grid-template-columns: minmax(220px, 2fr) 3fr; gap: 34px; align-items: start; padding: 30px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); }
+.pg-episcopado .insignia__figura { margin: 0; position: sticky; top: 110px; }
+.pg-episcopado .insignia__figura img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border: 1px solid var(--borda); border-radius: var(--r-md); padding: 10px; }
+.pg-episcopado .insignia__titulo { margin: 0; font-size: 2rem; color: var(--liturgica); }
+.pg-episcopado .insignia__latim { margin: 2px 0 18px; font-family: var(--serif); font-style: italic; color: var(--ouro); font-size: 1.1rem; }
+.pg-episcopado .insignia__rotulo { margin: 0 0 6px; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.pg-episcopado .insignia__simbolo { margin: 20px 0; padding: 18px 20px; background: color-mix(in srgb, var(--ouro) 8%, var(--superficie)); border-left: 3px solid var(--ouro); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.pg-episcopado .insignia__simbolo .insignia__rotulo { color: var(--ouro); }
+.pg-episcopado .insignia__simbolo p:last-child { margin: 0; font-family: var(--serif); font-size: 1.08em; font-style: italic; }
+.pg-episcopado .insignia__uso { padding: 18px 20px; background: var(--fundo); border: 1px dashed var(--borda); border-radius: var(--r-sm); }
+.pg-episcopado .insignia__uso .insignia__rotulo { color: var(--liturgica); }
+.pg-episcopado .insignia__uso p:last-child { margin: 0; font-size: .95em; }
+@media (max-width: 760px) {
+  .pg-episcopado .insignia:not([hidden]) { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
+  .pg-episcopado .insignia__figura { position: static; max-width: 260px; margin: 0 auto; }
+}

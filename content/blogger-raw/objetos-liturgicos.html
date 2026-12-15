@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Objetos Litúrgicos</title>
+<style>
+    /* =========================================
+       1. ESTÉTICA VATICANO (BULA PONTIFÍCIA)
+       ========================================= */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&display=swap');
+
+    :root {
+        --papel-fundo: #fdfbf7;      /* Creme suave */
+        --papel-card: #ffffff;
+        --texto-preto: #1a1a1a;
+        --texto-cinza: #555555;
+        --vermelho-cardeal: #8a1c1c; 
+        --dourado-vaticano: #c5a059;
+        --borda-fina: 1px solid #e0e0e0;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        background-color: var(--papel-fundo);
+        color: var(--texto-preto);
+        font-family: 'Lora', serif;
+        line-height: 1.8;
+        font-size: 18px;
+    }
+
+    /* --- HACK PARA OCULTAR CABEÇALHO DO BLOGGER --- */
+    #navbar-iframe, .navbar, .blog-admin, .widget-editing-tool, .blogger-gear {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        z-index: -9999;
+    }
+
+    /* =========================================
+       2. LAYOUT & GRID
+       ========================================= */
+    .layout-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        max-width: 1400px;
+        margin: 0 auto;
+        min-height: 100vh;
+        box-shadow: 0 0 60px rgba(0,0,0,0.05);
+    }
+
+    /* SIDEBAR */
+    aside.sidebar {
+        background-color: #faf9f6;
+        border-right: 1px solid #dcdcdc;
+        padding: 40px 20px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    aside.sidebar::-webkit-scrollbar { width: 4px; }
+    aside.sidebar::-webkit-scrollbar-thumb { background: var(--dourado-vaticano); }
+
+    .menu-cat {
+        font-family: 'Cinzel', serif;
+        font-size: 0.85rem;
+        color: var(--vermelho-cardeal);
+        margin-top: 30px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--dourado-vaticano);
+        padding-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .menu-link {
+        display: block;
+        padding: 8px 10px;
+        text-decoration: none;
+        color: #444;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+        border-left: 3px solid transparent;
+    }
+
+    .menu-link:hover {
+        background: #f0eee6;
+        color: #000;
+        border-left-color: var(--vermelho-cardeal);
+        padding-left: 15px;
+    }
+
+    /* CONTEÚDO */
+    main.conteudo {
+        padding: 60px 80px;
+        background-color: var(--papel-card);
+    }
+
+    /* =========================================
+       3. TIPOGRAFIA & HERO
+       ========================================= */
+    header.hero {
+        text-align: center;
+        padding-bottom: 40px;
+        border-bottom: 4px solid var(--vermelho-cardeal);
+        margin-bottom: 60px;
+    }
+
+    .simbolo-topo {
+        font-size: 4rem;
+        color: var(--dourado-vaticano);
+        margin-bottom: 10px;
+        line-height: 1;
+    }
+
+    h1 {
+        font-family: 'Cinzel', serif;
+        font-size: 3.5rem;
+        color: var(--vermelho-cardeal);
+        margin: 0;
+        line-height: 1.1;
+    }
+
+    .subtitulo-latim {
+        font-family: 'Pinyon Script', cursive;
+        font-size: 2rem;
+        color: #555;
+        margin-top: 10px;
+    }
+
+    h2 {
+        font-family: 'Cinzel', serif;
+        color: #222;
+        font-size: 2.2rem;
+        border-bottom: 1px solid var(--dourado-vaticano);
+        padding-bottom: 10px;
+        margin-top: 60px;
+        margin-bottom: 30px;
+    }
+
+    p { margin-bottom: 25px; text-align: justify; }
+
+    /* =========================================
+       4. CARDS DE OBJETOS (PREMIUM)
+       ========================================= */
+    .grid-objetos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+    }
+
+    .obj-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-radius: 2px;
+    }
+
+    .obj-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        border-color: var(--dourado-vaticano);
+    }
+
+    /* Área da Imagem */
+    .obj-img-area {
+        height: 250px;
+        width: 100%;
+        background-color: #f9f9f9;
+        border-bottom: 1px solid #eee;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .obj-img-area img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        padding: 20px;
+        transition: transform 0.5s;
+    }
+
+    .obj-card:hover img { transform: scale(1.05); }
+
+    /* Conteúdo do Card */
+    .obj-info { padding: 25px; }
+
+    .obj-cat {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--dourado-vaticano);
+        letter-spacing: 1px;
+        font-family: 'Cinzel', serif;
+        font-weight: bold;
+    }
+
+    .obj-nome {
+        font-family: 'Cinzel', serif;
+        font-size: 1.4rem;
+        color: var(--vermelho-cardeal);
+        margin: 5px 0 2px 0;
+    }
+
+    .obj-latim {
+        font-family: 'Lora', serif;
+        font-style: italic;
+        color: #777;
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .obj-desc {
+        font-size: 0.95rem;
+        color: #444;
+        line-height: 1.6;
+    }
+
+    /* Nota Teológica */
+    .nota-liturgica {
+        margin-top: 15px;
+        background: #faf9f6;
+        border-left: 2px solid var(--dourado-vaticano);
+        padding: 10px;
+        font-size: 0.85rem;
+        color: #666;
+    }
+
+    /* Rodapé */
+    footer {
+        background: #111;
+        color: #888;
+        padding: 60px;
+        text-align: center;
+        border-top: 4px solid var(--dourado-vaticano);
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+        .layout-grid { grid-template-columns: 1fr; }
+        aside.sidebar { height: auto; border-right: none; border-bottom: 1px solid #ccc; padding: 20px; }
+        main.conteudo { padding: 40px 20px; }
+        h1 { font-size: 2.5rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="layout-grid">
+
+    <aside class="sidebar">
+        <div style="text-align: center; margin-bottom: 20px; font-size: 2rem; color: var(--vermelho-cardeal);">☧</div>
+        
+        <div class="menu-cat">Vasos Sagrados</div>
+        <a href="#vasos-sagrados" class="menu-link">Cálice e Patena</a>
+        <a href="#vasos-reserva" class="menu-link">Cibório e Ostensório</a>
+        
+        <div class="menu-cat">Alfaias (Panos)</div>
+        <a href="#alfaias" class="menu-link">Corporal e Sanguíneo</a>
+        <a href="#alfaias-menores" class="menu-link">Pala e Manustérgio</a>
+
+        <div class="menu-cat">Serviço do Altar</div>
+        <a href="#vasilhames" class="menu-link">Galhetas e Lavabo</a>
+        <a href="#sinais" class="menu-link">Sinos e Aspersório</a>
+
+        <div class="menu-cat">Procissão</div>
+        <a href="#procissao" class="menu-link">Turíbulo e Cruz</a>
+    </aside>
+
+    <main class="conteudo">
+
+        <header class="hero">
+            <div class="simbolo-topo">☩</div>
+            <h1>Objetos Litúrgicos</h1>
+            <div class="subtitulo-latim"></div>
+            <p style="color: #777; margin-top: 20px; font-size: 0.9rem;">ENCICLOPÉDIA DOS OBJETOS E VASOS SAGRADOS</p>
+        </header>
+
+        <section>
+            <p>
+                Os objetos utilizados no culto divino não são meros utensílios práticos, mas sinais visíveis das realidades celestes. A Igreja distingue entre os <strong>Vasos Sagrados</strong> (que tocam diretamente o Corpo e o Sangue de Cristo) e os outros utensílios litúrgicos.
+            </p>
+            <blockquote style="border-left: 4px solid var(--vermelho-cardeal); padding-left: 20px; color: #555; font-style: italic;">
+                "Os vasos sagrados, que recebem o Corpo e o Sangue do Senhor, devem ser tratados com todo o respeito e honra." (Instrução Geral do Missal Romano, 327)
+            </blockquote>
+        </section>
+
+        <section id="vasos-sagrados">
+            <h2>I. Vasa Sacra (Vasos Sagrados)</h2>
+            <p>São os objetos mais nobres da liturgia. Devem ser feitos de material inquebrável, não poroso e nobre (geralmente metal dourado no interior).</p>
+            
+            <div class="grid-objetos">
+                
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://paramentosliturgicos.cdn.magazord.com.br/img/2025/05/produto/7484/816-3pa.png?ims=fit-in/400x400/filters:fill(white)" alt="Cálice">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Vaso Principal</span>
+                        <div class="obj-nome">O Cálice</div>
+                        <span class="obj-latim">Calix</span>
+                        <div class="obj-desc">A taça que recebe o vinho e a água para serem consagrados no Sangue de Cristo. O interior (copa) deve ser obrigatoriamente dourado, pois tocará o Sangue Real.</div>
+                        <div class="nota-liturgica"><strong>Simbolismo:</strong> Representa o Santo Graal da Última Ceia e o "Cálice da Paixão" que Jesus aceitou no Getsêmani.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://livrariavozes.vtexassets.com/arquivos/ids/184225/4035_P_9001101550_1.jpg?v=637999920259130000" alt="Patena">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Vaso Principal</span>
+                        <div class="obj-nome">A Patena</div>
+                        <span class="obj-latim">Patena</span>
+                        <div class="obj-desc">Prato raso e circular, dourado ou prateado, onde repousa a Hóstia Magna (do sacerdote). Deve ser côncava para evitar a queda de partículas.</div>
+                        <div class="nota-liturgica"><strong>Nota:</strong> Nunca deve ser deixada fora do corporal quando contiver o Corpo de Cristo.</div>
+                    </div>
+                </div>
+
+                <div id="vasos-reserva"></div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNph6Z4sRLhb83a-FAR5mBiXgMM2mJX9B7mw&s" alt="Âmbula">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Reserva Eucarística</span>
+                        <div class="obj-nome">Âmbula (Cibório)</div>
+                        <span class="obj-latim">Ciborium / Pyxis</span>
+                        <div class="obj-desc">Cálice com tampa, usado para guardar as hóstias consagradas no Sacrário e para a distribuição da comunhão aos fiéis.</div>
+                        <div class="nota-liturgica"><strong>Uso:</strong> Deve ser coberto com um véu umeral branco quando transportado fora da Missa.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX0UaxqzP-oe7pazJV_nLqbmHv8m4ckoU8ww&s" alt="Ostensório">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Adoração</span>
+                        <div class="obj-nome">Ostensório</div>
+                        <span class="obj-latim">Ostensorium / Custodia</span>
+                        <div class="obj-desc">Objeto solene com raios, destinado a expor a Hóstia Consagrada para adoração pública. No centro há uma virula de vidro onde a hóstia é encaixada.</div>
+                        <div class="nota-liturgica"><strong>Simbolismo:</strong> Os raios representam que Cristo é o Sol da Justiça que ilumina o mundo.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijC1B_woY39z0AxGfkCqgSyAz2X0a1mo5ncKg-iT8FNYX7s6MSRfZFM002HxHmwm9qETJOAEQ_hjy4roPhZGDTub60AE9Q1wMHxEq9MBVTVitPW8MQwJx0XLoS8DA7ASia0qGy_56WeAZF/s1600/luneta.bmp" alt="Luneta">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Peça Menor</span>
+                        <div class="obj-nome">Luneta</div>
+                        <span class="obj-latim">Lunula</span>
+                        <div class="obj-desc">Peça móvel em forma de meia-lua (daí o nome), feita de metal dourado e vidro, que segura a Hóstia dentro do Ostensório.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://images.tcdn.com.br/img/img_prod/280297/teca_dourada_interna_50_1859_2_d6babc6cc6921d0e10b87ae78f910ca6_20220621171710.jpg" alt="Teca">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Transporte</span>
+                        <div class="obj-nome">Teca</div>
+                        <span class="obj-latim">Pyxis</span>
+                        <div class="obj-desc">Pequeno estojo de metal usado por ministros para levar a Eucaristia aos doentes e idosos fora da igreja.</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="alfaias">
+            <h2>II. Alfaias (Os Panos Sagrados)</h2>
+            <p>Devem ser de linho puro ou fibra nobre, sempre impecavelmente brancos.</p>
+
+            <div class="grid-objetos">
+                
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieRlYNY0542dUIzqwZj28byzq9EwbHe9hv1TZktKpg2rETTb9fjUF-48V0vwsinczfgiaCTFju5qNKC5REvNKWgGN_pCqi2ek9WG-Euq5hFlLbK5_0LKCdCTohmIKCRF2AyU3l8JN2E7Zr/s1600/100_3209.JPG" alt="Corporal">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Essencial</span>
+                        <div class="obj-nome">Corporal</div>
+                        <span class="obj-latim">Corporale</span>
+                        <div class="obj-desc">Quadrado de linho engomado, dobrado em nove partes. É estendido no altar para receber o cálice e a patena.</div>
+                        <div class="nota-liturgica"><strong>Função:</strong> Sua missão é recolher qualquer fragmento (Corpo) ou gota (Sangue) que possa cair. Simboliza o Santo Sudário.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJzz10uX9JpNacHmngqPK-Jkmv9N1DOC7EVw&s" alt="Sanguíneo">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Purificação</span>
+                        <div class="obj-nome">Sanguíneo</div>
+                        <span class="obj-latim">Purificatorium</span>
+                        <div class="obj-desc">Retângulo de linho usado para enxugar o cálice, a patena e os lábios/dedos do sacerdote após a comunhão.</div>
+                    </div>
+                </div>
+
+                <div id="alfaias-menores"></div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4YdcJgki5d9TDWRe6cZZgh4iM6lO02t3iCkIJkJaZMnsbXEuaLlSUVyl-Cgb0lMk9bgqxQGMskWtlXnmopKS-T-q2vx6l_AKNOgOk00XueXa7lO3XSIGno-EualSvYEGLcGAErTNoWxPL/s320/pala.jpg" alt="Pala">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Proteção</span>
+                        <div class="obj-nome">Pala</div>
+                        <span class="obj-latim">Palla</span>
+                        <div class="obj-desc">Cartão quadrado rígido, revestido de linho branco. Serve para cobrir o cálice e evitar que caiam impurezas (poeira ou insetos) no Preciosíssimo Sangue.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgsi5GDiPVjsAw8v76_THzYOPFPZUvHFM2fLkVEOHNcXe6EliyYQbULfCH1Qlu2izBMJdEp14cf0JyEWo_pOcAkWOh2ZpkSKlHQjHOYe1btzSd9qi2FFMfnZqjEYOedplSEd-ZnZ8iZl0qY/s1600/manustergio-de-altar-pecas-avulsas-liturgicos.jpg" alt="Manustérgio">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Lavabo</span>
+                        <div class="obj-nome">Manustérgio</div>
+                        <span class="obj-latim">Manutergium</span>
+                        <div class="obj-desc">Pequena toalha usada exclusivamente para o sacerdote enxugar as mãos durante o rito do Lavabo (purificação simbólica das mãos).</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="vasilhames">
+            <h2>III. Serviço do Altar</h2>
+            
+            <div class="grid-objetos">
+                
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR4CMj-xtTOPxlZaWfI8nkP45aja1AeUtqYg&s" alt="Galhetas">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Ofertório</span>
+                        <div class="obj-nome">Galhetas</div>
+                        <span class="obj-latim">Urceoli</span>
+                        <div class="obj-desc">Par de pequenos jarros (vidro ou metal) contendo a água e o vinho para a consagração. O vinho simboliza a divindade e a água (uma gota) a humanidade que se une a Cristo.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://images.tcdn.com.br/img/img_prod/666632/jarro_com_bacia_grande_trabalhado_35cm_1500ml_1007515_1_ad8da50735fffc0cee0419148a6e4101_20241009132804.jpg" alt="Lavabo">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Purificação</span>
+                        <div class="obj-nome">Jarro e Bacia (Lavabo)</div>
+                        <div class="obj-desc">Conjunto usado para lavar as mãos do sacerdote (ou do Bispo) durante a Missa.</div>
+                    </div>
+                </div>
+
+                <div id="sinais"></div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT06UuEhm_EwWsTS8xIbpJbFhzGSV9_oSlBag&s" alt="Sineta">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Atenção</span>
+                        <div class="obj-nome">Sineta (Carrilhão)</div>
+                        <div class="obj-desc">Pequeno sino tocado na Epiclese (quando o Espírito Santo desce) e nas Elevações da Hóstia e do Cálice, para chamar a atenção dos fiéis para o milagre que ocorre.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKeQaPnVryhsbF-tCsol7JNph6w9yEE9f0MQ&s" alt="Aspersório">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Bênção</span>
+                        <div class="obj-nome">Caldeirinha e Aspersório</div>
+                        <div class="obj-desc">O balde (Caldeirinha) contém a água benta. O instrumento (Aspersório/Hissope) é usado para aspergir o povo ou objetos, recordando o Batismo.</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="procissao">
+            <h2>IV. Sinais de Procissão</h2>
+
+            <div class="grid-objetos">
+                
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://paramentosliturgicos.cdn.magazord.com.br/img/2021/04/produto/2785/800ln-cr.jpg?ims=fit-in/400x400/filters:fill(white)" alt="Turíbulo">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Incenso</span>
+                        <div class="obj-nome">Turíbulo</div>
+                        <span class="obj-latim">Thuribulum</span>
+                        <div class="obj-desc">Vaso de metal suspenso por correntes onde se queimam as brasas e o incenso. A fumaça simboliza a oração dos santos subindo a Deus e a presença da nuvem divina.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://images.tcdn.com.br/img/img_prod/666632/naveta_nave_leve_404_dourada_1006807_1_65192a9f92356ba3bad46f0a3ee4c7ad_20241009132957.jpg" alt="Naveta">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Incenso</span>
+                        <div class="obj-nome">Naveta</div>
+                        <span class="obj-latim">Navicula</span>
+                        <div class="obj-desc">Vaso em forma de barco (representando a Igreja, a Barca de Pedro) onde se guarda o incenso em grão antes de ser colocado no fogo.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+                        <img src="https://www.fabricadehostias.com.br/wp-content/uploads/2025/05/5acca3e5926e8de8f175f638ae62fd9d-1.png" alt="Cruz Processional">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Símbolo Maior</span>
+                        <div class="obj-nome">Cruz Processional</div>
+                        <div class="obj-desc">Crucifixo elevado numa haste alta. Abre as procissões de entrada e saída, indicando que a comunidade segue a Cristo Crucificado e Ressuscitado.</div>
+                    </div>
+                </div>
+
+                <div class="obj-card">
+                    <div class="obj-img-area">
+                         
+
+[Image of Altar candles]
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoGW3VIgbpk_GYKsJtFWIBnq6ObAUf-ezQiA&s" alt="Castiçais">
+                    </div>
+                    <div class="obj-info">
+                        <span class="obj-cat">Luz</span>
+                        <div class="obj-nome">Castiçais (Círios)</div>
+                        <div class="obj-desc">Suportes para as velas. No altar, representam a Luz de Cristo. Devem ser acesos para toda ação litúrgica (mínimo de 2, máximo de 6 ou 7).</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    <p style="font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--dourado-vaticano);">Ad Maiorem Dei Gloriam</p>
+    <p>© Liturgia.br - Inventário Sacro</p>
+</footer>
+
+</body>
+</html>

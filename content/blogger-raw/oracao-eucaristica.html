@@ -1,0 +1,146 @@
+<style>
+    /* --- 1. BLOQUEIO SELETIVO (SÓ O QUE É DO TEMA) --- */
+    .Header, .header-widget, .Navbar, .blog-title, .descriptionwrapper,
+    .sidebar-outer, .footer-outer, .comments, #comments, .blog-pager, 
+    .post-footer, .feed-links, .titlewrapper, .post-title, .date-header { 
+        display: none !important; 
+    }
+
+    /* --- 2. FORÇAR LARGURA TOTAL --- */
+    body {
+        background-color: #fdfbf7 !important; /* Cor de Papel */
+        margin: 0 !important;
+    }
+
+    /* Força as colunas do Blogger a abrirem espaço */
+    .content-outer, .column-center-outer, .main-outer, .region-inner {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+    }
+
+    /* --- 3. ESTILO DO MENU --- */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap');
+
+    .oe-menu-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 50px 20px;
+        font-family: 'Lato', sans-serif;
+        color: #1a1a1a;
+        background-color: #fdfbf7;
+        min-height: 100vh;
+    }
+
+    .page-title {
+        font-family: 'Cinzel', serif;
+        text-align: center;
+        color: #8a0b0b;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        border-bottom: 4px double #8a0b0b;
+        padding-bottom: 20px;
+    }
+
+    .group-label {
+        color: #c5a059;
+        font-family: 'Cinzel', serif;
+        font-size: 1.2rem;
+        margin-top: 40px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #e0e0e0;
+        padding-bottom: 5px;
+    }
+
+    /* GRID DE BOTÕES */
+    .btn-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 15px;
+    }
+
+    .menu-btn {
+        display: block;
+        background: #fff;
+        border: 1px solid #dcdcdc;
+        padding: 20px;
+        text-decoration: none;
+        color: #1a1a1a;
+        font-weight: 700;
+        transition: 0.2s;
+        border-left: 5px solid #c5a059; /* Tarja Dourada */
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .menu-btn:hover {
+        background: #fffbf0;
+        border-color: #8a0b0b;
+        border-left-color: #8a0b0b;
+        color: #8a0b0b;
+        transform: translateY(-2px);
+    }
+
+    .menu-btn small {
+        display: block;
+        font-weight: normal;
+        color: #666;
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+
+    /* RODAPÉ */
+    .footer-nav {
+        text-align: center;
+        margin-top: 60px;
+        padding-top: 20px;
+        border-top: 1px solid #c5a059;
+    }
+    .btn-back {
+        color: #8a0b0b;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-weight: bold;
+        border: 1px solid #8a0b0b;
+        padding: 10px 20px;
+        border-radius: 4px;
+    }
+    .btn-back:hover { background: #8a0b0b; color: #fff; }
+
+</style>
+
+<div class="oe-menu-container">
+    <h1 class="page-title">Preces Eucharisticae</h1>
+    <div style="text-align:center; font-style:italic; margin-bottom:40px;">Selecione a Oração desejada:</div>
+
+    <div class="group-label">Ordinário</div>
+    <div class="btn-grid">
+        <a href="/p/oracao-eucaristica-i.html" class="menu-btn">Oração Eucarística I <small>Cânon Romano</small></a>
+        <a href="/p/oracao-eucaristica-ii.html" class="menu-btn">Oração Eucarística II <small>Santo Hipólito (Breve)</small></a>
+        <a href="/p/oracao-eucaristica-iii.html" class="menu-btn">Oração Eucarística III <small>Domingos e Festas</small></a>
+        <a href="/p/oracao-eucaristica-iv.html" class="menu-btn">Oração Eucarística IV <small>História da Salvação</small></a>
+        <a href="/p/oracao-eucaristica-v.html" class="menu-btn">Oração Eucarística V <small>Congresso de Manaus</small></a>
+    </div>
+
+    <div class="group-label">Diversas Circunstâncias</div>
+    <div class="btn-grid">
+        <a href="/p/oracao-eucaristica-div-i.html" class="menu-btn">I - A Igreja a caminho</a>
+        <a href="/p/oracao-eucaristica-div-ii.html" class="menu-btn">II - Deus guia a sua Igreja</a>
+        <a href="/p/oracao-eucaristica-div-iii.html" class="menu-btn">III - Jesus, caminho para o Pai</a>
+        <a href="/p/oracao-eucaristica-div-iv.html" class="menu-btn">IV - Jesus passa fazendo o bem</a>
+    </div>
+
+    <div class="group-label">Especiais</div>
+    <div class="btn-grid">
+        <a href="/p/oracao-eucaristica-rec-i.html" class="menu-btn">Reconciliação I</a>
+        <a href="/p/oracao-eucaristica-rec-ii.html" class="menu-btn">Reconciliação II</a>
+        <a href="/p/oracao-eucaristica-criancas.html" class="menu-btn">Com Crianças (I, II e III)</a>
+    </div>
+
+    <div class="footer-nav">
+        <a href="https://liturgia-br.blogspot.com/p/missal-romano.html" class="btn-back">← Voltar ao Missal</a>
+    </div>
+</div>

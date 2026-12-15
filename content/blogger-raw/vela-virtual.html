@@ -1,0 +1,304 @@
+<!--
+  liturgia.br | Velário Virtual
+  Página completa para colar no modo HTML do editor de páginas do Blogger.
+  Mantém Firebase Realtime Database: decide-brasil / velas_v4_final.
+-->
+<div id="liturgia-vela">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+    #liturgia-vela {
+      --ink: #1a1714;
+      --ink-soft: #6b6560;
+      --muted: #6b6560;
+      --paper: #f7f5f0;
+      --surface: #fff;
+      --line: #e2ddd6;
+      --gold: #8a6d1f;
+      --gold-soft: rgba(46,125,50,.1);
+      --church: #2e7d32;
+      --church-light: rgba(46,125,50,.1);
+      --shadow: 0 2px 14px rgba(0,0,0,.06);
+      --radius: 20px;
+      color: var(--ink);
+      font-family: Outfit, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      background: var(--paper);
+      min-height: 100vh;
+      padding-bottom: 42px;
+    }
+    #liturgia-vela *, #liturgia-vela *::before, #liturgia-vela *::after { box-sizing: border-box; }
+    #liturgia-vela a { color: inherit; }
+    #liturgia-vela button, #liturgia-vela input, #liturgia-vela select, #liturgia-vela textarea { font: inherit; }
+    #liturgia-vela .lv-shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    #liturgia-vela .lv-header { position:sticky; top:0; z-index:1000; background:var(--surface); border-bottom:2px solid var(--liturgical,var(--church)); }
+    #liturgia-vela .lv-header-inner { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    #liturgia-vela .lv-brand { display:block; text-decoration:none; font-family:var(--serif, "Cormorant Garamond",serif); font-size:2rem; font-weight:700; line-height:1; letter-spacing:-.5px; }
+    #liturgia-vela .lv-brand span { color:var(--liturgical,var(--church)); font-style:italic; }
+    #liturgia-vela .lv-brand small { display:block; margin-top:4px; color:var(--muted); font-family:var(--sans,"Outfit",sans-serif); font-size:.64rem; font-weight:500; letter-spacing:3px; text-transform:uppercase; }
+    #liturgia-vela .lv-home { text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:24px; padding:8px 16px; font-size:.85rem; font-weight:600; transition:color .2s,border-color .2s; }
+    #liturgia-vela .lv-home:hover { color:var(--liturgical,var(--church)); border-color:var(--liturgical,var(--church)); }
+    #liturgia-vela .lv-main { padding-top:36px; }
+    #liturgia-vela .lv-hero { position:relative; overflow:hidden; text-align:left; background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--liturgical,var(--church)); border-radius:12px; padding:32px; box-shadow:var(--shadow); }
+    #liturgia-vela .lv-hero::before { content:none; }
+    #liturgia-vela .lv-eyebrow { display:inline-flex; align-items:center; gap:8px; border-radius:999px; background:var(--church-light); color:var(--liturgical,var(--church)); padding:6px 13px; font-size:.75rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; }
+    #liturgia-vela .lv-dot { width:8px; height:8px; border-radius:50%; background:var(--liturgical,#455d49); }
+    #liturgia-vela h1, #liturgia-vela h2, #liturgia-vela h3 { font-family:var(--serif,"Cormorant Garamond",Georgia,serif); line-height:1.18; }
+    #liturgia-vela .lv-hero h1 { position:relative; margin:14px 0 6px; font-size:2.45rem; font-weight:600; letter-spacing:-.02em; }
+    #liturgia-vela .lv-hero .lv-quote { max-width:700px; margin:0; color:var(--ink-soft); font-family:var(--serif,"Cormorant Garamond",Georgia,serif); font-size:1.18rem; font-style:italic; }
+    #liturgia-vela .lv-quote cite { display:block; margin-top:2px; color:var(--muted); font-family:var(--sans,"Outfit",sans-serif); font-size:.78rem; font-style:normal; }
+    #liturgia-vela .lv-stats { margin:15px 0 0; display:inline-flex; align-items:center; gap:8px; padding:0; color:var(--muted); font-size:.8rem; font-weight:500; }
+    #liturgia-vela .lv-stat-number { color:var(--liturgical,var(--church)); font-size:1rem; font-weight:700; font-variant-numeric:tabular-nums; }
+    #liturgia-vela .lv-section-head { margin:38px 0 16px; display:flex; align-items:end; justify-content:space-between; gap:16px; }
+    #liturgia-vela .lv-section-head h2 { margin:0; font-size:1.6rem; font-weight:600; }
+    #liturgia-vela .lv-section-head::after { content:""; height:1px; flex:1; background:var(--line); }
+    #liturgia-vela .lv-section-head p { margin:4px 0 0; color:var(--muted); font-size:.9rem; }
+    #liturgia-vela .lv-controls { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; margin:18px 0 25px; }
+    #liturgia-vela .lv-search { width:100%; min-width:0; min-height:50px; padding:12px 17px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:13px; outline:none; box-shadow:0 2px 8px rgba(23,37,59,.03); }
+    #liturgia-vela .lv-search:focus, #liturgia-vela .lv-field:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(179,138,69,.16); }
+    #liturgia-vela .lv-button { min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:22px; padding:9px 17px; background:var(--liturgical,var(--church)); color:#fff; font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; cursor:pointer; text-decoration:none; transition:filter .18s,box-shadow .18s; }
+    #liturgia-vela .lv-button:hover { filter:brightness(1.1); box-shadow:0 4px 16px rgba(0,0,0,.14); }
+    #liturgia-vela .lv-button:focus-visible, #liturgia-vela .lv-home:focus-visible, #liturgia-vela .lv-close:focus-visible { outline:3px solid #d7b975; outline-offset:3px; }
+    #liturgia-vela .lv-button:disabled { opacity:.65; cursor:wait; transform:none; }
+    #liturgia-vela .lv-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+    #liturgia-vela .lv-card { position:relative; display:flex; min-width:0; flex-direction:column; align-items:center; text-align:center; padding:20px 18px 17px; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:0 2px 10px var(--shadow); cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s; }
+    #liturgia-vela .lv-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    #liturgia-vela .lv-card:focus-visible { outline:3px solid rgba(179,138,69,.6); outline-offset:3px; }
+    #liturgia-vela .lv-card h3 { max-width:100%; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:1.2rem; font-weight:600; }
+    #liturgia-vela .lv-location { margin:4px 0 8px; color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+    #liturgia-vela .lv-motive { display:-webkit-box; min-height:2.9em; margin:8px 0 12px; overflow:hidden; color:var(--ink-soft); font-family:var(--serif,"Cormorant Garamond",Georgia,serif); font-size:1.05rem; font-style:italic; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+    #liturgia-vela .lv-ago { margin-top:auto; color:#86672f; font-size:.76rem; font-weight:700; }
+    #liturgia-vela .lv-empty { grid-column:1/-1; padding:36px 20px; border:1px dashed var(--line); border-radius:16px; color:var(--muted); background:rgba(255,254,250,.7); text-align:center; }
+    #liturgia-vela .lv-empty strong { display:block; margin-bottom:4px; color:var(--ink); font-family:var(--serif,"Cormorant Garamond",serif); font-size:1.15rem; }
+    #liturgia-vela .lv-candle { height:65px; width:50px; position:relative; display:flex; justify-content:center; align-items:flex-end; margin:5px auto 0; }
+    #liturgia-vela .lv-wax { position:relative; width:25px; height:37px; border-radius:4px 4px 3px 3px; background:linear-gradient(90deg,#e9e5da,#fffdf7 48%,#e8e2d5); box-shadow:inset 0 -3px 5px rgba(23,37,59,.08),0 2px 4px rgba(23,37,59,.08); }
+    #liturgia-vela .lv-wick { position:absolute; top:-6px; left:50%; width:2px; height:7px; border-radius:2px; background:#47443e; transform:translateX(-50%); }
+    #liturgia-vela .lv-flame { position:absolute; top:-24px; left:50%; width:12px; height:22px; border-radius:55% 45% 45% 45%; background:radial-gradient(ellipse at 50% 75%,#fff 0 12%,#ffe783 35%,#f4aa36 67%,rgba(244,170,54,0) 100%); transform:translateX(-50%); transform-origin:bottom center; }
+    #liturgia-vela .lv-flame.lv-burning { animation:lv-flicker 2.3s ease-in-out infinite alternate; }
+    @keyframes lv-flicker { 0%,100%{transform:translateX(-50%) scale(1);opacity:.92} 45%{transform:translateX(-52%) scale(1.08,.95);opacity:1} 75%{transform:translateX(-48%) scale(.96,1.04);opacity:.86} }
+    #liturgia-vela .lv-footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); text-align:center; font-size:.83rem; }
+    #liturgia-vela .lv-footer a { color:var(--ink); font-weight:650; text-decoration-thickness:1px; text-underline-offset:3px; }
+    #liturgia-vela .lv-backdrop { position:fixed; inset:0; z-index:99999; display:none; align-items:center; justify-content:center; overflow:auto; padding:20px; background:rgba(15,27,44,.7); backdrop-filter:blur(4px); }
+    #liturgia-vela .lv-backdrop.lv-open { display:flex; }
+    #liturgia-vela .lv-modal { position:relative; width:min(100%,520px); max-height:min(90dvh,820px); overflow-y:auto; padding:clamp(23px,5vw,38px); border:1px solid rgba(255,255,255,.4); border-top:4px solid var(--liturgical,var(--gold)); border-radius:20px; background:var(--surface); box-shadow:0 24px 70px rgba(0,0,0,.28); animation:lv-enter .2s ease-out; }
+    @keyframes lv-enter { from{opacity:0;transform:translateY(9px)} to{opacity:1;transform:translateY(0)} }
+    #liturgia-vela .lv-modal h2 { margin:0 38px 20px 0; font-size:1.7rem; }
+    #liturgia-vela .lv-close { position:absolute; top:12px; right:14px; width:42px; height:42px; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:1.7rem; cursor:pointer; }
+    #liturgia-vela .lv-close:hover { background:var(--paper); color:var(--ink); }
+    #liturgia-vela .lv-field-row { margin:0 0 16px; }
+    #liturgia-vela .lv-field-row label { display:block; margin-bottom:6px; color:var(--ink); font-size:.87rem; font-weight:700; }
+    #liturgia-vela .lv-field { display:block; width:100%; min-height:47px; padding:11px 13px; border:1px solid var(--line); border-radius:10px; outline:none; background:#fff; color:var(--ink); }
+    #liturgia-vela textarea.lv-field { min-height:120px; resize:vertical; }
+    #liturgia-vela .lv-city-row { display:grid; grid-template-columns:minmax(0,1fr) 100px; gap:12px; }
+    #liturgia-vela .lv-privacy { margin:2px 0 16px; color:var(--muted); font-size:.78rem; }
+    #liturgia-vela .lv-form-error { min-height:1.35em; margin:0 0 8px; color:#a13131; font-size:.86rem; }
+    #liturgia-vela .lv-detail { text-align:center; }
+    #liturgia-vela .lv-detail h2 { margin:5px 32px 3px; }
+    #liturgia-vela .lv-detail .lv-location { margin-bottom:18px; }
+    #liturgia-vela .lv-detail .lv-motive-box { margin:20px 0 14px; padding:19px; border-left:3px solid var(--liturgical,var(--church)); border-radius:0 6px 6px 0; background:var(--paper); color:var(--ink-soft); font-family:var(--serif,"Cormorant Garamond",serif); font-size:1.12rem; font-style:italic; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; }
+    #liturgia-vela .lv-date { color:var(--muted); font-size:.82rem; }
+    #liturgia-vela .lv-toast { position:fixed; z-index:100001; left:50%; bottom:20px; width:max-content; max-width:calc(100% - 32px); padding:12px 18px; border-radius:12px; background:var(--ink); color:white; box-shadow:var(--shadow); opacity:0; pointer-events:none; transform:translate(-50%,12px); transition:opacity .2s,transform .2s; }
+    #liturgia-vela .lv-toast.lv-show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:760px) { #liturgia-vela .lv-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:520px) {
+      #liturgia-vela .lv-shell { width:min(100% - 28px,1120px); }
+      #liturgia-vela .lv-header-inner { min-height:62px; }
+      #liturgia-vela .lv-brand { font-size:1.7rem; }
+      #liturgia-vela .lv-home { padding:8px 11px; font-size:.8rem; }
+      #liturgia-vela .lv-main { padding-top:18px; }
+      #liturgia-vela .lv-hero { border-radius:20px; padding:30px 18px 25px; }
+      #liturgia-vela .lv-hero::before { right:-5%; top:0; }
+      #liturgia-vela .lv-stats { margin-top:19px; font-size:.79rem; }
+      #liturgia-vela .lv-section-head { margin-top:28px; }
+      #liturgia-vela .lv-controls { grid-template-columns:1fr; gap:9px; margin:13px 0 18px; }
+      #liturgia-vela .lv-controls .lv-button { width:100%; }
+      #liturgia-vela .lv-grid { grid-template-columns:1fr; gap:12px; }
+      #liturgia-vela .lv-card { display:grid; grid-template-columns:58px minmax(0,1fr); grid-template-rows:auto auto auto; gap:0 9px; padding:15px; text-align:left; }
+      #liturgia-vela .lv-card .lv-candle { grid-column:1; grid-row:1/4; align-self:center; margin:0 auto; }
+      #liturgia-vela .lv-card h3, #liturgia-vela .lv-card .lv-location, #liturgia-vela .lv-card .lv-motive, #liturgia-vela .lv-card .lv-ago { grid-column:2; }
+      #liturgia-vela .lv-card h3 { align-self:end; font-size:1.05rem; }
+      #liturgia-vela .lv-card .lv-location { margin:2px 0 0; font-size:.68rem; }
+      #liturgia-vela .lv-card .lv-motive { min-height:0; margin:5px 0 2px; font-size:.9rem; }
+      #liturgia-vela .lv-card .lv-ago { margin-top:5px; }
+      #liturgia-vela .lv-modal { padding:25px 19px; }
+      #liturgia-vela .lv-city-row { grid-template-columns:minmax(0,1fr) 82px; }
+      #liturgia-vela .lv-footer { margin-top:30px; }
+    }
+    @media (prefers-reduced-motion:reduce) { #liturgia-vela *,#liturgia-vela *::before,#liturgia-vela *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+  </style>
+
+  <header class="lv-header">
+    <div class="lv-shell lv-header-inner">
+      <a class="lv-brand" href="https://liturgia-br.blogspot.com/p/home.html" aria-label="Liturgia.br — página inicial">Liturgia<span>.br</span><small>In Meridie</small></a>
+      <a class="lv-home" href="https://liturgia-br.blogspot.com/p/home.html">← <span>Voltar para Home</span></a>
+    </div>
+  </header>
+
+  <main class="lv-shell lv-main">
+    <section class="lv-hero" aria-labelledby="lv-title">
+      <span class="lv-eyebrow"><span class="lv-dot" aria-hidden="true"></span><span id="lv-season">Tempo litúrgico</span></span>
+      <h1 id="lv-title">Velário Virtual</h1>
+      <p class="lv-quote">“Eu sou a luz do mundo; quem me segue não andará nas trevas, mas terá a luz da vida.”<cite>João 8,12</cite></p>
+      <div class="lv-stats" aria-live="polite"><span aria-hidden="true">✦</span> Chamas iluminando o altar: <span class="lv-stat-number" id="lv-count">—</span></div>
+    </section>
+
+    <section aria-labelledby="lv-wall-title">
+      <div class="lv-section-head"><div><h2 id="lv-wall-title">Orações confiadas ao altar</h2><p>Una-se em oração às intenções da comunidade.</p></div></div>
+      <div class="lv-controls">
+        <input class="lv-search" id="lv-search" type="search" autocomplete="off" aria-label="Buscar velas" placeholder="Buscar por nome, cidade ou intenção…">
+        <button class="lv-button" type="button" id="lv-open-form"><span aria-hidden="true">＋</span> Acender uma vela</button>
+      </div>
+      <div class="lv-grid" id="lv-grid" aria-live="polite"><div class="lv-empty"><strong>Preparando o altar…</strong>Carregando as intenções da comunidade.</div></div>
+    </section>
+    <footer class="lv-footer">“Ad Maiorem Dei Gloriam” · <a href="https://liturgia-br.blogspot.com/p/home.html">Liturgia.br</a></footer>
+  </main>
+
+  <div class="lv-backdrop" id="lv-form-modal" role="dialog" aria-modal="true" aria-labelledby="lv-form-title" aria-hidden="true">
+    <div class="lv-modal">
+      <button class="lv-close" type="button" data-close aria-label="Fechar">×</button>
+      <h2 id="lv-form-title">Acender uma chama</h2>
+      <form id="lv-form" novalidate>
+        <div class="lv-field-row"><label for="lv-name">Seu nome</label><input class="lv-field" id="lv-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Como deseja ser lembrado na prece?" required></div>
+        <div class="lv-city-row">
+          <div class="lv-field-row"><label for="lv-city">Cidade</label><input class="lv-field" id="lv-city" name="city" type="text" maxlength="60" autocomplete="address-level2" placeholder="Sua cidade" required></div>
+          <div class="lv-field-row"><label for="lv-state">UF</label><select class="lv-field" id="lv-state" name="state" autocomplete="address-level1" required><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+        </div>
+        <div class="lv-field-row"><label for="lv-motive">Sua intenção</label><textarea class="lv-field" id="lv-motive" name="motive" maxlength="500" placeholder="Escreva seu pedido, agradecimento ou oração…" required></textarea></div>
+        <p class="lv-privacy">Ao oferecer a vela, sua intenção e o nome/cidade informados ficarão visíveis publicamente neste velário.</p>
+        <p class="lv-form-error" id="lv-form-error" aria-live="polite"></p>
+        <button class="lv-button" id="lv-submit" type="submit" style="width:100%">Oferecer vela</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="lv-backdrop" id="lv-detail-modal" role="dialog" aria-modal="true" aria-labelledby="lv-detail-name" aria-hidden="true">
+    <div class="lv-modal lv-detail">
+      <button class="lv-close" type="button" data-close aria-label="Fechar">×</button>
+      <div class="lv-candle" aria-hidden="true"><div class="lv-wax"><i class="lv-wick"></i><i class="lv-flame lv-burning"></i></div></div>
+      <h2 id="lv-detail-name"></h2><p class="lv-location" id="lv-detail-location"></p>
+      <div class="lv-motive-box" id="lv-detail-motive"></div><p class="lv-date" id="lv-detail-date"></p>
+    </div>
+  </div>
+  <div class="lv-toast" id="lv-toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+(function () {
+  'use strict';
+  const root = document.getElementById('liturgia-vela');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Calendário gregoriano: Páscoa e principais limites do ano litúrgico.
+  function easter(year) {
+    const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+    return new Date(year,month-1,day);
+  }
+  function dateOnly(d) { return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+  function addDays(d,n) { const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+  function seasonForToday() {
+    const today=dateOnly(new Date()), y=today.getFullYear(), p=easter(y), ash=addDays(p,-46), pent=addDays(p,49);
+    const adventStart=(year)=>{ const nov30=new Date(year,10,30); return addDays(nov30,(7-nov30.getDay())%7); };
+    const advent=adventStart(y), christmas=new Date(y,11,25), nextAdvent=adventStart(y+1);
+    let name,color;
+    if(today>=ash && today<p){name='Quaresma';color='#70458a';}
+    else if(today>=p && today<=pent){name='Tempo Pascal';color='#b38a45';}
+    else if(today>=advent && today<christmas){name='Advento';color='#70458a';}
+    else if(today>=christmas || today<advent){
+      // Após o Batismo do Senhor (domingo após 6 de janeiro, salvo 7/8 de janeiro), inicia-se o Tempo Comum.
+      const jan6=new Date(y,0,6), baptism=addDays(jan6,(7-jan6.getDay())%7 || 7);
+      if(today>=christmas && today<=addDays(baptism,1)){name='Tempo do Natal';color='#b38a45';}
+      else {name='Tempo Comum';color='#455d49';}
+    } else {name='Tempo Comum';color='#455d49';}
+    // Ajuste entre domingo de Pentecostes e o Advento, que inclui o Tempo Comum.
+    if(today>pent && today<advent){name='Tempo Comum';color='#455d49';}
+    root.style.setProperty('--liturgical',color);
+    root.querySelector('#lv-season').textContent=name;
+  }
+  seasonForToday();
+
+  const grid=root.querySelector('#lv-grid'), count=root.querySelector('#lv-count'), search=root.querySelector('#lv-search');
+  const formModal=root.querySelector('#lv-form-modal'), detailModal=root.querySelector('#lv-detail-modal');
+  let allCandles=[], toastTimer, previousFocus=null, dbRef=null;
+  function safeText(value,max) { return String(value == null ? '' : value).trim().slice(0,max); }
+  function showToast(text) { const t=root.querySelector('#lv-toast'); t.textContent=text; t.classList.add('lv-show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('lv-show'),3200); }
+  function emptyState(title,body) { const box=document.createElement('div'); box.className='lv-empty'; const strong=document.createElement('strong'); strong.textContent=title; box.append(strong,document.createTextNode(body)); grid.replaceChildren(box); }
+  function relativeTime(timestamp) {
+    const seconds=Math.max(0,Math.floor((Date.now()-Number(timestamp||Date.now()))/1000));
+    if(seconds<60)return 'Agora mesmo'; const mins=Math.floor(seconds/60); if(mins<60)return mins===1?'Há 1 minuto':`Há ${mins} minutos`;
+    const hours=Math.floor(mins/60); if(hours<24)return hours===1?'Há 1 hora':`Há ${hours} horas`;
+    const days=Math.floor(hours/24); return days===1?'Ontem':`Há ${days} dias`;
+  }
+  function makeCandle() { const wrap=document.createElement('div'); wrap.className='lv-candle'; wrap.setAttribute('aria-hidden','true'); wrap.innerHTML='<div class="lv-wax"><i class="lv-wick"></i><i class="lv-flame"></i></div>'; return wrap; }
+  function showDetails(item) {
+    root.querySelector('#lv-detail-name').textContent=safeText(item.name,60)||'Intenção de oração';
+    root.querySelector('#lv-detail-location').textContent=[safeText(item.city,60),safeText(item.state,2)].filter(Boolean).join(' • ');
+    root.querySelector('#lv-detail-motive').textContent=safeText(item.motive,500);
+    const stamp=Number(item.timestamp); root.querySelector('#lv-detail-date').textContent=stamp?`Vela acesa em ${new Date(stamp).toLocaleString('pt-BR',{dateStyle:'long',timeStyle:'short'})}`:'';
+    openModal(detailModal);
+  }
+  function render() {
+    const term=search.value.trim().toLocaleLowerCase('pt-BR');
+    const matching=allCandles.filter(item=>[item.name,item.city,item.state,item.motive].some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(term)));
+    if(!allCandles.length){emptyState('O velário está vazio','Seja a primeira pessoa a acender uma luz e confiar sua intenção ao altar.');return;}
+    if(!matching.length){emptyState('Nenhuma vela encontrada','Tente buscar por outro nome, cidade ou palavra da intenção.');return;}
+    const fragment=document.createDocumentFragment();
+    matching.forEach(item=>{
+      const card=document.createElement('article'); card.className='lv-card'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-label',`Ver intenção de ${safeText(item.name,60)}`);
+      card.appendChild(makeCandle());
+      const name=document.createElement('h3'); name.textContent=safeText(item.name,60)||'Intenção de oração'; card.appendChild(name);
+      const loc=document.createElement('p'); loc.className='lv-location'; loc.textContent=[safeText(item.city,60),safeText(item.state,2)].filter(Boolean).join(' • '); card.appendChild(loc);
+      const motive=document.createElement('p'); motive.className='lv-motive'; motive.textContent=`“${safeText(item.motive,500)}”`; card.appendChild(motive);
+      const ago=document.createElement('span'); ago.className='lv-ago'; ago.textContent=relativeTime(item.timestamp); card.appendChild(ago);
+      card.addEventListener('click',()=>showDetails(item)); card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showDetails(item);}});
+      fragment.appendChild(card);
+    });
+    grid.replaceChildren(fragment);
+    observeFlames();
+  }
+  let observer;
+  function observeFlames(){
+    if(!('IntersectionObserver' in window)){root.querySelectorAll('.lv-flame').forEach(el=>el.classList.add('lv-burning'));return;}
+    if(observer)observer.disconnect();
+    observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('lv-burning',entry.isIntersecting)),{rootMargin:'80px'});
+    root.querySelectorAll('.lv-card').forEach(card=>observer.observe(card));
+  }
+  function openModal(modal){ previousFocus=document.activeElement; modal.classList.add('lv-open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; const first=modal.querySelector('input,textarea,select,button'); if(first) setTimeout(()=>first.focus(),30); }
+  function closeModal(modal){ modal.classList.remove('lv-open'); modal.setAttribute('aria-hidden','true'); if(!formModal.classList.contains('lv-open')&&!detailModal.classList.contains('lv-open'))document.body.style.overflow=''; if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus(); }
+  root.querySelector('#lv-open-form').addEventListener('click',()=>openModal(formModal));
+  root.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',()=>closeModal(btn.closest('.lv-backdrop'))));
+  [formModal,detailModal].forEach(modal=>modal.addEventListener('click',e=>{if(e.target===modal)closeModal(modal);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){[formModal,detailModal].forEach(m=>{if(m.classList.contains('lv-open'))closeModal(m);});}});
+  search.addEventListener('input',render);
+  root.querySelector('#lv-form').addEventListener('submit',async function(e){
+    e.preventDefault(); const name=safeText(root.querySelector('#lv-name').value,60),city=safeText(root.querySelector('#lv-city').value,60),state=safeText(root.querySelector('#lv-state').value,2),motive=safeText(root.querySelector('#lv-motive').value,500),err=root.querySelector('#lv-form-error'),submit=root.querySelector('#lv-submit');
+    err.textContent=''; if(!name||!city||!state||!motive){err.textContent='Preencha todos os campos para oferecer sua vela.';return;}
+    if(!dbRef){err.textContent='O serviço está indisponível no momento. Tente novamente mais tarde.';return;}
+    submit.disabled=true; submit.textContent='Acendendo…';
+    try { await dbRef.push({name,city,state,motive,timestamp:Date.now()}); this.reset(); closeModal(formModal); showToast('Sua prece foi elevada ao altar.'); }
+    catch(error){console.error('Falha ao registrar vela:',error);err.textContent='Não foi possível acender a vela. Verifique sua conexão e tente novamente.';}
+    finally{submit.disabled=false;submit.textContent='Oferecer vela';}
+  });
+
+  const firebaseConfig={apiKey:'AIzaSyAeJrBDFj7et1gRYheS2lLZQYqdc_USjiw',authDomain:'decide-brasil.firebaseapp.com',databaseURL:'https://decide-brasil-default-rtdb.firebaseio.com',projectId:'decide-brasil',storageBucket:'decide-brasil.firebasestorage.app',messagingSenderId:'985799420045',appId:'1:985799420045:web:a97d04c75014d070915ac4'};
+  function connectFirebase(){
+    if(!window.firebase||!firebase.database){emptyState('Não foi possível conectar','Recarregue a página em alguns instantes.');count.textContent='—';return;}
+    try {
+      if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+      dbRef=firebase.database().ref('velas_v4_final');
+      dbRef.limitToLast(100).on('value',snapshot=>{
+        allCandles=[]; snapshot.forEach(child=>{const d=child.val()||{}; allCandles.push({name:safeText(d.name,60),city:safeText(d.city,60),state:safeText(d.state,2),motive:safeText(d.motive,500),timestamp:Number(d.timestamp)||0});});
+        allCandles.sort((a,b)=>b.timestamp-a.timestamp); count.textContent=String(allCandles.length); render();
+      },error=>{console.error('Falha ao ler velário:',error);emptyState('Não foi possível carregar as velas','Verifique sua conexão e tente novamente.');});
+    } catch(error){console.error('Falha ao iniciar Firebase:',error);emptyState('Não foi possível conectar','Tente novamente mais tarde.');}
+  }
+  if(window.firebase) connectFirebase();
+  else { const timer=setInterval(()=>{if(window.firebase){clearInterval(timer);connectFirebase();}},100); setTimeout(()=>{clearInterval(timer);if(!dbRef){emptyState('Não foi possível conectar','Recarregue a página em alguns instantes.');}},10000); }
+})();
+</script>

@@ -1,0 +1,85 @@
+/* Símbolos Litúrgicos: catálogo com busca, categorias e ficha (CatalogoSimbolos.tsx). */
+.simbolos-abertura { position: relative; overflow: hidden; }
+.simbolos-abertura__fundo { position: absolute; inset: -6px 0 auto; font-family: var(--serif); font-size: clamp(3rem, 10vw, 7rem); font-style: italic; color: var(--ouro); opacity: .08; white-space: nowrap; pointer-events: none; }
+.simbolos-abertura h1 em { color: var(--ouro); }
+.simbolos-abertura .ed-lead { max-width: 60ch; margin: 14px auto 0; }
+.simbolos-abertura__selos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 20px 0 0; }
+.simbolos-abertura__selos li { padding: 5px 14px; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--liturgica); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+
+.catalogo__controles { position: sticky; top: 72px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 30px; padding: 14px 16px; background: color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--borda); border-radius: var(--r-lg); }
+.catalogo__busca { position: relative; flex: 1 1 260px; }
+.catalogo__busca i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--texto-sub); }
+.catalogo__busca input { width: 100%; padding: 11px 16px 11px 42px; font: inherit; font-size: .95rem; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+.catalogo__busca input:focus { outline: none; border-color: var(--liturgica); box-shadow: 0 0 0 3px rgba(var(--liturgica-rgb), .15); }
+.catalogo__categorias { display: flex; flex-wrap: wrap; gap: 6px; }
+.catalogo__pilula { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; font: 600 .72rem var(--sans); letter-spacing: .04em; color: var(--texto-sub); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; transition: var(--t); }
+.catalogo__pilula i { color: var(--ouro); }
+.catalogo__pilula:hover { color: var(--liturgica); border-color: var(--liturgica); }
+.catalogo__pilula.is-ativa { color: #fff; background: var(--liturgica); border-color: var(--liturgica); }
+.catalogo__pilula.is-ativa i { color: inherit; }
+.catalogo__contagem { margin: 0 0 0 auto; font-size: .76rem; color: var(--texto-sub); white-space: nowrap; }
+.catalogo__vazio { padding: 50px 20px; text-align: center; color: var(--texto-sub); }
+.catalogo__vazio i { font-size: 2rem; color: var(--ouro); }
+
+.catalogo__secao { margin-bottom: 44px; scroll-margin-top: 170px; }
+.catalogo__cabecalho { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--borda); }
+.catalogo__cabecalho h2 { margin: 0; font-size: 1.7rem; }
+.catalogo__cabecalho h2::after { display: none; }
+.catalogo__cabecalho p { margin: 2px 0 0; font-size: .9rem; color: var(--texto-sub); }
+.catalogo__icone { flex: 0 0 48px; height: 48px; display: grid; place-items: center; font-size: 1.2rem; color: var(--ouro); background: var(--superficie); border: 1px solid var(--borda); border-radius: 50%; }
+.catalogo__n { margin-left: auto; font-family: var(--serif); font-size: 2rem; font-weight: 700; color: var(--borda); }
+
+.catalogo__grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.catalogo__grade li { margin: 0; }
+.simbolo { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; font: inherit; color: inherit; text-align: left; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); overflow: hidden; cursor: pointer; box-shadow: var(--ed-sombra); transition: var(--t); }
+.simbolo:hover { transform: translateY(-4px); border-color: var(--ouro); box-shadow: var(--ed-sombra-alta); }
+.simbolo:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+.simbolo__visual { display: grid; place-items: center; height: 140px; background: radial-gradient(circle, rgba(var(--ouro-rgb), .14), transparent 70%), #1d2a22; }
+.simbolo__visual img { max-width: 70%; max-height: 110px; object-fit: contain; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .4)); }
+.simbolo__glifo { font-family: var(--serif); font-size: 3.4rem; line-height: 1; color: #e8c97a; text-shadow: 0 4px 18px rgba(0, 0, 0, .4); }
+.simbolo__info { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; }
+.simbolo__nome { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; line-height: 1.2; color: var(--liturgica); }
+.simbolo__latim { font-family: var(--serif); font-style: italic; font-size: .92rem; color: var(--ouro); }
+.simbolo__resumo { margin-top: 6px; font-size: .86rem; line-height: 1.5; color: var(--texto-sub); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+.ficha { width: min(760px, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: var(--r-lg); background: var(--superficie); color: var(--texto); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); overflow: hidden; }
+.ficha::backdrop { background: rgba(15, 20, 17, .72); backdrop-filter: blur(3px); }
+.ficha__caixa { display: flex; flex-direction: column; max-height: 90vh; }
+.ficha__topo { position: relative; display: grid; place-items: center; flex: 0 0 170px; background: radial-gradient(circle, rgba(var(--ouro-rgb), .2), transparent 70%), #1d2a22; }
+.ficha__glifo { font-family: var(--serif); font-size: 5rem; line-height: 1; color: #e8c97a; }
+.ficha__imagem { max-width: 130px; max-height: 130px; object-fit: contain; filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .4)); }
+.ficha__fechar { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); border-radius: 50%; cursor: pointer; }
+.ficha__fechar:hover { background: rgba(255, 255, 255, .25); }
+.ficha__corpo { overflow-y: auto; padding: 24px 30px; }
+.ficha__categoria { margin: 0; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro); }
+.ficha__titulo { display: block; margin: 4px 0 0; font-size: 2rem; color: var(--liturgica); }
+.ficha__titulo::after { display: none; }
+.ficha__latim { margin: 2px 0 18px; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--texto-sub); }
+.ficha__bloco { margin-top: 22px; padding: 16px 18px; background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.ficha__bloco h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--liturgica); }
+.ficha__bloco h3 i { color: var(--ouro); }
+.ficha__bloco p { margin: 8px 0 0; font-size: .95em; }
+.ficha__chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.ficha__chips li { padding: 3px 10px; font-size: .78rem; font-weight: 600; color: var(--liturgica); background: rgba(var(--liturgica-rgb), .08); border-radius: 999px; }
+.ficha__chips--usos { margin-top: 10px; }
+.ficha__chips--usos li { color: var(--ouro); background: rgba(var(--ouro-rgb), .1); }
+.ficha__nav { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--borda); }
+.ficha__nav button { flex: 1; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; font: 600 .8rem var(--sans); color: var(--liturgica); background: none; border: 1px solid var(--borda); border-radius: var(--r-sm); cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ficha__nav button:last-child { justify-content: flex-end; }
+.ficha__nav button:disabled { opacity: .4; cursor: default; }
+.ficha__nav button:not(:disabled):hover { background: var(--fundo); }
+.ficha__posicao { font-size: .76rem; color: var(--texto-sub); white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .catalogo__controles { position: static; }
+  .catalogo__categorias { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; }
+  .catalogo__pilula { flex: 0 0 auto; }
+  .catalogo__secao { scroll-margin-top: 16px; }
+  .catalogo__grade { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .simbolo__visual { height: 100px; }
+  .simbolo__resumo { display: none; }
+  .ficha { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .ficha__caixa { max-height: 100dvh; height: 100%; }
+  .ficha__corpo { padding: 20px; flex: 1; }
+  .ficha__nav button span, .ficha__nav button { font-size: .74rem; }
+}

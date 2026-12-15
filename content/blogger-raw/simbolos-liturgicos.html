@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simbolos Liturgicos | Liturgia.br</title>
+<meta name="description" content="Guia completo dos simbolos liturgicos catolicos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+  --fundo:#f7f5f0;--sup:#ffffff;--sup2:#f0ede8;--texto:#1a1714;--sub:#6b6560;
+  --borda:#e2ddd6;--sombra:rgba(0,0,0,.07);--sombra-h:rgba(0,0,0,.16);
+  --rubrica:#9b1c1c;--rubrica-rgb:155,28,28;--ouro:#c9a84c;--ouro-rgb:201,168,76;
+  --serif:'Cormorant Garamond',serif;--sans:'Outfit',sans-serif;--r:12px;--t:.28s ease;
+}
+.Header,.header-widget,.Navbar,.blog-title,.header-outer,.footer-outer,.attribution,
+.bg-photo-overlay,.date-header,.post-footer,.blog-pager,.sidebar,.feed-links{display:none!important}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);font-family:var(--sans);color:var(--texto);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* HERO */
+.hero{background:var(--texto);color:#f7f5f0;padding:72px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 90% 50%,rgba(201,168,76,.13) 0%,transparent 65%),radial-gradient(ellipse 40% 60% at 10% 80%,rgba(155,28,28,.10) 0%,transparent 60%)}
+.hero-bg{position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:10rem;color:rgba(255,255,255,.03);letter-spacing:10px;pointer-events:none;white-space:nowrap;line-height:1}
+.hero-crumb{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.hero-crumb a{color:rgba(255,255,255,.4);transition:color var(--t)}
+.hero-crumb a:hover{color:var(--ouro)}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,4.8rem);font-weight:300;line-height:1.08;letter-spacing:-1px;margin-bottom:16px}
+.hero h1 em{font-style:italic;color:var(--ouro)}
+.hero-lead{font-size:1rem;color:rgba(255,255,255,.62);max-width:600px;line-height:1.75;margin-bottom:32px}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap}
+.hero-pill{padding:5px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.14);font-size:.72rem;font-weight:700;letter-spacing:.5px;color:rgba(255,255,255,.65);text-transform:uppercase}
+
+/* CONTROL BAR */
+.ctrl-bar{background:var(--sup);border-bottom:2px solid var(--borda);position:sticky;top:0;z-index:900;box-shadow:0 2px 14px var(--sombra)}
+.ctrl-inner{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.search-wrap{display:flex;align-items:center;gap:10px;background:var(--sup2);border:2px solid var(--borda);border-radius:10px;padding:9px 16px;flex:1;min-width:200px;max-width:320px;transition:border-color var(--t),box-shadow var(--t)}
+.search-wrap:focus-within{border-color:var(--rubrica);box-shadow:0 0 0 3px rgba(var(--rubrica-rgb),.10)}
+.search-wrap i{color:var(--sub);font-size:.9rem;flex-shrink:0}
+.search-wrap input{border:none;background:transparent;outline:none;font-family:var(--sans);font-size:.88rem;color:var(--texto);width:100%}
+.search-wrap input::placeholder{color:var(--sub)}
+.clear-x{background:none;border:none;cursor:pointer;color:var(--sub);font-size:.8rem;padding:0;display:none;transition:color var(--t);flex-shrink:0}
+.clear-x:hover{color:var(--rubrica)}
+.has-val .clear-x{display:block}
+.sep{width:1px;height:24px;background:var(--borda);flex-shrink:0}
+.cat-strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;align-items:center}
+.cat-strip::-webkit-scrollbar{display:none}
+.cpill{flex-shrink:0;padding:7px 14px;border-radius:8px;font-size:.75rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase;background:transparent;border:1px solid var(--borda);color:var(--sub);cursor:pointer;transition:var(--t);white-space:nowrap;font-family:var(--sans)}
+.cpill:hover{border-color:var(--texto);color:var(--texto)}
+.cpill.on{background:var(--rubrica);color:#fff;border-color:var(--rubrica)}
+.cnt{flex-shrink:0;font-size:.78rem;font-weight:700;color:var(--sub);white-space:nowrap}
+
+/* BODY */
+.page-body{padding:44px 0 72px;position:relative;z-index:1}
+
+/* EMPTY */
+.empty{display:none;text-align:center;padding:72px 20px}
+.empty i{font-size:3rem;color:var(--borda);display:block;margin-bottom:16px}
+.empty strong{font-family:var(--serif);font-size:1.4rem;display:block;margin-bottom:8px}
+.empty p{color:var(--sub);font-size:.9rem}
+.reset-btn{background:none;border:none;color:var(--rubrica);font-weight:700;cursor:pointer;font-family:var(--sans);font-size:.9rem;text-decoration:underline}
+
+/* CAT SECTION */
+.cat-sec{margin-bottom:56px}
+.cat-hd{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--borda)}
+.cat-ico{width:42px;height:42px;border-radius:10px;background:rgba(var(--rubrica-rgb),.07);border:1px solid rgba(var(--rubrica-rgb),.14);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--rubrica);flex-shrink:0}
+.cat-title{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--texto);line-height:1}
+.cat-sub{font-size:.8rem;color:var(--sub);margin-top:3px}
+.cat-n{margin-left:auto;flex-shrink:0;background:rgba(var(--ouro-rgb),.1);border:1px solid rgba(var(--ouro-rgb),.25);color:var(--ouro);font-size:.7rem;font-weight:700;padding:3px 11px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+
+/* GRID */
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+
+/* CARD */
+.sym-card{background:var(--sup);border:1px solid var(--borda);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform var(--t),box-shadow var(--t),border-color var(--t);position:relative}
+.sym-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px var(--sombra-h);border-color:rgba(var(--ouro-rgb),.45)}
+.sym-card.gone{display:none}
+.sym-vis{height:160px;background:var(--sup2);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--borda);position:relative;overflow:hidden}
+.sym-vis img{max-width:100px;max-height:100px;object-fit:contain;transition:transform .5s ease;filter:drop-shadow(0 4px 10px rgba(0,0,0,.1))}
+.sym-card:hover .sym-vis img{transform:scale(1.09)}
+.sglyph{font-family:var(--serif);font-size:4.5rem;font-weight:300;color:var(--rubrica);opacity:.75;line-height:1;transition:transform .45s ease,opacity .3s;user-select:none}
+.sym-card:hover .sglyph{transform:scale(1.1);opacity:1}
+.sbadge{position:absolute;top:10px;left:10px;font-size:.6rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);color:#fff;padding:3px 8px;border-radius:6px}
+.shover{position:absolute;inset:0;background:rgba(var(--rubrica-rgb),.82);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--t);font-size:.75rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1px;gap:8px}
+.sym-card:hover .shover{opacity:1}
+.sinfo{padding:16px 18px}
+.sname{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--texto);margin-bottom:2px;line-height:1.2}
+.slatin{font-family:var(--serif);font-style:italic;font-size:.85rem;color:var(--ouro);margin-bottom:8px}
+.ssnip{font-size:.8rem;color:var(--sub);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* MODAL */
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(5px);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.mbg.open{display:flex}
+.mbox{background:var(--sup);border:1px solid var(--borda);border-radius:16px;max-width:720px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 28px 70px rgba(0,0,0,.32);animation:mIn .28s cubic-bezier(.4,0,.2,1);scrollbar-width:thin;scrollbar-color:var(--ouro) transparent}
+.mbox::-webkit-scrollbar{width:4px}
+.mbox::-webkit-scrollbar-thumb{background:var(--ouro);border-radius:2px}
+@keyframes mIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mtop{height:200px;background:var(--texto);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:14px 14px 0 0}
+.mtop::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,.18) 0%,transparent 70%)}
+.mglyph{font-family:var(--serif);font-size:7rem;font-weight:300;color:rgba(255,255,255,.82);position:relative;z-index:1;line-height:1}
+.mclose{position:absolute;top:14px;right:14px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);border:none;color:#fff;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:var(--t)}
+.mclose:hover{background:var(--rubrica)}
+.mbody{padding:28px 32px 32px}
+.meyebrow{font-size:.65rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.meyebrow::before{content:'';width:18px;height:1px;background:var(--ouro)}
+.mtitle{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.4rem);font-weight:400;color:var(--texto);margin-bottom:2px}
+.mlatin{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--sub);margin-bottom:20px}
+.mdesc{font-size:.97rem;color:var(--texto);line-height:1.85;margin-bottom:20px;text-align:justify}
+.mdesc p{margin-bottom:12px}
+.mdesc p:last-child{margin-bottom:0}
+.mblock{background:var(--sup2);border:1px solid var(--borda);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.mblock-t{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--rubrica);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.mblock-t i{font-size:.8rem}
+.mblock p{font-size:.88rem;color:var(--sub);line-height:1.7}
+.rchips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.rchip{background:rgba(var(--rubrica-rgb),.07);border:1px solid rgba(var(--rubrica-rgb),.15);color:var(--rubrica);font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:20px;font-family:var(--sans)}
+.lchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.lchip{background:rgba(var(--ouro-rgb),.1);border:1px solid rgba(var(--ouro-rgb),.25);color:var(--ouro);font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:20px;font-family:var(--sans)}
+.mnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--borda)}
+.mnbtn{flex:1;padding:11px;border-radius:8px;font-family:var(--sans);font-size:.78rem;font-weight:700;cursor:pointer;transition:var(--t);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--borda);background:transparent;color:var(--sub)}
+.mnbtn:hover:not(:disabled){border-color:var(--rubrica);color:var(--rubrica)}
+.mnbtn:disabled{opacity:.25;cursor:not-allowed}
+.mnbtn.nx{background:var(--rubrica);color:#fff;border-color:var(--rubrica)}
+.mnbtn.nx:hover:not(:disabled){filter:brightness(1.1)}
+
+/* FOOTER */
+.sfoot{background:var(--sup);border-top:1px solid var(--borda);padding:28px 24px;text-align:center}
+.sfoot p{font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--sub)}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){.sym-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.mbody{padding:20px 18px 24px}.sep{display:none}}
+@media(max-width:480px){.sym-grid{grid-template-columns:1fr 1fr}.sym-vis{height:130px}.hero h1{font-size:2.4rem}.ctrl-inner{gap:8px}.search-wrap{max-width:100%;min-width:0}}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="mbg" id="mbg" onclick="bgClick(event)">
+  <div class="mbox" id="mbox">
+    <div class="mtop" id="mtop">
+      <button class="mclose" onclick="closeM()"><i class="fas fa-times"></i></button>
+      <div class="mglyph" id="mglyph"></div>
+    </div>
+    <div class="mbody">
+      <div class="meyebrow" id="mcat"></div>
+      <div class="mtitle"   id="mtitle"></div>
+      <div class="mlatin"   id="mlatin"></div>
+      <div class="mdesc"    id="mdesc"></div>
+      <div class="mblock" id="mb_bible" style="display:none">
+        <div class="mblock-t"><i class="fas fa-book-open"></i> Referencias Biblicas</div>
+        <div class="rchips" id="mb_refs"></div>
+        <p id="mb_btxt"></p>
+      </div>
+      <div class="mblock" id="mb_pat" style="display:none">
+        <div class="mblock-t"><i class="fas fa-feather-pointed"></i> Tradicao Patristica</div>
+        <p id="mb_ptxt"></p>
+      </div>
+      <div class="mblock" id="mb_lit" style="display:none">
+        <div class="mblock-t"><i class="fas fa-church"></i> Na Liturgia</div>
+        <p id="mb_ltxt"></p>
+        <div class="lchips" id="mb_lchips"></div>
+      </div>
+      <div class="mnav">
+        <button class="mnbtn" id="mprev" onclick="mStep(-1)"><i class="fas fa-chevron-left"></i> Anterior</button>
+        <button class="mnbtn nx" id="mnext" onclick="mStep(1)">Proximo <i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">Symbolum Crucis</div>
+  <div class="container">
+    <div class="hero-crumb">
+      <a href="https://liturgia-br.blogspot.com/">Liturgia.br</a>
+      <i class="fas fa-chevron-right" style="font-size:.55rem;opacity:.4"></i>
+      <span>Simbolos Liturgicos</span>
+    </div>
+    <h1>Simbolos <em>Liturgicos</em></h1>
+    <p class="hero-lead">A linguagem sagrada da Igreja — sinais visiveis que apontam para realidades invisiveis. Clique em qualquer simbolo para ler explicacao completa com referencias biblicas e patristicas.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">30 Simbolos</span>
+      <span class="hero-pill">6 Categorias</span>
+      <span class="hero-pill">2.000 anos de Tradicao</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLES -->
+<div class="ctrl-bar">
+  <div class="container">
+    <div class="ctrl-inner">
+      <div class="search-wrap" id="sw">
+        <i class="fas fa-search"></i>
+        <input type="text" id="si" placeholder="Buscar simbolo (ex: cruz, peixe, 7...)" autocomplete="off" oninput="onSrch(this)">
+        <button class="clear-x" onclick="clrSrch()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="sep"></div>
+      <div class="cat-strip" id="cstrip">
+        <button class="cpill on" data-c="all"          onclick="setCat('all',this)">Todos</button>
+        <button class="cpill" data-c="cristologico"    onclick="setCat('cristologico',this)">Cristologicos</button>
+        <button class="cpill" data-c="trinitario"      onclick="setCat('trinitario',this)">Trinitarios</button>
+        <button class="cpill" data-c="eucaristico"     onclick="setCat('eucaristico',this)">Eucaristicos</button>
+        <button class="cpill" data-c="mariano"         onclick="setCat('mariano',this)">Marianos</button>
+        <button class="cpill" data-c="escatologico"    onclick="setCat('escatologico',this)">Escatologicos</button>
+        <button class="cpill" data-c="numerologico"    onclick="setCat('numerologico',this)">Numeros</button>
+      </div>
+      <span class="cnt" id="cnt"></span>
+    </div>
+  </div>
+</div>
+
+<!-- CONTEUDO -->
+<div class="page-body">
+  <div class="container">
+    <div class="empty" id="emp">
+      <i class="fas fa-search"></i>
+      <strong>Nenhum simbolo encontrado</strong>
+      <p>Tente outro termo ou <button class="reset-btn" onclick="clrSrch()">ver todos</button></p>
+    </div>
+    <div id="grid"></div>
+  </div>
+</div>
+
+<footer class="sfoot">
+  <p>Signum crucis &mdash; O sinal que santifica o tempo e o espaco &middot; &copy; 2026 Liturgia.br</p>
+</footer>
+
+<script>
+var CATS = {
+  cristologico:{label:'Cristologicos',icon:'fas fa-cross',desc:'Simbolos de Jesus Cristo'},
+  trinitario:{label:'Trinitarios',icon:'fas fa-infinity',desc:'O misterio da Santissima Trindade'},
+  eucaristico:{label:'Eucaristicos',icon:'fas fa-bread-slice',desc:'Simbolos da Eucaristia'},
+  mariano:{label:'Marianos',icon:'fas fa-star',desc:'Nossa Senhora - Mae de Deus e da Igreja'},
+  escatologico:{label:'Escatologicos',icon:'fas fa-key',desc:'Realidades ultimas - morte, juizo, gloria'},
+  numerologico:{label:'Numeros Sagrados',icon:'fas fa-hashtag',desc:'Os numeros biblicos e seu significado liturgico'}
+};
+
+var D=[
+  {id:'cruz',cat:'cristologico',cl:'Cristologico',name:'A Cruz Latina',lat:'Crux Immissa',g:'&#10013;',img:'',
+   sn:'O simbolo central do Cristianismo. A cruz com braco vertical maior representa a crucificacao de Cristo e o sinal por excelencia da salvacao.',
+   ds:'<p>A Cruz Latina (<em>Crux Immissa</em>) e o simbolo mais fundamental de toda a fe crista. Sua forma evoca o instrumento no qual Jesus foi crucificado e no qual operou a redencao da humanidade.</p><p>Para a fe crista, a Cruz e sinal de vitoria absoluta: o Crucificado e o Ressuscitado. Sao Paulo proclama: "Longe de mim gloriar-me, a nao ser na cruz de Nosso Senhor Jesus Cristo" (Gal 6,14). A Cruz foi adotada como simbolo cristao a partir do seculo III, apos o fim das perseguicoes.</p><p>Existem mais de 400 formas diferentes de cruz na heraldica crista: Cruz Latina, Cruz Grega, Cruz de Malta, Cruz de Sao Damiao, Cruz Processional e Cruz Peitoral dos bispos.</p>',
+   bib:['Joao 19,17-18','Gal 6,14','1Cor 1,18','Fil 2,8'],
+   btx:'Paulo chama a pregacao da Cruz de "loucura para os que se perdem, mas para nos, que somos salvos, e o poder de Deus" (1Cor 1,18).',
+   pat:'Santo Atanasio (sec. IV): "A Cruz de Cristo e o trofeu contra o demonio, a arma contra o pecado." Santo Afonso de Ligorio via na Cruz o livro onde Deus escreveu sua mais profunda licao de amor.',
+   lit:'A cruz preside toda celebracao liturgica. O sinal da cruz abre e encerra cada oracao e sacramento. No Batismo, a testa e marcada com a cruz. Na Via Sacra, cada estacao e marcada por ela.',
+   lt:['Altar','Sinal da Cruz','Via Sacra','Batismo','Bencao','Sacramentos']},
+  {id:'inri',cat:'cristologico',cl:'Cristologico',name:'INRI',lat:'Iesus Nazarenus Rex Iudaeorum',g:'INRI',
+   img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRSClxy3uqj1PdY-hR0FUb2vJhiG57fWsr-ZNo7lPtbhn7FhDkDQ_UhXSocXcuxLA5X5xSo1BGXfGNJ5FK6_vRL6MQA3g44v7kObes_iNNBUUP6WoACbeI9_AUVb4UaDSPZkhimvKY/s400/Imagem5.png',
+   sn:'Inscricao ordenada por Pilatos: "Jesus Nazareno, Rei dos Judeus" em hebraico, latim e grego — proclamacao universal involuntaria da Realeza de Cristo.',
+   ds:'<p>INRI e o acronimo latino de <em>Iesus Nazarenus Rex Iudaeorum</em>. Foi a inscricao colocada no alto da cruz por Pilatos, narrada pelos quatro evangelistas.</p><p>Joao especifica que estava escrita em hebraico, latim e grego — as tres linguas do Mediterraneo culto —, tornando a proclamacao universalmente legivel. Os sacerdotes pediram que mudasse para "Disse que era Rei dos Judeus", mas Pilatos respondeu: "O que escrevi, escrevi" (Jo 19,22).</p><p>O que pretendia ser humilhacao tornou-se proclamacao da verdade: Jesus e o verdadeiro Rei — nao apenas dos judeus, mas de toda a humanidade e do cosmos inteiro.</p>',
+   bib:['Joao 19,19-22','Mateus 27,37','Marcos 15,26','Lucas 23,38'],
+   btx:'"Pilatos mandou escrever um letreiro colocado sobre a cruz: Jesus Nazareno, o Rei dos Judeus." (Jo 19,19)',
+   pat:'Sao Cirilo de Jerusalem (sec. IV): "Pilatos escreveu sem compreender. O Espirito Santo falou pela sua pena."',
+   lit:'O INRI figura no crucifixo de igrejas, capelas e lares cristãos desde o seculo IX. A Santa Se conserva em Santa Croce in Gerusalemme (Roma) uma reliquia do que se acredita ser o titulus crucis original.',
+   lt:['Crucifixo','Arte Sacra','Via Sacra','Semana Santa']},
+  {id:'xp',cat:'cristologico',cl:'Cristologico',name:'Chi-Rho - XP',lat:'Christogramma',g:'&#9767;',
+   img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijyhEbMTYI4p0QgDfSew9Eoi-NYJOYvZ0B7p_UU8aFk2jwjm4ZwymqEZoQHJCgRanOuongKfBFVHRPm6WUGLVq9EPBbwkKaCF8GXfmpynGVh7JD1peHFUg9j26B-LhVncHT4kMRBI3iFbp0P7j0EPl4RC0KDdeWqvBpA26DKs/s400/Imagem15.png',
+   sn:'Monograma das duas primeiras letras gregas de Christos. Adotado por Constantino como labarum imperial apos visao: "Com este sinal, vence."',
+   ds:'<p>O Chi-Rho e formado pela sobreposicao das letras gregas Chi e Rho, primeiras letras de <em>Christos</em>. E um dos monogramas cristãos mais antigos.</p><p>Segundo Eusebio, Constantino viu em visao este sinal com as palavras "Com este sinal, vence", na vespera da batalha da Ponte Milvia (312 d.C.). Mandou coloca-lo nos escudos dos soldados e, apos a vitoria, adotou-o como simbolo imperial — o famoso labarum.</p><p>Tornou-se onipresente na arte sacra: em sarcofagos, mosaicos, paramentos, hostias, amboes e fachadas. Frequentemente aparece ladeado pelas letras Alfa e Omega.</p>',
+   bib:['Apocalipse 22,13','Joao 8,58','Colossenses 1,15-20'],
+   btx:'"Eu sou o Alfa e o Omega, o primeiro e o ultimo, o principio e o fim." (Ap 22,13)',
+   pat:'Sao Ambrosio de Milao (sec. IV) foi dos primeiros a descrever o uso liturgico do Chi-Rho em vasos sagrados e paramentos.',
+   lit:'O Chi-Rho aparece gravado em calices, patenas, casulas e estolas desde a Antiguidade. E esculpido em amboes, fontes batismais e lapides.',
+   lt:['Paramentos','Calice','Patena','Ambao','Arte Sacra']},
+  {id:'ichthys',cat:'cristologico',cl:'Cristologico',name:'Peixe - Ichthys',lat:'ICHTHYS',g:'&#128031;',
+   img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvoclVk1XoG093yvkOSmF4xprdL80eIoMioHUACGV7YzWY7C_NK9WQvEf5Q9Wgyd7QMXvYz6AAE-lWEPeK3-uVp3bHer_-eFALxrZZNBh0ELlW8KYK0gMp9k1IBtUp4mXKOxMoIlZoOUo/s400/Imagem4.png',
+   sn:'Simbolo secreto dos cristaos perseguidos. ICHTHYS e acronimo grego de "Jesus Cristo, Filho de Deus, Salvador" — cada letra um artigo da fe.',
+   ds:'<p>O peixe foi simbolo secreto dos cristaos durante as perseguicoes romanas (seculo I-III). Um cristao desenhava metade do simbolo no chao; se o outro completava, reconheciam-se como irmaos na fe.</p><p>A palavra ICHTHYS e um acronimo perfeito: <em>Iesous Christos Theou Yios Soter</em> — "Jesus Cristo, Filho de Deus, Salvador". Cada letra resume um artigo essencial da fe crista.</p><p>O peixe tem ressonancias biblicas ricas: Jesus chamou pescadores para serem "pescadores de homens" (Mt 4,19); multiplicou peixes para multidoes; o Ressuscitado comeu peixe com os discipulos a beira do mar de Tiberias (Jo 21).</p>',
+   bib:['Mateus 4,19','Joao 21,9-13','Lucas 5,1-11'],
+   btx:'"Vinde apos mim, e eu farei de vos pescadores de homens." (Mt 4,19)',
+   pat:'Tertuliano (c. 200 d.C.): "Nos, pequenos peixes, nascemos na agua segundo o nosso Peixe Jesus Cristo."',
+   lit:'O simbolo do peixe aparece em catacumbas, sarcofagos e arte paleocristao. Ainda hoje e usado como identificacao crista. A sexta-feira de abstinencia esta ligada simbolicamente ao peixe.',
+   lt:['Arte Paleocristao','Catacumbas','Batismo','Sexta-feira']},
+  {id:'alfaomega',cat:'cristologico',cl:'Cristologico',name:'Alfa e Omega',lat:'Alpha et Omega',g:'&#913;&#937;',
+   img:'https://blogger.googleusercontent.com/img/a/AVvXsEhVnb8yzMOE32q7tTATP0KAGwCCE9Y5nE0H8Y0Yysu3mtdVm_9XhmDuuxpNG8M0C5lAIwz3cPTUyxEYMBTY0q0i1Nia0UzdSKHrjZLucP5eNlIKDch2y9oKKdzWyQqFF7PqxaRcr8B20IJlel8ZZIKnoQDrd7e8uhqX6G2i4XCWaW4TOz1baQLn7hwswwo',
+   sn:'Primeira e ultima letras do alfabeto grego — Cristo como principio e fim de todas as coisas. Gravadas no Cirio Pascal a cada Vigilia Pascal.',
+   ds:'<p>O Alfa e o Omega sao a primeira e a ultima letras do alfabeto grego. No Apocalipse, Cristo apresenta-se como "o Alfa e o Omega, o primeiro e o ultimo, o principio e o fim" — expressao da divindade absoluta e da senhoria sobre toda a historia.</p><p>Este simbolo proclama que Cristo nao e apenas figura historica do passado, mas o Senhor eterno. Sao Paulo escreve: "Tudo foi criado por Ele e para Ele; Ele existe antes de tudo, e tudo subsiste nEle" (Cl 1,16-17).</p><p>Aparece frequentemente com o Chi-Rho, formando composicao teologica completa. Esta disposicao remonta ao seculo IV e e abundante na arte paleocristao.</p>',
+   bib:['Apocalipse 1,8','Apocalipse 22,13','Isaias 44,6','Colossenses 1,16-17'],
+   btx:'"Eu sou o Alfa e o Omega, diz o Senhor Deus, aquele que e, que era e que ha de vir, o Todo-Poderoso." (Ap 1,8)',
+   pat:'Santo Agostinho: "Cristo e o Alfa de nossa origem e o Omega de nossa consumacao. Ele e o caminho completo, do principio ao fim."',
+   lit:'O Alfa e o Omega sao gravados no Cirio Pascal durante a Vigilia Pascal. O sacerdote faz o sinal da cruz, insere os cinco graos de incenso e grava o ano — proclamando que Cristo e Senhor do tempo.',
+   lt:['Cirio Pascal','Vigilia Pascal','Arte Sacra','Sacrario']},
+  {id:'cordeiro',cat:'cristologico',cl:'Cristologico',name:'O Cordeiro de Deus',lat:'Agnus Dei',g:'&#128017;',img:'',
+   sn:'Cristo como Cordeiro imolado e ressuscitado. Proclamado por Joao Batista e cantado na Missa tres vezes antes de cada Comunhao.',
+   ds:'<p>O Cordeiro (<em>Agnus Dei</em>) e uma das imagens mais potentes da redencao crista. Joao Batista proclama: "Eis o Cordeiro de Deus, que tira o pecado do mundo" (Jo 1,29) — frase que ecoa diariamente na liturgia da Missa antes da Comunhao.</p><p>A imagem remonta ao sacrificio pascal do Antigo Testamento: o cordeiro sem mancha cujo sangue protegia as casas dos israelitas na noite do Exodo. Cristo e o novo e definitivo Cordeiro pascal — ao mesmo tempo sacerdote e vitima, aquele que oferece e aquele que e oferecido.</p><p>No Apocalipse, o Cordeiro imolado e em pe (ressuscitado) aparece 29 vezes. A iconografia classica o representa branco, aureolado, com o estandarte da ressurreicao.</p>',
+   bib:['Joao 1,29','Exodo 12,1-14','Apocalipse 5,6-14','1Pedro 1,18-19'],
+   btx:'"Vos sabeis que nao foi com prata ou ouro que fostes resgatados; mas com o sangue precioso de Cristo, como de um cordeiro sem defeito." (1Pd 1,18-19)',
+   pat:'Sao Leao Magno: "O verdadeiro Cordeiro de Deus nao foi oferecido para um so povo, mas por todo o mundo — para libertar toda a humanidade da tirania do demonio."',
+   lit:'O "Agnus Dei" e cantado tres vezes na Missa antes da Comunhao. O Cordeiro e representado em altares, retabulos e afrescos. Discos de cera bencada em forma de cordeiro eram distribuidos pelo Papa.',
+   lt:['Missa','Agnus Dei','Arte Sacra','Pascoa','Eucaristia']},
+  {id:'pelicano',cat:'cristologico',cl:'Cristologico',name:'O Pelicano',lat:'Pelicanus Pietatis',g:'&#129394;',img:'',
+   sn:'O pelicano que alimenta os filhotes com o proprio sangue do peito — imagem medieval de Cristo que nos nutre com Seu Corpo e Sangue na Eucaristia.',
+   ds:'<p>Segundo a crenca medieval, o pelicano feria o proprio peito para alimentar seus filhotes moribundos com o proprio sangue. A imagem tornou-se um dos simbolos mais ricos da piedade crista medieval.</p><p>O pelicano <em>in sua pietate</em> tornou-se figura de Cristo que, na Cruz, derrama Seu Sangue para dar vida a humanidade moribunda pelo pecado; e que, na Eucaristia, continua Se dando como alimento da vida eterna.</p><p>Sao Tomas de Aquino, na sequencia eucaristica <em>Adoro Te Devote</em>, clama: "Piedoso Pelicano, Senhor Jesus, purifica-me com o teu sangue."</p>',
+   bib:['Joao 6,53-56','Joao 19,34','Salmo 102,7'],
+   btx:'"Se nao comerdes a carne do Filho do homem e nao beberdes o seu sangue, nao tereis em vos a vida." (Jo 6,53)',
+   pat:'Sao Tomas de Aquino, no hino Adoro Te Devote: "Piedoso Pelicano, Senhor Jesus, purifica-me com o teu sangue — uma so gota do qual pode salvar o mundo inteiro."',
+   lit:'O pelicano aparece esculpido em amboes, stalles de coro, fachadas e retabulos de igrejas goticas e barrocas europeias.',
+   lt:['Eucaristia','Arte Sacra','Espiritualidade Medieval']},
+  {id:'triangulo',cat:'trinitario',cl:'Trinitario',name:'O Triangulo',lat:'Triangulum Trinitatis',g:'&#9650;',img:'',
+   sn:'O triangulo equilatero — tres lados iguais e inseparaveis — expressa visualmente o misterio da Santissima Trindade: tres Pessoas em um so Deus.',
+   ds:'<p>O triangulo equilatero e o simbolo geometrico que melhor expressa o misterio da Santissima Trindade: tres Pessoas distintas, consubstanciais, co-iguais e co-eternas em um unico Deus.</p><p>A igualdade dos lados simboliza a igualdade das Pessoas divinas: nao ha hierarquia ontologica na Trindade. Frequentemente, o triangulo aparece com um olho no centro — o "Olho da Providencia" — simbolo da onisciencia divina.</p><p>Esta composicao (triangulo mais olho) e comum em fachadas de igrejas barrocas, retabulos e frontispicios de livros liturgicos.</p>',
+   bib:['Mateus 28,19','2Corintios 13,13','Joao 14,16-17'],
+   btx:'"Batizando-as em nome do Pai, e do Filho, e do Espirito Santo." (Mt 28,19)',
+   pat:'Santo Agostinho dedicou 15 livros ao tratado De Trinitate. A analogia mais celebre: o triangulo das faculdades da alma — memoria, inteligencia e vontade.',
+   lit:'O triangulo trinitario aparece em vitrais, fachadas e retabulos. A formula trinitaria abre e encerra toda acao liturgica.',
+   lt:['Sinal da Cruz','Batismo','Bencao','Vitrais','Arte Sacra']},
+  {id:'trevo',cat:'trinitario',cl:'Trinitario',name:'O Trevo de Sao Patricio',lat:'Trifolium - Shamrock',g:'&#9752;',img:'',
+   sn:'Sao Patricio usou o trevo de tres folhas para explicar a Trindade: tres folhas distintas, um mesmo caule — tres Pessoas, um so Deus.',
+   ds:'<p>A tradicao afirma que Sao Patricio (c. 385-461), apostolo da Irlanda, usou o trevo para explicar a Santissima Trindade aos celtas: tres folhas distintas, unidas no mesmo caule e formando uma unica planta.</p><p>A imagem captura perfeitamente o espirito da catequese trinitaria: a unidade nao suprime a distincao, e a distincao nao fragmenta a unidade. E o mesmo paradoxo que os Concilios de Niceia (325) e Constantinopla (381) formularam em linguagem filosofica.</p><p>O trevo tornou-se simbolo nacional da Irlanda e do catolicismo irlandes. E usado nos manuscritos iluminados (Livro de Kells, Evangelho de Lindisfarne).</p>',
+   bib:['Joao 14,16','1Joao 5,7'],
+   btx:'"E eu pedirei ao Pai, e Ele vos dara outro Paraclito, para que esteja convosco para sempre." (Jo 14,16)',
+   pat:'Sao Patricio, na Confissao: "Nao ha outro Deus senao o Pai onipotente... e Jesus Cristo, Seu Filho... e o Espirito Santo."',
+   lit:'O trevo trinitario aparece em ornamentos liturgicos irlandeses e em arte celtica. Na festa de Sao Patricio (17 de marco), o shamrock e usado como simbolo catecretico da Trindade.',
+   lt:['Arte Celtica','Sao Patricio','Catequese','Paramentos']},
+  {id:'pomba',cat:'trinitario',cl:'Trinitario',name:'A Pomba do Espirito Santo',lat:'Columba - Spiritus Sanctus',g:'&#128570;',img:'',
+   sn:'Simbolo do Espirito Santo desde o Batismo de Jesus no Jordao. A pomba desceu do ceu sobre Cristo — teofania trinitaria que a arte crista nunca mais abandonou.',
+   ds:'<p>A pomba e o simbolo biblico e liturgico do Espirito Santo por excelencia. Quando Jesus foi batizado por Joao no Jordao, "o Espirito Santo desceu sobre Ele em forma corporal, como uma pomba" (Lc 3,22). Esta teofania trinitaria tornou-se o paradigma iconografico da Trindade na arte crista.</p><p>Antes disso, a pomba ja era simbolo de paz e renovacao: apos o diluvio, Noe enviou uma pomba que voltou com ramo de oliveira — sinal da nova alianca (Gn 8,11). Cristo e o novo Noe, o Batismo e o novo diluvio purificador.</p><p>A pomba com ramo de oliveira tornou-se simbolo universal de paz — mas para o cristao, essa paz e o shalom de Deus, dom do Espirito derramado nos coracoes (Rm 5,5).</p>',
+   bib:['Lucas 3,22','Genesis 8,11','Joao 1,32','Galatas 5,22'],
+   btx:'"O Espirito Santo desceu sobre Ele em forma corporal, como uma pomba; e do ceu veio uma voz: Tu es o meu Filho amado." (Lc 3,22)',
+   pat:'Sao Basilio Magno, Tratado sobre o Espirito Santo: "O Espirito Santo e a fonte da santidade, a luz do intelecto, o dom de Deus ao mundo."',
+   lit:'A pomba e representada na cupula ou retabulo do altar. Aparece em pinturas do Batismo e da Anunciacao. No Ritual do Batismo, o derramamento da agua evoca o Espirito que pairava sobre as aguas primordiais.',
+   lt:['Batismo','Crisma','Arte Sacra','Pentecostes','Anunciacao']},
+  {id:'calice',cat:'eucaristico',cl:'Eucaristico',name:'Calice e Hostia',lat:'Calix et Hostia',g:'&#9879;',img:'',
+   sn:'O calice e a hostia sao o simbolo eucaristico por excelencia — o pao e o vinho que se tornam o Corpo e Sangue de Cristo pela transsubstanciacao.',
+   ds:'<p>O calice e o vaso sagrado que contem o vinho que se tornara o Sangue de Cristo; a hostia (do latim "vitima sacrificial") e o pao azimo que se tornara o Corpo de Cristo.</p><p>Na Ultima Ceia, Jesus tomou o pao: "Isto e o meu Corpo, que e dado por vos". E o calice: "Este calice e a nova alianca em meu Sangue, que e derramado por vos" (Lc 22,19-20). A Igreja repete este gesto em cada Missa, tornando presente o unico sacrificio do Calvario.</p><p>O Concilio de Trento (1551) definiu dogmaticamente que, pela transsubstanciacao, a substancia do pao e do vinho converte-se na substancia do Corpo e Sangue de Cristo.</p>',
+   bib:['Lucas 22,19-20','1Corintios 11,23-26','Joao 6,53-56'],
+   btx:'"O calice da bencao que abencamos nao e a comunhao do sangue de Cristo? E o pao que partimos nao e a comunhao do corpo de Cristo?" (1Cor 10,16)',
+   pat:'Sao Joao Crisostomo: "O que esta sobre a mesa e o mesmo Corpo que nasceu de Maria, que foi pregado na Cruz, que ressuscitou dos mortos."',
+   lit:'O calice e a patena sao os objetos liturgicos mais sagrados. O calice deve ser de material nobre. A hostia deve ser de pao azimo de trigo puro. Ambos sao consagrados pelo bispo antes do uso.',
+   lt:['Missa','Consagracao','Sacrario','Corpus Christi','Primeira Comunhao']},
+  {id:'vinha',cat:'eucaristico',cl:'Eucaristico',name:'A Vinha e o Trigo',lat:'Vitis et Triticum',g:'&#127806;',img:'',
+   sn:'O trigo e a uva sao os elementos naturais escolhidos por Cristo para o Sacramento da Eucaristia — sinais da criacao elevados a ordem sobrenatural.',
+   ds:'<p>O trigo e a uva sao os elementos naturais da celebracao eucaristica. Jesus escolheu os frutos mais cultivados e simbolicos da terra prometida — o grao que, moido, se torna pao (alimento fundamental) e a uva que, fermentada, se torna vinho (alegria da festa).</p><p>O proprio Cristo usa estas imagens: "Eu sou o pao vivo, descido do ceu" (Jo 6,51); "Eu sou a videira verdadeira" (Jo 15,1). O pao eucaristico e "fruto da terra e do trabalho humano"; o vinho e "fruto da videira e trabalho das maos dos homens".</p><p>A iconografia crista usa frequentemente espigas de trigo e cachos de uva para decorar altares, amboes, paramentos e vasos sagrados.</p>',
+   bib:['Joao 6,51','Joao 15,1-5','Salmo 104,14-15'],
+   btx:'"Eu sou a videira verdadeira, e meu Pai e o viticultor... Permanecei em mim, como eu em vos." (Jo 15,1.4)',
+   pat:'A Didaque (sec. I-II), o mais antigo manual cristao, usa a imagem dos graos de muitos campos reunidos num unico pao como simbolo da unidade da Igreja na Eucaristia.',
+   lit:'Espigas e cachos sao esculpidos em altares, amboes e sacrarios. A oracao do ofertorio usa "fruto da terra e do trabalho humano". O Corpus Christi e celebrado com procissoes onde esses simbolos sao abundantes.',
+   lt:['Missa','Ofertorio','Corpus Christi','Arte Sacra','Sacrario']},
+  {id:'custodia',cat:'eucaristico',cl:'Eucaristico',name:'A Custodia / Ostensorio',lat:'Monstrantia',g:'&#10022;',img:'',
+   sn:'Vaso liturgico em forma de sol radiante que expoe a hostia consagrada para adoracao. Cristo-sol irradiando luz ao mundo a partir do centro dourado.',
+   ds:'<p>A custodia (ou ostensorio, do latim monstrantia — "aquilo que mostra") e o vaso liturgico criado para expor a hostia consagrada a adoracao dos fieis na Bencao do Santissimo, nas procissoes eucaristicas e na Exposicao prolongada.</p><p>A forma classica e radial — um disco central (a luneta com a hostia) rodeado por raios dourados irradiando como o sol. Cristo e o Sol da Justica (Ml 3,20), a Luz do mundo (Jo 8,12). A custodia proclama que a hostia consagrada e o proprio Cristo.</p><p>A adoracao eucaristica fora da Missa desenvolveu-se principalmente a partir do seculo XIII, impulsionada pela festa de Corpus Christi, instituida por Urbano IV em 1264.</p>',
+   bib:['Joao 8,12','Malaquias 3,20','Apocalipse 21,23'],
+   btx:'"Eu sou a luz do mundo. Quem me segue nao andara nas trevas, mas tera a luz da vida." (Jo 8,12)',
+   pat:'Sao Pedro Juliao Eymard (sec. XIX): "Na custodia esta escondido o tesouro de todos os tesouros. Ela contem Deus."',
+   lit:'A custodia e usada na Bencao do Santissimo, nas Exposicoes e nas procissoes de Corpus Christi. Deve ser de metal precioso. O "Tantum Ergo" de Sao Tomas de Aquino e cantado ao expor o Santissimo.',
+   lt:['Adoracao Eucaristica','Corpus Christi','Bencao','Procissao']},
+  {id:'lirio',cat:'mariano',cl:'Mariano',name:'O Lirio Branco',lat:'Lilium Candidum',g:'&#9896;',img:'',
+   sn:'A acucena branca — simbolo da pureza e virgindade de Maria. Flor que o Arcanjo Gabriel porta na Anunciacao, e que decora altares marianos em todo o mundo.',
+   ds:'<p>O lirio branco (<em>Lilium candidum</em>) e o simbolo floral por excelencia de Nossa Senhora, representando sua pureza imaculada. Na iconografia da Anunciacao, o Arcanjo Gabriel frequentemente porta um lirio branco, sinal da santidade da mensagem.</p><p>O branco imaculado associa-se a Imaculada Conceicao (dogma proclamado por Pio IX em 1854): Maria foi preservada do pecado original desde o primeiro instante de sua existencia, por graca singular de Deus.</p><p>O Cantico dos Canticos (2,1-2) usa a imagem do lirio para a Amada — a tradicao identifica com Maria: "Eu sou a flor do campo e o lirio dos vales."</p>',
+   bib:['Cantico dos Canticos 2,1-2','Lucas 1,28','Mateus 6,28-29'],
+   btx:'"Saudai-vos, cheia de graca, o Senhor e convosco." (Lc 1,28)',
+   pat:'Sao Bernardo de Claraval, nos sermoes sobre o Cantico dos Canticos, identifica a amada com Maria e o lirio com sua pureza imaculada.',
+   lit:'O lirio adorna altares marianos especialmente em maio (Mes de Maria) e na Anunciacao (25 de marco). Na iconografia da Anunciacao, Gabriel carrega um lirio. A festa da Imaculada Conceicao (8 de dezembro) usa o lirio como ornamentacao prioritaria.',
+   lt:['Anunciacao','Imaculada Conceicao','Mes de Maria','Arte Sacra']},
+  {id:'rosa',cat:'mariano',cl:'Mariano',name:'A Rosa Mistica',lat:'Rosa Mystica',g:'&#127801;',img:'',
+   sn:'Maria e invocada como "Rosa Mistica" nas Ladainhas de Loreto. A rosa e o Rosario sao inseparaveis de Nossa Senhora.',
+   ds:'<p>A rosa (<em>rosa mystica</em>) e simbolo floral intimamente associado a Nossa Senhora. Nas Ladainhas de Loreto, Maria e invocada como "Rosa Mistica": beleza sobrenatural, fragrancia de virtudes, perfeicao do amor a Deus e aos homens.</p><p>A rosa esta ligada ao <em>Rosario</em>: do latim rosarium — "jardim de rosas" ou "coroa de rosas". Reza a tradicao que Sao Domingos recebeu o Rosario de Nossa Senhora como coroa de rosas espirituais.</p><p>Em aparicoes marianas — Guadalupe (1531) e Lourdes (1858) — as rosas tem papel simbolico especial. Juan Diego carregou rosas no tilma no inverno, e nele apareceu a imagem de Nossa Senhora de Guadalupe.</p>',
+   bib:['Siracide 24,14','Cantico dos Canticos 2,1'],
+   btx:'"Cresci como a palmeira de Engadi, como a roseira de Jerico..." (Sir 24,14)',
+   pat:'Sao Luis Maria Grignion de Montfort, no Tratado da Verdadeira Devocao, medita que Maria e o jardim onde a Rosa Mistica — Cristo — floresce plenamente.',
+   lit:'A rosa adorna altares marianos e o mes de outubro (Mes do Rosario). No 4 domingo da Quaresma (Laetare), o Papa abencoa a "Rosa de Ouro" — distincao outorgada a soberanos e santuarios marianos.',
+   lt:['Rosario','Ladainhas','Mes de Outubro','Aparicoes Marianas']},
+  {id:'stella',cat:'mariano',cl:'Mariano',name:'Estrela do Mar',lat:'Stella Maris',g:'&#9733;',img:'',
+   sn:'Maria como "Estrela do Mar" — guia segura dos navegantes na tempestade da vida. Sao Bernardo de Claraval desenvolveu este titulo com beleza incomparavel.',
+   ds:'<p>Stella Maris — "Estrela do Mar" — e um dos mais belos titulos marianos, usado desde o seculo IX. Sao Jeronimo traduziu o nome "Miriam" como stella maris, e o titulo ganhou vida propria na devocao crista.</p><p>Sao Bernardo de Claraval (sec. XII) desenvolveu a imagem: "Se os ventos das tentacoes se levantam, se os escolhos das tribulacoes aparecem, olhai para a estrela, invocai Maria. Se sois agitados pelas ondas do orgulho, da ambicao, da inveja, olhai para a estrela, invocai Maria."</p><p>Como a estrela polar orienta os marinheiros, Maria orienta as almas em direcao a Cristo — ela nunca aponta para si mesma, mas sempre para seu Filho.</p>',
+   bib:['Apocalipse 12,1','Numeros 24,17','Genesis 3,15'],
+   btx:'"Um grande sinal apareceu no ceu: uma mulher revestida do sol, com a lua debaixo de seus pes e uma coroa de doze estrelas." (Ap 12,1)',
+   pat:'Sao Bernardo: "Segue esta estrela para nao vacilar entre os ventos das tentacoes. Olha a estrela, invoca Maria."',
+   lit:'O titulo Stella Maris e cantado no hino Ave Maris Stella nas Vesperas das memorias marianas. Igrejas junto ao mar frequentemente tem este dedicatorio.',
+   lt:['Ladainhas','Vesperas','Arte Mariana','Oracao']},
+  {id:'ancora',cat:'escatologico',cl:'Escatologico',name:'A Ancora',lat:'Ancora Spei',g:'&#9875;',img:'',
+   sn:'Simbolo biblico da esperanca crista — a ancora que prende a alma a Cristo alem do veu da morte, firme mesmo nas maiores tempestades.',
+   ds:'<p>A ancora e o simbolo biblico por excelencia da esperanca crista. A Carta aos Hebreus afirma que a esperanca e "como ancora da alma, segura e firme, que penetra ate o interior do veu" (Hb 6,19) — ate ao proprio Deus. Cristo, o Sumo Sacerdote eterno, e a ancora que mantem a alma fixada em Deus.</p><p>Nas catacumbas romanas, onde os primeiros cristaos sepultavam seus mortos, a ancora e um dos simbolos mais frequentes — expressando a certeza da ressurreicao: mesmo na morte, a alma permanece presa a esperanca da vida eterna.</p><p>A ancora tambem dissimulava a Cruz: em contexto de perseguicao, desenhar uma ancora evocava a Cruz sem denunciar o cristao. A forma da ancora — traco horizontal e vertical — contem a cruz em sua estrutura.</p>',
+   bib:['Hebreus 6,19','Romanos 8,24','1Pedro 1,3'],
+   btx:'"Esta esperanca e para nos como ancora da alma, segura e firme, que penetra ate o interior do veu." (Hb 6,19)',
+   pat:'Clemente de Alexandria (sec. II-III) recomendava que os cristaos usassem aneis com ancora gravada — simbolo da esperanca e, veladamente, da Cruz.',
+   lit:'A ancora aparece abundantemente em epitafios e arte funeraria crista nas catacumbas (sec. II-IV). E usada em ornamentos liturgicos e em capelas junto ao mar.',
+   lt:['Catacumbas','Arte Funeraria','Tempo Comum','Esperanca']},
+  {id:'fenix',cat:'escatologico',cl:'Escatologico',name:'A Fenix',lat:'Phoenix Resurrecturae',g:'&#128293;',img:'',
+   sn:'A ave mitologica que renasce das proprias cinzas — adotada pelos cristaos dos primeiros seculos como simbolo da Ressurreicao de Cristo e da nossa ressurreicao.',
+   ds:'<p>A fenix — ave mitologica que, apos 500 anos, ateava fogo em si mesma e renascia das proprias cinzas mais esplendida — foi adotada pelos cristaos dos primeiros seculos como simbolo da Ressurreicao de Cristo e da esperanca na ressurreicao dos mortos.</p><p>Clemente de Roma (sec. I), na Primeira Carta aos Corintios, ja usa a fenix para argumentar em favor da ressurreicao: "Observemos a maravilhosa fenix do Oriente. Morre e ressuscita para nos mostrar a ressurreicao vindoura."</p><p>A fenix ressoava com a linguagem biblica: o Salmo 92 fala do justo que "florescera como a palmeira" (phoenix em grego tanto significa a ave quanto a palmeira, gerando rico jogo simbolico).</p>',
+   bib:['Job 29,18','Salmo 92,13','1Corintios 15,42-44'],
+   btx:'"Semeia-se um corpo corruptivel, ressuscita um corpo incorruptivel; semeia-se desprezivel, ressuscita glorioso." (1Cor 15,42-43)',
+   pat:'Clemente de Roma (c. 96 d.C.): "Consideremos a extraordinaria fenix da Arabia. Ela ateia fogo a si mesma e, consumida, nasce novamente — testemunho prodigioso da nossa ressurreicao."',
+   lit:'A fenix aparece em arte paleocristao de catacumbas e sarcofagos. Em tradicoes orientais, a fenix decora o iconostasio como simbolo da vida eterna.',
+   lt:['Catacumbas','Arte Funeraria','Ressurreicao','Pascoa']},
+  {id:'balanca',cat:'escatologico',cl:'Escatologico',name:'A Balanca',lat:'Libra Iustitiae',g:'&#9878;',img:'',
+   sn:'Simbolo do Juizo Final — a balanca que pesa as obras dos homens. O Arcanjo Miguel a porta em timpanos de catedrais medievais.',
+   ds:'<p>A balanca e simbolo universal de justica e, no contexto escatologico, simbolo do Juizo Final. No Apocalipse, o terceiro cavaleiro porta uma balanca (Ap 6,5). No Livro de Daniel, Deus escreve na parede: "Mene, Tekel, Peres — contado, pesado, dividido" (Dn 5,25-28).</p><p>Na iconografia medieval do Juizo Final — abundante em timpanos de catedrais goticas —, o Arcanjo Miguel segura a balanca que pesa as almas. Cristo aparece em majestade no centro, como juiz supremo.</p><p>A teologia crista equilibra a justica com a misericordia: o mesmo Cristo que julgara e aquele que morreu pelos pecadores. No Juizo Final, toda a vida do homem sera revelada na verdade de sua relacao com Deus.</p>',
+   bib:['Daniel 5,25-28','Apocalipse 6,5','Mateus 25,31-46','2Corintios 5,10'],
+   btx:'"Importa que todos nos aparecamos ante o tribunal de Cristo, a fim de que cada um receba o que merece segundo o bem ou o mal que praticou." (2Cor 5,10)',
+   pat:'Sao Joao Crisostomo: "Nao temais o juiz que e tambem vosso irmao. Temei, sim, aparecer diante dEle com as maos vazias de obras de misericordia."',
+   lit:'A balanca aparece em timpanos de catedrais do Juizo Final no estilo romanico e gotico. O Requiem e os ritos funerarios expressam a esperanca de comparecer ao juizo sustentados pelos meritos de Cristo.',
+   lt:['Juizo Final','Arte Medieval','Ritos Funerarios','Catedral']},
+  {id:'chaves',cat:'escatologico',cl:'Escatologico',name:'As Chaves de Sao Pedro',lat:'Claves Regni Caelorum',g:'&#128285;',img:'',
+   sn:'Cristo confiou a Pedro as chaves do Reino dos Ceus — poder de "ligar e desligar" que a Igreja exerce nos sacramentos e no magisterio. Simbolo do primado petrino.',
+   ds:'<p>Jesus disse a Simao Pedro: "Eu te darei as chaves do Reino dos Ceus: tudo o que ligares na terra sera ligado nos ceus, e tudo o que desligares na terra sera desligado nos ceus" (Mt 16,19). As chaves sao o simbolo mais caracteristico do ministerio petrino e do primado pontificio.</p><p>Na iconografia tradicional, Sao Pedro porta duas chaves cruzadas — uma de ouro (poder de abrir o ceu) e uma de prata (poder de fechar). As duas chaves cruzadas aparecem no brasao papal e na bandeira do Vaticano.</p><p>As chaves simbolizam o poder das chaves (potestas clavium) — autoridade da Igreja para administrar os sacramentos e o Magisterio autentico.</p>',
+   bib:['Mateus 16,18-19','Joao 20,23','Isaias 22,22','Apocalipse 3,7'],
+   btx:'"Eu te darei as chaves do Reino dos Ceus: tudo o que ligares na terra sera ligado nos ceus." (Mt 16,19)',
+   pat:'Sao Leao Magno (sec. V): "Pedro recebeu as chaves do Reino; a ele foi confiada a Igreja que Cristo amou. Pedro e rocha firme sobre a qual se edificou a propria rocha."',
+   lit:'As duas chaves cruzadas figuram no brasao papal, na bandeira do Vaticano e em brasoes episcopais. Sao Pedro e representado com as chaves em estatuas e pinturas. O poder das chaves e exercido na absolvicao sacramental.',
+   lt:['Primado Petrino','Confissao','Arte Sacra','Brasao Papal']},
+  {id:'n3',cat:'numerologico',cl:'Numero Sagrado',name:'O Numero 3',lat:'Trinitas - Tres',g:'3',img:'',
+   sn:'Numero da perfeicao divina — a Santissima Trindade. Tres dias na tumba, tres negacoes de Pedro, tres quedas de Cristo na Via Sacra, o triplicado Sanctus.',
+   ds:'<p>O numero 3 e o numero divino por excelencia na Sagrada Escritura. Sua santidade deriva primeiramente do misterio da Santissima Trindade — um Deus em tres Pessoas. O 3 aparece em toda a liturgia: o Sanctus ("Santo, Santo, Santo") e triplicado; a aspersao e feita tres vezes; as campanadas sao em grupos de tres.</p><p>Na Escritura, o 3 marca momentos decisivos: Jonas ficou 3 dias no ventre do peixe (figura da ressurreicao); Jesus ressuscitou no terceiro dia; Pedro negou tres vezes e foi interrogado tres vezes pelo Ressuscitado; Paulo ficou 3 dias cego antes do batismo.</p><p>Na teologia, 3 representa a perfeicao e a plenitude. Para os escolasticos, 3 expressava o bonum, verum et pulchrum — Bondade, Verdade e Beleza, os tres transcendentais do ser.</p>',
+   bib:['Mateus 12,40','Joao 21,15-17','Isaias 6,3','Mateus 28,19'],
+   btx:'"Santo, Santo, Santo e o Senhor dos Exercitos: toda a terra esta cheia de sua gloria." (Is 6,3)',
+   pat:'Santo Agostinho, De Trinitate: "O numero tres me agrada em tudo o que busco sobre Deus — tres Pessoas, um Deus; tres negacoes, um perdao; tres dias, uma ressurreicao."',
+   lit:'O Sanctus e cantado tres vezes. Tres velas sao apagadas no Oficio das Trevas da Semana Santa. O Triduo Pascal dura tres dias. A consagracao invoca tres vezes o nome divino.',
+   lt:['Sanctus','Triduo Pascal','Bencao','Confissao','Trindade']},
+  {id:'n4',cat:'numerologico',cl:'Numero Sagrado',name:'O Numero 4',lat:'Quaternitas - Mundus',g:'4',img:'',
+   sn:'Numero da criacao e do cosmos — 4 pontos cardeais, 4 evangelistas (tetramorfos), 4 rios do Paraiso, 4 estacoes. O mundo visivel em toda a sua extensao.',
+   ds:'<p>O numero 4 e o numero da criacao e do mundo visivel. Os quatro pontos cardeais expressam a totalidade do espaco; as quatro estacoes expressam a totalidade do tempo. Quatro sao os rios que brotavam do Paraiso (Gn 2,10-14) e quatro sao os "viventes" do trono de Deus no Apocalipse.</p><p>Os quatro evangelistas foram associados desde cedo aos quatro seres alados de Ezequiel e do Apocalipse: o anjo (Mateus), o leao (Marcos), o boi (Lucas) e a aguia (Joao). Este "tetramorfismo" aparece em portais e timpanos de catedrais medievais.</p><p>Os quatro fins ultimos (morte, juizo, inferno, gloria) estruturam a meditacao escatologica. As quatro Temporas (jejuns quadrimestrais) evocam a santificacao das quatro estacoes.</p>',
+   bib:['Ezequiel 1,5-10','Apocalipse 4,6-8','Genesis 2,10','Isaias 11,12'],
+   btx:'"Ao redor do trono, havia quatro seres vivos, cheios de olhos por diante e por detras." (Ap 4,6)',
+   pat:'Santo Ireneu de Lyon (sec. II) foi o primeiro a sistematizar a associacao dos quatro evangelistas com os quatro seres do Apocalipse.',
+   lit:'Os tetramorfos decoram portais, timpanos e amboes de catedrais. Na Missa, os quatro textos biblicos proclamados expressam a plenitude da Palavra de Deus.',
+   lt:['Evangelistas','Arte Sacra','Catedrais','Tetramorfos']},
+  {id:'n7',cat:'numerologico',cl:'Numero Sagrado',name:'O Numero 7',lat:'Septenarius - Plenitudo',g:'7',img:'',
+   sn:'Numero da plenitude: 7 sacramentos, 7 dons do Espirito Santo, 7 palavras de Cristo na Cruz, 7 horas canonicas, 7 pedidos do Pai-Nosso.',
+   ds:'<p>O numero 7 e o numero da perfeicao e da plenitude — resultado de 3 (divino) mais 4 (criacao), expressando a alianca entre Deus e o cosmos. Deus criou em 6 dias e descansou no 7 (Shabbat), santificando o tempo.</p><p>Na teologia sacramental: ha 7 sacramentos (Batismo, Crisma, Eucaristia, Penitencia, Uncao dos Enfermos, Ordem, Matrimonio). Os 7 dons do Espirito Santo (Sabedoria, Entendimento, Conselho, Fortaleza, Ciencia, Piedade, Temor de Deus) aperfeicoam as virtudes.</p><p>Na liturgia: 7 horas canonicas compoem a Liturgia das Horas; o Pai-Nosso contem 7 peticoes; o Apocalipse narra 7 selos, 7 trombetas, 7 igrejas.</p>',
+   bib:['Genesis 2,2-3','Apocalipse 1,4','Proverbios 9,1','Lucas 23,34-46'],
+   btx:'"A Sabedoria construiu a sua casa, talhando sete colunas." (Pr 9,1)',
+   pat:'Sao Bernardo: "O numero 7 em tudo significa plenitude: 7 dias na semana, 7 sacramentos na Igreja, 7 palavras na Cruz, 7 dons do Espirito."',
+   lit:'Os 7 sacramentos sao o coracao da vida liturgica. As 7 horas canonicas estruturam o dia cristao. O Magnificat tem 7 versetos de louvor.',
+   lt:['Sacramentos','Liturgia das Horas','Pai-Nosso','Pentecostes']},
+  {id:'n12',cat:'numerologico',cl:'Numero Sagrado',name:'O Numero 12',lat:'Duodenarius - Plebs Dei',g:'12',img:'',
+   sn:'Numero do povo de Deus: 12 tribos de Israel, 12 apostolos, 12 estrelas da coroa de Maria, 12 portas da Jerusalem celestial. 3 x 4 = Trindade na criacao.',
+   ds:'<p>O numero 12 e o numero do povo de Deus constituido e organizado. Das 12 tribos de Israel aos 12 apostolos escolhidos por Jesus, o 12 marca a estrutura da comunidade eleita por Deus.</p><p>Matematicamente, 12 = 3 x 4 — Trindade (3) que permeia toda a criacao (4). E numero de governo e de missao: os 12 apostolos foram enviados ao mundo inteiro; as 12 portas da Jerusalem Celeste dao entrada ao povo redimido de toda a terra.</p><p>Na iconografia mariana, a coroa de 12 estrelas de Maria (Ap 12,1) e simbolo de sua realeza sobre a Igreja. O mosteiro beneditino classico tinha 12 monges sob o abade, como Cristo com os 12 apostolos.</p>',
+   bib:['Mateus 10,1-4','Apocalipse 21,12-14','Apocalipse 12,1','Genesis 49'],
+   btx:'"A mulher estava revestida do sol, com a lua debaixo dos seus pes e sobre a cabeca uma coroa de doze estrelas." (Ap 12,1)',
+   pat:'Santo Agostinho: "Doze foram escolhidos para levar ao mundo a Trindade (3) pregada aos quatro cantos da terra (4): 3 x 4 = 12."',
+   lit:'O colegio dos 12 apostolos e a base da estrutura hierarquica da Igreja. As 12 estrelas da coroa mariana aparecem em imagens da Imaculada. O credo apostolico tem 12 artigos.',
+   lt:['Apostolos','Maria','Credo','Apocalipse','Hierarquia']},
+  {id:'n40',cat:'numerologico',cl:'Numero Sagrado',name:'O Numero 40',lat:'Quadraginta - Provatio',g:'40',img:'',
+   sn:'Numero biblico da prova e preparacao: 40 anos no deserto, 40 dias de jejum de Moises e de Jesus, 40 dias da Quaresma (Quadragesima).',
+   ds:'<p>O numero 40 e o numero biblico da prova, purificacao e preparacao. Israel vagou 40 anos pelo deserto. Moises ficou 40 dias no Monte Sinai. Elias caminhou 40 dias para chegar ao Horeb. Jonas anunciou 40 dias para a conversao de Ninive.</p><p>Jesus jejuou 40 dias e 40 noites no deserto, recapitulando e redimindo a historia de Israel. Os 40 dias da Quaresma (Quadragesima) sao modelados diretamente sobre este numero: a Igreja prepara os fieis para a Pascoa atraves de jejum, oracao e conversao.</p><p>O numero 40 marca o fim de um periodo e o inicio de outro: a Apresentacao de Jesus no Templo (40 dias apos o Natal = 2 de fevereiro). A Ascensao ocorre 40 dias apos a Pascoa.</p>',
+   bib:['Mateus 4,2','Deuteronomio 8,2','1Reis 19,8','Lucas 4,1-2'],
+   btx:'"Jesus foi levado pelo Espirito ao deserto para ser tentado pelo diabo. E, tendo jejuado quarenta dias e quarenta noites, teve fome." (Mt 4,1-2)',
+   pat:'Sao Leao Magno: "A Quaresma imita Cristo que jejuou quarenta dias. Nos participamos dEle ao participar de Sua abstinencia."',
+   lit:'A Quaresma dura 40 dias. A Ascensao e celebrada 40 dias apos a Pascoa. A Apresentacao no Templo cai no 40 dia apos o Natal.',
+   lt:['Quaresma','Ascensao','Jejum','Cinzas','Penitencia']},
+  {id:'n50',cat:'numerologico',cl:'Numero Sagrado',name:'O Numero 50',lat:'Quinquagesima - Jubileum',g:'50',img:'',
+   sn:'Numero do jubileu e de Pentecostes (50 dia apos a Pascoa). O Espirito desceu no quinquagesimo dia — a nova Lei escrita nos coracoes.',
+   ds:'<p>O numero 50 e o numero do jubileu e da libertacao. Na Lei mosaica, o ano jubilar era celebrado a cada 50 anos: escravos eram libertados, dividas perdoadas, terras devolvidas. Era o ano da restauracao da ordem criacional.</p><p>Pentecostes vem do grego pentekostao — "quinquagesimo" — o 50 dia apos a Pascoa. 50 dias apos o Exodo os israelitas receberam a Lei no Sinai (Shavuot). No Novo Testamento, 50 dias apos a Ressurreicao, o Espirito Santo desceu sobre os apostolos — a nova Lei escrita nao em tabuas de pedra, mas nos coracoes.</p><p>O Tempo Pascal — de Pascoa a Pentecostes — dura exatamente 50 dias. O Ano Santo (Jubileo) remonta diretamente a raiz biblica do numero 50.</p>',
+   bib:['Levitico 25,10','Atos 2,1','Exodo 19,1','Joel 3,1'],
+   btx:'"Quando chegou o dia de Pentecostes, estavam todos reunidos no mesmo lugar. De repente veio do ceu um som como de um vento impetuoso." (At 2,1-2)',
+   pat:'Origenes (sec. III): "Cinquenta e o numero do perdao, da alegria, da libertacao. Por isso o Espirito desceu no quinquagesimo dia, para que toda a criacao fosse libertada."',
+   lit:'O Tempo Pascal dura 50 dias. Pentecostes encerra com cor vermelha (fogo do Espirito). O Jubileu da Igreja e modelado sobre o numero 50. O Aleluia e cantado durante todos os 50 dias pascais.',
+   lt:['Pentecostes','Tempo Pascal','Jubileo','Aleluia','Espirito Santo']}
+];
+
+// State
+var aCat='all', aSrch='', mIdx=0;
+
+// Build
+function build(){
+  var g=document.getElementById('grid');
+  g.innerHTML='';
+  var order=['cristologico','trinitario','eucaristico','mariano','escatologico','numerologico'];
+  order.forEach(function(cat){
+    var info=CATS[cat];
+    var items=D.filter(function(s){return s.cat===cat;});
+    var sec=document.createElement('div');
+    sec.className='cat-sec';sec.id='s-'+cat;sec.dataset.c=cat;
+    sec.innerHTML='<div class="cat-hd rev"><div class="cat-ico"><i class="'+info.icon+'"></i></div><div><div class="cat-title">'+info.label+'</div><div class="cat-sub">'+info.desc+'</div></div><div class="cat-n">'+items.length+'</div></div><div class="sym-grid" id="g-'+cat+'"></div>';
+    g.appendChild(sec);
+    var grid=sec.querySelector('#g-'+cat);
+    items.forEach(function(s,i){grid.appendChild(makeCard(s,i));});
+  });
+  document.getElementById('cnt').textContent=D.length+' simbolos';
+  initRev();
+}
+
+function makeCard(s,delay){
+  var el=document.createElement('div');
+  el.className='sym-card rev';el.dataset.id=s.id;el.dataset.c=s.cat;
+  el.style.transitionDelay=(delay*0.04)+'s';
+  el.onclick=function(){openM(s.id);};
+  var vis=s.img?'<img src="'+s.img+'" alt="'+s.name+'" loading="lazy">':'<div class="sglyph">'+s.g+'</div>';
+  el.innerHTML='<div class="sym-vis">'+vis+'<div class="sbadge">'+s.cl+'</div><div class="shover"><i class="fas fa-plus"></i> Ver mais</div></div><div class="sinfo"><div class="sname">'+s.name+'</div><div class="slatin">'+s.lat+'</div><div class="ssnip">'+s.sn+'</div></div>';
+  return el;
+}
+
+// Filters
+function setCat(cat,btn){
+  aCat=cat;
+  document.querySelectorAll('.cpill').forEach(function(p){p.classList.remove('on');});
+  btn.classList.add('on');
+  applyF();
+  if(cat!=='all'){var sec=document.getElementById('s-'+cat);if(sec)setTimeout(function(){sec.scrollIntoView({behavior:'smooth',block:'start'});},80);}
+}
+
+function onSrch(inp){
+  aSrch=inp.value.toLowerCase().trim();
+  document.getElementById('sw').classList.toggle('has-val',aSrch.length>0);
+  applyF();
+}
+
+function clrSrch(){
+  document.getElementById('si').value='';
+  document.getElementById('sw').classList.remove('has-val');
+  aSrch='';applyF();
+}
+
+function applyF(){
+  var cards=document.querySelectorAll('.sym-card');
+  var vis=0;
+  cards.forEach(function(card){
+    var s=D.find(function(x){return x.id===card.dataset.id;});
+    if(!s)return;
+    var mc=aCat==='all'||s.cat===aCat;
+    var mt=!aSrch||s.name.toLowerCase().includes(aSrch)||s.sn.toLowerCase().includes(aSrch)||s.lat.toLowerCase().includes(aSrch)||s.cat.toLowerCase().includes(aSrch);
+    var show=mc&&mt;
+    card.classList.toggle('gone',!show);
+    if(show)vis++;
+  });
+  document.querySelectorAll('.cat-sec').forEach(function(sec){
+    var v=sec.querySelectorAll('.sym-card:not(.gone)').length;
+    sec.style.display=v===0?'none':'';
+  });
+  document.getElementById('cnt').textContent=vis+(vis===1?' simbolo':' simbolos');
+  document.getElementById('emp').style.display=vis===0?'block':'none';
+}
+
+// Modal
+function getList(){
+  return D.filter(function(s){
+    var mc=aCat==='all'||s.cat===aCat;
+    var mt=!aSrch||s.name.toLowerCase().includes(aSrch)||s.sn.toLowerCase().includes(aSrch)||s.lat.toLowerCase().includes(aSrch);
+    return mc&&mt;
+  });
+}
+
+function openM(id){
+  var list=getList();
+  var idx=list.findIndex(function(s){return s.id===id;});
+  if(idx===-1)return;
+  mIdx=idx;
+  renderM(list[idx],idx,list.length);
+  document.getElementById('mbg').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function renderM(s,idx,total){
+  var gl=document.getElementById('mglyph');
+  if(s.img){gl.innerHTML='<img src="'+s.img+'" alt="'+s.name+'" style="max-width:130px;max-height:130px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 6px 20px rgba(0,0,0,.4))">';}
+  else{gl.innerHTML=s.g;gl.className='mglyph';}
+  document.getElementById('mcat').textContent=s.cl;
+  document.getElementById('mtitle').textContent=s.name;
+  document.getElementById('mlatin').textContent=s.lat;
+  document.getElementById('mdesc').innerHTML=s.ds;
+  var bb=document.getElementById('mb_bible');
+  if(s.bib&&s.bib.length){
+    bb.style.display='block';
+    document.getElementById('mb_refs').innerHTML=s.bib.map(function(r){return'<span class="rchip">'+r+'</span>';}).join('');
+    document.getElementById('mb_btxt').textContent=s.btx||'';
+  }else bb.style.display='none';
+  var pb=document.getElementById('mb_pat');
+  if(s.pat){pb.style.display='block';document.getElementById('mb_ptxt').textContent=s.pat;}else pb.style.display='none';
+  var lb=document.getElementById('mb_lit');
+  if(s.lit){
+    lb.style.display='block';
+    document.getElementById('mb_ltxt').textContent=s.lit;
+    document.getElementById('mb_lchips').innerHTML=(s.lt||[]).map(function(t){return'<span class="lchip">'+t+'</span>';}).join('');
+  }else lb.style.display='none';
+  document.getElementById('mprev').disabled=idx===0;
+  document.getElementById('mnext').disabled=idx===total-1;
+  var list=getList();
+  document.getElementById('mprev').innerHTML=idx===0?'<i class="fas fa-chevron-left"></i> Anterior':'<i class="fas fa-chevron-left"></i> '+(list[idx-1]?list[idx-1].name:'');
+  document.getElementById('mnext').innerHTML=idx===total-1?'Proximo <i class="fas fa-chevron-right"></i>':(list[idx+1]?list[idx+1].name:'Proximo')+' <i class="fas fa-chevron-right"></i>';
+  document.getElementById('mbox').scrollTop=0;
+}
+
+function mStep(d){
+  var list=getList();
+  var next=mIdx+d;
+  if(next<0||next>=list.length)return;
+  mIdx=next;renderM(list[next],next,list.length);
+}
+
+function closeM(){document.getElementById('mbg').classList.remove('open');document.body.style.overflow='';}
+function bgClick(e){if(e.target===document.getElementById('mbg'))closeM();}
+
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('mbg').classList.contains('open'))return;
+  if(e.key==='Escape')closeM();
+  if(e.key==='ArrowRight')mStep(1);
+  if(e.key==='ArrowLeft')mStep(-1);
+});
+
+// Reveal
+function initRev(){
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.06});
+  document.querySelectorAll('.rev').forEach(function(el){obs.observe(el);});
+}
+
+build();
+</script>
+</body>
+</html>

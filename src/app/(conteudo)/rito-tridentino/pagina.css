@@ -1,0 +1,29 @@
+/* Rito Tridentino — tratado com índice, quadro comparativo e roteiro da Missa. */
+.pg-tridentino .ed-figura img.img-destaque { height: clamp(220px, 40vw, 420px); object-fit: cover; }
+.pg-tridentino .rubrica-txt { color: #a3201f; font-style: italic; font-weight: 600; }
+[data-theme=dark] .pg-tridentino .rubrica-txt { color: #e0716f; }
+
+/* Quadro comparativo */
+.pg-tridentino .comparacao-container { margin: 1.4em 0 2em; }
+.pg-tridentino table.tabela-liturgica { display: table; table-layout: fixed; margin: 0; }
+.pg-tridentino .tabela-liturgica th { width: 50%; text-align: center; font-size: .72em; padding: 14px; }
+.pg-tridentino .tabela-liturgica td { padding: 16px 18px; line-height: 1.6; }
+.pg-tridentino .tabela-liturgica td.t-old { border-right: 2px solid color-mix(in srgb, var(--ouro) 55%, transparent); }
+.pg-tridentino .tabela-liturgica td.t-new { color: var(--texto-sub); }
+.pg-tridentino .tabela-liturgica tbody tr:nth-child(even) { background: color-mix(in srgb, var(--ouro) 5%, transparent); }
+.pg-tridentino .t-topico { display: block; margin-bottom: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--liturgica); }
+@media (max-width: 640px) {
+  .pg-tridentino table.tabela-liturgica, .pg-tridentino .tabela-liturgica :is(thead, tbody, tr, td) { display: block; width: 100%; }
+  .pg-tridentino .tabela-liturgica thead { display: none; }
+  .pg-tridentino .tabela-liturgica tr { border-bottom: 1px solid var(--borda); }
+  .pg-tridentino .tabela-liturgica td.t-old { border-right: 0; border-bottom: 1px dashed var(--borda); }
+  .pg-tridentino .tabela-liturgica td.t-old::before { content: "Rito antigo · "; font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ouro); }
+  .pg-tridentino .tabela-liturgica td.t-new::before { content: "Rito novo · "; font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ouro); }
+}
+
+/* Roteiro da Missa */
+.pg-tridentino .missa-timeline { margin: 1.8em 0 2.2em 10px; padding-left: 28px; border-left: 2px solid color-mix(in srgb, var(--ouro) 60%, transparent); }
+.pg-tridentino .timeline-step { position: relative; margin-bottom: 1.8em; }
+.pg-tridentino .timeline-step::before { content: ""; position: absolute; left: -36px; top: .45em; width: 14px; height: 14px; border-radius: 50%; background: var(--superficie); border: 3px solid var(--liturgica); }
+.pg-tridentino h3.t-title { margin: 0 0 .3em; font-size: 1.3rem; }
+.pg-tridentino .t-desc { margin: 0; }

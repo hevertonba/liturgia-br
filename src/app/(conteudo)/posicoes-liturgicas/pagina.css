@@ -1,0 +1,21 @@
+/* Posições e Gestos: a cor de destaque acompanha o tempo litúrgico do dia (--tempo,
+   definida por <SeloTempoLiturgico>); sem JavaScript fica o verde do site. */
+.pg-posicoes { --destaque: var(--tempo, var(--liturgica)); }
+[data-theme=dark] .pg-posicoes { --destaque: color-mix(in srgb, var(--tempo, var(--liturgica)) 55%, #fff); }
+.pg-posicoes .ed-lead { max-width: 60ch; margin-inline: auto; }
+.pg-posicoes .sessao { margin-bottom: 34px; padding: 34px; background: var(--superficie); border: 1px solid var(--borda); border-top: 4px solid var(--destaque); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); transition: border-color .6s; }
+.pg-posicoes .sessao.teologia { border-top: 1px solid var(--borda); border-left: 6px solid var(--destaque); }
+.pg-posicoes .sessao > h2 { margin-top: 0; }
+.pg-posicoes .rito { margin-bottom: 2.2rem; }
+.pg-posicoes .rito:last-child { margin-bottom: 0; }
+.pg-posicoes .rito h3 { display: flex; align-items: center; gap: 10px; color: var(--destaque); }
+.pg-posicoes .rito h3::before { content: "✠"; font-size: .8em; color: var(--ouro); }
+.pg-posicoes .rito ul { list-style: none; padding: 16px 20px; margin: 10px 0 0; background: var(--fundo); border-radius: var(--r-sm); border: 1px solid var(--borda); }
+.pg-posicoes .rito li { position: relative; padding-left: 20px; margin: 6px 0; }
+.pg-posicoes .rito li::before { content: "•"; position: absolute; left: 4px; color: var(--destaque); font-weight: 700; }
+.pg-posicoes .destaque-teologico { margin: 20px 0; padding: 18px 22px; background: var(--fundo); border-radius: var(--r-md); border: 1px solid var(--borda); }
+.pg-posicoes .destaque-teologico h3 { margin: 0 0 8px; font-size: 1.25rem; color: var(--destaque); }
+.pg-posicoes .destaque-teologico p { margin: 0; }
+.pg-posicoes .citacao { margin: 26px 0 0; padding: 22px 26px; font-family: var(--serif); font-size: 1.25rem; font-style: italic; line-height: 1.5; text-align: center; background: color-mix(in srgb, var(--ouro) 7%, var(--superficie)); border-left: 4px solid var(--ouro); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.pg-posicoes .citacao span { display: block; margin-top: 10px; font-family: var(--sans); font-size: .72rem; font-style: normal; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-sub); }
+@media (max-width: 600px) { .pg-posicoes .sessao { padding: 22px 18px; } }

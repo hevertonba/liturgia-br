@@ -1,17 +1,23 @@
-
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Tipografia da identidade do Liturgia.br (ver --serif e --sans em globals.css).
+const serif = Cormorant_Garamond({
+  variable: "--font-serif",
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const sans = Outfit({
+  variable: "--font-sans",
+  subsets: ["latin", "latin-ext"],
 });
+
+// Aplica, antes da primeira pintura, o tema salvo (mesma chave usada por public/liturgia-home.js)
+// e o tamanho de letra escolhido nas páginas de conteúdo.
+const temaInicial = `(function(){try{var h=document.documentElement;if(localStorage.getItem("liturgia_theme")==="dark")h.setAttribute("data-theme","dark");var e=localStorage.getItem("liturgia_escala_texto");if(e){h.dataset.escala=e;h.style.setProperty("--ed-escala",e)}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: {
@@ -50,9 +56,11 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${serif.variable} ${sans.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
         <link
           id="liturgia-font-awesome"
           rel="stylesheet"

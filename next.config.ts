@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { redirecionamentos } from "./src/lib/redirecionamentos";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -11,6 +12,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return redirecionamentos();
   },
 };
 

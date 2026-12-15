@@ -1,0 +1,230 @@
+<!--
+  SANTO DO DIA · LITURGIA.BR
+  Fragmento completo para a página Blogger /p/santo-do-dia.html.
+  O conteúdo oficial é consultado pela ponte Google Apps Script.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+#lb-santo{--sd-green:#2e7d32;--sd-green-dark:#1c5120;--sd-gold:#8a6d1f;--sd-bg:#f7f5f0;--sd-paper:#fff;--sd-sub:#6b6560;--sd-text:#1a1714;--sd-border:#e2ddd6;--sd-shadow:rgba(0,0,0,.08);width:100%;min-width:0;color:var(--sd-text);background:var(--sd-bg);font:16px/1.65 'Outfit',system-ui,sans-serif;isolation:isolate;overflow-wrap:anywhere}
+#lb-santo *,#lb-santo *::before,#lb-santo *::after{box-sizing:border-box}
+#lb-santo [hidden]{display:none!important}
+#lb-santo :focus-visible{outline:3px solid rgba(46,125,50,.48);outline-offset:3px}
+#lb-santo a{color:inherit}
+#lb-santo button,#lb-santo input{font:inherit}
+#lb-santo button{cursor:pointer}
+#lb-santo .sd-wrap{width:100%;max-width:1120px;margin:0 auto;padding:clamp(8px,2.4vw,24px) clamp(0px,1.5vw,12px) 32px}
+#lb-santo .sd-hero{position:relative;overflow:hidden;padding:clamp(30px,5.5vw,64px) clamp(22px,5vw,58px);margin:8px 0 20px;background:linear-gradient(115deg,#fff 0%,#fff 58%,#f1eee6 100%);border:1px solid var(--sd-border);border-left:5px solid var(--sd-green);border-radius:14px;box-shadow:0 8px 28px var(--sd-shadow)}
+#lb-santo .sd-hero:after{content:'✦';position:absolute;right:5%;top:-48px;color:rgba(46,125,50,.07);font:clamp(12rem,28vw,20rem)/1 Georgia,serif;pointer-events:none}
+#lb-santo .sd-hero-inner{position:relative;z-index:1;max-width:760px}
+#lb-santo .sd-eyebrow{display:inline-block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--sd-gold)}
+#lb-santo h1,#lb-santo h2,#lb-santo h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.12;margin:0 0 .45em}
+#lb-santo h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:600;letter-spacing:-.025em}
+#lb-santo h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:600}
+#lb-santo .sd-lede{max-width:680px;margin:0;color:var(--sd-sub);font-size:clamp(1rem,2vw,1.12rem)}
+#lb-santo .sd-panel{min-width:0;padding:clamp(16px,3vw,24px);background:var(--sd-paper);border:1px solid var(--sd-border);border-radius:14px;box-shadow:0 4px 18px var(--sd-shadow)}
+#lb-santo .sd-datebar{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;gap:9px;align-items:end;margin:14px 0}
+#lb-santo .sd-field{display:grid;min-width:0;gap:5px;color:var(--sd-sub);font-size:.76rem;font-weight:700}
+#lb-santo .sd-field input{display:block;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid var(--sd-border);border-radius:9px;background:#fff;color:var(--sd-text);font-size:16px}
+#lb-santo .sd-btn{display:inline-flex;min-width:0;min-height:46px;justify-content:center;align-items:center;gap:6px;padding:9px 15px;border:1px solid var(--sd-green);border-radius:999px;background:var(--sd-green);color:#fff;font-size:.82rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;transition:transform .18s,filter .18s}
+#lb-santo .sd-btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+#lb-santo .sd-btn.alt{background:#fff;color:var(--sd-green-dark)}
+#lb-santo .sd-btn:disabled{opacity:.6;cursor:wait;transform:none}
+#lb-santo .sd-selected{margin:0 0 12px;color:var(--sd-sub);font-size:.83rem}
+#lb-santo .sd-result{min-width:0;overflow:hidden;border:1px solid var(--sd-border);border-radius:12px;background:#f7f5f0}
+#lb-santo .sd-result iframe{display:block;width:100%;height:620px;min-height:420px;border:0;background:#f7f5f0;transition:height .16s ease}
+#lb-santo .sd-status{min-height:1.6em;margin:11px 0;color:var(--sd-sub);font-size:.8rem}
+#lb-santo .sd-fallback{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:13px 15px;border-left:4px solid var(--sd-gold);border-radius:0 9px 9px 0;background:#f1eee6;color:#514c46;font-size:.8rem}
+#lb-santo .sd-fallback p{flex:1 1 260px;margin:0}
+#lb-santo .sd-note{margin:14px 0 0;color:var(--sd-sub);font-size:.75rem}
+#lb-santo .sd-source{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--sd-border);color:var(--sd-sub);font-size:.75rem}
+#lb-santo .sd-source a{color:var(--sd-green-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#lb-santo .sd-setup{margin-top:12px;padding:14px 16px;border:1px solid #ead9b4;border-radius:10px;background:#fffaf0;color:#5c4a26;font-size:.83rem}
+/* Regras por media query: funcionam quando o tema do Blogger usa viewport responsivo. */
+@media(max-width:760px){
+  #lb-santo .sd-wrap{padding:8px 0 24px}
+  #lb-santo .sd-hero{padding:29px 21px;margin:4px 0 14px;border-left-width:4px;border-radius:12px}
+  #lb-santo .sd-hero:after{right:-10%;top:-18px;font-size:13rem}
+  #lb-santo h1{font-size:clamp(2.35rem,10vw,3.45rem)}
+  #lb-santo .sd-panel{padding:16px;border-radius:12px}
+  #lb-santo .sd-datebar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+  #lb-santo .sd-field,#lb-santo .sd-datebar #sdToday{grid-column:1/-1}
+  #lb-santo .sd-datebar .sd-btn{width:100%;min-height:48px;padding:10px 8px}
+  #lb-santo .sd-fallback{align-items:stretch;gap:8px;padding:12px}
+  #lb-santo .sd-fallback p{flex-basis:100%}
+  #lb-santo .sd-fallback .sd-btn{width:100%;min-height:46px}
+  #lb-santo .sd-note{line-height:1.5}
+}
+@media(max-width:420px){
+  #lb-santo{font-size:15px}
+  #lb-santo .sd-wrap{padding-top:5px}
+  #lb-santo .sd-hero{padding:25px 17px;margin-top:3px}
+  #lb-santo .sd-hero:after{right:-18%;top:-9px;font-size:11rem}
+  #lb-santo h1{font-size:clamp(2.2rem,11vw,3rem)}
+  #lb-santo h2{font-size:1.8rem}
+  #lb-santo .sd-panel{padding:13px}
+  #lb-santo .sd-datebar{gap:7px}
+  #lb-santo .sd-source{font-size:.72rem}
+}
+/* Fallback independente de @media: o tema Blogger pode impor viewport e contêineres de 1100 px. */
+html.sd-santo-mobile,html.sd-santo-mobile body{min-width:0!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-x:clip!important}
+html.sd-santo-mobile .content-outer,html.sd-santo-mobile .content-fauxcolumn-outer,html.sd-santo-mobile .region-inner,html.sd-santo-mobile .main-inner,html.sd-santo-mobile .content-inner,html.sd-santo-mobile .main-outer,html.sd-santo-mobile .columns-inner,html.sd-santo-mobile .column-center-outer,html.sd-santo-mobile .column-center-inner{box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important}
+#lb-santo.sd-mobile-device{font-size:15px}
+#lb-santo.sd-mobile-device .sd-wrap{width:100%;max-width:100%;padding:5px 0 24px}
+#lb-santo.sd-mobile-device .sd-hero{padding:25px 17px;margin:3px 0 14px;border-left-width:4px;border-radius:12px}
+#lb-santo.sd-mobile-device .sd-hero:after{right:-18%;top:-9px;font-size:11rem}
+#lb-santo.sd-mobile-device h1{font-size:clamp(2.2rem,11vw,3rem)}
+#lb-santo.sd-mobile-device h2{font-size:1.8rem}
+#lb-santo.sd-mobile-device .sd-panel{padding:13px;border-radius:12px}
+#lb-santo.sd-mobile-device .sd-datebar{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#lb-santo.sd-mobile-device .sd-field,#lb-santo.sd-mobile-device .sd-datebar #sdToday{grid-column:1/-1}
+#lb-santo.sd-mobile-device .sd-datebar .sd-btn{width:100%;min-height:48px;padding:10px 8px}
+#lb-santo.sd-mobile-device .sd-fallback{align-items:stretch;gap:8px;padding:12px}
+#lb-santo.sd-mobile-device .sd-fallback p{flex-basis:100%}
+#lb-santo.sd-mobile-device .sd-fallback .sd-btn{width:100%;min-height:46px}
+#lb-santo.sd-mobile-device .sd-note{line-height:1.5}
+#lb-santo.sd-mobile-device .sd-source{font-size:.72rem}
+@media(prefers-reduced-motion:reduce){#lb-santo *,#lb-santo *::before,#lb-santo *::after{scroll-behavior:auto!important;transition-duration:.001ms!important;animation-duration:.001ms!important}}
+</style>
+
+<div id="lb-santo">
+  <main class="sd-wrap">
+    <header class="sd-hero">
+      <div class="sd-hero-inner">
+        <span class="sd-eyebrow">Memória · testemunho · oração</span>
+        <h1>Santo do Dia</h1>
+        <p class="sd-lede">Conheça os santos lembrados hoje e consulte outras datas. Os nomes, as histórias e as miniaturas são carregados do calendário oficial do Vatican News.</p>
+      </div>
+    </header>
+
+    <section class="sd-panel" aria-labelledby="sdDateHeading">
+      <span class="sd-eyebrow">Calendário oficial</span>
+      <h2 id="sdDateHeading">Santos lembrados nesta data</h2>
+      <div class="sd-datebar">
+        <label class="sd-field" for="sdDate">Escolha uma data
+          <input id="sdDate" type="date" aria-describedby="sdDateNote">
+        </label>
+        <button class="sd-btn" id="sdToday" type="button">Hoje</button>
+        <button class="sd-btn alt" id="sdPrevious" type="button" aria-label="Consultar dia anterior">‹ Anterior</button>
+        <button class="sd-btn alt" id="sdNext" type="button" aria-label="Consultar dia seguinte">Próximo ›</button>
+      </div>
+      <p class="sd-selected" id="sdSelected" aria-live="polite"></p>
+      <div id="sdSetup" class="sd-setup" hidden></div>
+      <div class="sd-result" id="sdResult" hidden>
+        <iframe id="sdFrame" title="Santos do dia segundo o calendário do Vatican News" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="sd-status" id="sdStatus" role="status" aria-live="polite">Preparando a consulta do calendário oficial…</p>
+      <div class="sd-fallback">
+        <p>Se os santos e suas imagens não aparecerem, consulte a lista oficial do Vatican News para a data escolhida.</p>
+        <a class="sd-btn alt" id="sdOfficialLink" href="https://www.vaticannews.va/pt/santo-do-dia.html" target="_blank" rel="noopener noreferrer">Abrir no Vatican News ↗</a>
+      </div>
+      <p class="sd-note" id="sdDateNote">O calendário oficial usa o dia e o mês na rota de consulta. O ano serve para a navegação do calendário, mas não altera a página consultada.</p>
+      <p class="sd-source">Fonte: <a href="https://www.vaticannews.va/pt/santo-do-dia.html" target="_blank" rel="noopener noreferrer">Vatican News · Santo do Dia</a>. Histórias, imagens e respectivos direitos pertencem à fonte original.</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var root=document.getElementById('lb-santo');
+  if(!root)return;
+
+  /* Corrige a meta viewport fixa (width=1100) do tema Blogger nesta página. */
+  function updateMobileLayout(){
+    var mediaMobile=!!(window.matchMedia&&window.matchMedia('(max-width: 760px)').matches);
+    var screenWidth=window.screen&&Number(window.screen.width);
+    var physicalMobile=Number.isFinite(screenWidth)&&screenWidth>0&&screenWidth<=760;
+    var mobile=mediaMobile||physicalMobile;root.classList.toggle('sd-mobile-device',mobile);document.documentElement.classList.toggle('sd-santo-mobile',mobile);
+  }
+  var viewport=document.querySelector('meta[name="viewport"]');
+  if(!viewport){viewport=document.createElement('meta');viewport.name='viewport';document.head.appendChild(viewport);}
+  viewport.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');
+  updateMobileLayout();
+  window.addEventListener('resize',updateMobileLayout,{passive:true});
+
+  var LITURGIA_SANTO_DIA_APP_URL='https://script.google.com/macros/s/AKfycbzO-LkOGY9HSKTvEEZsQT-6kpo8Iz4ceADPiG7xbxf4b5DF8PYMAACI7aBl-a1RGR-Few/exec';
+  var dateInput=root.querySelector('#sdDate');
+  var status=root.querySelector('#sdStatus');
+  var frame=root.querySelector('#sdFrame');
+  var result=root.querySelector('#sdResult');
+  var setup=root.querySelector('#sdSetup');
+  var official=root.querySelector('#sdOfficialLink');
+  var currentHeightToken='';
+  var responseTimer=0;
+
+  function localISO(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
+  function parseDate(value){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');
+    if(!m)return null;
+    var y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]),dt=new Date(Date.UTC(y,mo-1,d));
+    return y>=1000&&dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d?new Date(y,mo-1,d):null;
+  }
+  function displayDate(date){return new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date)}
+  function officialUrl(date){var month=String(date.getMonth()+1).padStart(2,'0'),day=String(date.getDate()).padStart(2,'0');return 'https://www.vaticannews.va/pt/santo-do-dia/'+month+'/'+day+'.html'}
+  function configuredUrl(){
+    try{var u=new URL(LITURGIA_SANTO_DIA_APP_URL);return u.protocol==='https:'&&u.hostname==='script.google.com'&&/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)}
+    catch(e){return false}
+  }
+  function makeToken(){return (Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,48)}
+  function setDate(date,writeHistory){
+    dateInput.value=localISO(date);
+    root.querySelector('#sdSelected').textContent='Data escolhida: '+displayDate(date)+'.';
+    official.href=officialUrl(date);
+    status.textContent='Consultando a data no calendário oficial…';
+    if(responseTimer){window.clearTimeout(responseTimer);responseTimer=0;}
+    if(writeHistory&&window.history&&window.history.replaceState){
+      var q=new URLSearchParams(window.location.search);q.set('data',dateInput.value);
+      window.history.replaceState({},'',window.location.pathname+'?'+q.toString()+window.location.hash);
+    }
+    if(!configuredUrl()){
+      result.hidden=true;setup.hidden=false;
+      setup.textContent='A consulta está indisponível agora. Use o botão abaixo para ver os santos no Vatican News.';
+      status.textContent='Não foi possível carregar os santos nesta tentativa.';
+      return;
+    }
+    setup.hidden=true;
+    result.hidden=false;
+    currentHeightToken=makeToken();
+    var token=currentHeightToken;
+    var u=new URL(LITURGIA_SANTO_DIA_APP_URL);
+    u.searchParams.set('date',dateInput.value);
+    u.searchParams.set('heightToken',token);
+    frame.style.height='620px';
+    frame.src=u.toString();
+    status.textContent='Carregando os santos e as imagens oficiais…';
+    responseTimer=window.setTimeout(function(){
+      if(currentHeightToken!==token)return;
+      status.textContent='Os santos ainda não foram carregados. Tente novamente em instantes ou consulte o Vatican News pelo botão abaixo.';
+      setup.hidden=false;
+      setup.textContent='Não foi possível carregar os dados agora. Confira sua conexão e tente novamente; se preferir, abra a página oficial do Vatican News.';
+    },20000);
+  }
+
+  window.addEventListener('message',function(event){
+    var data=event.data;
+    if(!data||data.type!=='liturgia-santo-height'||data.token!==currentHeightToken||!result||result.hidden)return;
+    var trustedOrigin=event.origin==='null';
+    try{
+      var host=new URL(event.origin).hostname;
+      trustedOrigin=trustedOrigin||host==='script.google.com'||host==='script.googleusercontent.com'||host==='googleusercontent.com'||host.endsWith('.googleusercontent.com');
+    }catch(e){}
+    if(!trustedOrigin)return;
+    var height=Number(data.height);
+    if(!Number.isFinite(height))return;
+    if(responseTimer){window.clearTimeout(responseTimer);responseTimer=0;}
+    height=Math.max(320,Math.min(6400,Math.ceil(height+8)));
+    frame.style.height=height+'px';
+    setup.hidden=true;
+    if(data.state==='error')status.textContent='O Vatican News não pôde confirmar os dados desta data. Abra a página oficial para consultar.';
+    else if(data.state==='empty')status.textContent='A fonte oficial não retornou santos para esta data.';
+    else if(data.images&&Number(data.images.failed)>0)status.textContent='Santos carregados. '+data.images.failed+' imagem(ns) oficial(is) não carregou(aram); o texto permanece disponível.';
+    else status.textContent='Santos e imagens oficiais carregados para esta data.';
+  });
+
+  dateInput.addEventListener('change',function(){var date=parseDate(dateInput.value);if(!date){status.textContent='Escolha uma data válida.';return}setDate(date,true)});
+  root.querySelector('#sdToday').addEventListener('click',function(){setDate(new Date(),true)});
+  root.querySelector('#sdPrevious').addEventListener('click',function(){var d=parseDate(dateInput.value)||new Date();d.setDate(d.getDate()-1);setDate(d,true)});
+  root.querySelector('#sdNext').addEventListener('click',function(){var d=parseDate(dateInput.value)||new Date();d.setDate(d.getDate()+1);setDate(d,true)});
+  var query=new URLSearchParams(window.location.search),initial=parseDate(query.get('data')||'')||new Date();
+  setDate(initial,false);
+})();
+</script>

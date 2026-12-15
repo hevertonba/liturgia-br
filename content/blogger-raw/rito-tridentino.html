@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usus Antiquior | A Missa Tridentina</title>
+<style>
+    /* =========================================
+       1. ESTÉTICA LITÚRGICA (TRIDENTINA)
+       ========================================= */
+    #navbar-iframe, .navbar, .blog-admin { display: none !important; }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&family=UnifrakturMaguntia&display=swap');
+
+    :root {
+        --bg-corpo: #111111;
+        --papel: #fdfbf7;
+        --sidebar: #f4f1ea;
+        --tinta: #1a1a1a;
+        --texto-cinza: #555555;
+        --rubrica: #a31f1f; /* Vermelho sangue / rubrica */
+        --ouro: #c5a059;
+        --ouro-escuro: #a68444;
+        --borda: #eaddcf;
+        --roxo-penitencial: #5e2a84;
+        
+        --font-titulo: 'Cinzel', serif;
+        --font-texto: 'Lora', serif;
+        --font-ui: 'Lato', sans-serif;
+        --font-gothic: 'UnifrakturMaguntia', cursive;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        background-color: var(--bg-corpo);
+        color: var(--tinta);
+        font-family: var(--font-texto);
+        line-height: 1.8;
+        font-size: 18px;
+    }
+
+    /* =========================================
+       2. LAYOUT PRINCIPAL (LIVRO ANTIGO)
+       ========================================= */
+    .tratado-container {
+        max-width: 1400px;
+        margin: 40px auto;
+        background-color: var(--papel);
+        box-shadow: 0 0 80px rgba(0,0,0,0.8);
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        position: relative;
+    }
+
+    /* Borda superior dupla (Dourado e Vermelho) */
+    .tratado-container::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+        background: var(--rubrica); border-bottom: 2px solid var(--ouro); z-index: 10;
+    }
+
+    /* SIDEBAR (Índice Flutuante) */
+    .indice-lateral {
+        background-color: var(--sidebar);
+        border-right: 1px solid var(--borda);
+        padding: 50px 30px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+    
+    .indice-lateral::-webkit-scrollbar { width: 4px; }
+    .indice-lateral::-webkit-scrollbar-thumb { background-color: var(--ouro); }
+
+    .marca-site {
+        font-family: var(--font-titulo);
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: var(--tinta);
+        text-align: center;
+        border-bottom: 1px solid var(--ouro);
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+        letter-spacing: 2px;
+    }
+
+    .indice-titulo {
+        font-family: var(--font-ui);
+        font-size: 0.8rem;
+        color: var(--texto-cinza);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .indice-link {
+        display: block;
+        font-family: var(--font-texto);
+        color: var(--tinta);
+        text-decoration: none;
+        padding: 8px 10px;
+        font-size: 0.95rem;
+        border-left: 2px solid transparent;
+        transition: 0.2s;
+        margin-bottom: 5px;
+    }
+    .indice-link:hover, .indice-link.ativo {
+        color: var(--rubrica);
+        border-left-color: var(--rubrica);
+        background: rgba(163, 31, 31, 0.03);
+        font-style: italic;
+    }
+
+    /* ÁREA DE CONTEÚDO */
+    .conteudo-principal {
+        padding: 60px 80px 100px 80px;
+        background: url('https://www.transparenttextures.com/patterns/aged-paper.png'); /* Textura sutil */
+    }
+
+    /* =========================================
+       3. TIPOGRAFIA E ELEMENTOS DE TEXTO
+       ========================================= */
+    h1 {
+        font-family: var(--font-gothic);
+        font-size: 4.5rem;
+        color: var(--rubrica);
+        text-align: center;
+        margin: 0 0 10px 0;
+        line-height: 1.1;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+    }
+
+    .subtitulo-master {
+        text-align: center;
+        font-family: var(--font-titulo);
+        font-size: 1.2rem;
+        color: var(--ouro-escuro);
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        margin-bottom: 50px;
+        font-weight: 700;
+    }
+
+    h2 {
+        font-family: var(--font-titulo);
+        font-size: 2.2rem;
+        color: var(--tinta);
+        border-bottom: 1px solid var(--borda);
+        padding-bottom: 15px;
+        margin-top: 70px;
+        margin-bottom: 30px;
+    }
+    h2::after {
+        content: '☩';
+        display: block;
+        color: var(--ouro);
+        font-size: 1.2rem;
+        margin-top: -15px;
+        text-align: center;
+        background: var(--papel);
+        width: 40px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    h3 {
+        font-family: var(--font-titulo);
+        font-size: 1.5rem;
+        color: var(--rubrica);
+        margin-top: 40px;
+    }
+
+    p { margin-bottom: 25px; text-align: justify; }
+
+    /* Capitular (Primeira Letra Gigante) */
+    .capitular::first-letter {
+        float: left;
+        font-family: var(--font-gothic);
+        font-size: 5rem;
+        line-height: 0.7;
+        padding-top: 10px;
+        padding-right: 15px;
+        padding-left: 5px;
+        color: var(--rubrica);
+        text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+    }
+
+    /* Citações e Blocos de Destaque */
+    blockquote {
+        border-left: 4px solid var(--ouro);
+        background: rgba(197, 160, 89, 0.05);
+        margin: 40px 0;
+        padding: 30px 40px;
+        font-style: italic;
+        font-size: 1.15rem;
+        color: var(--texto-cinza);
+        position: relative;
+    }
+    blockquote::before {
+        content: '"';
+        font-family: var(--font-titulo);
+        font-size: 4rem;
+        color: var(--ouro);
+        position: absolute;
+        top: -10px;
+        left: 10px;
+        opacity: 0.3;
+    }
+
+    .latim { font-style: italic; color: #444; }
+    .rubrica-txt { color: var(--rubrica); font-style: italic; font-weight: 600; font-size: 0.95rem; }
+
+    /* Imagens Grandes de Respiro */
+    .img-destaque {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border: 4px solid var(--papel);
+        outline: 1px solid var(--ouro);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin: 40px 0;
+        filter: sepia(0.2) contrast(1.1); /* Toque envelhecido leve */
+    }
+
+    .img-legenda {
+        text-align: center;
+        font-family: var(--font-ui);
+        font-size: 0.85rem;
+        color: var(--texto-cinza);
+        margin-top: -25px;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* =========================================
+       4. TABELA DE COMPARAÇÃO (VETUS vs NOVUS)
+       ========================================= */
+    .comparacao-container {
+        overflow-x: auto;
+        margin: 50px 0;
+    }
+    .tabela-liturgica {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: var(--font-texto);
+        background: #fff;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    }
+    .tabela-liturgica th {
+        font-family: var(--font-titulo);
+        background-color: var(--tinta);
+        color: var(--ouro);
+        padding: 20px;
+        font-size: 1.1rem;
+        text-align: center;
+        border: 1px solid #333;
+        width: 50%;
+    }
+    .tabela-liturgica td {
+        padding: 25px;
+        border: 1px solid var(--borda);
+        vertical-align: top;
+        font-size: 1.05rem;
+    }
+    .tabela-liturgica tr:nth-child(even) { background-color: rgba(197, 160, 89, 0.03); }
+    
+    .tabela-liturgica td.t-old { border-right: 2px solid var(--ouro); }
+    .tabela-liturgica td.t-new { color: var(--texto-cinza); }
+
+    .t-topico {
+        font-family: var(--font-titulo);
+        color: var(--rubrica);
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 700;
+        text-align: center;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    /* =========================================
+       5. TIMELINE DA ESTRUTURA DA MISSA
+       ========================================= */
+    .missa-timeline {
+        border-left: 2px solid var(--ouro);
+        margin: 40px 0 40px 20px;
+        padding-left: 30px;
+    }
+    .timeline-step {
+        position: relative;
+        margin-bottom: 40px;
+    }
+    .timeline-step::before {
+        content: '';
+        position: absolute;
+        left: -37px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        background: var(--rubrica);
+        border: 2px solid var(--papel);
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px var(--ouro);
+    }
+    .t-title {
+        font-family: var(--font-titulo);
+        font-size: 1.3rem;
+        color: var(--tinta);
+        margin: 0 0 10px 0;
+        font-weight: 700;
+    }
+    .t-desc { font-size: 1.05rem; color: var(--texto-cinza); margin: 0; line-height: 1.7; }
+
+    /* =========================================
+       6. RESPONSIVO MOBILE
+       ========================================= */
+    @media (max-width: 1000px) {
+        .tratado-container { grid-template-columns: 1fr; margin: 0; }
+        .indice-lateral { height: auto; position: relative; padding: 30px; border-right: none; border-bottom: 2px solid var(--ouro); }
+        .conteudo-principal { padding: 40px 20px; }
+        h1 { font-size: 3rem; }
+        .img-destaque { height: 250px; }
+        .tabela-liturgica th, .tabela-liturgica td { padding: 15px; font-size: 0.95rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="tratado-container">
+
+    <nav class="indice-lateral">
+        <div class="marca-site">LITURGIA.BR</div>
+        <div class="indice-titulo">Sumário do Tratado</div>
+        
+        <a href="#introducao" class="indice-link ativo">1. O Rito de São Pio V</a>
+        <a href="#fundamentos" class="indice-link">2. Fundamentos Teológicos</a>
+        <a href="#pilares" class="indice-link">3. Os Três Pilares Visíveis</a>
+        <a href="#comparacao" class="indice-link">4. Vetus Ordo vs. Novus Ordo</a>
+        <a href="#estrutura" class="indice-link">5. Estrutura da Missa</a>
+        <a href="#ultimo-evangelho" class="indice-link">6. O Último Evangelho</a>
+    </nav>
+
+    <main class="conteudo-principal">
+        
+        <header id="introducao">
+            <h1>Usus Antiquior</h1>
+            <div class="subtitulo-master">A Missa Tridentina e o Rito Romano Antigo</div>
+        </header>
+
+        <p class="capitular">A Missa Tridentina, também conhecida como Forma Extraordinária do Rito Romano, <span class="latim">Usus Antiquior</span> ou Missa de São Pio V, é a forma litúrgica do rito eucarístico que guiou a Igreja Católica de rito latino por muitos séculos antes do Concílio Vaticano II. Mais do que um idioma ou um conjunto de rubricas antigas, ela é a cristalização da fé católica em oração — a mais alta expressão do dogma através da adoração.</p>
+
+        <p>Codificada após o Concílio de Trento (1545-1563) pelo Papa São Pio V através da bula <span class="latim">Quo Primum Tempore</span> em 1570, a Missa não foi "inventada" neste período, mas sim purificada de acréscimos locais, padronizando o venerável rito da cidade de Roma, cujas orações fundamentais (como o Cânon Romano) remontam aos primeiros séculos do Cristianismo (séculos IV e VI, com o Papa São Gregório Magno).</p>
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Tridentine_Mass_Elevation.jpg/1024px-Tridentine_Mass_Elevation.jpg" alt="Elevação da Hóstia na Missa Tridentina" class="img-destaque">
+        <div class="img-legenda">A Elevação da Sagrada Hóstia no momento da Consagração.</div>
+
+        <h2 id="fundamentos">O Fundamento Teológico: O Sacrifício</h2>
+
+        <p>O coração pulsante da Missa Tridentina é a ênfase absoluta na Missa como <strong>Sacrifício Propiciatório</strong>. A liturgia antiga faz com que cada palavra, gesto e genuflexão grite a realidade do Calvário. O altar não é primariamente visto como a "mesa de uma ceia", mas como a rocha do sacrifício onde Cristo se imola incruentamente.</p>
+
+        <blockquote>
+            A lei da oração estabelece a lei da crença (<span class="latim">Lex orandi, lex credendi</span>). O rito antigo, com suas dezenas de sinais da cruz sobre as oblatas e sua profunda reverência corpórea, ensina aos fiéis a magnitude do mistério sem a necessidade de uma única palavra vernacular.
+        </blockquote>
+
+        <p>Esta perspectiva molda toda a atitude do sacerdote e dos fiéis: não há lugar para entretenimento ou horizontalidade. O foco é estritamente vertical, direcionado a Deus Pai, oferecendo-Lhe o Cordeiro sem mancha para a remissão dos pecados dos vivos e dos mortos.</p>
+
+
+        <h2 id="pilares">Os Três Pilares Visíveis da Forma Extraordinária</h2>
+
+        <h3>1. A Orientação Litúrgica (<span class="latim">Ad Orientem</span>)</h3>
+        <p>Talvez o choque visual mais forte para quem frequenta a Missa Tridentina pela primeira vez seja a posição do sacerdote. Ele não "dá as costas ao povo", como a má catequese popularizou, mas atua <span class="latim">in persona Christi capitis</span>, liderando o rebanho. Sacerdote e povo olham na mesma direção: para o Oriente litúrgico, aguardando o sol da justiça, Cristo, que virá julgar os vivos e os mortos. O padre e a congregação caminham juntos em direção a Deus.</p>
+
+        <h3>2. O Latim: A Língua Sagrada</h3>
+        <p>O latim atua como um véu sagrado sobre o mistério eucarístico. A utilização de uma língua morta e imutável tem dois propósitos vitais: primeiro, garantir a preservação da teologia exata através dos séculos, sem que as palavras percam ou mudem de significado com as variações culturais; segundo, criar uma atmosfera de transcendência. A língua do dia a dia fica fora do templo, e entra-se na língua da Igreja Universal.</p>
+
+        <h3>3. O Silêncio Místico</h3>
+        <p>Na Missa Tradicional, grande parte do Ofertório e todo o Cânon Romano são rezados pelo padre em voz baixa (<span class="latim">submissa voce</span>). O silêncio não é um vácuo, mas um espaço denso de adoração. Enquanto o padre sussurra as palavras sacrossantas na cruz do altar, o fiel participa não necessariamente respondendo em voz alta, mas unindo suas dores e preces ao sacrifício de Cristo no silêncio do seu coração.</p>
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Mass_of_Saint_Gregory%2C_by_Robert_Campin.jpg/800px-Mass_of_Saint_Gregory%2C_by_Robert_Campin.jpg" alt="A Missa de São Gregório" class="img-destaque" style="object-position: top;">
+        <div class="img-legenda">Missa de São Gregório (Séc. XV). A arte demonstra o mistério da Paixão jorrando sobre o altar.</div>
+
+
+        <h2 id="comparacao">Quadro Comparativo: Vetus Ordo vs. Novus Ordo</h2>
+
+        <p>Abaixo, apresentamos uma tabela objetiva destacando as principais diferenças litúrgicas estruturais entre o Missal de 1962 (Missa Tridentina) e o Missal de 1970 (Missa Nova promulgada por São Paulo VI).</p>
+
+        <div class="comparacao-container">
+            <table class="tabela-liturgica">
+                <thead>
+                    <tr>
+                        <th>O Rito Antigo (Vetus Ordo / 1962)</th>
+                        <th>O Rito Novo (Novus Ordo / 1970)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="t-old">
+                            <span class="t-topico">Direção da Oração</span>
+                            O sacerdote celebra <em>ad orientem</em>, virado para Deus junto com o povo (para o tabernáculo e a cruz).
+                        </td>
+                        <td class="t-new">
+                            <span class="t-topico">Direção da Oração</span>
+                            A celebração padrão é <em>versus populum</em>, com o sacerdote virado para a assembleia.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="t-old">
+                            <span class="t-topico">Língua Litúrgica</span>
+                            Estritamente em Latim, exceto pela homilia e alguns avisos pastorais.
+                        </td>
+                        <td class="t-new">
+                            <span class="t-topico">Língua Litúrgica</span>
+                            Predominantemente no vernáculo (língua local), embora o Latim ainda seja permitido.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="t-old">
+                            <span class="t-topico">A Sagrada Comunhão</span>
+                            Recebida obrigatoriamente de joelhos e diretamente na boca (distribuída apenas por ministros ordenados).
+                        </td>
+                        <td class="t-new">
+                            <span class="t-topico">A Sagrada Comunhão</span>
+                            Pode ser recebida de pé ou de joelhos, na boca ou nas mãos. Permite o uso de Ministros Extraordinários leigos.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="t-old">
+                            <span class="t-topico">Orações Eucarísticas</span>
+                            Usa-se única e exclusivamente o venerável Cânon Romano (Oração Eucarística I), proclamado em silêncio.
+                        </td>
+                        <td class="t-new">
+                            <span class="t-topico">Orações Eucarísticas</span>
+                            Possui uma multiplicidade de Orações Eucarísticas (I, II, III, IV, etc.), proclamadas em voz alta.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="t-old">
+                            <span class="t-topico">Ciclo de Leituras</span>
+                            Ciclo anual único de leituras (Epístola e Evangelho). Foco teológico centrado na penitência, graça e sacrifício.
+                        </td>
+                        <td class="t-new">
+                            <span class="t-topico">Ciclo de Leituras</span>
+                            Ciclo de 3 anos para domingos e 2 anos para dias de semana. Adição constante de leituras do Antigo Testamento.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <h2 id="estrutura">A Estrutura do Rito</h2>
+
+        <p>A Missa divide-se essencialmente em duas grandes partes, traçando o seu formato desde os tempos apostólicos: a Missa dos Catecúmenos (focada na Palavra e instrução) e a Missa dos Fiéis (o Sacrifício propriamente dito).</p>
+
+        <div class="missa-timeline">
+            
+            <div class="timeline-step">
+                <h3 class="t-title">1. Asperges e Orações ao Pé do Altar</h3>
+                <p class="t-desc">Aos domingos, ocorre a aspersão da água benta. No altar, o padre e os coroinhas rezam o Salmo 42 (<em>Judica me, Deus</em>) e o <em>Confiteor</em> (Confesso). O sacerdote reconhece a sua indignidade humana antes de subir os degraus (o Calvário) do altar de Deus.</p>
+            </div>
+
+            <div class="timeline-step">
+                <h3 class="t-title">2. Intróito, Kyrie e Glória</h3>
+                <p class="t-desc">O sacerdote beija o altar e dirige-se ao lado da Epístola para o Intróito. Retorna ao centro para alternar com os ministros o <em>Kyrie Eleison</em> (clamor à Trindade, com 9 invocações) e entoa o hino angélico <em>Gloria in excelsis Deo</em>.</p>
+            </div>
+
+            <div class="timeline-step">
+                <h3 class="t-title">3. Epístola, Gradual e Evangelho</h3>
+                <p class="t-desc">Lidas em latim (frequentemente com o padre voltado para o missal). Antes de ler o Evangelho no lado esquerdo do altar, o padre reza o <em>Munda cor meum</em>, pedindo a Deus que purifique seus lábios como fez com o profeta Isaías, com um carvão ardente.</p>
+            </div>
+
+            <div class="timeline-step">
+                <h3 class="t-title">4. O Ofertório (Missa dos Fiéis)</h3>
+                <p class="t-desc">Um ofertório teologicamente denso e riquíssimo. O sacerdote oferece a hóstia chamando-a já de <em>Immaculata Hostia</em> (Hóstia Imaculada), antecipando a consagração. O cálice é oferecido pedindo que suba aos céus como um "suave odor".</p>
+            </div>
+
+            <div class="timeline-step">
+                <h3 class="t-title">5. O Cânon Romano</h3>
+                <p class="t-desc">O coração do mistério. O sacerdote adentra no "Santo dos Santos". O sino toca, o silêncio preenche a nave da igreja. Em voz baixa, ajoelha-se, consagra o pão e o vinho nas palavras de Cristo, eleva-os para adoração e realiza inúmeros sinais da cruz, confirmando o sacrifício imolado.</p>
+            </div>
+
+            <div class="timeline-step">
+                <h3 class="t-title">6. Rito da Comunhão</h3>
+                <p class="t-desc">Após o <em>Pater Noster</em>, o padre toma a comunhão sob as duas espécies. Os fiéis aproximam-se da mesa da comunhão (balaústre). O padre, fazendo o sinal da cruz com a hóstia sobre o cibório, diz: <span class="rubrica-txt">"Corpus Domini nostri Jesu Christi custodiat animam tuam in vitam aeternam. Amen."</span> e deposita o sacramento diretamente na língua do fiel ajoelhado.</p>
+            </div>
+
+        </div>
+
+        <h2 id="ultimo-evangelho">O Último Evangelho (In Principio Erat Verbum)</h2>
+
+        <p class="capitular">A</p><p> conclusão da Missa de São Pio V possui um rito próprio de imensa profundidade. Após a bênção final, o sacerdote não se retira imediatamente. Ele dirige-se ao lado do Evangelho e proclama o Prólogo do Evangelho de São João (João 1, 1-14).</p>
+
+        <p>A leitura deste texto não é meramente decorativa. Ela é o testemunho dogmático fulminante da Igreja contra todas as heresias. Ela declara a divindade eterna de Cristo e a realidade cósmica da Encarnação.</p>
+
+        <blockquote>
+            <span class="latim">"In principio erat Verbum, et Verbum erat apud Deum, et Deus erat Verbum... Et Verbum caro factum est, et habitavit in nobis."</span><br><br>
+            (No princípio era o Verbo, e o Verbo estava junto de Deus, e o Verbo era Deus... E o Verbo se fez carne, e habitou entre nós.)
+        </blockquote>
+
+        <p>Neste exato momento em que se diz <span class="latim">"Et Verbum caro factum est"</span>, o sacerdote e todos os fiéis ajoelham-se no chão em adoração. É a reverência corporal perante o mistério absoluto: o Deus inatingível tornou-se matéria, e essa mesma matéria, há poucos instantes no altar, tornou-se alimento para a vida eterna.</p>
+
+    </main>
+
+</div>
+
+<script>
+    // JS para fazer o Menu Lateral atualizar conforme o Scroll (Active State)
+    document.addEventListener('DOMContentLoaded', () => {
+        const links = document.querySelectorAll('.indice-link');
+        const sections = document.querySelectorAll('h2, header#introducao');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                // Ajusta o trigger point para o menu
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            links.forEach(link => {
+                link.classList.remove('ativo');
+                if (link.getAttribute('href').includes(current) && current !== null) {
+                    link.classList.add('ativo');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

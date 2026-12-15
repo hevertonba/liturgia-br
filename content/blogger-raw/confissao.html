@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Sacramento da Confissão | Guia Interativo</title>
+<style>
+    /* =========================================
+       1. TIPOGRAFIA E FUNDAÇÕES
+       ========================================= */
+    #navbar-iframe { display: none !important; }
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+    :root {
+        --papel-fundo: #fdfbf7;      
+        --papel-card: #ffffff;
+        --texto-preto: #2b2b2b;
+        --texto-cinza: #555555;
+        --vermelho-rubrica: #8a1c1c; 
+        --dourado-vaticano: #c5a059;
+        --roxo-penitencial: #4a154b;
+        --borda-fina: 1px solid #eaddcf;
+        --sombra-elegante: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        margin: 0; padding: 0; background-color: var(--papel-fundo); color: var(--texto-preto);
+        font-family: 'Lora', serif; line-height: 1.7; font-size: 17px;
+        background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+    }
+
+    /* =========================================
+       2. CABEÇALHO E PROGRESSO
+       ========================================= */
+    header { text-align: center; padding: 60px 20px 40px 20px; position: relative; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3rem); color: var(--roxo-penitencial); margin: 0; line-height: 1.2; text-transform: uppercase; letter-spacing: 2px; }
+    .subtitulo { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--vermelho-rubrica); margin-top: 15px; letter-spacing: 3px; text-transform: uppercase; }
+
+    .progress-container { width: 100%; max-width: 900px; margin: 0 auto 30px auto; background: #eaddcf; height: 4px; border-radius: 2px; overflow: hidden; }
+    .progress-bar { height: 100%; background: var(--dourado-vaticano); width: 25%; transition: width 0.5s ease; }
+
+    /* =========================================
+       3. ESTRUTURA DOS PASSOS (STEPPER)
+       ========================================= */
+    .container { max-width: 900px; margin: 0 auto 80px auto; padding: 0 20px; }
+
+    .step-bloco {
+        background: var(--papel-card); border: 1px solid #eaddcf; border-radius: 4px;
+        margin-bottom: 20px; box-shadow: var(--sombra-elegante); overflow: hidden;
+        transition: all 0.4s ease; opacity: 0.6; pointer-events: none;
+    }
+
+    .step-bloco.liberado { opacity: 1; pointer-events: auto; }
+
+    .step-header {
+        padding: 25px 35px; background: #faf9f6; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+        font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: bold; color: var(--texto-cinza);
+        transition: 0.3s;
+    }
+    
+    .step-numero {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--dourado-vaticano);
+        margin-right: 20px; font-size: 1.1rem; color: var(--dourado-vaticano); transition: 0.3s;
+    }
+
+    .step-bloco.active { border-color: var(--dourado-vaticano); box-shadow: 0 15px 40px rgba(197, 160, 89, 0.15); }
+    .step-bloco.active .step-header { background: #fff; color: var(--roxo-penitencial); border-bottom: 1px solid #eaddcf; }
+    .step-bloco.active .step-numero { background: var(--roxo-penitencial); border-color: var(--roxo-penitencial); color: #fff; }
+
+    .step-content { display: none; padding: 45px 40px; animation: fadeIn 0.5s ease; }
+    .step-bloco.active .step-content { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Botões */
+    .btn-avancar {
+        display: inline-block; background: var(--roxo-penitencial); color: #fff;
+        font-family: 'Cinzel', serif; font-size: 1rem; padding: 15px 35px; border: none; border-radius: 2px;
+        cursor: pointer; margin-top: 30px; transition: 0.3s; text-transform: uppercase; letter-spacing: 2px;
+    }
+    .btn-avancar:hover { background: #350f35; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(74, 21, 75, 0.3); }
+
+    .btn-destruir { background: transparent; color: var(--vermelho-rubrica); border: 1px solid var(--vermelho-rubrica); margin-top: 15px; width: 100%; }
+    .btn-destruir:hover { background: var(--vermelho-rubrica); color: #fff; }
+
+    /* =========================================
+       4. ESTADO DE VIDA (CARDS)
+       ========================================= */
+    .perfil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+    .perfil-card {
+        border: 2px solid #eaddcf; padding: 30px 20px; text-align: center; border-radius: 4px; cursor: pointer; transition: 0.3s;
+        font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--texto-cinza);
+    }
+    .perfil-card:hover { border-color: var(--dourado-vaticano); background: #faf9f6; transform: translateY(-5px); }
+    .perfil-card.selecionado { border-color: var(--roxo-penitencial); background: var(--roxo-penitencial); color: #fff; box-shadow: 0 10px 20px rgba(74, 21, 75, 0.2); }
+
+    /* =========================================
+       5. EXAME DE CONSCIÊNCIA PROFUNDO
+       ========================================= */
+    .mandamento-grupo { margin-bottom: 45px; display: none; } /* Escondido por padrão até o perfil ser escolhido */
+    .mandamento-grupo.visivel { display: block; animation: fadeIn 0.5s; }
+    
+    .mandamento-titulo { 
+        font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--vermelho-rubrica); 
+        border-bottom: 1px solid var(--dourado-vaticano); padding-bottom: 10px; margin-bottom: 20px; 
+    }
+
+    .check-item { display: flex; align-items: flex-start; margin-bottom: 18px; cursor: pointer; color: var(--texto-cinza); transition: 0.2s; }
+    .check-item:hover { color: var(--texto-preto); }
+    .check-item input {
+        appearance: none; -webkit-appearance: none; width: 24px; height: 24px;
+        border: 2px solid #ccc; background: #fff; margin-right: 20px;
+        position: relative; cursor: pointer; flex-shrink: 0; margin-top: 4px; border-radius: 2px; transition: 0.2s;
+    }
+    .check-item input:checked { background: var(--vermelho-rubrica); border-color: var(--vermelho-rubrica); }
+    .check-item input:checked::after {
+        content: ''; position: absolute; left: 7px; top: 3px; width: 6px; height: 12px;
+        border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .check-item input:checked + span { color: var(--roxo-penitencial); font-weight: 600; }
+
+    /* =========================================
+       6. ROTEIRO E FALA
+       ========================================= */
+    .fala-bloco { margin-bottom: 30px; }
+    .ator { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: bold; display: block; margin-bottom: 8px; }
+    .ator.padre { color: var(--vermelho-rubrica); }
+    .ator.penitente { color: var(--roxo-penitencial); }
+    .instrucao { font-size: 0.9rem; color: #888; display: block; margin-bottom: 8px; font-style: italic; }
+    .texto-fala { background: #faf9f6; border-left: 3px solid var(--dourado-vaticano); padding: 20px; display: block; color: var(--texto-preto); font-size: 1.05rem; }
+
+    .caixa-pecados { background: #fff; border: 1px dashed var(--vermelho-rubrica); padding: 25px; color: var(--vermelho-rubrica); margin-top: 15px; }
+    .caixa-pecados ul { margin: 0; padding-left: 20px; }
+    .caixa-pecados li { margin-bottom: 10px; font-weight: bold; }
+    #placeholder-pecados { color: #999; font-style: italic; text-align: center; }
+
+    .seletor-ato { width: 100%; padding: 15px; margin-top: 10px; font-family: 'Lora', serif; border: 1px solid #ccc; font-size: 1rem; cursor: pointer; background: #fff; }
+
+    /* Notificação Toast */
+    #toast-aviso {
+        visibility: hidden; min-width: 250px; background-color: var(--texto-preto); color: #fff; text-align: center;
+        border-radius: 2px; padding: 16px; position: fixed; z-index: 1000; left: 50%; bottom: 30px;
+        transform: translateX(-50%); font-family: 'Cinzel', serif; opacity: 0; transition: opacity 0.5s;
+    }
+    #toast-aviso.show { visibility: visible; opacity: 1; }
+
+    @media (max-width: 768px) {
+        .step-content { padding: 30px 20px; }
+        .step-header { padding: 20px 25px; font-size: 1.1rem; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>O Sacramento da Reconciliação</h1>
+    <div class="subtitulo">Guia e Roteiro de Exame de Consciência</div>
+</header>
+
+<div class="progress-container"><div class="progress-bar" id="barra-progresso"></div></div>
+
+<div class="container">
+
+    <div class="step-bloco liberado active" id="bloco-1">
+        <div class="step-header" onclick="abrirPasso(1)">
+            <div><span class="step-numero">I</span> Preparação Espiritual</div>
+            <span class="icone-seta">▼</span>
+        </div>
+        <div class="step-content">
+            <p style="font-style: italic; color: var(--texto-cinza); text-align: center;">Coloque-se na presença de Deus e reze antes de iniciar o seu exame.</p>
+            <div class="texto-fala" style="text-align: center; font-style: italic; margin-top: 20px;">
+                "Senhor, iluminai a minha mente para que eu conheça os meus pecados; e tocai o meu coração para que eu me arrependa sinceramente deles e os confesse com humildade. Vinde, Espírito Santo."
+            </div>
+            <div style="text-align: center;">
+                <button class="btn-avancar" onclick="avancarPara(2)">Amém. Iniciar ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-bloco" id="bloco-2">
+        <div class="step-header" onclick="abrirPasso(2)">
+            <div><span class="step-numero">II</span> Estado de Vida</div>
+            <span class="icone-seta">▼</span>
+        </div>
+        <div class="step-content">
+            <p>Para que o exame de consciência seja preciso, selecione o seu estado de vida atual. As perguntas serão adaptadas à sua realidade.</p>
+            
+            <div class="perfil-grid">
+                <div class="perfil-card" onclick="selecionarPerfil('solteiro', this)">Solteiro(a)</div>
+                <div class="perfil-card" onclick="selecionarPerfil('casado', this)">Casado(a)</div>
+                <div class="perfil-card" onclick="selecionarPerfil('jovem', this)">Jovem / Adolescente</div>
+            </div>
+
+            <div style="text-align: right; display: none;" id="btn-perfil-container">
+                <button class="btn-avancar" onclick="avancarPara(3)">Ir para o Exame ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-bloco" id="bloco-3">
+        <div class="step-header" onclick="abrirPasso(3)">
+            <div><span class="step-numero">III</span> Exame de Consciência</div>
+            <span class="icone-seta">▼</span>
+        </div>
+        <div class="step-content">
+            <p class="instrucao" style="text-align: center; margin-bottom: 40px;">Revise sua vida com honestidade. Se um pecado for grave (mortal), lembre-se de informar ao padre aproximadamente quantas vezes o cometeu.</p>
+
+            <div class="mandamento-grupo visivel" data-publico="todos">
+                <div class="mandamento-titulo">I, II e III. Relação com Deus e Sua Igreja</div>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Duvidei voluntariamente de dogmas da Fé Católica.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Participei de cultos de outras religiões, espiritismo, umbanda ou maçonaria.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Consultei horóscopos, tarô, búzios ou fiz simpatias.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Comunguei estando em estado de pecado mortal.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Ocultei propositalmente um pecado grave em confissões passadas.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Pronunciei o nome de Deus ou de Santos em vão, com raiva ou desrespeito.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Faltei à Santa Missa aos domingos ou dias de preceito por negligência ou preguiça.</span></label>
+            </div>
+
+            <div class="mandamento-grupo visivel" data-publico="todos">
+                <div class="mandamento-titulo">IV e V. Relação com o Próximo e a Vida</div>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Faltei com respeito, desobedeci ou abandonei meus pais na velhice/doença.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Nutri ódio, desejo de vingança ou me recusei a perdoar alguém.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Agredi alguém fisicamente ou com palavras graves.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Pratiquei, financiei ou aconselhei o aborto.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Usei drogas ilícitas ou me embriaguei a ponto de perder a razão.</span></label>
+            </div>
+
+            <div class="mandamento-grupo" data-publico="solteiro jovem">
+                <div class="mandamento-titulo">VI e IX. A Castidade (Solteiros)</div>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Consumi material pornográfico (fotos, vídeos, textos).</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Pratiquei a masturbação.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Tive relações sexuais (fornicação) ou carícias impuras com outra pessoa.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Fui ocasião de pecado para outros (roupas indecentes, conversas maliciosas).</span></label>
+            </div>
+
+            <div class="mandamento-grupo" data-publico="casado">
+                <div class="mandamento-titulo">VI e IX. A Castidade e o Matrimônio</div>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Fui infiel ao meu cônjuge (traição física ou online/flertes).</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Usei métodos contraceptivos artificiais (pílula, preservativo, DIU, esterilização).</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Neguei o débito conjugal sem motivo justo ou busquei a relação apenas por egoísmo.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Consumi material pornográfico ou pratiquei masturbação.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Faltei com paciência, amor e cuidado para com meu cônjuge e filhos.</span></label>
+            </div>
+
+            <div class="mandamento-grupo visivel" data-publico="todos">
+                <div class="mandamento-titulo">VII, VIII e X. Verdade, Justiça e Cobiça</div>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Roubei, furtei, ou aceitei bens roubados. Não restituí o que devia.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Menti gravemente, causando prejuízo à reputação de alguém (calúnia).</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Fiz fofocas ou revelei defeitos ocultos dos outros sem necessidade (detração).</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Fui movido pela inveja do sucesso ou dos bens alheios.</span></label>
+                <label class="check-item"><input type="checkbox" onchange="atualizarRoteiro()"><span>Fui ganancioso, apegado ao dinheiro e neguei ajuda aos necessitados ou à Igreja (Dízimo).</span></label>
+            </div>
+
+            <div style="text-align: right;">
+                <button class="btn-avancar" onclick="avancarPara(4)">Concluir e Ver Roteiro ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-bloco" id="bloco-4">
+        <div class="step-header" onclick="abrirPasso(4)">
+            <div><span class="step-numero">IV</span> No Confessionário</div>
+            <span class="icone-seta">▼</span>
+        </div>
+        <div class="step-content">
+            <p>Leve este roteiro com você. Siga os passos diante do sacerdote.</p>
+
+            <div class="fala-bloco">
+                <span class="instrucao">Ajoelhe-se e faça o Sinal da Cruz:</span>
+                <span class="ator penitente">Você:</span>
+                <div class="texto-fala">
+                    "Em nome do Pai, e do Filho, e do Espírito Santo. Amém.<br><br>
+                    Abençoai-me, Padre, porque pequei. Minha última confissão foi há [ Diga o tempo ]. Meu estado de vida é [ Casado/Solteiro ]. Desde então, estes são os meus pecados:"
+                </div>
+            </div>
+
+            <div class="caixa-pecados">
+                <div id="placeholder-pecados">Nenhum pecado específico foi marcado.</div>
+                <ul id="lista-dinamica"></ul>
+            </div>
+
+            <div class="fala-bloco" style="margin-top: 20px;">
+                <span class="ator penitente">Você conclui a acusação:</span>
+                <div class="texto-fala">"Acuso-me destes pecados, dos que me esqueci e de todos os da minha vida passada. Peço a penitência e a absolvição."</div>
+            </div>
+
+            <div class="fala-bloco">
+                <span class="ator padre">O Sacerdote:</span>
+                <div class="texto-fala" style="background: #fdfdfd; font-style: italic; border-color: #eee;">Dará o conselho espiritual e indicará a penitência.</div>
+            </div>
+
+            <div class="fala-bloco">
+                <span class="instrucao">Bata levemente no peito para o Ato de Contrição:</span>
+                <span class="ator penitente">Você:</span>
+                
+                <select class="seletor-ato" id="seletor-ato" onchange="mudarAto()">
+                    <option value="curto">Ato de Contrição (Fórmula Curta)</option>
+                    <option value="tradicional">Ato de Contrição (Tradicional)</option>
+                </select>
+                
+                <div class="texto-fala" id="texto-ato" style="margin-top: 10px; font-weight: 600;">
+                    "Meu Deus, eu me arrependo de todo o coração de todos os meus pecados e os detesto, porque ofendi a Vós, sumo bem, digno de ser amado sobre todas as coisas. Proponho firmemente, com a ajuda da Vossa graça, não mais pecar e fugir das ocasiões de pecado. Amém."
+                </div>
+            </div>
+
+            <div class="fala-bloco">
+                <span class="ator padre">A Absolvição Sagrada:</span>
+                <div class="texto-fala" style="background: #fdfdfd; font-style: italic; color: var(--roxo-penitencial); border-color: var(--roxo-penitencial);">
+                    "Deus, Pai de misericórdia... Eu te absolvo dos teus pecados, em nome do Pai, e do Filho, e do Espírito Santo."
+                </div>
+            </div>
+
+            <div class="fala-bloco" style="border-top: 1px solid #eaddcf; padding-top: 30px; margin-top: 40px;">
+                <p class="instrucao" style="text-align: center; color: var(--vermelho-rubrica);">Por questão de sigilo e paz de consciência, apague seus dados após sair do confessionário.</p>
+                <button class="btn-avancar btn-destruir" onclick="limparTudo()">Destruir Roteiro e Sair</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="toast-aviso">Dados apagados em paz.</div>
+
+<script>
+    let perfilSelecionado = 'todos';
+
+    function atualizarBarraProgresso(passoAtual) {
+        const barra = document.getElementById('barra-progresso');
+        barra.style.width = (passoAtual * 25) + '%';
+    }
+
+    function abrirPasso(passoNum) {
+        const blocoAlvo = document.getElementById('bloco-' + passoNum);
+        if(!blocoAlvo.classList.contains('liberado')) return; // Impede pular passos
+
+        for(let i=1; i<=4; i++) {
+            document.getElementById('bloco-' + i).classList.remove('active');
+        }
+        
+        blocoAlvo.classList.add('active');
+        atualizarBarraProgresso(passoNum);
+        
+        setTimeout(() => {
+            blocoAlvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+    }
+
+    function avancarPara(passoNum) {
+        document.getElementById('bloco-' + passoNum).classList.add('liberado');
+        abrirPasso(passoNum);
+        if(passoNum === 4) atualizarRoteiro();
+    }
+
+    function selecionarPerfil(perfil, elementoCard) {
+        // Estilo do Card
+        document.querySelectorAll('.perfil-card').forEach(c => c.classList.remove('selecionado'));
+        elementoCard.classList.add('selecionado');
+        
+        perfilSelecionado = perfil;
+        
+        // Filtra as perguntas no Passo 3
+        document.querySelectorAll('.mandamento-grupo').forEach(grupo => {
+            const publicos = grupo.getAttribute('data-publico').split(' ');
+            if(publicos.includes('todos') || publicos.includes(perfilSelecionado)) {
+                grupo.classList.add('visivel');
+            } else {
+                grupo.classList.remove('visivel');
+                // Desmarca os checkboxes ocultos
+                grupo.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            }
+        });
+
+        document.getElementById('btn-perfil-container').style.display = 'block';
+    }
+
+    function atualizarRoteiro() {
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+        const listaDinamica = document.getElementById('lista-dinamica');
+        const placeholder = document.getElementById('placeholder-pecados');
+        
+        listaDinamica.innerHTML = ''; 
+        
+        if (checkboxes.length > 0) {
+            placeholder.style.display = 'none';
+            checkboxes.forEach(cb => {
+                const li = document.createElement('li');
+                li.innerText = cb.nextElementSibling.innerText;
+                listaDinamica.appendChild(li);
+            });
+        } else {
+            placeholder.style.display = 'block';
+        }
+    }
+
+    function mudarAto() {
+        const seletor = document.getElementById('seletor-ato').value;
+        const caixaTexto = document.getElementById('texto-ato');
+        
+        if (seletor === 'curto') {
+            caixaTexto.innerText = '"Meu Deus, eu me arrependo de todo o coração de todos os meus pecados e os detesto, porque ofendi a Vós, sumo bem, digno de ser amado sobre todas as coisas. Proponho firmemente, com a ajuda da Vossa graça, não mais pecar e fugir das ocasiões de pecado. Amém."';
+        } else if (seletor === 'tradicional') {
+            caixaTexto.innerHTML = '"Senhor meu Jesus Cristo, Deus e homem verdadeiro, Criador e Redentor meu: pesa-me de todo o meu coração de Vos ter ofendido. Pesa-me também de ter merecido o Inferno; e proponho firmemente emendar-me e nunca mais Vos ofender. Amém."';
+        }
+    }
+
+    function limparTudo() {
+        // Desmarca tudo
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        document.querySelectorAll('.perfil-card').forEach(c => c.classList.remove('selecionado'));
+        document.getElementById('btn-perfil-container').style.display = 'none';
+        
+        // Bloqueia passos
+        document.getElementById('bloco-2').classList.remove('liberado');
+        document.getElementById('bloco-3').classList.remove('liberado');
+        document.getElementById('bloco-4').classList.remove('liberado');
+        
+        abrirPasso(1);
+        atualizarRoteiro();
+
+        // Mostra Toast
+        const toast = document.getElementById('toast-aviso');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+</script>
+
+</body>
+</html>

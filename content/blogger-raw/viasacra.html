@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Via Sacra — O Caminho da Cruz | Liturgia.br</title>
+<meta name="description" content="Via Sacra completa com meditações de Santo Afonso de Ligório. 15 estações, Stabat Mater, modo meditativo e modo noturno.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ============================================================
+   VARIÁVEIS — SISTEMA LITURGIA.BR
+============================================================ */
+:root {
+  --fundo:        #f7f5f0;
+  --sup:          #ffffff;
+  --sup2:         #f0ede8;
+  --texto:        #1a1714;
+  --sub:          #6b6560;
+  --borda:        #e2ddd6;
+  --sombra:       rgba(0,0,0,0.07);
+  --sombra-h:     rgba(0,0,0,0.18);
+
+  /* Litúrgicas */
+  --rubrica:      #9b1c1c;
+  --rubrica-rgb:  155,28,28;
+  --roxo:         #5b21b6;
+  --ouro:         #c9a84c;
+  --ouro-rgb:     201,168,76;
+
+  /* Tipografia */
+  --serif:        'Cormorant Garamond', serif;
+  --gothic:       'UnifrakturMaguntia', cursive;
+  --sans:         'Outfit', sans-serif;
+
+  --r:            12px;
+  --t:            0.3s ease;
+}
+
+/* Modo escuro */
+[data-theme="dark"] {
+  --fundo:        #0d0b09;
+  --sup:          #161310;
+  --sup2:         #1e1a16;
+  --texto:        #ede8e0;
+  --sub:          #9a9590;
+  --borda:        #2a2520;
+  --sombra:       rgba(0,0,0,0.4);
+  --sombra-h:     rgba(0,0,0,0.6);
+  --rubrica:      #c0392b;
+  --roxo:         #7c3aed;
+  --ouro:         #b8942a;
+}
+
+/* ============================================================
+   BLOGGER HIDE
+============================================================ */
+#navbar-iframe,.Header,.header-widget,.Navbar,.blog-title,
+.header-outer,.footer-outer,.attribution,.bg-photo-overlay,
+.date-header,.post-footer,.blog-pager,.sidebar,.feed-links
+{ display:none!important }
+
+/* ============================================================
+   BASE
+============================================================ */
+*{ box-sizing:border-box; margin:0; padding:0 }
+html{ scroll-behavior:smooth }
+
+body{
+  background:var(--fundo);
+  font-family:var(--sans);
+  color:var(--texto);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  transition:background var(--t),color var(--t);
+  overflow-x:hidden;
+}
+
+/* Grain */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+a{ text-decoration:none; color:inherit }
+
+/* ============================================================
+   WRAPPER PRINCIPAL
+============================================================ */
+.missal-wrap{
+  max-width:1140px;
+  margin:40px auto;
+  background:var(--sup);
+  border:1px solid var(--borda);
+  border-radius:var(--r);
+  box-shadow:0 24px 64px var(--sombra-h);
+  overflow:hidden;
+  position:relative;
+  z-index:1;
+}
+
+/* Linha de topo rubrica */
+.missal-wrap::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(to right,var(--rubrica),var(--ouro),var(--rubrica));
+  z-index:10;
+}
+
+/* ============================================================
+   CABEÇALHO
+============================================================ */
+.missal-header{
+  padding:44px 48px 32px;
+  text-align:center;
+  border-bottom:1px solid var(--borda);
+  position:relative;
+  background:var(--sup);
+}
+
+.header-actions{
+  position:absolute;right:24px;top:24px;
+  display:flex;gap:8px;align-items:center;
+}
+.header-actions-left{
+  position:absolute;left:24px;top:24px;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.5px;
+  text-transform:uppercase;color:var(--sub);
+  padding:7px 14px;border:1px solid var(--borda);border-radius:20px;
+  transition:var(--t);background:transparent;cursor:pointer;
+  font-family:var(--sans);
+}
+.back-btn:hover{ border-color:var(--ouro);color:var(--ouro) }
+
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--borda);background:transparent;
+  cursor:pointer;color:var(--sub);font-size:0.95rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--t);
+}
+.icon-btn:hover{ background:var(--rubrica);color:#fff;border-color:var(--rubrica) }
+.icon-btn.active{ background:var(--roxo);color:#fff;border-color:var(--roxo) }
+
+.header-eyebrow{
+  font-size:0.7rem;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--ouro);margin-bottom:14px;
+}
+.header-title{
+  font-family:var(--gothic);font-size:clamp(3rem,7vw,5rem);
+  color:var(--rubrica);line-height:1;letter-spacing:2px;
+  text-shadow:2px 2px 0 rgba(0,0,0,0.04);
+  transition:color var(--t);
+}
+.header-subtitle{
+  font-family:var(--serif);font-style:italic;
+  font-size:1.1rem;color:var(--sub);margin-top:10px;
+}
+
+/* ============================================================
+   BARRA DE PROGRESSO
+============================================================ */
+.progress-bar-wrap{
+  height:4px;background:var(--borda);position:relative;
+}
+.progress-bar-fill{
+  height:100%;background:linear-gradient(to right,var(--rubrica),var(--ouro));
+  transition:width 0.6s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 10px rgba(var(--rubrica-rgb),0.4);
+}
+
+/* ============================================================
+   INDICADOR DE ESTAÇÃO
+============================================================ */
+.station-indicator{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 48px;background:var(--sup2);
+  border-bottom:1px solid var(--borda);
+  font-size:0.82rem;font-weight:600;
+  flex-wrap:wrap;gap:8px;
+}
+.si-counter{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:1rem;
+  color:var(--sub);
+}
+.si-counter strong{ color:var(--rubrica);font-size:1.3rem }
+
+.si-dots{
+  display:flex;gap:5px;flex-wrap:wrap;align-items:center;
+}
+.si-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--borda);transition:var(--t);cursor:pointer;
+  flex-shrink:0;
+}
+.si-dot.visited{ background:rgba(var(--rubrica-rgb),0.35) }
+.si-dot.current{ background:var(--rubrica);transform:scale(1.5) }
+.si-dot:hover{ background:var(--ouro) }
+
+/* Timer */
+.si-timer{
+  display:flex;align-items:center;gap:8px;
+}
+.timer-display{
+  font-family:var(--serif);font-size:1rem;
+  color:var(--sub);min-width:48px;text-align:center;
+  transition:color var(--t);
+}
+.timer-display.running{ color:var(--rubrica) }
+.timer-btn{
+  width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--borda);background:transparent;
+  cursor:pointer;color:var(--sub);font-size:0.8rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--t);
+}
+.timer-btn:hover{ background:var(--ouro);color:#fff;border-color:var(--ouro) }
+
+/* ============================================================
+   CORPO DO APP
+============================================================ */
+.app-body{
+  display:grid;
+  grid-template-columns:42% 58%;
+  min-height:680px;
+  position:relative;
+}
+
+/* ============================================================
+   PAINEL VISUAL (esquerda)
+============================================================ */
+.visual-panel{
+  background:#000;
+  position:relative;
+  overflow:hidden;
+  border-right:1px solid var(--borda);
+}
+
+.station-img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0;transform:scale(1.06);
+  transition:opacity 1s ease, transform 12s linear;
+  position:absolute;inset:0;
+}
+.station-img.active{ opacity:0.82;transform:scale(1) }
+
+/* Gradiente sobre a imagem */
+.img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,0.95) 0%,
+    rgba(0,0,0,0.3) 40%,
+    transparent 70%
+  );
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:28px;
+  z-index:2;
+}
+.img-station-label{
+  font-family:var(--sans);font-size:0.7rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--ouro);
+  margin-bottom:6px;opacity:0;transform:translateY(8px);
+  transition:opacity 0.5s 0.3s ease,transform 0.5s 0.3s ease;
+}
+.img-station-title{
+  font-family:var(--serif);font-size:1.5rem;font-weight:600;
+  color:#fff;line-height:1.2;
+  opacity:0;transform:translateY(8px);
+  transition:opacity 0.5s 0.45s ease,transform 0.5s 0.45s ease;
+}
+.visual-panel.ready .img-station-label,
+.visual-panel.ready .img-station-title{ opacity:1;transform:translateY(0) }
+
+/* Cruz decorativa */
+.cross-watermark{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:5rem;color:rgba(255,255,255,0.04);
+  z-index:1;pointer-events:none;font-family:var(--serif);
+}
+
+/* ============================================================
+   PAINEL DE TEXTO (direita)
+============================================================ */
+.text-panel{
+  display:flex;flex-direction:column;
+  padding:40px 48px 120px;
+  overflow-y:auto;
+  max-height:680px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--ouro) transparent;
+  opacity:0;transform:translateY(14px);
+  transition:opacity 0.5s ease,transform 0.5s ease;
+  background:var(--sup);
+}
+.text-panel::-webkit-scrollbar{ width:5px }
+.text-panel::-webkit-scrollbar-thumb{ background:var(--ouro);border-radius:3px }
+.text-panel.visible{ opacity:1;transform:translateY(0) }
+
+/* Estação label + título */
+.step-eyebrow{
+  font-size:0.72rem;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--ouro);margin-bottom:10px;
+}
+.station-title{
+  font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:600;color:var(--rubrica);
+  margin-bottom:28px;line-height:1.15;
+  transition:color var(--t);
+}
+
+/* V. R. */
+.vr-block{
+  background:var(--sup2);border:1px solid var(--borda);
+  border-left:3px solid var(--ouro);
+  padding:14px 18px;border-radius:8px;
+  margin-bottom:24px;font-size:0.9rem;
+  line-height:1.8;
+}
+.rubrica-ltr{
+  color:var(--rubrica);font-weight:700;
+  font-family:var(--serif);font-size:1rem;
+  margin-right:6px;
+}
+
+/* Escritura */
+.scripture-block{
+  border-left:3px solid var(--ouro);
+  padding:16px 20px;margin-bottom:24px;
+  background:rgba(var(--ouro-rgb),0.06);
+  border-radius:0 8px 8px 0;
+  font-family:var(--serif);font-style:italic;
+  font-size:1.05rem;color:var(--sub);line-height:1.7;
+}
+.scripture-ref{
+  display:block;text-align:right;
+  font-family:var(--sans);font-style:normal;
+  font-size:0.75rem;font-weight:700;
+  color:var(--ouro);margin-top:10px;letter-spacing:0.5px;
+}
+
+/* Texto principal */
+.reading-text{
+  font-size:1rem;line-height:1.85;
+  margin-bottom:24px;text-align:justify;
+  color:var(--texto);
+}
+.drop-cap{
+  float:left;font-family:var(--gothic);
+  color:var(--rubrica);font-size:3.8em;
+  line-height:0.75;padding-right:8px;padding-top:4px;
+}
+
+/* Oração de Santo Afonso */
+.prayer-block{
+  border-top:1px dashed var(--borda);
+  padding-top:20px;margin-bottom:24px;
+}
+.prayer-label{
+  font-size:0.68rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--ouro);margin-bottom:10px;
+}
+.prayer-text{
+  font-family:var(--serif);font-style:italic;
+  font-size:1.05rem;color:var(--roxo);line-height:1.75;
+  transition:color var(--t);
+}
+
+/* Instrução litúrgica */
+.instruction-block{
+  text-align:center;
+  padding:14px 20px;
+  background:rgba(var(--rubrica-rgb),0.05);
+  border:1px solid rgba(var(--rubrica-rgb),0.15);
+  border-radius:8px;margin-bottom:24px;
+  font-family:var(--sans);font-size:0.82rem;font-weight:600;
+  color:var(--sub);letter-spacing:0.5px;
+}
+.instruction-block span{ color:var(--rubrica) }
+
+/* Stabat Mater estrofe */
+.stabat-block{
+  text-align:center;
+  font-family:var(--serif);font-size:1rem;
+  color:var(--rubrica);line-height:1.9;
+  font-weight:600;margin-bottom:24px;
+  border-top:1px solid var(--borda);
+  padding-top:20px;
+  transition:color var(--t);
+}
+.stabat-block em{
+  color:var(--sub);font-style:italic;
+  font-weight:400;
+}
+
+/* ============================================================
+   CONTROLES (fixos na base do painel)
+============================================================ */
+.controls-bar{
+  position:absolute;bottom:0;left:42%;right:0;
+  background:var(--sup);
+  border-top:1px solid var(--borda);
+  padding:16px 48px;
+  box-shadow:0 -8px 20px rgba(0,0,0,0.04);
+  z-index:20;
+  transition:background var(--t);
+}
+.controls-inner{
+  display:flex;gap:14px;align-items:center;
+}
+.btn{
+  flex:1;padding:14px;border:none;border-radius:8px;
+  font-family:var(--sans);font-weight:700;font-size:0.9rem;
+  cursor:pointer;transition:var(--t);
+  text-transform:uppercase;letter-spacing:0.5px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-prev{
+  background:transparent;border:1px solid var(--borda);
+  color:var(--sub);flex:0 0 auto;width:52px;padding:0;height:48px;
+  border-radius:50%;font-size:1rem;
+}
+.btn-prev:hover:not(:disabled){ border-color:var(--rubrica);color:var(--rubrica) }
+.btn-next{
+  background:var(--rubrica);color:#fff;
+  box-shadow:0 4px 16px rgba(var(--rubrica-rgb),0.25);
+}
+.btn-next:hover:not(:disabled){ filter:brightness(1.1);transform:translateY(-2px) }
+.btn:disabled{ opacity:0.3;cursor:not-allowed;transform:none;box-shadow:none }
+
+/* ============================================================
+   DRAWER DO ÍNDICE
+============================================================ */
+.drawer-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);
+  z-index:200;opacity:0;transition:opacity var(--t);
+  backdrop-filter:blur(4px);
+}
+.drawer-overlay.open{ display:block;opacity:1 }
+
+.index-drawer{
+  position:fixed;top:0;right:-380px;width:360px;height:100vh;
+  background:var(--sup);border-left:2px solid var(--ouro);
+  z-index:201;transition:right 0.4s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+  box-shadow:-16px 0 40px rgba(0,0,0,0.2);
+}
+.index-drawer.open{ right:0 }
+
+.drawer-header{
+  padding:24px 28px;border-bottom:1px solid var(--borda);
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--sup2);
+}
+.drawer-header h3{
+  font-family:var(--serif);font-size:1.3rem;
+  color:var(--rubrica);margin:0;
+}
+.drawer-list{ overflow-y:auto;flex:1;padding:8px 0 }
+
+.drawer-item{
+  padding:14px 28px;cursor:pointer;
+  border-bottom:1px solid rgba(0,0,0,0.03);
+  font-family:var(--sans);font-size:0.88rem;
+  color:var(--texto);transition:var(--t);
+  display:flex;align-items:center;gap:12px;
+}
+.drawer-item:hover{
+  background:rgba(var(--rubrica-rgb),0.06);
+  padding-left:34px;color:var(--rubrica);
+}
+.drawer-item.current-item{
+  font-weight:700;color:var(--rubrica);
+  border-left:3px solid var(--rubrica);
+  background:rgba(var(--rubrica-rgb),0.04);
+}
+.drawer-item.visited-item .di-num{ opacity:0.4 }
+.di-num{
+  font-family:var(--serif);font-size:1.1rem;
+  color:var(--ouro);font-weight:700;
+  min-width:24px;flex-shrink:0;
+}
+
+/* ============================================================
+   STABAT MATER MODAL
+============================================================ */
+.stabat-modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);
+  z-index:300;align-items:center;justify-content:center;
+  padding:20px;
+}
+.stabat-modal-overlay.open{ display:flex }
+.stabat-modal{
+  background:var(--sup);border:1px solid var(--borda);
+  border-radius:var(--r);max-width:640px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,0.4);
+  padding:40px;
+}
+.stabat-modal h2{
+  font-family:var(--gothic);font-size:2.5rem;
+  color:var(--rubrica);text-align:center;margin-bottom:8px;
+}
+.stabat-modal .sm-sub{
+  text-align:center;font-family:var(--serif);font-style:italic;
+  color:var(--sub);margin-bottom:32px;font-size:1rem;
+}
+.stabat-stanza{
+  text-align:center;font-family:var(--serif);
+  font-size:1.05rem;line-height:2;color:var(--texto);
+  margin-bottom:24px;
+  border-bottom:1px dashed var(--borda);padding-bottom:20px;
+}
+.stabat-stanza:last-of-type{ border-bottom:none }
+.stabat-stanza strong{ color:var(--ouro);display:block;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;font-family:var(--sans) }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.missal-footer{
+  padding:20px 48px;
+  border-top:1px solid var(--borda);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+  background:var(--sup2);
+}
+.footer-motto{
+  font-family:var(--serif);font-style:italic;
+  font-size:0.95rem;color:var(--sub);
+}
+.footer-actions{ display:flex;gap:8px }
+
+/* ============================================================
+   RESPONSIVO MOBILE
+============================================================ */
+@media(max-width:960px){
+  .missal-wrap{ margin:0;border-radius:0;border:none }
+  .missal-header{ padding:56px 20px 24px }
+  .header-actions{ right:16px;top:16px }
+  .header-actions-left{ left:16px;top:16px }
+  .station-indicator{ padding:10px 16px }
+  .si-dots{ display:none }
+
+  .app-body{ grid-template-columns:1fr;display:block }
+  .visual-panel{ height:280px;border-right:none;border-bottom:3px solid var(--ouro) }
+  .text-panel{
+    max-height:none;overflow-y:visible;
+    padding:24px 20px 140px;
+  }
+  .controls-bar{
+    position:fixed;bottom:0;left:0;right:0;
+    padding:12px 16px;border-radius:0;
+  }
+  .station-title{ font-size:1.6rem }
+  .index-drawer{ width:100%;right:-100% }
+}
+
+@media(max-width:420px){
+  .header-title{ font-size:2.8rem }
+  .missal-footer{ justify-content:center;text-align:center }
+}
+
+/* ============================================================
+   ANIMAÇÕES
+============================================================ */
+@keyframes pulse-cross {
+  0%,100%{ opacity:0.03 }
+  50%{ opacity:0.07 }
+}
+.cross-watermark{ animation:pulse-cross 4s infinite }
+
+@keyframes fadeSlideIn {
+  from{ opacity:0;transform:translateY(12px) }
+  to{ opacity:1;transform:translateY(0) }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+   OVERLAY + DRAWER
+============================================================ -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<div class="index-drawer" id="indexDrawer">
+  <div class="drawer-header">
+    <h3>Índice das Estações</h3>
+    <button class="icon-btn" onclick="closeDrawer()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="drawer-list" id="drawerList"></div>
+</div>
+
+<!-- MODAL STABAT MATER -->
+<div class="stabat-modal-overlay" id="stabatModal" onclick="closeStabat(event)">
+  <div class="stabat-modal" onclick="event.stopPropagation()">
+    <h2>Stabat Mater</h2>
+    <p class="sm-sub">Sequência atribuída a Jacopone da Todi (séc. XIII)</p>
+
+    <div class="stabat-stanza"><strong>I</strong>Stabat Mater dolorosa<br>juxta crucem lacrimosa,<br>dum pendebat Filius.<br><em>A Mãe, cheia de dores, estava<br>junto à cruz, lacrimosa,<br>enquanto o Filho ali pendia.</em></div>
+
+    <div class="stabat-stanza"><strong>II</strong>Cuius animam gementem,<br>contristatam et dolentem<br>pertransivit gladius.<br><em>E a sua alma gemente,<br>contristada e sofrente,<br>uma espada transpassava.</em></div>
+
+    <div class="stabat-stanza"><strong>III</strong>O quam tristis et afflicta<br>fuit illa benedicta<br>Mater Unigeniti!<br><em>Ó quão triste e afligida<br>estava aquela bendita<br>Mãe do Filho Unigênito!</em></div>
+
+    <div class="stabat-stanza"><strong>IV</strong>Quae maerebat et dolebat,<br>Pia Mater, dum videbat<br>Nati poenas incliti.<br><em>Que se consumia de pesar<br>e sofria, a Mãe piedosa,<br>vendo as penas do ilustre Filho.</em></div>
+
+    <div class="stabat-stanza"><strong>V</strong>Quis est homo qui non fleret,<br>Matrem Christi si videret<br>in tanto supplicio?<br><em>Que homem não choraria<br>vendo a Mãe de Cristo<br>em tão grande suplício?</em></div>
+
+    <div class="stabat-stanza"><strong>VI</strong>Quis non posset contristari,<br>Christi Matrem contemplari<br>dolentem cum Filio?<br><em>Quem não poderia contristar-se,<br>ao contemplar a Mãe de Cristo<br>sofrendo com o Filho?</em></div>
+
+    <div class="stabat-stanza"><strong>VII</strong>Pro peccatis suae gentis<br>vidit Jesum in tormentis,<br>et flagellis subditum.<br><em>Pelos pecados de seu povo<br>viu Jesus em tormentos<br>e submetido aos açoites.</em></div>
+
+    <div class="stabat-stanza"><strong>VIII</strong>Vidit suum dulcem Natum<br>moriendo desolatum,<br>dum emisit spiritum.<br><em>Viu o seu doce Filho<br>desolado ao morrer,<br>quando entregou o espírito.</em></div>
+
+    <div class="stabat-stanza"><strong>IX</strong>Eia, Mater, fons amoris,<br>me sentire vim doloris<br>fac, ut tecum lugeam.<br><em>Oh, Mãe, fonte de amor,<br>faze-me sentir a força da dor,<br>para que contigo eu sofra.</em></div>
+
+    <div class="stabat-stanza"><strong>X</strong>Fac, ut ardeat cor meum<br>in amando Christum Deum,<br>ut sibi complaceam.<br><em>Faze que meu coração arda<br>no amor a Cristo Deus,<br>para que eu Lhe seja agradável.</em></div>
+
+    <div class="stabat-stanza"><strong>XI</strong>Sancta Mater, istud agas,<br>Crucifixi fige plagas<br>cordi meo valide.<br><em>Santa Mãe, realiza isto:<br>crava as chagas do Crucificado<br>firmemente no meu coração.</em></div>
+
+    <div class="stabat-stanza"><strong>XII</strong>Tui Nati vulnerati,<br>tam dignati pro me pati,<br>poenas mecum divide.<br><em>Partilha comigo as penas<br>do teu Filho ferido,<br>que se dignou tanto sofrer por mim.</em></div>
+
+    <div class="stabat-stanza"><strong>XIII</strong>Fac me vere tecum flere,<br>Crucifixo condolere,<br>donec ego vixero.<br><em>Faze-me verdadeiramente chorar contigo,<br>condoer-me com o Crucificado,<br>enquanto eu viver.</em></div>
+
+    <div class="stabat-stanza"><strong>XIV</strong>Juxta crucem tecum stare,<br>et me tibi sociare<br>in planctu desidero.<br><em>Desejo estar junto à cruz contigo<br>e unir-me a ti<br>no pranto.</em></div>
+
+    <div class="stabat-stanza"><strong>XV</strong>Virgo virginum praeclara,<br>mihi jam non sis amara,<br>fac me tecum plangere.<br><em>Virgem excelsa entre as virgens,<br>não me sejas mais amarga;<br>faze-me chorar contigo.</em></div>
+
+    <div class="stabat-stanza"><strong>XVI</strong>Fac, ut portem Christi mortem,<br>passionis fac consortem,<br>et plagas recolere.<br><em>Faze-me carregar a morte de Cristo,<br>torna-me partícipe da Paixão<br>e meditar em suas chagas.</em></div>
+
+    <div class="stabat-stanza"><strong>XVII</strong>Fac me plagis vulnerari,<br>fac me Cruce inebriari,<br>et cruore Filii.<br><em>Faze-me ser ferido pelas chagas,<br>faze-me embriagar pela Cruz<br>e pelo sangue do Filho.</em></div>
+
+    <div class="stabat-stanza"><strong>XVIII</strong>Inflammatus et accensus,<br>per te, Virgo, sim defensus<br>in die iudicii.<br><em>Inflamado e ardente,<br>por ti, Virgem, seja eu defendido<br>no dia do juízo.</em></div>
+
+    <div class="stabat-stanza"><strong>XIX</strong>Fac me Cruce custodiri,<br>morte Christi praemuniri,<br>confoveri gratia.<br><em>Faze-me ser guardado pela Cruz,<br>protegido pela morte de Cristo,<br>amparado pela graça.</em></div>
+
+    <div class="stabat-stanza"><strong>XX</strong>Quando corpus morietur,<br>fac, ut animae donetur<br>Paradisi gloria. Amen.<br><em>Quando o corpo morrer,<br>faze que à alma seja concedida<br>a glória do Paraíso. Amém.</em></div>
+
+    <div style="text-align:center;margin-top:24px">
+      <button onclick="closeStabat()" style="padding:10px 28px;border-radius:20px;background:var(--rubrica);color:#fff;border:none;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.5px">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+   WRAPPER PRINCIPAL
+============================================================ -->
+<div class="missal-wrap">
+
+  <!-- CABEÇALHO -->
+  <div class="missal-header">
+    <div class="header-actions-left">
+      <a class="back-btn" href="https://liturgia-br.blogspot.com/"><i class="fas fa-chevron-left"></i> Início</a>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="stabatBtn" onclick="openStabat()" title="Stabat Mater completo">
+        <i class="fas fa-music"></i>
+      </button>
+      <button class="icon-btn" id="indexBtn" onclick="openDrawer()" title="Índice das Estações">
+        <i class="fas fa-list"></i>
+      </button>
+      <button class="icon-btn" id="darkBtn" onclick="toggleDark()" title="Modo noturno">
+        <i class="fas fa-moon" id="darkIcon"></i>
+      </button>
+    </div>
+    <div class="header-eyebrow">Meditações de Santo Afonso Maria de Ligório</div>
+    <h1 class="header-title">Via Sacra</h1>
+    <p class="header-subtitle">O Caminho da Cruz — Com a Igreja, do Pretório ao Calvário</p>
+  </div>
+
+  <!-- BARRA DE PROGRESSO -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+
+  <!-- INDICADOR DE ESTAÇÃO -->
+  <div class="station-indicator">
+    <div class="si-counter">
+      Estação <strong id="siCurrent">1</strong>&nbsp;de&nbsp;<strong id="siTotal">15</strong>
+    </div>
+    <div class="si-dots" id="siDots"></div>
+    <div class="si-timer">
+      <button class="timer-btn" id="timerBtn" onclick="toggleTimer()" title="Iniciar meditação cronometrada">
+        <i class="fas fa-play" id="timerIcon"></i>
+      </button>
+      <span class="timer-display" id="timerDisplay">3:00</span>
+      <button class="timer-btn" onclick="resetTimer()" title="Reiniciar timer">
+        <i class="fas fa-rotate-left"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- CORPO -->
+  <div class="app-body" id="appBody">
+
+    <!-- PAINEL VISUAL -->
+    <div class="visual-panel" id="visualPanel">
+      <div class="cross-watermark">✝</div>
+      <img id="stationImg" class="station-img" src="" alt="Estação da Via Sacra">
+      <div class="img-overlay">
+        <div class="img-station-label" id="imgLabel"></div>
+        <div class="img-station-title" id="imgTitle"></div>
+      </div>
+    </div>
+
+    <!-- PAINEL DE TEXTO -->
+    <div class="text-panel" id="textPanel">
+      <div class="step-eyebrow" id="stepEyebrow"></div>
+      <h2 class="station-title" id="stationTitle"></h2>
+
+      <div class="vr-block" id="vrBlock">
+        <span class="rubrica-ltr">V.</span> Nós Vos adoramos, ó Cristo, e Vos bendizemos.<br>
+        <span class="rubrica-ltr">R.</span> <em>Porque pela vossa santa cruz remistes o mundo.</em>
+      </div>
+
+      <div class="scripture-block" id="scriptureBlock">
+        <span id="scriptureText"></span>
+        <span class="scripture-ref" id="scriptureRef"></span>
+      </div>
+
+      <div class="reading-text" id="readingText"></div>
+
+      <div class="prayer-block" id="prayerBlock">
+        <div class="prayer-label">Oração de Santo Afonso</div>
+        <div class="prayer-text" id="prayerText"></div>
+      </div>
+
+      <div class="instruction-block" id="instructionBlock">
+        <span>Pai-Nosso</span> &nbsp;·&nbsp; <span>Ave-Maria</span> &nbsp;·&nbsp; <span>Glória</span>
+      </div>
+
+      <div class="stabat-block" id="stabatBlock"></div>
+
+      <div style="height:10px"></div>
+    </div>
+
+    <!-- CONTROLES -->
+    <div class="controls-bar" id="controlsBar">
+      <div class="controls-inner">
+        <button class="btn btn-prev" id="btnPrev" onclick="changeStep(-1)" aria-label="Estação anterior">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="btn btn-next" id="btnNext" onclick="changeStep(1)">
+          <i class="fas fa-chevron-right"></i> <span id="btnNextLabel">Próxima Estação</span>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /app-body -->
+
+  <!-- RODAPÉ -->
+  <div class="missal-footer">
+    <div class="footer-motto">Ad Jesum per Mariam · Liturgia.br</div>
+    <div class="footer-actions">
+      <button class="icon-btn" onclick="openStabat()" title="Stabat Mater">
+        <i class="fas fa-music"></i>
+      </button>
+    </div>
+  </div>
+
+</div><!-- /missal-wrap -->
+
+<script>
+/* ============================================================
+   BANCO DE DADOS — 15 ESTAÇÕES COMPLETAS
+============================================================ */
+const stations = [
+  {
+    num: 0,
+    label: "Abertura",
+    title: "Oração Preparatória",
+    scripture: "Vinde a mim, todos vós que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo e aprendei de mim.",
+    ref: "Mateus 11, 28-29",
+    text: `<span class="drop-cap">M</span>eu Senhor Jesus Cristo, Vós fizestes esta jornada para morrer por mim com amor inefável, e eu tantas vezes Vos abandonei indignamente; mas agora eu Vos amo de todo o coração e, porque Vos amo, me arrependo sinceramente de Vos ter ofendido. Perdoai-me, meu Deus, e permiti-me acompanhar-Vos nesta jornada sagrada.
+    <br><br>Vós ides morrer por meu amor; eu desejo também, meu amado Redentor, morrer para o pecado e viver somente para Vós. Que cada estação deste caminho seja uma meditação profunda e um propósito firme de conversão.`,
+    prayer: "Meu Jesus, perdoai-me; quero viver e morrer sempre unido a Vós. Concedei-me a graça de percorrer este caminho com coração contrito e humilhado.",
+    stabat: "",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgd9glKS4Cfofc-OizUiRfzJC_eJrC0a8QV4UqK45azN7r1WOgCdeCLSv9MuVRAjB-UeTOccXNlJG824fIvey1eHFUg9j26B-LhVncHT4kMRBI3iFbp0P7j0EPl4RC0KDdeWqvBpA26DKs/s1600/Baltasar+de+Echave+Orio+-+The+Prayer+in+the+Garden.jpg"
+  },
+  {
+    num: 1,
+    label: "I Estação",
+    title: "Jesus é condenado à morte",
+    scripture: "Pilatos disse-lhes: 'Que farei então de Jesus, chamado Cristo?' Todos responderam: 'Seja crucificado!' E Pilatos, querendo agradar à multidão, soltou Barrabás e, após mandar flagelar Jesus, entregou-O para ser crucificado.",
+    ref: "Mateus 27, 22; Marcos 15, 15",
+    text: `<span class="drop-cap">C</span>onsidera como Jesus Cristo, depois de ter sido preso no Horto das Oliveiras, levado diante de Anás, Caifás, Herodes e Pilatos, flagelado com violência brutal, coroado de espinhos e esbofeteado pelos soldados, foi injustamente condenado por Pilatos a morrer na cruz.
+    <br><br>Pilatos, covardemente, lavou as mãos diante do povo, recusando-se a exercer a justiça que reconhecia ser devida ao inocente. Jesus escuta a sentença de morte com semblante sereno e a aceita voluntariamente, pois era este o desígnio eterno do Pai para a salvação do mundo. O Cordeiro de Deus, que tira o pecado do mundo, aceita ser imolado.`,
+    prayer: "Meu adorável Jesus, não foi Pilatos, não; foram os meus pecados que Vos condenaram à morte. Pelos méritos desta injusta condenação, peço-Vos que me assistais na hora em que minha alma comparecer diante do vosso tribunal. Amo-Vos, meu Jesus, e me arrependo de Vos ter ofendido.",
+    stabat: "A morrer crucificado,<br>Teu Jesus é condenado<br>Por teus crimes, pecador",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_1a_estacao.jpg"
+  },
+  {
+    num: 2,
+    label: "II Estação",
+    title: "Jesus carrega a sua cruz",
+    scripture: "E Ele mesmo, carregando a sua cruz, saiu para o lugar chamado Calvário, que em hebraico se diz Gólgota.",
+    ref: "João 19, 17",
+    text: `<span class="drop-cap">C</span>onsidera Jesus que, tomando a pesada cruz sobre os ombros já lacerados pelos açoites, lembra-Se de ti e oferece por ti a Deus Pai a morte que vai sofrer. O peso da madeira é insignificante perto do peso das iniquidades da humanidade inteira, que Ele carrega como o novo Adão.
+    <br><br>Aquela cruz é simultaneamente instrumento de suplício e trono de glória. Jesus não recua, não pede misericórdia aos carrascos: avança em direção ao Calvário com a majestade de quem vai reinar. "Maldito todo aquele que for pendurado no madeiro" — e Ele se fez maldição por nós, para que fôssemos remidos.`,
+    prayer: "Meu amabilíssimo Jesus, abraço todas as tribulações que me destinastes até à morte; e Vos rogo, pelos méritos da pena que sofrestes levando a vossa cruz, que me deis a graça de levar a minha com plena paciência, resignação e amor.",
+    stabat: "Com a cruz é carregado<br>E do peso acabrunhado,<br>Vai morrer por teu amor",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_2a_estacao.jpg"
+  },
+  {
+    num: 3,
+    label: "III Estação",
+    title: "Jesus cai pela primeira vez",
+    scripture: "Ele tomou sobre si as nossas enfermidades, e as nossas dores levou sobre si; e nós O reputávamos por aflito, ferido de Deus e oprimido.",
+    ref: "Isaías 53, 4",
+    text: `<span class="drop-cap">C</span>onsidera a primeira queda de Jesus sob a cruz. Ele tinha a carne despedaçada pelos açoites, a cabeça coroada de espinhos, e havia derramado muito sangue. Estava tão fraco que mal podia caminhar, mas a fúria dos soldados O empurra até que Ele cai com a cruz sobre o chão pedregoso.
+    <br><br>Mas considera também: Jesus cai, e levanta. Não há queda que detenha o Redentor. Cada queda Sua é ensinamento: o pecador pode sempre levantar-se, porque a Misericórdia divina o precede. A queda não é o fim — é a oportunidade da ressurreição interior.`,
+    prayer: "Meu amado Jesus, não é o peso da cruz, mas o peso dos meus pecados que Vos fez cair. Pelos méritos desta vossa primeira queda, livrai-me da desgraça de cair em pecado mortal; e se já caí, dai-me a graça de me levantar imediatamente pelo arrependimento sincero.",
+    stabat: "Pela cruz tão oprimido,<br>Cai Jesus, desfalecido,<br>Pela tua salvação.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_3a_estacao.jpg"
+  },
+  {
+    num: 4,
+    label: "IV Estação",
+    title: "Jesus encontra Sua Mãe",
+    scripture: "Simeão disse a Maria: 'E a ti, uma espada traspassará a tua alma, para que os pensamentos de muitos corações sejam revelados'.",
+    ref: "Lucas 2, 35",
+    text: `<span class="drop-cap">C</span>onsidera o encontro do Filho e da Mãe no caminho do Calvário. Maria, que O recebera na Anunciação com um "sim" que abalou o cosmos, estava ali, como sempre, fiel. Não fugiu, não desfaleceu — se manteve erguida, co-redentora, unindo seu sofrimento ao do Filho.
+    <br><br>Eles se olharam, e os seus olhares foram como espadas a ferir de dor os seus corações amantes. Nenhuma palavra foi necessária: o amor profundo comunica-se no silêncio. Maria oferece o seu Filho ao Pai, e Jesus oferece a Sua Mãe à Igreja, como nossa Mãe e advogada.`,
+    prayer: "Meu amantíssimo Jesus, pela pena que sofrestes neste encontro, concedei-me a graça de ser sempre verdadeiramente devoto da vossa Santíssima Mãe. E Vós, minha Rainha Dolorosa, alcançai-me uma contínua e terna lembrança da Paixão do vosso amado Filho.",
+    stabat: "De Maria lacrimosa,<br>Sua mãe tão dolorosa,<br>Vê a imensa compaixão.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_4a_estacao.jpg"
+  },
+  {
+    num: 5,
+    label: "V Estação",
+    title: "O Cireneu ajuda Jesus",
+    scripture: "E, quando O levavam, agarraram um certo Simão, cireneu, que vinha do campo, e puseram-Lhe a cruz às costas, para que a levasse após Jesus.",
+    ref: "Lucas 23, 26",
+    text: `<span class="drop-cap">C</span>onsidera como os soldados, vendo que Jesus desfalecia a cada passo, temeram que morresse no caminho antes de chegar ao Calvário. Por isso, constrangeram Simão de Cirene a carregar a cruz atrás d'Ele. Simão não ofereceu voluntariamente — foi compelido. No entanto, esse encontro forçado tornou-se graça.
+    <br><br>Jesus recebe a ajuda com gratidão. No mistério da Cruz, ninguém carrega sozinho. O Cireneu é figura de cada cristão chamado a "completar em sua carne o que falta às tribulações de Cristo" (Col 1, 24) — a participar no sofrimento redentor, não como punição, mas como comunhão de amor.`,
+    prayer: "Meu dulcíssimo Jesus, não recuso a cruz que me destinastes; eu a aceito e abraço. Aceito a morte com todas as dores que a acompanharão. Uno-a à vossa morte e ofereço-a a Vós, meu Deus, em expiação pelos meus pecados e pelos do mundo.",
+    stabat: "Em extremo desmaiado,<br>Deve auxílio, tão cansado,<br>Receber do Cirineu.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_5a_estacao.jpg"
+  },
+  {
+    num: 6,
+    label: "VI Estação",
+    title: "Verônica enxuga o rosto de Jesus",
+    scripture: "O seu aspecto não era o de um homem, e a sua figura não era a dos filhos dos homens. Ele não tinha beleza nem formosura alguma.",
+    ref: "Isaías 52, 14; 53, 2",
+    text: `<span class="drop-cap">C</span>onsidera a coragem heroica desta santa mulher que, vendo Jesus exausto e com o rosto coberto de suor, saliva, sangue e escarro, avançou entre os soldados e O enxugou com o seu véu. Em troca deste ato de amor, Jesus gravou a Sua imagem sagrada no linho.
+    <br><br>O rosto de Jesus desfigurado é o rosto de cada homem e mulher que sofre injustamente. Aquilo que fazemos "a um destes pequeninos", fazemos ao próprio Cristo (Mt 25). Verônica nos ensina que o gesto de amor concreto — por menor que pareça — é sempre recompensado pela impressão de Cristo na alma.`,
+    prayer: "Meu amado Jesus, o vosso rosto era dantes belíssimo; agora, porém, está desfigurado por minhas culpas. A minha alma era bela pela graça, mas eu a desfigurei com os meus pecados. Lavai-a, Senhor, com o vosso Sangue preciosíssimo e devolvei-lhe a beleza original.",
+    stabat: "O Seu rosto ensanguentado,<br>Por Verônica enxugado,<br>Eis no pano apareceu.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_6a_estacao.jpg"
+  },
+  {
+    num: 7,
+    label: "VII Estação",
+    title: "Jesus cai pela segunda vez",
+    scripture: "Mas Ele foi ferido por causa das nossas transgressões, e moído por causa das nossas iniquidades; o castigo que nos traz a paz estava sobre Ele, e pelas suas chagas fomos sarados.",
+    ref: "Isaías 53, 5",
+    text: `<span class="drop-cap">C</span>onsidera a segunda queda de Jesus. A dor renova-se nas feridas já abertas, especialmente nos joelhos e nas mãos. O chão pedregoso recebe novamente o corpo do Redentor. Os soldados com brutalidade O compelem a levantar-Se.
+    <br><br>Jesus cai pela segunda vez porque o peso dos pecados de cada reincidente — de cada alma que volta àquilo que prometeu abandonar — se acrescenta à cruz. Quantas vezes nós mesmos caímos, depois de havermos prometido conversão? Jesus cai por nós, e ao levantar-Se recusando o desânimo, ensina-nos que a perseverança é virtude maior que a perfeição nunca alcançada.`,
+    prayer: "Meu mansíssimo Jesus, quantas vezes Vós me perdoastes e eu tornei a cair! Pelos méritos desta nova queda, concedei-me as forças necessárias para perseverar fielmente na vossa graça até ao fim da vida.",
+    stabat: "Outra vez desfalecido,<br>Pelas dores abatido,<br>Cai em terra o Salvador.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_7a_estacao.jpg"
+  },
+  {
+    num: 8,
+    label: "VIII Estação",
+    title: "Jesus consola as mulheres de Jerusalém",
+    scripture: "Jesus, porém, voltando-se para elas, disse: 'Filhas de Jerusalém, não choreis por mim; chorai antes por vós mesmas e por vossos filhos'.",
+    ref: "Lucas 23, 28",
+    text: `<span class="drop-cap">C</span>onsidera como estas mulheres choravam de compaixão ao verem Jesus num estado tão lastimoso, com o rosto banhado de sangue, os ombros feridos, os pés tropeçando. Jesus — em meio à Sua própria agonia — interrompe o caminho para lhes dirigir palavras de misericórdia e profecia.
+    <br><br>Ele não recebe o choro delas como conforto para Si, mas o redireciona: o verdadeiro choro deve ser pela conversão, pelo pecado que condena as almas. É lição perene: a compaixão sentimental que não converte nada muda; só o arrependimento verdadeiro é fruto do encontro com o Cristo sofredor.`,
+    prayer: "Meu aflito Jesus, eu choro as ofensas que Vos fiz, porque me tornaram merecedor do inferno; e muito mais, porque Vos desgostaram a Vós, que sois o meu sumo Bem e mereceis todo o meu amor.",
+    stabat: "Das matronas piedosas,<br>De Sião filhas chorosas,<br>É Jesus consolador.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_8a_estacao.jpg"
+  },
+  {
+    num: 9,
+    label: "IX Estação",
+    title: "Jesus cai pela terceira vez",
+    scripture: "Fui humilhado até ao extremo; vivifica-me, Senhor, segundo a tua palavra.",
+    ref: "Salmo 119, 107",
+    text: `<span class="drop-cap">C</span>onsidera a terceira e última queda de Jesus. Chegou ao pé do Monte Calvário; a fraqueza chegou ao extremo do extremo. O sangue perdido é imenso. A crueldade dos carrascos, contudo, não tem piedade — forçam-No a levantar para que o espetáculo da crucificação não seja privado ao povo.
+    <br><br>Esta terceira queda representa os que, mesmo conhecendo a fé, caem pela terceira, pela décima, pela centésima vez. Jesus não Se recusa a levantá-los. O número de vezes que nos levantamos é sempre igual ao número de vezes que caímos mais um — porque a misericórdia de Deus é sempre o "mais um" que falta.`,
+    prayer: "Meu ultrajado Jesus, pelos méritos desta extrema fraqueza que sofrestes a caminho do Calvário, dai-me o conforto e a força para vencer os respeitos humanos, os maus hábitos e tudo o que me afasta de Vós.",
+    stabat: "Cai, terceira vez prostrado,<br>Pelo peso redobrado,<br>Dos pecados e da cruz.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_9a_estacao-1.jpg"
+  },
+  {
+    num: 10,
+    label: "X Estação",
+    title: "Jesus é despojado de suas vestes",
+    scripture: "Repartiram entre si as minhas vestes, e deitaram sortes sobre a minha túnica.",
+    ref: "João 19, 24; Salmo 22, 19",
+    text: `<span class="drop-cap">C</span>onsidera a violência com que os algozes arrancaram as vestes de Jesus. A túnica interior, tecida sem costura — tradição diz que foi feita pelas mãos de Maria — estava colada às chagas da flagelação. Ao arrancarem-na, rasgaram novamente a carne já martirizada.
+    <br><br>Jesus, o Rei do universo, é exposto nu diante dos Seus inimigos e de Sua Mãe. Em Sua nudez, Ele assume a miséria radical do homem expulso do Paraíso, que percebeu a própria nudez. O que Adão tentou esconder com folhas de figueira, Cristo redime com a nudez do Calvário, restituindo a dignidade à natureza humana.`,
+    prayer: "Meu inocente Jesus, pelos méritos da dor que padecestes neste despojamento, ajudai-me a desprender-me de todos os afetos desordenados às coisas criadas, para colocar todo o meu amor em Vós, que sois o único verdadeiramente digno de ser amado.",
+    stabat: "Dos vestidos despojado,<br>Por verdugos maltratado,<br>Eu Vos vejo, meu Jesus.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_10a_estacao.jpg"
+  },
+  {
+    num: 11,
+    label: "XI Estação",
+    title: "Jesus é pregado na cruz",
+    scripture: "E, quando chegaram ao lugar chamado a Caveira, ali O crucificaram, e os malfeitores: um à direita e outro à esquerda.",
+    ref: "Lucas 23, 33",
+    text: `<span class="drop-cap">C</span>onsidera como Jesus, deitado sobre a madeira da cruz, estende os braços e oferece ao Eterno Pai o sacrifício de Si mesmo pela salvação de toda a humanidade. Os cravos são introduzidos nas palmas das mãos e nos pés com golpes de martelo; cada golpe ecoa pela eternidade.
+    <br><br>Depois levantam a cruz e a encaixam no buraco preparado no solo, e o peso de todo o corpo se concentra nas chagas das mãos e dos pés. Jesus agonizará assim por três longas horas. E em meio a essa tortura, abre os braços ao mundo inteiro — o gesto do abraço eterno, o abraço que nenhum pecado e nenhuma distância podem impedir.`,
+    prayer: "Meu desprezado Jesus, pregai o meu coração aos vossos pés sagrados, para que fique sempre convosco a amar-Vos e nunca mais Vos abandone por nenhuma paixão ou temor humano.",
+    stabat: "Sois por mim à cruz pregado,<br>Insultado, blasfemado,<br>Com cegueira e com furor.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_11a_estacao.jpg"
+  },
+  {
+    num: 12,
+    label: "XII Estação",
+    title: "Jesus morre na cruz",
+    scripture: "E Jesus, clamando com grande voz, disse: 'Pai, nas tuas mãos entrego o meu espírito'. E, havendo dito isto, expirou. O véu do Templo rasgou-se ao meio.",
+    ref: "Lucas 23, 46; Mateus 27, 51",
+    text: `<span class="drop-cap">C</span>onsidera como Jesus, após três horas de agonia indescritível na cruz — durante as quais perdoa os seus algozes, acolhe o bom ladrão no Paraíso, confia João a Maria e Maria a João, clama o abandono do Salmo 22, e exprime sede —, consumido pelas dores e pelo amor, abandona o Seu Espírito nas mãos do Pai.
+    <br><br>No momento de Sua morte, o véu do Templo rasga-se do alto a baixo: o acesso ao Santo dos Santos, reservado ao sumo sacerdote uma vez por ano, está agora aberto a toda a humanidade. O Cordeiro foi imolado, o sacrifício perfeito foi oferecido, a aliança eterna foi selada com o Sangue de Deus. "Está consumado."`,
+    prayer: "Meu morto Jesus, beijo devotamente a cruz em que morrestes por meu amor. Peço-Vos, pelos méritos da Vossa morte, que me deis a graça de morrer abraçado a Vós, com o coração transpassado de dor pelos meus pecados e ardendo em amor por Vós.",
+    stabat: "Por meus crimes padecestes,<br>Meu Jesus, por mim morrestes,<br>Como é grande a minha dor.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_12a_estacao.jpg"
+  },
+  {
+    num: 13,
+    label: "XIII Estação",
+    title: "Jesus é descido da cruz",
+    scripture: "E, chegada a tarde, José de Arimateia, membro nobre do conselho, pediu o corpo de Jesus a Pilatos. Pilatos mandou que lho entregassem.",
+    ref: "Marcos 15, 43-45",
+    text: `<span class="drop-cap">C</span>onsidera como, depois da morte do Senhor, dois discípulos corajosos — José de Arimateia e Nicodemos — desceram da cruz o corpo sagrado e O colocaram nos braços de Sua Mãe. Maria O recebe com ternura que nenhuma palavra humana pode descrever.
+    <br><br>Este é o momento da Pietà — a Virgem segura nos braços o mesmo Corpo que carregara no ventre durante nove meses. O círculo se fecha: o Filho que nascera de Maria volta aos braços de Maria. Mas desta vez não é para crescer e partir — é para ser sepultado e ressurgir. Aquele corpo morto é a semente que precisa ser enterrada para frutificar centuplamente.`,
+    prayer: "Ó Mãe das Dores, pelo amor deste Filho que nos destes, acolhei-me por vosso servo e rogai por mim a Ele. E Vós, meu Redentor, já que morrestes por mim, permiti-me viver somente para Vós e morrer em vossos braços.",
+    stabat: "Do madeiro Vos tiraram<br>E nos braços Vos deixaram<br>De Maria, que aflição.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_13a_estacao.jpg"
+  },
+  {
+    num: 14,
+    label: "XIV Estação",
+    title: "Jesus é sepultado",
+    scripture: "E tomou o corpo, envolveu-o num lençol limpo de linho, e o depositou no seu sepulcro novo, que havia aberto na rocha; e rolou uma grande pedra à porta do sepulcro.",
+    ref: "Mateus 27, 59-60",
+    text: `<span class="drop-cap">C</span>onsidera como os discípulos levaram o corpo de Jesus para o sepulcro novo de José de Arimateia. As mulheres prepararam os aromas para a unção. Envolveram o corpo no linho e depositaram-no no frio da pedra. Rolaram a pedra e retiraram-se.
+    <br><br>O silêncio do Sábado Santo é o mais profundo silêncio da história. Parece que tudo acabou — que a morte venceu, que os poderosos triunfaram, que a esperança foi sepultada com o Mestre. Mas a pedra que fecha o sepulcro não pode conter o Autor da vida. Aquele grão de trigo que caiu na terra está prestes a brotar em ressurreição.`,
+    prayer: "Meu sepultado Jesus, beijo a pedra que Vos encerra. Mas Vós ressuscitastes ao terceiro dia e subistes ao Céu. Peço-Vos, por essa gloriosa Ressurreição, que me façais ressurgir à vida da graça agora e que me concedais ressuscitar convosco no último dia para estar eternamente em Vós.",
+    stabat: "No sepulcro Vos deixaram,<br>Enterrado Vos choraram,<br>Magoado o coração.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_14a_estacao.jpg"
+  },
+  {
+    num: 15,
+    label: "XV Estação",
+    title: "Jesus ressuscita dos mortos",
+    scripture: "Não está aqui; ressuscitou, como havia dito. Vinde ver o lugar onde estava. E, indo depressa, dizei a seus discípulos que Ele ressuscitou dos mortos.",
+    ref: "Mateus 28, 6-7",
+    text: `<span class="drop-cap">N</span>o primeiro dia da semana, ao alvorecer, as mulheres foram ao sepulcro. Encontraram a pedra removida. Um anjo, vestido de branco, lhes disse: "Não temais. Vós buscais Jesus, o Nazareno, que foi crucificado. Ressuscitou! Não está aqui."
+    <br><br>A Ressurreição de Cristo não é apenas o epílogo feliz de uma tragédia — é o fundamento de toda a fé cristã. "Se Cristo não ressuscitou, vã é a nossa fé" (1Cor 15, 14). O Crucificado está vivo. As chagas glorificadas de Jesus são o eterno memorial de que o amor é mais forte que a morte, que o perdão vence o pecado, que a luz dissipa as trevas. A Via Crucis não termina no sepulcro — termina no jardim vazio, no "Alleluia" que nunca mais se cala.`,
+    prayer: "Cristo Ressuscitado, a Via Sacra que percorremos não foi somente meditação da morte — foi caminhada em direção à vida. Que as Vossas chagas glorificadas me lembrem eternamente do preço da minha redenção. Que a pedra removida do sepulcro seja também a pedra removida do meu coração endurecido. Aleluia!",
+    stabat: "Meu Jesus, por vossos passos, <br>recebei em vossos braços,</br>a mim, pobre pecador.",
+    img: "https://www.porciunculaniteroi.com.br/wp-content/uploads/2017/04/via-sacra_15a_estacao.jpg"
+  }
+];
+
+/* ============================================================
+   ESTADO DO APP
+============================================================ */
+let current = 0;
+let visited = new Set([0]);
+const TOTAL = stations.length;
+
+/* Timer */
+let timerSeconds = 180; // 3 minutos
+let timerInterval = null;
+let timerRunning = false;
+
+/* Touch/Swipe */
+let touchStartX = 0;
+let touchStartY = 0;
+
+/* ============================================================
+   RENDER
+============================================================ */
+function render(dir = 1) {
+  const s = stations[current];
+  const panel = document.getElementById('textPanel');
+  const img   = document.getElementById('stationImg');
+  const vp    = document.getElementById('visualPanel');
+
+  // Fade out
+  panel.classList.remove('visible');
+  img.classList.remove('active');
+  vp.classList.remove('ready');
+
+  setTimeout(() => {
+    // Scroll ao topo
+    panel.scrollTop = 0;
+
+    // Indicador topo
+    document.getElementById('stepEyebrow').textContent  = s.label;
+    document.getElementById('stationTitle').textContent = s.title;
+    document.getElementById('imgLabel').textContent     = s.label;
+    document.getElementById('imgTitle').textContent     = s.title;
+
+    // Imagem
+    img.src = s.img;
+    img.onload = () => {
+      img.classList.add('active');
+      setTimeout(() => vp.classList.add('ready'), 100);
+    };
+    img.onerror = () => {
+      img.src = 'https://via.placeholder.com/800x600/1a1714/c9a84c?text=Via+Crucis';
+      img.classList.add('active');
+      setTimeout(() => vp.classList.add('ready'), 100);
+    };
+
+    // Versículo
+    document.getElementById('scriptureText').textContent = `"${s.scripture}"`;
+    document.getElementById('scriptureRef').textContent  = `— ${s.ref}`;
+
+    // Texto
+    document.getElementById('readingText').innerHTML = s.text;
+
+    // Oração
+    const prayerBlock = document.getElementById('prayerBlock');
+    const prayerText  = document.getElementById('prayerText');
+    if (s.prayer) {
+      prayerBlock.style.display = 'block';
+      prayerText.innerHTML = s.prayer;
+    } else {
+      prayerBlock.style.display = 'none';
+    }
+
+    // Elementos de estação numerada
+    const isStation = s.label.includes('Estação');
+    document.getElementById('vrBlock').style.display          = isStation ? 'block' : 'none';
+    document.getElementById('instructionBlock').style.display = isStation ? 'block' : 'none';
+
+    // Stabat Mater estrofe
+    const stabatBlock = document.getElementById('stabatBlock');
+    if (s.stabat) {
+      stabatBlock.style.display = 'block';
+      stabatBlock.innerHTML = s.stabat + '<br><br><em>Pela Virgem dolorosa,<br>Vossa Mãe tão piedosa,<br>Perdoai-me, bom Jesus.</em>';
+    } else {
+      stabatBlock.style.display = 'none';
+    }
+
+    // Progresso
+    const pct = ((current + 1) / TOTAL) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+
+    // Contador
+    document.getElementById('siCurrent').textContent = current + 1;
+
+    // Dots
+    updateDots();
+
+    // Botões
+    document.getElementById('btnPrev').disabled = current === 0;
+    document.getElementById('btnNext').disabled = current === TOTAL - 1;
+    const isLast = current === TOTAL - 1;
+    document.getElementById('btnNextLabel').textContent = isLast
+      ? 'Caminhada Concluída'
+      : 'Próxima Estação';
+
+    // Drawer ativo
+    updateDrawerActive();
+
+    // Reset timer
+    resetTimer();
+
+    // Fade in
+    panel.classList.add('visible');
+
+  }, 420);
+}
+
+/* ============================================================
+   NAVEGAÇÃO
+============================================================ */
+function changeStep(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= TOTAL) return;
+  current = next;
+  visited.add(current);
+  render(dir);
+}
+
+function jumpTo(idx) {
+  if (idx === current) { closeDrawer(); return; }
+  current = idx;
+  visited.add(idx);
+  render();
+  closeDrawer();
+}
+
+/* ============================================================
+   DOTS DE PROGRESSO
+============================================================ */
+function buildDots() {
+  const wrap = document.getElementById('siDots');
+  wrap.innerHTML = '';
+  stations.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'si-dot';
+    d.title = s.label;
+    d.onclick = () => jumpTo(i);
+    wrap.appendChild(d);
+  });
+  updateDots();
+}
+
+function updateDots() {
+  document.querySelectorAll('.si-dot').forEach((d, i) => {
+    d.classList.toggle('visited', visited.has(i) && i !== current);
+    d.classList.toggle('current', i === current);
+  });
+}
+
+/* ============================================================
+   DRAWER (ÍNDICE)
+============================================================ */
+function buildDrawer() {
+  const list = document.getElementById('drawerList');
+  list.innerHTML = '';
+  stations.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'drawer-item';
+    div.id = 'di-' + i;
+    div.innerHTML = `<span class="di-num">${i === 0 ? '☩' : s.num || '★'}</span> ${s.label}${s.label === 'Abertura' || s.label === 'XV Estação' || s.label === 'Conclusão' ? ' — ' + s.title : ''}`;
+    div.onclick = () => jumpTo(i);
+    list.appendChild(div);
+  });
+}
+
+function updateDrawerActive() {
+  document.querySelectorAll('.drawer-item').forEach((el, i) => {
+    el.classList.toggle('current-item', i === current);
+    el.classList.toggle('visited-item', visited.has(i) && i !== current);
+  });
+}
+
+function openDrawer() {
+  document.getElementById('indexDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('indexDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+}
+
+/* ============================================================
+   STABAT MATER MODAL
+============================================================ */
+function openStabat() {
+  document.getElementById('stabatModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeStabat(e) {
+  document.getElementById('stabatModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ============================================================
+   MODO ESCURO
+============================================================ */
+function applyTheme(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.getElementById('darkIcon').className = dark ? 'fas fa-sun' : 'fas fa-moon';
+  document.getElementById('darkBtn').classList.toggle('active', dark);
+  try { localStorage.setItem('liturgia_theme', dark ? 'dark' : 'light'); } catch(e) {}
+}
+function toggleDark() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  applyTheme(!isDark);
+}
+
+/* ============================================================
+   TIMER
+============================================================ */
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timerDisplay');
+  el.textContent = formatTime(timerSeconds);
+  el.classList.toggle('running', timerRunning);
+}
+
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timerIcon').className = 'fas fa-play';
+  } else {
+    timerRunning = true;
+    document.getElementById('timerIcon').className = 'fas fa-pause';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timerIcon').className = 'fas fa-play';
+        // Vibração sutil se disponível
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      }
+    }, 1000);
+  }
+  updateTimerDisplay();
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 180;
+  document.getElementById('timerIcon').className = 'fas fa-play';
+  updateTimerDisplay();
+}
+
+/* ============================================================
+   SWIPE (TOUCH)
+============================================================ */
+const appBody = document.getElementById('appBody');
+
+appBody.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+appBody.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  const dy = e.changedTouches[0].screenY - touchStartY;
+  // Só swipe horizontal e com mínimo de 60px
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 60) {
+    if (dx < 0) changeStep(1);   // swipe esquerda → próxima
+    else         changeStep(-1); // swipe direita → anterior
+  }
+}, { passive: true });
+
+/* ============================================================
+   TECLADO
+============================================================ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') changeStep(1);
+  if (e.key === 'ArrowLeft')  changeStep(-1);
+  if (e.key === 'Escape')     closeDrawer();
+});
+
+/* ============================================================
+   INIT
+============================================================ */
+(function init() {
+  // Tema salvo
+  try {
+    const saved = localStorage.getItem('liturgia_theme');
+    if (saved === 'dark') applyTheme(true);
+  } catch(e) {}
+
+  // Total
+  document.getElementById('siTotal').textContent = TOTAL;
+
+  // Build UI
+  buildDots();
+  buildDrawer();
+
+  // Render inicial
+  setTimeout(() => render(), 80);
+})();
+</script>
+
+</body>
+</html>

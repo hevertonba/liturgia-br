@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>O Sagrado Conclave | Eleição Pontifícia</title>
+<style>
+    /* =========================================
+       ESTILO VATICANO (Leve e Nobre)
+       ========================================= */
+    
+    /* Remover Bloatware do Blogger */
+    #navbar-iframe, .navbar, .blog-admin, .widget-editing-tool {
+        display: none !important;
+        visibility: hidden !important;
+        z-index: -9999 !important;
+    }
+
+    /* Fontes Romanas */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+    :root {
+        --cor-fundo: #f4f1ea;        /* Pergaminho */
+        --cor-papel: #ffffff;
+        --cor-texto: #1a1a1a;
+        --cor-ouro: #c5a059;         /* Ouro Velho */
+        --cor-rubro: #8a1c1c;        /* Vermelho Cardeal */
+        --cor-cinza: #555555;
+    }
+
+    body {
+        margin: 0;
+        background-color: var(--cor-fundo);
+        color: var(--cor-texto);
+        font-family: 'Lora', serif;
+        line-height: 1.9; /* Leitura confortável */
+        font-size: 18px;
+    }
+
+    /* Layout Centralizado (A Folha de Papel) */
+    .container-papel {
+        max-width: 900px;
+        margin: 40px auto;
+        background-color: var(--cor-papel);
+        border-top: 5px solid var(--cor-rubro);
+        border-bottom: 5px solid var(--cor-ouro);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        padding: 60px;
+    }
+
+    /* Tipografia de Títulos */
+    h1, h2, h3 {
+        font-family: 'Cinzel', serif;
+        text-align: center;
+        text-transform: uppercase;
+        color: #111;
+        letter-spacing: 1px;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        color: var(--cor-rubro);
+    }
+
+    h2 {
+        font-size: 1.6rem;
+        border-bottom: 1px solid var(--cor-ouro);
+        display: inline-block;
+        padding-bottom: 10px;
+        margin-top: 50px;
+        margin-bottom: 30px;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        margin-top: 30px;
+        color: var(--cor-ouro);
+        text-align: left;
+        border-left: 4px solid var(--cor-rubro);
+        padding-left: 15px;
+    }
+
+    /* Elementos de Texto */
+    p { margin-bottom: 25px; text-align: justify; }
+
+    .latim {
+        font-style: italic;
+        color: var(--cor-rubro);
+        font-weight: bold;
+    }
+
+    blockquote {
+        background: #faf9f6;
+        border-left: 3px solid var(--cor-ouro);
+        margin: 30px 0;
+        padding: 20px 30px;
+        font-style: italic;
+        color: var(--cor-cinza);
+        font-size: 0.95rem;
+    }
+
+    /* Navegação Interna */
+    .nav-interna {
+        text-align: center;
+        border-bottom: 1px solid #eee;
+        border-top: 1px solid #eee;
+        padding: 15px 0;
+        margin-bottom: 40px;
+    }
+
+    .nav-link {
+        text-decoration: none;
+        color: var(--cor-cinza);
+        font-family: 'Cinzel', serif;
+        font-size: 0.8rem;
+        margin: 0 15px;
+        font-weight: bold;
+        text-transform: uppercase;
+        transition: color 0.3s;
+    }
+
+    .nav-link:hover { color: var(--cor-rubro); }
+
+    /* Timeline Vertical Simples */
+    .fase-conclave {
+        border: 1px solid #eee;
+        padding: 25px;
+        margin-bottom: 25px;
+        transition: all 0.3s;
+    }
+
+    .fase-conclave:hover {
+        border-color: var(--cor-ouro);
+        background: #ffxfcf0;
+    }
+
+    .fase-titulo {
+        font-family: 'Cinzel', serif;
+        font-weight: bold;
+        color: var(--cor-rubro);
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    /* Botão de Rodapé */
+    .btn-voltar {
+        display: inline-block;
+        padding: 12px 30px;
+        border: 1px solid var(--cor-cinza);
+        color: var(--cor-texto);
+        text-decoration: none;
+        font-family: 'Cinzel', serif;
+        font-size: 0.9rem;
+        margin-top: 40px;
+        transition: 0.3s;
+    }
+    .btn-voltar:hover { background: var(--cor-texto); color: #fff; }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .container-papel { padding: 30px 20px; width: 100%; margin: 0; border: none; }
+        h1 { font-size: 2rem; }
+        .nav-interna { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .nav-link { margin: 5px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container-papel">
+
+    <header style="text-align: center; margin-bottom: 40px;">
+        <div style="font-size: 3rem; color: var(--cor-ouro); line-height: 1;"></div> <h1>Conclave</h1>
+        <div style="font-family: 'Cinzel', serif; color: var(--cor-cinza); letter-spacing: 2px; font-size: 0.9rem;">
+            O PROCESSO DE ELEIÇÃO DO SUMO PONTÍFICE
+        </div>
+    </header>
+
+    <nav class="nav-interna">
+        <a href="#vacante" class="nav-link">Sede Vacante</a>
+        <a href="#eleitores" class="nav-link">Os Eleitores</a>
+        <a href="#processo" class="nav-link">O Voto</a>
+        <a href="#fumaca" class="nav-link">Habemus Papam</a>
+    </nav>
+
+    <section>
+        <p>
+            <span style="float: left; font-size: 4rem; line-height: 0.8; margin-right: 15px; font-family: 'Cinzel'; color: var(--cor-rubro);">O</span> 
+            Conclave é o procedimento antigo e rigoroso pelo qual o Colégio dos Cardeais elege o Bispo de Roma, Sucessor de São Pedro. O termo deriva do latim <span class="latim">cum clavis</span> ("com chave"), referindo-se ao fato de que os cardeais são trancados "sob chave" do mundo exterior para evitar influências políticas e focar inteiramente na inspiração do Espírito Santo.
+        </p>
+        <p>
+            Regido atualmente pela Constituição Apostólica <span class="latim">Universi Dominici Gregis</span> (1996) de São João Paulo II, com modificações de Bento XVI e Francisco, é um dos eventos mais solenes e secretos do mundo.
+        </p>
+    </section>
+
+    <section id="vacante">
+        <h2>I. Sede Vacante e o Interregno</h2>
+        <p>
+            Quando o Papa morre ou renuncia validamente, inicia-se o período da <strong>Sede Vacante</strong>. Neste momento, o governo ordinário da Igreja cessa. Nenhum dogma pode ser definido e nenhuma lei alterada.
+        </p>
+        
+        <div class="fase-conclave">
+            <span class="fase-titulo">1. O Cardeal Camerlengo</span>
+            O Cardeal Camerlengo assume a administração dos bens temporais da Santa Sé. Sua primeira função é constatar oficialmente a morte do Papa (tradicionalmente chamando-o três vezes pelo nome de batismo) e selar os aposentos pontifícios.
+        </div>
+
+        <div class="fase-conclave">
+            <span class="fase-titulo">2. Destruição do Anel</span>
+            O <span class="latim">Anulus Piscatoris</span> (Anel do Pescador), símbolo da autoridade petrina usado para selar documentos, é quebrado ou inutilizado publicamente para impedir falsificações e simbolizar o fim do reinado.
+        </div>
+
+        <div class="fase-conclave">
+            <span class="fase-titulo">3. Novendiales</span>
+            Celebram-se os "Novendiales", nove dias de missas fúnebres pelo pontífice falecido, antes do início da eleição.
+        </div>
+    </section>
+
+    <section id="eleitores">
+        <h2>II. O Colégio Eleitoral</h2>
+        <p>
+            O direito de eleger o Romano Pontífice pertence exclusivamente aos <strong>Cardeais da Santa Igreja Romana</strong>.
+        </p>
+        <ul>
+            <li><strong>Limite de Idade:</strong> Apenas cardeais com menos de 80 anos no dia do início da Sede Vacante têm direito a voto.</li>
+            <li><strong>Número Máximo:</strong> O número de cardeais eleitores não deve exceder 120, embora Papas possam exceder esse limite temporariamente.</li>
+            <li><strong>Obrigação:</strong> Todos os cardeais eleitores convocados são obrigados a comparecer, exceto por doença grave ou impedimento legítimo reconhecido.</li>
+        </ul>
+    </section>
+
+    <section id="processo">
+        <h2>III. O Ritual na Capela Sistina</h2>
+        <p>
+            Os cardeais entram em procissão na Capela Sistina cantando o <span class="latim">Veni Creator Spiritus</span>, invocando o Espírito Santo.
+        </p>
+
+        <h3>1. O Juramento e Extra Omnes</h3>
+        <p>
+            Diante do Evangelho, cada cardeal jura observar fielmente as regras e manter segredo absoluto sobre tudo o que diz respeito à eleição. Violações do segredo implicam em excomunhão automática (<span class="latim">latae sententiae</span>).
+        </p>
+        <p>
+            Após o juramento, o Mestre de Cerimônias clama: <strong><span class="latim">EXTRA OMNES!</span></strong> ("Todos para fora!"). Todos os estranhos ao Colégio deixam a capela. As portas são fechadas e vigiadas pela Guarda Suíça.
+        </p>
+
+        <h3>2. O Escrutínio (A Votação)</h3>
+        <p>
+            A eleição ocorre por voto secreto em cédulas de papel. São necessários <strong>dois terços</strong> dos votos para eleger um Papa.
+        </p>
+        <blockquote>
+            Na cédula retangular está impresso: <br>
+            <strong>Eligo in Summum Pontificem</strong> <br>
+            (Elejo como Sumo Pontífice...)
+        </blockquote>
+        <p>
+            O cardeal escreve o nome (disfarçando a caligrafia), dobra a cédula duas vezes e, caminhando até o altar sob o afresco do Juízo Final de Michelangelo, declara: <em>"Invoco como testemunha a Cristo Senhor, que me há de julgar, que o meu voto é dado àquele que, segundo Deus, julgo dever ser eleito."</em> Ele deposita o voto na urna (cálice).
+        </p>
+    </section>
+
+    <section id="fumaca">
+        <h2>IV. A Fumaça e o Anúncio</h2>
+        <p>
+            Após a contagem, as cédulas são queimadas em um forno especial instalado na capela.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+            <div style="background: #111; color: #fff; padding: 20px; text-align: center;">
+                <strong style="font-size: 1.2rem;">Fumata Nera</strong><br>
+                (Fumaça Preta)<br>
+                <span style="font-size: 0.9rem; color: #999;">Nenhum candidato atingiu 2/3. A igreja continua sem Papa.</span>
+            </div>
+            <div style="background: #fdfdfd; color: #111; border: 1px solid #ccc; padding: 20px; text-align: center;">
+                <strong style="font-size: 1.2rem; color: var(--cor-ouro);">Fumata Bianca</strong><br>
+                (Fumaça Branca)<br>
+                <span style="font-size: 0.9rem;">Habemus Papam! Um novo sucessor de Pedro foi eleito.</span>
+            </div>
+        </div>
+
+        <h3>A Aceitação</h3>
+        <p>
+            Ao ser eleito, o Decano pergunta ao eleito: <em>"Aceitas a tua eleição canônica para Sumo Pontífice?"</em>. Se ele responde <span class="latim">Accepto</span>, ele se torna Papa instantaneamente.
+        </p>
+        <p>
+            Em seguida, pergunta-se: <em>"Como queres ser chamado?"</em> O novo Papa escolhe seu nome pontifício (ex: Francisco, Bento, João Paulo).
+        </p>
+
+        <h3>A Sala das Lágrimas</h3>
+        <p>
+            O Papa é conduzido à "Sala das Lágrimas", uma pequena sacristia anexa à Capela Sistina, onde veste pela primeira vez as vestes brancas papais (batina, faixa, solidéu). Chama-se assim pela emoção do peso da responsabilidade que recai sobre o eleito.
+        </p>
+
+        <h3>Urbi et Orbi</h3>
+        <p>
+            O Cardeal Protodiácono vai à varanda central da Basílica de São Pedro e anuncia à multidão:
+        </p>
+        <blockquote style="text-align: center; font-size: 1.1rem; color: var(--cor-rubro);">
+            Annuntio vobis gaudium magnum:<br>
+            HABEMUS PAPAM!<br>
+            Eminentissimum ac Reverendissimum Dominum,<br>
+            Dominum [Nome de Batismo],<br>
+            Sanctae Romanae Ecclesiae Cardinalem [Sobrenome],<br>
+            qui sibi nomen imposuit [Nome Papal].
+        </blockquote>
+        <p>
+            O novo Papa então aparece e concede sua primeira Bênção Apostólica <em>Urbi et Orbi</em> (à cidade de Roma e ao Mundo).
+        </p>
+    </section>
+
+    <div style="text-align: center; margin-top: 60px; border-top: 1px solid #ddd; padding-top: 20px;">
+        <a href="index.html" class="btn-voltar">← VOLTAR AO INÍCIO</a>
+    </div>
+
+</div>
+
+</body>
+</html>

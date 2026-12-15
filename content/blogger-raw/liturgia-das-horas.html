@@ -1,0 +1,202 @@
+<style>
+    /* Estilo Litúrgico Profissional - liturgia.br */
+    .liturgia-container { 
+        font-family: 'Helvetica Neue', Arial, sans-serif; 
+        max-width: 800px; 
+        margin: 0 auto; 
+        background: #ffffff; 
+        padding: 30px 20px; 
+        border-radius: 12px; 
+        box-shadow: 0 8px 30px rgba(0,0,0,0.06); 
+        border-top: 6px solid #660099;
+    }
+    .liturgia-header { 
+        text-align: center; 
+        padding-bottom: 20px; 
+    }
+    .liturgia-title { 
+        font-family: 'LILIANA HEAVY', sans-serif; 
+        color: #660099; 
+        font-size: 32px; 
+        margin: 0; 
+        letter-spacing: -1px;
+    }
+    .liturgia-subtitle { 
+        color: #666; 
+        font-size: 14px; 
+        text-transform: uppercase; 
+        font-weight: bold; 
+        letter-spacing: 1px; 
+        margin-top: 10px; 
+    }
+    
+    /* Menu de Navegação das Horas */
+    .lit-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+    }
+    .lit-btn {
+        background: #f4f4f4;
+        color: #555;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-family: 'LILIANA HEAVY', sans-serif;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+    }
+    .lit-btn:hover { background: #e0e0e0; }
+    .lit-btn.ativo {
+        background: #660099;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(102, 0, 153, 0.3);
+    }
+
+    /* Corpo do Texto Litúrgico */
+    .liturgia-body { 
+        line-height: 1.8; 
+        color: #2b2b2b; 
+        font-size: 17px; 
+        text-align: justify; 
+    }
+    .lit-section { 
+        font-family: 'LILIANA HEAVY', sans-serif; 
+        color: #660099; 
+        border-left: 4px solid #660099; 
+        padding-left: 12px; 
+        margin-top: 40px; 
+        margin-bottom: 15px; 
+        font-size: 20px; 
+        text-transform: uppercase; 
+    }
+    .lit-rubrica { 
+        color: #d32f2f; /* Vermelho litúrgico oficial */
+        font-weight: bold; 
+    }
+    .lit-simbolo { 
+        color: #d32f2f; 
+        font-weight: bold;
+        margin: 0 4px;
+    }
+    .lit-antifona { 
+        background: #fafafa; 
+        padding: 12px 18px; 
+        border-radius: 6px;
+        border-left: 3px solid #d32f2f; 
+        margin: 15px 0; 
+        font-style: italic; 
+        color: #444;
+    }
+    #loading-msg { text-align: center; color: #888; font-style: italic; }
+</style>
+
+<div class="liturgia-container">
+    <header class="liturgia-header">
+        <h1 class="liturgia-title">liturgia.br</h1>
+        <p id="dia-titulo" class="liturgia-subtitle">Buscando a oração de hoje...</p>
+    </header>
+    
+    <div class="lit-menu" id="menu-horas">
+        <button class="lit-btn" data-id="oficio" onclick="mudarHoraManual('oficio')">Ofício</button>
+        <button class="lit-btn" data-id="laudes" onclick="mudarHoraManual('laudes')">Laudes</button>
+        <button class="lit-btn" data-id="hora_media" onclick="mudarHoraManual('hora_media')">Hora Média</button>
+        <button class="lit-btn" data-id="vesperas" onclick="mudarHoraManual('vesperas')">Vésperas</button>
+        <button class="lit-btn" data-id="completas" onclick="mudarHoraManual('completas')">Completas</button>
+    </div>
+
+    <div id="corpo-liturgia" class="liturgia-body">
+        <p id="loading-msg">Sintonizando com o calendário litúrgico...</p>
+    </div>
+</div>
+
+<script>
+let dadosLiturgicos = {};
+let horaAtivaAtual = "";
+let interrupcaoManual = false; // Vigia se o usuário clicou nos botões
+
+async function inicializarLiturgia() {
+    // Busca direto do seu GitHub
+    const url = 'https://hevertonba.github.io/liturgia-api/liturgia_hoje.json?v=' + Date.now();
+    
+    try {
+        const resposta = await fetch(url);
+        if (!resposta.ok) throw new Error("Sem conexão com o arquivo JSON.");
+        
+        dadosLiturgicos = await resposta.json();
+        document.getElementById('dia-titulo').innerText = dadosLiturgicos.titulo;
+
+        // Inicia a verificação automática e define um intervalo (1 em 1 minuto)
+        atualizarPorHorario();
+        setInterval(atualizarPorHorario, 60000);
+
+    } catch (erro) {
+        document.getElementById('corpo-liturgia').innerHTML = "<p id='loading-msg'>Aguardando a atualização diária do servidor... Tente novamente em breve.</p>";
+    }
+}
+
+function atualizarPorHorario() {
+    // Se o usuário clicou em uma hora manual, o sistema para de mudar sozinho
+    if (interrupcaoManual) return; 
+
+    const agora = new Date().getHours();
+    let chaveHora = 'oficio';
+
+    // Seus horários exatos
+    if (agora >= 6 && agora < 9) chaveHora = 'laudes';
+    else if (agora >= 9 && agora < 18) chaveHora = 'hora_media';
+    else if (agora >= 18 && agora < 21) chaveHora = 'vesperas';
+    else if (agora >= 21 || agora < 6) chaveHora = 'completas';
+
+    // Só muda o texto na tela se a hora litúrgica realmente mudou
+    if (chaveHora !== horaAtivaAtual) {
+        mudarHora(chaveHora);
+    }
+}
+
+function mudarHoraManual(chave) {
+    interrupcaoManual = true; // Avisa o sistema que o usuário assumiu o controle
+    mudarHora(chave);
+}
+
+function mudarHora(chaveHora) {
+    horaAtivaAtual = chaveHora;
+    
+    // Atualiza os botões (deixa roxo o botão ativo)
+    const botoes = document.querySelectorAll('.lit-btn');
+    botoes.forEach(btn => btn.classList.remove('ativo'));
+    
+    const btnAlvo = document.querySelector(`.lit-btn[data-id="${chaveHora}"]`);
+    if (btnAlvo) btnAlvo.classList.add('ativo');
+
+    // Pega o texto bruto daquela hora
+    let textoBruto = dadosLiturgicos.horas[chaveHora];
+
+    if (!textoBruto || textoBruto.length < 20) {
+        document.getElementById('corpo-liturgia').innerHTML = "<p id='loading-msg'>Conteúdo não disponível para este horário no momento.</p>";
+        return;
+    }
+
+    // O Motor de Formatação Litúrgica
+    let htmlFormato = textoBruto
+        .replace(/### (.*?) ###/g, '<div class="lit-section">$1</div>') // Títulos
+        .replace(/\[ANTÍFONA\] (.*?)\n/g, '<div class="lit-antifona"><span class="lit-rubrica">ANT:</span> $1</div>\n') // Antífonas
+        .replace(/\[ANTÍFONA\]/g, '<span class="lit-rubrica">ANT:</span>') // Antífonas curtas
+        .replace(/\*/g, '<span class="lit-simbolo">*</span>') // Pausa menor
+        .replace(/†/g, '<span class="lit-simbolo">†</span>') // Pausa maior
+        .replace(/(^|\s)V\./gm, '$1<span class="lit-rubrica">V.</span>') // Versículo
+        .replace(/(^|\s)R\./gm, '$1<span class="lit-rubrica">R.</span>') // Resposta
+        .replace(/\n/g, '<br>'); // Quebras de linha
+
+    document.getElementById('corpo-liturgia').innerHTML = htmlFormato;
+}
+
+// Roda a mágica assim que a página carrega
+inicializarLiturgia();
+</script>

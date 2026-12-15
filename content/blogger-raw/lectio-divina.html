@@ -1,0 +1,291 @@
+<div id="lectio-divina-wrapper">
+    
+    <style>
+        #lectio-divina-wrapper {
+            font-family: 'Times New Roman', Times, 'Georgia', serif;
+            background-color: #fdfcf9; /* Cor de papel antigo/pergaminho claro */
+            color: #2b2b2b;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        #lectio-divina-wrapper h1 {
+            text-align: center;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #a31f1f; /* Vermelho Missal */
+            margin-bottom: 5px;
+            font-weight: normal;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 20px;
+        }
+
+        #lectio-divina-wrapper h2 {
+            text-align: center;
+            font-size: 1.2em;
+            font-style: italic;
+            color: #555;
+            margin-top: 0;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+
+        #lectio-divina-wrapper h3 {
+            color: #a31f1f;
+            font-size: 1.6em;
+            font-variant: small-caps;
+            border-bottom: 1px solid #eaddcf;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+
+        /* Estilo da Letra Capitular (Drop Cap) */
+        .capitular {
+            float: left;
+            font-size: 4em;
+            line-height: 0.8;
+            padding-right: 8px;
+            padding-top: 4px;
+            color: #a31f1f;
+        }
+
+        /* Rubricas (Instruções em vermelho, como no missal) */
+        .rubrica {
+            color: #a31f1f;
+            font-style: italic;
+            font-size: 0.9em;
+            display: block;
+            margin: 15px 0;
+        }
+
+        .citacao-magisterio {
+            margin: 30px 40px;
+            padding: 20px;
+            border-left: 3px solid #d4af37;
+            background-color: #f4f1ea;
+            font-style: italic;
+            font-size: 1.05em;
+        }
+
+        .citacao-magisterio span {
+            display: block;
+            text-align: right;
+            font-size: 0.85em;
+            font-style: normal;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #a31f1f;
+        }
+
+        .ornamento {
+            text-align: center;
+            font-size: 1.5em;
+            color: #d4af37;
+            margin: 30px 0;
+            clear: both;
+        }
+
+        /* Grid dos 4 Degraus */
+        .degraus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .degrau-card {
+            border: 1px solid #eaddcf;
+            padding: 25px;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .degrau-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+        }
+
+        .degrau-numero {
+            font-size: 2em;
+            color: #eaddcf;
+            float: right;
+            line-height: 1;
+            font-family: 'Georgia', serif;
+        }
+
+        .degrau-titulo {
+            font-size: 1.4em;
+            color: #a31f1f;
+            margin-bottom: 15px;
+            font-variant: small-caps;
+        }
+
+        /* Guia Interativo */
+        .guia-interativo {
+            background-color: #fff;
+            border: 2px solid #d4af37;
+            padding: 40px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .passo-conteudo {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .passo-conteudo.ativo {
+            display: block;
+        }
+
+        .btn-missal {
+            background-color: #fdfcf9;
+            color: #a31f1f;
+            border: 1px solid #a31f1f;
+            padding: 12px 25px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-missal:hover {
+            background-color: #a31f1f;
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .citacao-magisterio { margin: 20px 10px; }
+            .guia-interativo { padding: 20px; }
+            #lectio-divina-wrapper h1 { font-size: 1.8em; }
+        }
+    </style>
+
+    <header>
+        <h1>Lectio Divina</h1>
+        <h2>A Leitura Orante e a Escada dos Monges</h2>
+    </header>
+
+    <section>
+        <p><span class="capitular">A</span> venerable tradição da Igreja nos entrega a <strong>Lectio Divina</strong> não apenas como um método de leitura, mas como um encontro íntimo e transformador com a Palavra viva de Deus. O termo latino, que se traduz como "Leitura Divina", remonta aos primeiros Padres do Deserto e foi formalizado no século XII por Guigo II, o Cartuxo, que a descreveu como uma escada de quatro degraus que eleva a alma da terra aos céus.</p>
+        
+        <p>A ignorância das Escrituras, como nos alerta São Jerônimo, é a ignorância do próprio Cristo. Portanto, a Leitura Orante exige de nós reverência, silêncio interior e o auxílio indispensável do Espírito Santo, que é o verdadeiro autor e intérprete dos textos sagrados.</p>
+
+        <span class="rubrica">Antes de iniciar a leitura, o fiel deve persignar-se e invocar o Espírito Santo, colocando-se em uma postura de humildade e escuta.</span>
+    </section>
+
+    <div class="ornamento">☩</div>
+
+    <section>
+        <h3>Os Quatro Degraus da Escada</h3>
+        <p>A estrutura clássica da Lectio Divina é composta por quatro momentos inseparáveis. Eles não são regras rígidas, mas movimentos naturais de um diálogo de amor com o Criador.</p>
+
+        <div class="degraus-grid">
+            <div class="degrau-card">
+                <div class="degrau-numero">I</div>
+                <div class="degrau-titulo">Lectio (Leitura)</div>
+                <p><strong>O que diz o texto em si?</strong> Lê-se a passagem bíblica lenta e atentamente. Mastiga-se a Palavra. Observam-se os personagens, o contexto, as ações e as palavras exatas usadas pelo autor sagrado.</p>
+                <span class="rubrica">Lê-se o texto duas ou três vezes, até que ele se torne familiar.</span>
+            </div>
+
+            <div class="degrau-card">
+                <div class="degrau-numero">II</div>
+                <div class="degrau-titulo">Meditatio (Meditação)</div>
+                <p><strong>O que o texto diz para mim, hoje?</strong> A Palavra é atualizada. Deus fala à realidade presente da alma. Qual palavra ou frase iluminou o coração? Que verdade de fé está sendo revelada à minha vida?</p>
+                <span class="rubrica">Faz-se silêncio prolongado, permitindo que a Escritura penetre a mente.</span>
+            </div>
+
+            <div class="degrau-card">
+                <div class="degrau-numero">III</div>
+                <div class="degrau-titulo">Oratio (Oração)</div>
+                <p><strong>O que eu digo a Deus em resposta?</strong> É o momento do diálogo. A partir do que foi meditado, a alma responde a Deus com louvor, ação de graças, petição de perdão ou súplica por graças necessárias.</p>
+                <span class="rubrica">A oração deve brotar espontaneamente das emoções suscitadas pelo texto.</span>
+            </div>
+
+            <div class="degrau-card">
+                <div class="degrau-numero">IV</div>
+                <div class="degrau-titulo">Contemplatio (Contemplação)</div>
+                <p><strong>Qual é o dom e a conversão que Deus me concede?</strong> O repouso em Deus. Já não são necessárias muitas palavras. É o momento de ver a realidade com o olhar de Cristo e assumir o compromisso (Ação) de viver o que foi rezado.</p>
+                <span class="rubrica">Permanece-se em adoração silenciosa, repousando na presença divina.</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="ornamento">☩</div>
+
+    <section>
+        <div class="citacao-magisterio">
+            "A leitura atenta e orante da Palavra, não a consideração puramente acadêmica da mesma, mas a 'Lectio divina', alimentada e sustentada pela oração, é a via principal para encontrarmos Deus, porque, como recorda Santo Ambrósio, 'a Ele falamos, quando rezamos; a Ele escutamos, quando lemos os divinos oráculos'."
+            <span>— Papa Bento XVI (Verbum Domini, 86)</span>
+        </div>
+    </section>
+
+    <section class="guia-interativo" id="guia-oracao">
+        <h3 style="margin-top:0; border:none;">Guia Prático de Oração</h3>
+        <p style="font-style:italic; color:#555; font-size: 0.9em;">Utilize este guia para realizar sua Lectio Divina agora. Tenha sua Bíblia ou a Liturgia Diária em mãos.</p>
+        
+        <div id="passo-0" class="passo-conteudo ativo">
+            <span class="rubrica">Ajoelhe-se ou sente-se em postura reta. Faça o sinal da Cruz.</span>
+            <p><strong>Oração Preparatória:</strong> Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do Vosso amor. Enviai o Vosso Espírito e tudo será criado, e renovareis a face da terra.</p>
+            <button class="btn-missal" onclick="proximoPasso(1)">Iniciar a Lectio</button>
+        </div>
+
+        <div id="passo-1" class="passo-conteudo">
+            <h4 style="color:#a31f1f; font-variant:small-caps; font-size:1.3em;">I. Lectio (A Leitura)</h4>
+            <span class="rubrica">Abra o texto sagrado escolhido para hoje (ex: Evangelho do dia).</span>
+            <p>Leia o texto vagarosamente, em voz alta e pausada. Tente compreender o que a Palavra diz em si mesma. Retenha os verbos, as ações e as palavras que mais chamam a atenção.</p>
+            <button class="btn-missal" onclick="proximoPasso(2)">Avançar para a Meditação</button>
+        </div>
+
+        <div id="passo-2" class="passo-conteudo">
+            <h4 style="color:#a31f1f; font-variant:small-caps; font-size:1.3em;">II. Meditatio (A Meditação)</h4>
+            <span class="rubrica">Feche os olhos por alguns instantes ou fixe o olhar em um crucifixo.</span>
+            <p>Deixe o texto julgar a sua vida. O que Deus quer dizer a você através destas palavras hoje? Mastigue a frase que mais tocou o seu coração.</p>
+            <button class="btn-missal" onclick="proximoPasso(3)">Avançar para a Oração</button>
+        </div>
+
+        <div id="passo-3" class="passo-conteudo">
+            <h4 style="color:#a31f1f; font-variant:small-caps; font-size:1.3em;">III. Oratio (A Oração)</h4>
+            <span class="rubrica">Fale com Deus como um amigo fala com outro.</span>
+            <p>Responda à Palavra. Peça perdão pelas falhas que o texto iluminou, agradeça pelas graças recebidas ou suplique forças para viver a vontade divina. Apresente seu coração ao Senhor.</p>
+            <button class="btn-missal" onclick="proximoPasso(4)">Avançar para a Contemplação</button>
+        </div>
+
+        <div id="passo-4" class="passo-conteudo">
+            <h4 style="color:#a31f1f; font-variant:small-caps; font-size:1.3em;">IV. Contemplatio (A Contemplação)</h4>
+            <span class="rubrica">Faça completo silêncio interior e exterior.</span>
+            <p>Abandone-se no amor de Deus. Apenas contemple e adore o mistério. Qual propósito prático e concreto você levará desta oração para o seu dia?</p>
+            <button class="btn-missal" onclick="proximoPasso(0)">Concluir Oração</button>
+        </div>
+    </section>
+
+    <script>
+        function proximoPasso(numero) {
+            // Esconde todos os passos
+            const passos = document.querySelectorAll('.passo-conteudo');
+            passos.forEach(passo => {
+                passo.classList.remove('ativo');
+            });
+            
+            // Mostra o passo atual
+            const passoAtual = document.getElementById('passo-' + numero);
+            passoAtual.classList.add('ativo');
+
+            // Rolar suavemente para o guia se necessário
+            const guia = document.getElementById('guia-oracao');
+            guia.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</div>

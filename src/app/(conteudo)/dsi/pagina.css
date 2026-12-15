@@ -1,0 +1,18 @@
+/* Doutrina Social da Igreja */
+.pg-dsi .ed-imagem-abertura { width: 100%; height: clamp(200px, 32vw, 360px); object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--borda); margin: 0 0 1.8em; }
+.pg-dsi .bento-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(var(--liturgica-rgb), .08); margin-bottom: 12px; font-size: 1.1rem; }
+.pg-dsi .bento-icon i { color: var(--liturgica); }
+.pg-dsi .ed-cartao h3 { font-size: 1.3rem; color: var(--texto); }
+.pg-dsi .ed-cartao h3 i { margin-right: 6px; font-size: .9em; }
+.pg-dsi .ed-cartao p { font-size: .92em; line-height: 1.62; }
+.pg-dsi blockquote.citacao-magisterio p { margin-bottom: 0; }
+.pg-dsi table.tabela-liturgica { display: table; }
+.pg-dsi .doc-titulo { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; font-style: italic; color: var(--liturgica); }
+.pg-dsi .doc-papa { display: block; font-weight: 600; }
+.pg-dsi .doc-desc { font-size: .92em; color: var(--texto-sub); }
+@media (max-width: 640px) {
+  .pg-dsi table.tabela-liturgica, .pg-dsi .tabela-liturgica :is(tbody, tr, td) { display: block; width: 100%; }
+  .pg-dsi .tabela-liturgica thead { display: none; }
+  .pg-dsi .tabela-liturgica tr { padding: 12px 0; border-bottom: 1px solid var(--borda); }
+  .pg-dsi .tabela-liturgica td { border: 0; padding: 4px 14px; }
+}

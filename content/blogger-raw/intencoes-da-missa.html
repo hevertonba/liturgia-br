@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chancelaria Digital | Liturgia.br</title>
+    <style>
+        /* =========================================
+           1. ESTÉTICA DA INTERFACE (SÓ TELA)
+           ========================================= */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            --rubrica: #8a0b0b;
+            --ouro: #c5a059;
+            --tinta: #1a1a1a;
+        }
+
+        body { margin: 0; background-color: #1e1e1e; font-family: 'Lato', sans-serif; }
+
+        /* Esconde elementos do Blogger */
+        #navbar-iframe, .navbar, .Header, .sidebar, .post-footer, .blog-pager, #footer-wrapper, .comments { 
+            display: none !important; 
+        }
+
+        .interface-admin {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        h2 { font-family: 'Cinzel', serif; color: var(--rubrica); border-bottom: 2px solid var(--ouro); padding-bottom: 10px; margin-bottom: 25px; }
+        .campo-grupo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        label { font-family: 'Cinzel', serif; font-size: 0.7rem; font-weight: bold; color: #777; display: block; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        
+        .btn { padding: 15px 25px; border: none; border-radius: 6px; cursor: pointer; font-family: 'Cinzel', serif; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
+        .btn-add { background: var(--ouro); color: white; }
+        .btn-print { background: var(--rubrica); color: white; width: 100%; font-size: 1.2rem; margin-top: 30px; }
+        
+        .item-edicao { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 10px; background: #f9f9f9; margin-bottom: 5px; border-radius: 4px; }
+        .excluir { color: var(--rubrica); font-weight: bold; cursor: pointer; }
+
+        /* =========================================
+           2. ESTILO DO DOCUMENTO (A4)
+           ========================================= */
+        #area-impressao { 
+            background: white; 
+            width: 210mm; 
+            min-height: 297mm; 
+            margin: 40px auto; 
+            padding: 25mm 20mm; 
+            box-sizing: border-box; 
+            display: block; 
+            color: var(--tinta); 
+            overflow: hidden; /* Evita que conteúdo vaze lateralmente */
+        }
+
+        .timbre-topo { display: grid; grid-template-columns: 100px 1fr 100px; align-items: center; border-bottom: 3px double #000; padding-bottom: 20px; margin-bottom: 40px; }
+        .brasao img { max-height: 90px; width: auto; max-width: 100px; }
+        .cabecalho-texto { text-align: center; }
+        .cabecalho-texto h1 { margin: 0; font-family: 'Cinzel', serif; font-size: 1.6rem; }
+        .cabecalho-texto h3 { margin: 5px 0; font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 2px; }
+        
+        .doc-header { text-align: center; margin-bottom: 40px; }
+        .doc-header h2 { display: inline-block; font-family: 'Cinzel', serif; font-size: 1.7rem; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 10px 30px; margin: 0; }
+        .info-data { font-family: 'Lora', serif; font-style: italic; text-align: right; margin-top: 15px; }
+
+        .bloco { margin-bottom: 30px; }
+        .tit-cat { font-family: 'Cinzel', serif; font-weight: bold; color: var(--rubrica); border-bottom: 1px solid #ddd; margin-bottom: 10px; }
+        .corpo-list { font-family: 'Lora', serif; font-size: 1.15rem; line-height: 1.8; text-align: justify; word-wrap: break-word; }
+        .nome-i::after { content: "; "; }
+        .nome-i:last-child::after { content: "."; }
+
+        .rodape-p { margin-top: auto; border-top: 1px solid #eee; padding-top: 20px; text-align: center; font-family: 'Cinzel', serif; font-size: 0.75rem; color: #999; }
+
+        /* =========================================
+           3. RESET DE IMPRESSÃO (CORREÇÃO DE CORTE)
+           ========================================= */
+        @media print {
+            /* 1. Esconde tudo que não é o papel */
+            body * { visibility: hidden; }
+            #area-impressao, #area-impressao * { visibility: visible; }
+            
+            /* 2. Remove margens do navegador e define A4 */
+            @page { 
+                size: A4; 
+                margin: 0; /* Remove cabeçalhos/rodapés automáticos do Chrome */
+            }
+
+            /* 3. Posicionamento absoluto e ajuste de largura */
+            #area-impressao {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100% !important; /* Força ocupar o papel sem sobrar */
+                margin: 0 !important;
+                padding: 20mm !important; /* Margem de segurança interna */
+                box-shadow: none !important;
+                border: none !important;
+            }
+
+            /* Garante que o fundo seja branco e cores apareçam */
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="interface-admin">
+    <h2>Configurações do Timbre</h2>
+    <div class="campo-grupo">
+        <div><label>Paróquia</label><input type="text" id="inPar" placeholder="Ex: Paróquia Santo Antônio" oninput="sync()"></div>
+        <div><label>Diocese</label><input type="text" id="inDio" placeholder="Ex: Diocese Exemplo" oninput="sync()"></div>
+        <div><label>Cidade/UF</label><input type="text" id="inCid" placeholder="Ex: Ibotirama - BA" oninput="sync()"></div>
+        <div><label>Cor Timbre</label><select id="inCor" onchange="sync()"><option value="#000">Preto</option><option value="#8a0b0b">Vermelho</option><option value="#2d5a27">Verde</option><option value="#c5a059">Dourado</option></select></div>
+    </div>
+    <div class="campo-grupo">
+        <div><label>Brasão 1 (URL)</label><input type="text" id="inL1" oninput="sync()"></div>
+        <div><label>Brasão 2 (URL)</label><input type="text" id="inL2" oninput="sync()"></div>
+        <div><label>Rodapé (Endereço)</label><input type="text" id="inRod" oninput="sync()"></div>
+    </div>
+
+    <h2>Dados da Missa</h2>
+    <div class="campo-grupo">
+        <div><label>Título</label><select id="inTit" onchange="sync()"><option value="Intenções para a Santa Missa">Ordinária</option><option value="Missa 'Pro Populo'">Pro Populo</option><option value="Missa de Exéquias">Exéquias</option></select></div>
+        <div><label>Data</label><input type="date" id="inDt" onchange="sync()"></div>
+        <div><label>Hora</label><input type="time" id="inHr" onchange="sync()"></div>
+    </div>
+
+    <hr>
+    <h2>Lançar Nomes</h2>
+    <div class="campo-grupo" style="grid-template-columns: 1fr 2fr 1fr auto;">
+        <select id="inCat"><option value="Falecidos">Falecidos</option><option value="Saúde">Saúde</option><option value="Ações de Graças">Ações de Graças</option></select>
+        <input type="text" id="inNom" placeholder="Nomes (separe por vírgula)...">
+        <input type="text" id="inObs" placeholder="Observação curta...">
+        <button class="btn btn-add" onclick="add()">Lançar</button>
+    </div>
+
+    <div id="listaEdicao"></div>
+    <button class="btn btn-print" onclick="window.print()">GERAR PDF / IMPRIMIR SEM CORTES</button>
+</div>
+
+<div id="area-impressao">
+    <div class="timbre-topo" id="timbreStyle">
+        <div class="brasao"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Coat_of_arms_of_the_Vatican_City.svg/1200px-Coat_of_arms_of_the_Vatican_City.svg.png" id="outL1"></div>
+        <div class="cabecalho-texto">
+            <h3 id="outDio">DIOCESE EXEMPLO</h3>
+            <h1 id="outPar">PARÓQUIA SANTO ANTÔNIO</h1>
+            <p id="outCid">Cidade - UF</p>
+        </div>
+        <div class="brasao"><img src="https://cdn-icons-png.flaticon.com/512/2833/2833315.png" id="outL2"></div>
+    </div>
+
+    <div class="doc-header">
+        <h2 id="outTit">Intenções para a Santa Missa</h2>
+        <div class="info-data" id="outData">Missa de __/__/____ às __:__</div>
+    </div>
+
+    <div id="outNomes"></div>
+
+    <div class="rodape-p">
+        <span id="outRod">Endereço da Paróquia</span><br>
+        <strong>AD MAIOREM DEI GLORIAM</strong>
+    </div>
+</div>
+
+<script>
+    let db = JSON.parse(localStorage.getItem('liturgia_db_v3')) || {"Falecidos":[], "Saúde":[], "Ações de Graças":[]};
+
+    function sync() {
+        const c = {
+            par: document.getElementById('inPar').value,
+            dio: document.getElementById('inDio').value,
+            cid: document.getElementById('inCid').value,
+            cor: document.getElementById('inCor').value,
+            l1: document.getElementById('inL1').value,
+            l2: document.getElementById('inL2').value,
+            rod: document.getElementById('inRod').value,
+            tit: document.getElementById('inTit').value,
+            dt: document.getElementById('inDt').value,
+            hr: document.getElementById('inHr').value
+        };
+
+        document.getElementById('outPar').innerText = c.par || "NOME DA PARÓQUIA";
+        document.getElementById('outDio').innerText = c.dio || "DIOCESE";
+        document.getElementById('outCid').innerText = c.cid || "Cidade - UF";
+        document.getElementById('outRod').innerText = c.rod || "";
+        document.getElementById('outTit').innerText = c.tit;
+        if(c.dt) document.getElementById('outData').innerText = `Missa de ${c.dt.split('-').reverse().join('/')} às ${c.hr || '00:00'}`;
+        
+        if(c.l1) document.getElementById('outL1').src = c.l1;
+        if(c.l2) document.getElementById('outL2').src = c.l2;
+        
+        const styleBox = document.getElementById('timbreStyle');
+        styleBox.style.color = c.cor;
+        styleBox.style.borderColor = c.cor;
+        
+        render();
+    }
+
+    function add() {
+        const cat = document.getElementById('inCat').value;
+        const nom = document.getElementById('inNom').value;
+        const obs = document.getElementById('inObs').value;
+        if(!nom) return;
+        nom.split(',').forEach(n => { if(n.trim()) db[cat].push({n: n.trim(), o: obs}); });
+        document.getElementById('inNom').value = ""; document.getElementById('inObs').value = "";
+        save(); render();
+    }
+
+    function del(cat, i) { db[cat].splice(i, 1); save(); render(); }
+    function save() { localStorage.setItem('liturgia_db_v3', JSON.stringify(db)); }
+
+    function render() {
+        const ed = document.getElementById('listaEdicao');
+        const ou = document.getElementById('outNomes');
+        ed.innerHTML = ""; ou.innerHTML = "";
+        
+        for (const cat in db) {
+            if (db[cat].length > 0) {
+                const b = document.createElement('div');
+                b.className = 'bloco';
+                b.innerHTML = `<div class="tit-cat">${cat.toUpperCase()}</div><div class="corpo-list">
+                    ${db[cat].map(i => `<span class="nome-i">${i.n}${i.o ? ` <small>(${i.o})</small>` : ''}</span>`).join('')}
+                </div>`;
+                ou.appendChild(b);
+
+                const h = document.createElement('div'); h.innerHTML = `<strong>${cat}</strong>`; ed.appendChild(h);
+                db[cat].forEach((item, i) => {
+                    const d = document.createElement('div'); d.className = 'item-edicao';
+                    d.innerHTML = `<span>${item.n} (${item.o || '-'})</span><span class="excluir" onclick="del('${cat}',${i})">✕</span>`;
+                    ed.appendChild(d);
+                });
+            }
+        }
+    }
+    sync(); render();
+</script>
+</body>
+</html>

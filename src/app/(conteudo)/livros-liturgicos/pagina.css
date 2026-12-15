@@ -1,0 +1,35 @@
+/* Livros Litúrgicos: menu lateral de abas + acervo de documentos (LeitorDocumento). */
+.pg-livros .livros { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 44px; align-items: start; }
+.pg-livros .livros > .abas__lista { position: sticky; top: 100px; }
+.pg-livros .livros-conteudo h2 { margin-top: 0; }
+.pg-livros .page-subtitle { display: block; margin: -6px 0 18px; font-family: var(--serif); font-size: 1.2rem; font-style: italic; color: var(--ouro); }
+.pg-livros .feature-list { list-style: none; padding: 0; margin: 20px 0; }
+.pg-livros .feature-list li { position: relative; padding-left: 26px; margin-bottom: 10px; }
+.pg-livros .feature-list li::before { content: "✠"; position: absolute; left: 0; color: var(--ouro); }
+.pg-livros .callout { margin: 24px 0; padding: 18px 22px; background: color-mix(in srgb, var(--ouro) 8%, var(--superficie)); border-left: 4px solid var(--ouro); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.pg-livros .callout-title { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ouro); margin-bottom: 6px; }
+.pg-livros .callout p { margin: 0; }
+.pg-livros .img-showcase { width: 100%; max-height: 360px; object-fit: cover; margin: 6px 0 24px; border-radius: var(--r-lg); border: 1px solid var(--borda); }
+
+.pg-livros .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin: 20px 0; }
+.pg-livros .book-card { --cor-livro: var(--rubrica); position: relative; display: flex; flex-direction: column; padding: 22px 22px 18px; background: var(--superficie); border: 1px solid var(--borda); border-top: 4px solid var(--cor-livro); border-radius: var(--r-md); box-shadow: var(--ed-sombra); transition: var(--t); }
+.pg-livros .book-card.lecionario { --cor-livro: var(--liturgica); }
+.pg-livros .book-card.evangeliario { --cor-livro: var(--ouro); }
+.pg-livros .book-card.horas { --cor-livro: #6a1b9a; }
+.pg-livros .book-card.pontifical { --cor-livro: #8a6d2b; }
+[data-theme=dark] .pg-livros .book-card.horas { --cor-livro: #c38fe6; }
+.pg-livros .book-card:not(.is-indisponivel):hover { transform: translateY(-3px); box-shadow: var(--ed-sombra-alta); border-color: var(--cor-livro); }
+.pg-livros .book-tag { align-self: flex-start; padding: 3px 10px; font-size: .64rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cor-livro); background: color-mix(in srgb, var(--cor-livro) 10%, transparent); border-radius: 999px; }
+.pg-livros .book-title { margin: 12px 0 6px; font-family: var(--serif); font-size: 1.35rem; color: var(--texto); }
+.pg-livros .book-desc { flex: 1; margin: 0 0 14px; font-size: .9em; color: var(--texto-sub); }
+.pg-livros .book-action { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0; font: 600 .74rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cor-livro); background: none; border: 0; text-decoration: none; cursor: pointer; }
+.pg-livros .leitor__gatilho::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.pg-livros .leitor__gatilho:focus-visible { outline: none; }
+.pg-livros .leitor__gatilho:focus-visible::after { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-livros .is-indisponivel { opacity: .72; border-top-style: dashed; }
+.pg-livros .is-indisponivel .book-action { color: var(--texto-sub); cursor: default; }
+
+@media (max-width: 960px) {
+  .pg-livros .livros { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pg-livros .livros > .abas__lista { position: static; }
+}

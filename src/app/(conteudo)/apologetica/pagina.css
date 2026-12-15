@@ -1,0 +1,70 @@
+/* Apologética: hero do Credo, argumentos, acordeões (<details>), linha do tempo e doutores. */
+.pg-apologetica .secao { padding: 34px 0; border-top: 1px solid var(--borda); scroll-margin-top: 100px; }
+.pg-apologetica .section-tag { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); margin-bottom: 6px; }
+.pg-apologetica .secao h2 { margin-top: 0; }
+.pg-apologetica .section-intro { font-family: var(--serif); font-size: 1.2rem; font-style: italic; color: var(--texto-sub); }
+
+/* Credo */
+.pg-apologetica .credo-hero { margin: 0 0 30px; padding: 46px 28px; text-align: center; color: #f5f0e4; background: radial-gradient(circle at 50% 0%, rgba(var(--ouro-rgb), .22), transparent 60%), #1d2a22; border-radius: var(--r-lg); scroll-margin-top: 100px; }
+.pg-apologetica .credo-hero-label { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); }
+.pg-apologetica .credo-typed-wrap { min-height: 4.4em; margin: 18px auto; max-width: 30ch; font-family: var(--serif); font-size: clamp(1.4rem, 3.2vw, 2rem); font-style: italic; line-height: 1.4; }
+.texto-digitado__cursor { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: var(--ouro); animation: cursor-pisca 1s steps(1) infinite; }
+@keyframes cursor-pisca { 50% { opacity: 0; } }
+.pg-apologetica .credo-hero-note { font-size: .8rem; color: rgba(245, 240, 228, .7); }
+
+/* Citações */
+.pg-apologetica .scripture-block, .pg-apologetica .quote-block { margin: 26px 0; padding: 22px 26px; border-left: 4px solid var(--ouro); border-radius: 0 var(--r-md) var(--r-md) 0; background: color-mix(in srgb, var(--ouro) 7%, var(--superficie)); }
+.pg-apologetica .quote-block { border-left-color: var(--liturgica); background: var(--superficie); border-top: 1px solid var(--borda); border-right: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+.pg-apologetica .scripture-text, .pg-apologetica .quote-text { font-family: var(--serif); font-size: 1.2rem; font-style: italic; line-height: 1.55; }
+.pg-apologetica .scripture-ref, .pg-apologetica .quote-source { margin-top: 10px; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-sub); }
+
+/* Grades de cartões */
+.pg-apologetica :is(.pillar-grid, .arg-grid, .doctors-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 24px 0; }
+.pg-apologetica :is(.pillar-card, .arg-card, .doctor-card) { padding: 22px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-apologetica .pillar-card { text-align: center; border-top: 3px solid var(--ouro); }
+.pg-apologetica .pillar-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.pg-apologetica :is(.pillar-title, .arg-title, .doctor-name) { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--liturgica); margin-bottom: 8px; line-height: 1.25; }
+.pg-apologetica :is(.pillar-body, .arg-body, .doctor-body) { font-size: .93em; color: var(--texto-sub); }
+.pg-apologetica .arg-num { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1; color: var(--ouro); margin-bottom: 6px; }
+.pg-apologetica .doctor-period { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro); margin-bottom: 8px; }
+
+/* Acordeões (dogmas e objeções) */
+.pg-apologetica :is(.accordion, .qa-list) { margin: 22px 0; }
+.pg-apologetica :is(.acc-item, .qa-item) { margin-bottom: 8px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); overflow: hidden; transition: border-color var(--t); }
+.pg-apologetica :is(.acc-item, .qa-item)[open] { border-color: var(--liturgica); box-shadow: var(--ed-sombra); }
+.pg-apologetica :is(.acc-header, .qa-question) { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; list-style: none; }
+.pg-apologetica :is(.acc-header, .qa-question)::-webkit-details-marker { display: none; }
+.pg-apologetica :is(.acc-header, .qa-question):hover { background: var(--fundo); }
+.pg-apologetica :is(.acc-header, .qa-question):focus-visible { outline: 2px solid var(--ouro); outline-offset: -2px; }
+.pg-apologetica .acc-title { flex: 1; font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
+.pg-apologetica [open] > summary .acc-title, .pg-apologetica [open] > summary .qa-q-text { color: var(--liturgica); }
+.pg-apologetica .acc-meta { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-sub); white-space: nowrap; }
+.pg-apologetica :is(.acc-chevron, .qa-chevron)::before { content: "\f078"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .75rem; color: var(--texto-sub); display: inline-block; transition: transform var(--t); }
+.pg-apologetica [open] > summary :is(.acc-chevron, .qa-chevron)::before { transform: rotate(180deg); color: var(--liturgica); }
+.pg-apologetica .qa-q-icon { flex: 0 0 30px; height: 30px; display: grid; place-items: center; font-family: var(--serif); font-weight: 700; color: #fff; background: var(--liturgica); border-radius: 50%; }
+.pg-apologetica .qa-q-text { flex: 1; font-family: var(--serif); font-size: 1.12rem; font-style: italic; font-weight: 600; }
+.pg-apologetica :is(.acc-content, .qa-answer-inner) { padding: 4px 22px 20px; border-top: 1px dashed var(--borda); }
+.pg-apologetica :is(.acc-content, .qa-answer-inner) p { margin: 14px 0 0; }
+.pg-apologetica .acc-ref { margin-top: 12px; font-size: .78rem; color: var(--texto-sub); font-style: italic; }
+
+/* Credo comentado */
+.pg-apologetica .credo-art { padding: 20px 0; border-bottom: 1px dashed var(--borda); }
+.pg-apologetica .credo-art:last-child { border-bottom: 0; }
+.pg-apologetica .credo-art-num { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rubrica); margin-bottom: 6px; }
+.pg-apologetica .credo-art-text { font-family: var(--serif); font-size: 1.2rem; font-style: italic; margin-bottom: 8px; }
+.pg-apologetica .credo-art-exp { font-size: .95em; color: var(--texto-sub); }
+
+/* Linha do tempo (concílios) */
+.pg-apologetica .timeline { position: relative; margin: 24px 0; padding-left: 28px; border-left: 2px solid var(--borda); }
+.pg-apologetica .tl-item { position: relative; margin-bottom: 22px; }
+.pg-apologetica .tl-item::before { content: ""; position: absolute; left: -36px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--superficie); border: 3px solid var(--ouro); }
+.pg-apologetica .tl-year { font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: var(--ouro); }
+.pg-apologetica .tl-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--liturgica); }
+.pg-apologetica .tl-body { font-size: .94em; color: var(--texto-sub); }
+
+@media (max-width: 600px) {
+  .pg-apologetica .credo-hero { padding: 34px 18px; }
+  .pg-apologetica .acc-header { flex-wrap: wrap; }
+  .pg-apologetica .acc-meta { order: 3; flex-basis: 100%; }
+}
+@media print { .pg-apologetica details > *:not(summary) { display: block; } }

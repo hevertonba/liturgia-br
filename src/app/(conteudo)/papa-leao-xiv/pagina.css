@@ -1,0 +1,21 @@
+/* Papa Leão XIV — artigo biográfico com quadro de dados (infobox). */
+.pg-papa .papa-grade { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px 44px; align-items: start; }
+.pg-papa .papa-grade > .ed-abertura { grid-column: 1 / -1; }
+.pg-papa .ed-abertura .ed-latim { font-size: 1.1rem; }
+.pg-papa .papa-lateral { position: sticky; top: 100px; display: grid; gap: 16px; }
+.pg-papa .infobox { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); overflow: hidden; font-size: .86rem; }
+.pg-papa .infobox-header { padding: 14px 16px; text-align: center; font-family: var(--serif); font-size: 1.25rem; font-weight: 700; line-height: 1.2; color: #fff; background: var(--liturgica); }
+.pg-papa .infobox-image { width: 100%; max-height: 340px; object-fit: cover; object-position: top; border-radius: 0; background: var(--superficie2); }
+.pg-papa table.infobox-table { display: table; margin: 0; border: 0; border-radius: 0; font-size: 1em; }
+.pg-papa .infobox-table th[colspan] { text-align: center; background: color-mix(in srgb, var(--ouro) 14%, var(--superficie)); color: var(--texto); }
+.pg-papa .infobox-table th:not([colspan]) { width: 40%; background: transparent; color: var(--texto-sub); font-size: .72rem; }
+.pg-papa .infobox-table :is(th, td) { padding: 8px 12px; }
+.pg-papa .papa-lateral > div:last-child:not(.infobox) a { display: block; padding: 11px 14px; text-align: center; border-radius: 24px; background: var(--ouro); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.pg-papa .papa-lateral > div:last-child:not(.infobox) a:hover { filter: brightness(1.1); }
+.pg-papa .doc-list { list-style: none; padding: 0; }
+.pg-papa .doc-list li { padding: 12px 14px; margin-bottom: 8px; background: var(--superficie); border: 1px solid var(--borda); border-left: 3px solid var(--ouro); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.pg-papa blockquote small { display: block; margin-top: .6em; font-family: var(--sans); font-size: .62em; font-style: normal; color: var(--texto-sub); }
+@media (max-width: 900px) {
+  .pg-papa .papa-grade { grid-template-columns: minmax(0, 1fr); }
+  .pg-papa .papa-lateral { position: static; grid-row: 2; max-width: 420px; width: 100%; margin: 0 auto; }
+}

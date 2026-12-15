@@ -1,0 +1,258 @@
+# Migração Blogger → Next.js — diagnóstico e inventário
+
+Levantamento feito em 14/12/2026 a partir do repositório (`main` @ 1c2bd07) e do feed
+`https://liturgia-br.blogspot.com/feeds/pages/default` (56 páginas publicadas).
+
+## 1. Estado do projeto
+
+| Item | Situação |
+|---|---|
+| Stack | Next.js 16.5.1 (App Router, `cacheComponents`), React 19.3, Tailwind 4.3, TypeScript |
+| Build local | `next build` passa (68 rotas geradas) |
+| Deploy | `liturgia-br.vercel.app` responde **404 `DEPLOYMENT_NOT_FOUND`** em todas as rotas, inclusive `/` |
+| `/` (início) | Client component que injeta um template HTML via `innerHTML` e carrega `public/liturgia-home.js` (516 linhas, funções globais chamadas por `onclick="..."`) |
+| `/liturgia` | Client component que baixa `public/liturgia-conteudo.html`, injeta via `innerHTML` e carrega Firebase 8 + YouTube + `public/liturgia.js` (1.784 linhas) |
+| `/[...slug]` | Rota genérica: baixa o feed **inteiro** do Blogger (2,4 MB, `no-store`) a cada requisição, sanitiza e injeta com `dangerouslySetInnerHTML`. Scripts e `onclick` são removidos → páginas interativas quebram |
+| `/p/[...slug]` | Redireciona `/p/x.html` → `/x` (só tem efeito se um domínio próprio apontar para a Vercel) |
+| `sitemap.ts` | Gera URLs a partir de `FRIENDLY_SLUGS`, inclui páginas obsoletas (`home`, `chat`, `liturgiadiaria`) e `/papas`, que não existe |
+| Fontes | `globals.css` usa `Cormorant Garamond` e `Outfit`, mas **nenhuma das duas é carregada**; o layout carrega Geist, que não é usada. Hoje o site cai em Georgia/system-ui |
+| Ícones | Font Awesome 6.4 via CDN no `<head>` do layout |
+
+### Defeitos encontrados na implementação atual
+1. **Feed paginado**: o Blogger devolve no máximo ~52 entradas por chamada; `getBloggerPages()` não pagina e perde
+   `ano-liturgico`, `posicoes-liturgicas`, `simbolos-liturgicos` e `liturgia`. `/ano-liturgico` está no menu, no rodapé e no sitemap e dá 404.
+2. Cada visita a uma página genérica baixa 2,4 MB do Blogger no servidor — custo, latência e dependência total do Blogger.
+3. Menu e sitemap apontam para `/papas` (não existe no Blogger).
+4. Identidade tipográfica não aplicada (fontes não carregadas).
+5. Configuração do Firebase (`decide-brasil`) está em `public/liturgia.js`. A chave web do Firebase não é segredo em si, mas a
+   segurança depende inteiramente das *Database Rules* — ver §4.
+
+## 2. Inventário completo das páginas do Blogger (56)
+
+Legenda de complexidade: **E** = editorial estático · **E+** = editorial com interações simples (abas, acordeões, filtros) ·
+**I** = interativo com estado local/dados públicos · **X** = depende de backend externo com escrita · **—** = já migrada/obsoleta.
+
+| Slug Blogger (`/p/…html`) | Título | Rota nova proposta | Tipo | Recursos / observações |
+|---|---|---|---|---|
+| home | Início | `/` | — | Já migrada (preservar) |
+| liturgia | Liturgia Diária | `/liturgia` | — | Já migrada (preservar) |
+| liturgiadiaria | Liturgia Diária (versão jan/2026) | → redirect `/liturgia` | — | Versão antiga, sem JS |
+| santo-do-dia | Santo do Dia | `/santo-do-dia` | X | Google Apps Script (`script.google.com/macros/.../exec`) + links Vatican News |
+| vela-virtual | Vela Virtual | `/vela-virtual` | X | Firebase RTDB `velas_v4_final` (leitura pública, `push`/`remove` do cliente), formulário |
+| musicas-para-missa | Músicas para Missa | `/musicas-para-missa` | X | Firebase 10 compat + **Auth e painel admin no cliente**, YouTube nocookie, formulário, localStorage |
+| chat | Comunidade | `/comunidade` (avaliar) | X | Firebase `lbr_canais_v5`, `lbr_perfis_v5`, `lbr_denuncias_v5`; moderação feita no cliente (34 `remove()`), canvas, áudio |
+| musica-sacra_01557338060 | Música Sacra | `/musica-sacra` | I | 18k de texto, iframe quickstave.app, script jsDelivr |
+| biblia | Bíblia | `/biblia` | I | Carrega `hevertonba.github.io/biblia-scraper/bibliaAveMaria.json`, localStorage |
+| liturgia-das-horas | Liturgia das Horas | `/liturgia-das-horas` | I | Carrega `hevertonba.github.io/liturgia-api/liturgia_hoje.json` |
+| rosario | Santo Rosário | `/rosario` | I | 13k de texto, contador/estado em localStorage |
+| viasacra | Via-Sacra | `/via-sacra` | I | 14 estações, localStorage, imagens *hotlinkadas* de porciunculaniteroi.com.br |
+| intencoes-da-missa | Intenções da Missa | `/intencoes-da-missa` | I | Gerador local, localStorage, imagens de flaticon/wikimedia |
+| ano-liturgico | O Ano Litúrgico | `/ano-liturgico` | E+ | 17k de texto, calendário/tabs (fora do feed atual) |
+| simbolos-liturgicos | Símbolos Litúrgicos | `/simbolos-liturgicos` | E+ | Conteúdo montado por JS (fora do feed atual) |
+| posicoes-liturgicas | Posições e Gestos | `/posicoes-liturgicas` | E+ | (fora do feed atual) |
+| apologetica | Apologética Católica | `/apologetica` | E+ | 39k de texto, abas/acordeões |
+| sacramentos | Os Sacramentos | `/sacramentos` | E+ | abas |
+| latim | Latim Litúrgico | `/latim` | E+ | abas, 2 imagens |
+| igreja-catolica | A Igreja Católica | `/igreja-catolica` | E+ | abas, 2 imagens |
+| livros-liturgicos | Livros Litúrgicos | `/livros-liturgicos` | E+ | abas, 2 imagens |
+| episcopado | O Episcopado | `/episcopado` | E+ | interações, imagens de terceiros (tcdn, cloudfront, thumbnails Google) |
+| lectio-divina | Lectio Divina | `/lectio-divina` | E+ | passos interativos |
+| confissao | Guia de Confissão | `/confissao` | E+ | exame de consciência interativo |
+| oracoes_11 | Orações | `/oracoes` | E | 16k de texto |
+| dsi | Doutrina Social da Igreja | `/dsi` | E | |
+| rito-tridentino | Rito Tridentino | `/rito-tridentino` | E | |
+| igreja-local | A Igreja Local | `/igreja-local` | E | |
+| ministerio-petrino | Ministério Petrino | `/ministerio-petrino` | E | |
+| conclave-escolha-do-papa | O Conclave | `/conclave` | E | |
+| papa-leao-xiv | Papa Leão XIV | `/papa-leao-xiv` | E | |
+| santa-missa | A Santa Missa | `/santa-missa` | E | |
+| ritos-iniciais | Ritos Iniciais | `/santa-missa/ritos-iniciais` | E | 16k de texto |
+| liturgia-da-palavra | Liturgia da Palavra | `/santa-missa/liturgia-da-palavra` | E | |
+| liturgia-eucaristica | Liturgia Eucarística | `/santa-missa/liturgia-eucaristica` | E | |
+| eucaristia | A Eucaristia | `/eucaristia` | E | |
+| missal-romano | Missal Romano | `/missal-romano` | E | |
+| objetos-liturgicos | Objetos Litúrgicos | `/objetos-liturgicos` | E | 18 imagens |
+| vestes | Vestes Litúrgicas | `/vestes` | E | 11 imagens |
+| prefacio | Prefácios | `/prefacios` | E | |
+| oracao-eucaristica | Orações Eucarísticas (índice) | `/oracoes-eucaristicas` | E | |
+| oracao-eucaristica-i … v (5) | Orações Eucarísticas I–V | `/oracoes-eucaristicas/[id]` | E | HTML colado do Word/Docs com lixo (iframes de anúncios do Google em II e V) |
+| oracao-eucaristica-div-i … iv (4) | Diversas Circunstâncias I–IV | `/oracoes-eucaristicas/[id]` | E | mesmo modelo de dados |
+| oracao-eucaristica-rec-i, ii (2) | Reconciliação I–II | `/oracoes-eucaristicas/[id]` | E | |
+| oracao-eucaristica-criancas | Para Crianças | `/oracoes-eucaristicas/criancas` | E | |
+| sobre-nos | Sobre Nós | `/sobre-nos` | E | |
+| politica-de-privacidade | Política de Privacidade | `/politica-de-privacidade` | E | revisar (Firebase, YouTube, analytics) |
+| termos-e-condicoes-gerais-de-uso | Termos de Uso | `/termos-e-condicoes-gerais-de-uso` | E | |
+
+Totais: 2 já migradas · 1 obsoleta · 4 com backend externo (X) · 6 interativas (I) · 10 editoriais com interação (E+) · 33 editoriais (E).
+
+## 3. Estratégia de conversão
+
+- **Fonte única versionada**: um script (`scripts/blogger-export.mjs`) baixa o feed *paginado* uma única vez e salva o HTML bruto
+  de cada página em `content/blogger-raw/` (referência, fora do bundle). A aplicação **não** consulta mais o Blogger em tempo de execução.
+- **Páginas E / E+**: conversão manual para TSX (server components), com o CSS de cada página reescrito em um
+  `page.module.css` ou em utilitários Tailwind sobre os tokens de `globals.css`. Abas/acordeões viram pequenos client components
+  compartilhados (`<Tabs>`, `<Accordion>`) ou `<details>` nativo.
+- **Orações Eucarísticas (12 páginas)**: o HTML do Blogger vem de Word/Docs com `span` e estilos inline. Extrair o texto para
+  dados estruturados (`content/oracoes-eucaristicas/*.ts`: rubricas, partes do sacerdote, respostas do povo) e renderizar
+  com um único componente de layout litúrgico — mesmo conteúdo, marcação limpa.
+- **Páginas I**: client components com `useState`/`useEffect`; dados públicos (JSON do GitHub Pages) buscados com cache no servidor
+  quando possível; imagens de terceiros copiadas para `public/` (verificando licença) ou substituídas.
+- **Páginas X**: reimplementar o acesso ao backend em Route Handlers / Server Actions, para que regras de escrita, limites e
+  moderação fiquem no servidor (ver §4).
+- **Casca comum**: extrair cabeçalho, menu do acervo e rodapé da página inicial para um layout compartilhado de páginas internas,
+  sem alterar `/` nem `/liturgia`.
+- Ao final, remover `src/app/[...slug]`, `src/lib/blogger.ts`, `blogger-page.css` e a dependência `sanitize-html`.
+
+## 4. Segurança e integrações externas
+
+| Integração | Uso | Risco / decisão necessária |
+|---|---|---|
+| Firebase RTDB `decide-brasil` | Liturgia, Vela Virtual, Músicas, Comunidade | Leitura pública confirmada (`velas_v4_final`). Precisamos ver as *Database Rules*: se a escrita é pública, qualquer um pode apagar velas/mensagens. Projeto compartilhado com outro app ("decide-brasil")? |
+| Firebase Auth (Músicas para Missa) | painel admin no navegador | Aceitável **se** as regras exigem `auth.uid` de admin; caso contrário, migrar o admin para rota protegida no servidor |
+| Comunidade (`chat`) | chat com perfis e denúncias | Moderação no cliente; maior risco do site. Sugestão: decidir se continua existindo antes de migrar |
+| Google Apps Script (Santo do Dia) | API própria | Manter, chamando do servidor com cache diário |
+| GitHub Pages (`hevertonba/liturgia-api`, `biblia-scraper`) | dados públicos | Manter; Bíblia pode ser servida a partir de JSON local/estático |
+| `liturgia.up.railway.app` | API da liturgia | Já usada por `/liturgia`; manter |
+| YouTube / quickstave.app | embeds | Manter com `youtube-nocookie` e `title` nos iframes |
+
+## 5. SEO e endereços
+
+- O Next só pode redirecionar `/p/x.html` se o domínio público apontar para a Vercel. As URLs `liturgia-br.blogspot.com/p/…` continuam
+  sob controle do Blogger: para transferir autoridade é preciso (a) um domínio próprio, ou (b) redirecionamentos no tema do Blogger
+  (`<link rel=canonical>` + meta refresh/JS para a nova URL).
+- `metadataBase` e o sitemap usam `liturgia-br.vercel.app`; definir o domínio final antes de publicar os canonicals.
+- Metadados (title, description, Open Graph) passam a ser escritos por página, não extraídos do HTML.
+
+## 6. Ordem de trabalho proposta
+
+0. Fundação: exportação versionada do Blogger, fontes da identidade, layout compartilhado das páginas internas,
+   redirects/sitemap corrigidos, componentes `<Tabs>`/`<Accordion>`.
+1. Lote editorial (E): institucionais, Santa Missa e subpáginas, Eucaristia, Missal, Igreja/Governo da Igreja, Objetos, Vestes, DSI, Rito Tridentino.
+2. Orações Eucarísticas e Prefácios (modelo de dados + componente).
+3. Lote E+: Ano Litúrgico, Sacramentos, Apologética, Latim, Livros, Símbolos, Posições, Episcopado, Lectio Divina, Confissão.
+4. Lote I: Orações, Rosário, Via-Sacra, Liturgia das Horas, Bíblia, Intenções, Música Sacra.
+5. Lote X: Santo do Dia, Vela Virtual, Músicas para Missa, Comunidade.
+6. Remoção da rota genérica, revisão de links internos, sitemap/robots, testes em desktop/mobile e build final.
+
+## 7. Andamento
+
+### Fundação (concluída)
+
+- `scripts/blogger-export.mjs` exporta o feed paginado para `content/blogger-raw/` (56 páginas + `index.json`).
+  É só referência: o site publicado não consulta esse material.
+- `src/lib/rotas.ts` é a fonte única de rotas: endereço no Blogger, rota nova, título e situação (`migrada`).
+  A partir dele saem os redirecionamentos (`src/lib/redirecionamentos.ts`, usados em `next.config.ts`), o sitemap e a
+  lista de páginas que ainda passam pela rota transitória `[...slug]`.
+- Rotas definitivas: slugs curtos e sem hierarquia (`/conclave`, `/via-sacra`, `/oracoes`, `/prefacio`, `/chat`...),
+  em vez das rotas aninhadas propostas na seção 3.
+- Fontes Cormorant Garamond e Outfit carregadas por `next/font`. Tema escuro e tamanho de letra aplicados antes da
+  pintura (script inline no `layout.tsx`) e preservados entre páginas.
+- Grupo `src/app/(conteudo)` com cabeçalho, rodapé e estilos editoriais compartilhados (`editorial.css`).
+  Componentes: `SiteHeader`, `SiteFooter`, `LinkInterno`, `PaginaEditorial`, `Indice`.
+- `LinkInterno` usa `<a>` comum para `/` e `/liturgia`, que injetam scripts globais. Assim a navegação até elas faz
+  carga completa e não reexecuta `liturgia-home.js` (erro "Identifier '$' has already been declared").
+- Conversor `scripts/migracao/html-para-tsx.mjs` + configuração por página em `scripts/migracao/paginas.mjs`.
+  Toda correção manual fica numa função `ajustar` da página, para que uma nova conversão não a desfaça.
+
+### Lote 1 (concluído)
+
+Páginas estáticas, cada uma com rota, metadados, canonical e CSS próprios: `/sobre-nos`, `/politica-de-privacidade`,
+`/termos-e-condicoes-gerais-de-uso`, `/dsi`, `/rito-tridentino`, `/santa-missa`, `/eucaristia`, `/missal-romano`,
+`/igreja-local`, `/ministerio-petrino`, `/conclave`, `/papa-leao-xiv`, `/objetos-liturgicos`, `/vestes`.
+
+Verificado: build de produção, lint, layout em 1280 px e 375 px sem rolagem horizontal, um `h1` por página, temas
+claro e escuro, índice lateral com destaque da seção visível, busca e menu do acervo, redirecionamentos
+(`/p/vestes.html` → `/vestes`, `/viasacra` → `/via-sacra`, `/home` → `/`).
+
+Ajustes feitos durante a verificação:
+
+- No celular o cabeçalho deixou de ser fixo (ocupava ~140 px e cobria os títulos das âncoras) e o índice começa recolhido.
+- Rito Tridentino: as duas imagens do Wikimedia já davam erro 400 no Blogger. Foram trocadas por arquivos existentes
+  do Commons, com crédito na legenda (JoeJ10, CC BY-SA 4.0; Robert Campin, domínio público).
+- Objetos Litúrgicos: a foto da cruz processional (fabricadehostias.com.br) recusa uso externo (403). Foi trocada por
+  uma peça do Metropolitan Museum em domínio público (CC0).
+
+Ritos Iniciais, Liturgia da Palavra e Liturgia Eucarística passaram para o lote 2 (texto do Ordinário vindo de OCR).
+
+### Lote 2 (concluído)
+
+Textos litúrgicos: `/ritos-iniciais`, `/liturgia-da-palavra`, `/liturgia-eucaristica`, `/oracao-eucaristica` (índice),
+as 12 Orações Eucarísticas (`/oracao-eucaristica-i` a `-v`, `-rec-i`, `-rec-ii`, `-div-i` a `-div-iv`, `-criancas`)
+e `/prefacio`.
+
+- No Blogger, a função de cada trecho só aparecia pela cor (vermelho = rubrica/sigla, negrito = assembleia, azul =
+  referência). Agora o texto é dado estruturado (`src/lib/texto-liturgico.ts`): título, rubrica (com o número do
+  parágrafo do Missal), fala (com sigla CP/CC/1C…/AS/T/℣/℟ e marca da assembleia), palavras da consagração, nota.
+- `scripts/migracao/liturgico.mjs` lê as cores do HTML original e gera `src/app/(conteudo)/<rota>/texto.ts`. As
+  correções ficam no script: erros de OCR do Ordinário (`gue`→que, `peguei`→pequei, `®` solto, número 4 trocado
+  com ℟ nas invocações, `g.`→9.), linhas partidas reunidas, “PRA REMISSÃO” na OE I.
+- Apresentação única em `src/components/liturgia/` (`PaginaLiturgica`, `TextoLiturgico`, `liturgico.css`): rubricas
+  em vermelho, coluna de siglas com legenda, assembleia em negrito, versos com recuo, consagração destacada, navegação
+  anterior/seguinte e índice lateral (Ritos Iniciais e Missas com Crianças).
+- Catálogo das orações em `src/lib/oracoes-eucaristicas.ts`, na ordem de páginas do Missal (usado no índice e na navegação).
+- Conferência automática: todas as palavras do original estão nos dados gerados, exceto cabeçalhos de origem e
+  as palavras corrigidas.
+- Textos novos, que não existiam no Blogger: a introdução do índice das Orações Eucarísticas e da página de
+  Prefácios, e a nota sobre o uso das orações para Missas com Crianças no cabeçalho da página.
+- Prefácios: a página original era só um catálogo com links `#` (sem textos). Foi mantida como catálogo, sem links,
+  com aviso de que os textos ainda não estão publicados.
+
+### Lote 3 (concluído)
+
+Onze páginas com abas, acordeões e scripts próprios. Cada script do Blogger foi reescrito como componente React;
+nenhum HTML é injetado e nenhum script antigo é executado.
+
+| Página | Script original | Agora |
+| --- | --- | --- |
+| `/sacramentos`, `/igreja-catolica`, `/latim` | `mudarAba()` | `Abas.tsx` (WAI-ARIA, setas do teclado, aba no `#hash`) |
+| `/latim` (glossário) | `filtrarGlossario()`, `filtrarCategoria()` | `Glossario.tsx`: busca sem acentos + categorias |
+| `/lectio-divina` | `proximoPasso()` | `Passos.tsx`: guia com barra de etapas |
+| `/episcopado` | `carregarInsignia()` + objeto `insignias` | abas renderizadas no servidor (`insignias.tsx`, gerado) |
+| `/posicoes-liturgicas` | `definirCorLiturgica()` (tempo "adivinhado" pelo mês) | `SeloTempoLiturgico` + `src/lib/calendario-liturgico.ts` |
+| `/apologetica` | `toggleAcc()`, `toggleQA()`, Credo "digitado" | `<details name>` nativo; `TextoDigitado.tsx`; índice lateral |
+| `/livros-liturgicos` | `abrirAba()`, `abrirModalPDF()` | abas verticais com grupos; `LeitorDocumento.tsx` (`<dialog>`) |
+| `/confissao` | assistente de 4 passos, `limparTudo()` | `GuiaConfissao.tsx`; dados só na memória da aba |
+| `/simbolos-liturgicos` | grade, filtros e janela montados com `innerHTML` | `CatalogoSimbolos.tsx` + dados em `simbolos.ts` |
+| `/ano-liturgico` | tema, ciclos e tabela calculados no navegador | `Calendario.tsx` + `calendario-liturgico.ts` |
+
+- **Calendário litúrgico** (`src/lib/calendario-liturgico.ts`): Páscoa (Meeus), Advento, Epifania e Ascensão no
+  domingo (Brasil), Batismo do Senhor, ciclos A/B/C e I/II, cor do dia. Conferido para 2025–2027. Corrige dois
+  erros do original: Posições escolhia o tempo só pelo mês (fevereiro sempre Quaresma); o Ano Litúrgico punha o
+  Batismo do Senhor no domingo após 6 de janeiro, que no Brasil é errado quando a Epifania cai em 7 ou 8.
+- **Símbolos**: o texto do Blogger foi digitado sem acentos ("Simbolos Liturgicos", "a Cruz e o simbolo"). Os
+  acentos foram restaurados por `scripts/migracao/acentos.mjs`, que usa o vocabulário das outras 55 páginas. Os
+  288 casos ambíguos (e/é, esta/está, nos/nós, vos/vós, tem/têm) foram decididos um a um, em
+  `scripts/migracao/simbolos-ambiguos.json`. **Vale uma revisão humana do texto.** O cabeçalho original anunciava
+  "30 símbolos", mas há 26: agora o número é contado.
+- **Confissão**: o que se marca fica só no estado do componente; nada vai para `localStorage` nem para a rede. A
+  página avisa isso ao leitor. "Destruir roteiro" zera tudo, como no original.
+- **Imagens trocadas**: duas fotos do Unsplash no Latim (404) viraram imagens de domínio público do Commons
+  (Graduale Aboense; notação gregoriana). No caso de duas imagens do Blogger em Símbolos (INRI, Chi-Rho), que
+  davam 404, ficou o glifo.
+- **Documentos (Livros Litúrgicos)**: dos 21 cartões, só 4 tinham endereço. A IGMR só responde por `http`, então
+  abre em nova aba (não pode ser embutida numa página `https`). O Ritual do Matrimônio (`paroquiadebarcelos.org`)
+  dá 404 e virou "Em breve no acervo", como os outros sem documento.
+- **Sem título principal no original**: a Apologética não tinha `<h1>`, e os Livros Litúrgicos usavam "Liturgia.br"
+  como `<h1>`. As duas ganharam títulos tirados do `<title>` da própria página.
+- Verificado: as 11 rotas a 375 px (sem rolagem horizontal, um `<h1>` cada), interações no navegador (abas por
+  clique, teclado e `#hash`; glossário; guia da Lectio; leitor de PDF com Esc; assistente da Confissão até
+  "destruir"; ficha dos Símbolos com setas), tema escuro, `eslint`, `tsc` e `next build` (todas estáticas).
+
+### Pendências conhecidas
+
+- O Ordinário publicado no Blogger termina na preparação das oferendas: não há páginas para o Rito da Comunhão nem
+  para os Ritos Finais (os links do Missal para elas já estavam quebrados). Os textos dos prefácios também não existem.
+
+- Links quebrados já no original, na página do Missal: `/igmr`, `/rito-da-comunhao`, `/ritos-finais` não existem no
+  Blogger. Hoje aparecem como texto, sem link.
+- Imagens servidas por sites de terceiros (miniaturas `encrypted-tbn0.gstatic.com`, lojas `magazord`, `tcdn`,
+  `vtexassets`, `susercontent`, `cancaonova`, `civitatis`, `vatican.va`...). Funcionam hoje, mas podem sumir e têm
+  direitos de uso incertos. Convém substituí-las por imagens próprias ou livres.
+- `/liturgia` usa EB Garamond e Source Sans 3 em `liturgia.css`, fontes que não são carregadas (cai no fallback).
+  A página não foi alterada.
+- Em desenvolvimento, a home mostra "Identifier '$' has already been declared" (o modo estrito do React injeta o
+  script duas vezes). O problema já existia. Em produção o efeito roda uma vez só, então deve sumir, mas isso não foi testado.
+- Imagens de terceiros também no lote 3: mitra e anel do Episcopado (`encrypted-tbn0`), báculo e cruz (`tcdn`), a
+  roda do Ano Litúrgico (`wixstatic`), a foto do Papa (`pucsp`), a do Missal (`boanovacj`).
+- O texto de Símbolos Litúrgicos teve os acentos restaurados automaticamente e precisa de uma leitura de revisão.
+- O deploy `liturgia-br.vercel.app` responde `DEPLOYMENT_NOT_FOUND`. É preciso verificar o projeto na Vercel.

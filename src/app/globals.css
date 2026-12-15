@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 
-:root{--fundo:#f7f5f0;--superficie:#fff;--superficie2:#f0ede8;--texto:#1a1714;--texto-sub:#6b6560;--borda:#e2ddd6;--sombra:rgba(0,0,0,.06);--sombra-hover:rgba(0,0,0,.14);--liturgica:#2e7d32;--liturgica-rgb:46,125,50;--ouro:#8a6d1f;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;--r-sm:6px;--r-md:12px;--r-lg:20px;--t:.3s ease;--tc:.8s ease}
+:root{--fundo:#f7f5f0;--superficie:#fff;--superficie2:#f0ede8;--texto:#1a1714;--texto-sub:#6b6560;--borda:#e2ddd6;--sombra:rgba(0,0,0,.06);--sombra-hover:rgba(0,0,0,.14);--liturgica:#2e7d32;--liturgica-rgb:46,125,50;--ouro:#8a6d1f;--serif:var(--font-serif),'Cormorant Garamond',Georgia,serif;--sans:var(--font-sans),'Outfit',system-ui,sans-serif;--r-sm:6px;--r-md:12px;--r-lg:20px;--t:.3s ease;--tc:.8s ease}
 [data-theme=dark]{--fundo:#111009;--superficie:#1d1b17;--superficie2:#252320;--texto:#f0ede8;--texto-sub:#a19c96;--borda:#302e2a;--sombra:rgba(0,0,0,.3);--sombra-hover:rgba(0,0,0,.5);--ouro:#d4b25c}
 /* Blogger */
 .Header,.header-widget,.Navbar,.blog-title,.header-outer,.footer-outer,.attribution,.bg-photo-overlay,.date-header,.post-footer,.blog-pager,.sidebar,.feed-links{display:none!important}

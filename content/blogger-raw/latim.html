@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>A Língua Latina | Liturgia.br</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    /* =========================================
+       1. VARIÁVEIS E SISTEMA DE CORES
+       ========================================= */
+    :root {
+        --liturgia-primaria: #8b0000; /* Vermelho Cardinalício */
+        --liturgia-dourado: #DAA520; /* Ouro do Vaticano */
+        --texto-escuro: #1e293b;
+        --texto-claro: #475569;
+        --fundo-pagina: #fafafa;
+        --fundo-card: #ffffff;
+        --fundo-pergaminho: #fffdf5;
+        --borda: #e2e8f0;
+        --sombra-leve: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        --sombra-forte: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        --transicao: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset Blogger */
+    #navbar-iframe, .navbar, .blog-admin, .widget-editing-tool, .sidebar, .post-footer, #header { 
+        display: none !important; 
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        background-color: var(--fundo-pagina);
+        margin: 0;
+        padding: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--texto-escuro);
+        line-height: 1.8;
+    }
+
+    /* =========================================
+       2. CONTAINER MESTRE E CABEÇALHO
+       ========================================= */
+    .livro-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        background: var(--fundo-card);
+        padding: 60px;
+        border-radius: 24px;
+        box-shadow: var(--sombra-leve);
+    }
+
+    header.page-header { text-align: center; margin-bottom: 50px; }
+    
+    .latin-sub {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+        font-weight: 700;
+        color: var(--liturgia-dourado);
+        margin-bottom: 10px;
+        display: inline-block;
+        border-bottom: 1px solid var(--liturgia-dourado);
+        padding-bottom: 5px;
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.8rem, 6vw, 4.5rem);
+        color: var(--liturgia-primaria);
+        margin: 10px 0 20px 0;
+        line-height: 1.1;
+        font-weight: 800;
+    }
+
+    p { text-align: justify; margin-bottom: 20px; font-size: 1.15rem; color: #334155; }
+
+    /* Letra Capitular (Drop Cap) */
+    .drop-cap::first-letter {
+        color: var(--liturgia-primaria);
+        font-family: 'UnifrakturMaguntia', cursive;
+        font-size: 6rem;
+        float: left;
+        line-height: 0.7;
+        margin-right: 18px;
+        margin-top: 10px;
+        text-shadow: 2px 2px 0px rgba(218, 165, 32, 0.2);
+    }
+
+    .citacao-magisterio {
+        background: var(--fundo-pergaminho);
+        border-left: 5px solid var(--liturgia-dourado);
+        padding: 30px;
+        margin: 40px 0;
+        border-radius: 0 16px 16px 0;
+        box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+    }
+    
+    .citacao-magisterio p {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-style: italic;
+        color: var(--liturgia-primaria);
+        margin: 0 0 15px 0;
+        line-height: 1.6;
+        text-align: center;
+    }
+    
+    .citacao-magisterio span {
+        display: block;
+        text-align: center;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: var(--texto-claro);
+    }
+
+    /* =========================================
+       3. NAVEGAÇÃO / ABAS
+       ========================================= */
+    .santo-nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 50px;
+        background: #f1f5f9;
+        padding: 10px;
+        border-radius: 50px;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .santo-tab {
+        background: transparent;
+        border: none;
+        padding: 12px 20px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--texto-claro);
+        cursor: pointer;
+        border-radius: 40px;
+        transition: var(--transicao);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .santo-tab:hover { color: var(--liturgia-primaria); background: #e2e8f0; }
+
+    .santo-tab.active {
+        background: var(--liturgia-primaria);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+    }
+
+    .content-section { display: none; animation: fadeIn 0.6s ease-out; }
+    .content-section.active { display: block; }
+
+    h2.section-title {
+        font-family: 'Playfair Display', serif; 
+        color: var(--liturgia-primaria); 
+        font-size: 2.2rem; 
+        border-bottom: 2px solid var(--borda); 
+        padding-bottom: 10px; 
+        margin-top: 50px;
+        margin-bottom: 30px;
+    }
+
+    /* =========================================
+       4. BENTO GRID (Estudos)
+       ========================================= */
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .bento-card {
+        background: var(--fundo-card);
+        border: 1px solid var(--borda);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: var(--sombra-leve);
+        transition: var(--transicao);
+    }
+
+    .bento-card:hover { transform: translateY(-5px); box-shadow: var(--sombra-forte); border-color: var(--liturgia-dourado); }
+
+    .bento-icon {
+        font-size: 2.5rem;
+        color: var(--liturgia-primaria);
+        margin-bottom: 20px;
+    }
+
+    .bento-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        color: var(--texto-escuro);
+        margin: 0 0 15px 0;
+    }
+
+    .bento-card p {
+        font-size: 1.05rem;
+        color: var(--texto-claro);
+        margin: 0;
+        text-align: left;
+    }
+
+    /* =========================================
+       5. TABELAS (Pronúncia e Glossário)
+       ========================================= */
+    .tabela-liturgica {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 20px;
+        background: var(--fundo-card);
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--sombra-leve);
+    }
+    .tabela-liturgica th { 
+        background: #f1f5f9; 
+        color: var(--texto-escuro); 
+        padding: 18px 20px; 
+        text-align: left; 
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .tabela-liturgica td { border-bottom: 1px solid var(--borda); padding: 18px 20px; font-size: 1.05rem;}
+    .tabela-liturgica tr:last-child td { border-bottom: none; }
+    
+    .tb-regra { font-weight: 700; color: var(--liturgia-primaria); font-family: 'Plus Jakarta Sans'; font-size: 1.1rem;}
+    .tb-exemplo { font-style: italic; color: var(--texto-claro); font-family: 'Playfair Display', serif; font-size: 1.2rem;}
+
+    /* =========================================
+       6. MISSAL BILINGUE (Grids lado a lado)
+       ========================================= */
+    .bilingual-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        box-shadow: var(--sombra-leve);
+    }
+    .bilingual-header {
+        grid-column: 1 / -1;
+        background: var(--fundo-pergaminho);
+        padding: 15px 25px;
+        border-bottom: 1px solid var(--borda);
+        font-family: 'Playfair Display', serif;
+        color: var(--liturgia-primaria);
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+    .col-lat { 
+        background: var(--fundo-card); 
+        padding: 30px; 
+        border-right: 1px solid var(--borda); 
+        color: var(--texto-escuro); 
+        font-weight: 600; 
+        font-size: 1.1rem;
+    }
+    .col-pt { 
+        background: #f8fafc; 
+        padding: 30px; 
+        color: var(--texto-claro); 
+        font-style: italic; 
+        font-size: 1.1rem;
+    }
+    .rubrica-ator {
+        display: block;
+        color: var(--liturgia-primaria);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-style: normal;
+    }
+
+    /* =========================================
+       7. GLOSSÁRIO INTERATIVO
+       ========================================= */
+    .controles-busca { text-align: center; margin-bottom: 40px; }
+    .input-busca {
+        width: 100%;
+        max-width: 600px;
+        padding: 18px 25px;
+        border: 2px solid var(--borda);
+        border-radius: 30px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.1rem;
+        background: var(--fundo-card);
+        margin-bottom: 25px;
+        text-align: center;
+        transition: var(--transicao);
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        color: var(--texto-escuro);
+    }
+    .input-busca:focus { outline: none; border-color: var(--liturgia-primaria); box-shadow: 0 0 15px rgba(139, 0, 0, 0.1); }
+    
+    .btn-filtro {
+        background: var(--fundo-card);
+        border: 1px solid var(--borda);
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--texto-claro);
+        border-radius: 20px;
+        transition: var(--transicao);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .btn-filtro:hover, .btn-filtro.ativo {
+        background-color: var(--liturgia-primaria);
+        color: white;
+        border-color: var(--liturgia-primaria);
+        box-shadow: 0 4px 10px rgba(139, 0, 0, 0.2);
+    }
+
+    .termo-latim {
+        color: var(--liturgia-primaria);
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+        width: 35%;
+    }
+
+    /* Imagem Decorativa */
+    .imagem-decorativa {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin: 30px 0;
+        box-shadow: var(--sombra-forte);
+        border: 1px solid var(--borda);
+    }
+
+    /* =========================================
+       8. RESPONSIVIDADE
+       ========================================= */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 800px) {
+        .livro-container { padding: 40px 20px; margin: 0; border-radius: 0; }
+        h1 { font-size: 2.5rem; }
+        .santo-nav { flex-direction: column; width: 100%; border-radius: 20px; }
+        .santo-tab { width: 100%; justify-content: center; }
+        .bilingual-grid { grid-template-columns: 1fr; }
+        .col-lat { border-right: none; border-bottom: 1px dashed var(--borda); padding: 20px; }
+        .col-pt { padding: 20px; }
+        .tabela-liturgica th, .tabela-liturgica td { padding: 12px 10px; font-size: 0.95rem; }
+        .termo-latim { width: 100%; display: block; border-bottom: none; padding-bottom: 5px; }
+        #tabelaLatim td { display: block; width: 100%; padding: 10px 15px; border: none; }
+        #tabelaLatim tr { border-bottom: 2px solid var(--borda); display: block; padding-bottom: 10px;}
+    }
+</style>
+</head>
+<body>
+
+<div class="livro-container">
+
+    <header class="page-header">
+        <span class="latin-sub">Α Ω • Lingua Ecclesiae</span>
+        <h1>A Língua Latina</h1>
+        <p style="text-align: center; color: var(--texto-claro); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">O Idioma Imutável, Universal e Sagrado da Igreja</p>
+    </header>
+
+    <nav class="santo-nav">
+        <button class="santo-tab active" onclick="mudarAba('fundacao')"><i class="fas fa-landmark"></i> Visão Geral</button>
+        <button class="santo-tab" onclick="mudarAba('pronuncia')"><i class="fas fa-comment-dots"></i> Pronúncia Romana</button>
+        <button class="santo-tab" onclick="mudarAba('oracoes')"><i class="fas fa-hands-praying"></i> Orações (Preces)</button>
+        <button class="santo-tab" onclick="mudarAba('missa')"><i class="fas fa-wine-glass"></i> A Santa Missa</button>
+        <button class="santo-tab" onclick="mudarAba('canto')"><i class="fas fa-music"></i> Canto Gregoriano</button>
+        <button class="santo-tab" onclick="mudarAba('glossario')"><i class="fas fa-book-open"></i> Glossário</button>
+    </nav>
+
+    <section id="sec-fundacao" class="content-section active">
+        <img src="https://images.unsplash.com/photo-1594953922370-9831c26027a4?q=80&w=1200&auto=format&fit=crop" alt="Missal Antigo" class="imagem-decorativa">
+
+        <p class="drop-cap">A Santa Igreja Católica Apostólica Romana guarda e defende o uso do latim não por um mero saudosismo histórico, mas por uma profunda necessidade teológica, jurídica e espiritual. Sendo uma língua "morta" — ou seja, fixa, que não está sujeita à evolução orgânica, gírias e mutações culturais do dia a dia —, ela oferece uma <strong>estabilidade dogmática inigualável</strong>.</p>
+        
+        <p>O que a Igreja definiu num Concílio há 500 ou 1.500 anos significa, em latim, exatamente a mesma coisa hoje. As heresias e as ambiguidades prosperam na fluidez das línguas modernas, mas encontram uma barreira de ferro na precisão arquitetônica da gramática latina.</p>
+
+        <div class="citacao-magisterio">
+            <p>"A língua latina, que podemos chamar verdadeiramente católica [...] é imutável e não vulgar, sendo dotada de uma majestade e nobreza particulares. Ela é o vínculo admirável que une a Igreja de hoje à de ontem e à de amanhã."</p>
+            <span>Papa São João XXIII, Constituição Apostólica Veterum Sapientia (1962)</span>
+        </div>
+
+        <h2 class="section-title">Os Três Pilares do Latim Eclesiástico</h2>
+        
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-globe"></i></div>
+                <h3>Universalidade</h3>
+                <p>O latim unifica todos os católicos do mundo. Derruba a Torre de Babel. Um fiel pode ir à Missa no Japão, no Brasil ou na Polônia, e a voz da Igreja será exatamente a mesma. Ninguém é estrangeiro na liturgia latina.</p>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-anchor"></i></div>
+                <h3>Imutabilidade</h3>
+                <p>Sendo uma língua fixada, as palavras não mudam de sentido com a moda cultural. A palavra <em>"gratia"</em> ou <em>"substantia"</em> manterá seu rigor teológico até o fim dos tempos, protegendo o dogma de más interpretações.</p>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-church"></i></div>
+                <h3>Senso de Sagrado</h3>
+                <p>O latim atua como um "véu acústico" sobre a Liturgia. Ao usar um idioma separado do uso secular de rua, a Igreja sinaliza que cruzamos as portas do templo e entramos no espaço sagrado da eternidade.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-pronuncia" class="content-section">
+        <h2 class="section-title">Pronúncia Eclesiástica (Romana)</h2>
+        <p class="drop-cap">Diferente do latim clássico (reconstituído pelos acadêmicos e focado na Roma de Júlio César), a Igreja adotou a <strong>Pronúncia Romana</strong> (Italianizada). Ela se desenvolveu organicamente ao longo dos séculos nos coros das catedrais e foi padronizada pelo Papa São Pio X no início do século XX para a execução unificada do canto gregoriano.</p>
+        
+        <div style="overflow-x: auto;">
+            <table class="tabela-liturgica">
+                <thead>
+                    <tr>
+                        <th width="20%">Regra Fonética</th>
+                        <th width="35%">Exemplo (Latim)</th>
+                        <th>Como se lê (Som aproximado)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tb-regra">AE / OE</td>
+                        <td class="tb-exemplo">Caelis / Coelestis</td>
+                        <td>Lê-se como um <strong>"E"</strong> aberto. <em>(Tchélis / Tcheléstis)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">C (antes de E, I, AE, OE)</td>
+                        <td class="tb-exemplo">Civitas / Caelum</td>
+                        <td>Lê-se com som de <strong>"TCH"</strong>. <em>(Tchívitas / Tchélum)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">CC (antes de E, I)</td>
+                        <td class="tb-exemplo">Ecce / Peccata</td>
+                        <td>Lê-se como <strong>"T-TCH"</strong> longo. <em>(Ét-tche / Péc-cata)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">CH</td>
+                        <td class="tb-exemplo">Christus / Cherubim</td>
+                        <td>Lê-se sempre com som de <strong>"K"</strong>. <em>(Krístus / Kerubím)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">G (antes de E, I, AE, OE)</td>
+                        <td class="tb-exemplo">Regina / Unigenitum</td>
+                        <td>Lê-se com som de <strong>"DJ"</strong> mole. <em>(Redjína / Unidjênitum)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">GN</td>
+                        <td class="tb-exemplo">Agnus / Magnificat</td>
+                        <td>Lê-se com som de <strong>"NH"</strong>. <em>(Ánhus / Manhíficat)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">H</td>
+                        <td class="tb-exemplo">Hosanna / Mihi</td>
+                        <td>Sempre mudo. Exceto em <em>mihi</em> e <em>nihil</em>, que se lê <strong>"K"</strong> <em>(Míki / Níkil)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">J</td>
+                        <td class="tb-exemplo">Jesus / Majestas</td>
+                        <td>O "J" é apenas um "i" semivocálico. Lê-se <strong>"I"</strong> <em>(Iésus / Maiéstas)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">SC (antes de E, I, AE, OE)</td>
+                        <td class="tb-exemplo">Descendit / Suscipe</td>
+                        <td>Lê-se como <strong>"CH"</strong> de chave. <em>(Dechêndit / Súchipe)</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="tb-regra">TI (seguido de vogal)</td>
+                        <td class="tb-exemplo">Gratia / Pontio</td>
+                        <td>Lê-se <strong>"TSI"</strong>. <em>(Grátsia / Pôntsio)</em>. *Exceto se precedido de S, X, T.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="sec-oracoes" class="content-section">
+        <h2 class="section-title">Thesaurus Precum (Tesouro de Orações)</h2>
+        <p class="drop-cap">A Igreja incentiva os fiéis a conhecerem as orações básicas em latim. Através da oração lado a lado (bilingue), a mente absorve a estrutura do idioma sagrado de forma devota e natural.</p>
+
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Signum Crucis & Gloria Patri</div>
+            <div class="col-lat">
+                In nomine Patris, et Filii, et Spiritus Sancti. Amen.<br><br>
+                Gloria Patri, et Filio, et Spiritui Sancto.<br>
+                Sicut erat in principio, et nunc, et semper,<br>
+                et in saecula saeculorum. Amen.
+            </div>
+            <div class="col-pt">
+                Em nome do Pai, e do Filho, e do Espírito Santo. Amém.<br><br>
+                Glória ao Pai, e ao Filho e ao Espírito Santo.<br>
+                Como era no princípio, agora e sempre,<br>
+                e pelos séculos dos séculos. Amém.
+            </div>
+        </div>
+
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Pater Noster (A Oração do Senhor)</div>
+            <div class="col-lat">
+                Pater noster, qui es in caelis,<br>
+                sanctificetur nomen tuum.<br>
+                Adveniat regnum tuum.<br>
+                Fiat voluntas tua, sicut in caelo et in terra.<br><br>
+                Panem nostrum quotidianum da nobis hodie,<br>
+                et dimitte nobis debita nostra<br>
+                sicut et nos dimittimus debitoribus nostris.<br>
+                Et ne nos inducas in tentationem,<br>
+                sed libera nos a malo. Amen.
+            </div>
+            <div class="col-pt">
+                Pai Nosso que estais nos céus,<br>
+                santificado seja o vosso nome.<br>
+                Venha a nós o vosso reino.<br>
+                Seja feita a vossa vontade, assim na terra como no céu.<br><br>
+                O pão nosso de cada dia nos dai hoje,<br>
+                perdoai-nos as nossas ofensas<br>
+                assim como nós perdoamos a quem nos tem ofendido.<br>
+                E não nos deixeis cair em tentação,<br>
+                mas livrai-nos do mal. Amém.
+            </div>
+        </div>
+
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Ave Maria</div>
+            <div class="col-lat">
+                Ave Maria, gratia plena, Dominus tecum.<br>
+                Benedicta tu in mulieribus,<br>
+                et benedictus fructus ventris tui, Iesus.<br><br>
+                Sancta Maria, Mater Dei,<br>
+                ora pro nobis peccatoribus,<br>
+                nunc, et in hora mortis nostrae. Amen.
+            </div>
+            <div class="col-pt">
+                Ave Maria, cheia de graça, o Senhor é convosco.<br>
+                Bendita sois vós entre as mulheres,<br>
+                e bendito é o fruto do vosso ventre, Jesus.<br><br>
+                Santa Maria, Mãe de Deus,<br>
+                rogai por nós, pecadores,<br>
+                agora e na hora de nossa morte. Amém.
+            </div>
+        </div>
+
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Salve Regina</div>
+            <div class="col-lat">
+                Salve, Regina, Mater misericordiae,<br>
+                vita, dulcedo, et spes nostra, salve.<br>
+                Ad te clamamus exsules filii Hevae,<br>
+                ad te suspiramus, gementes et flentes<br>
+                in hac lacrimarum valle.<br><br>
+                Eia, ergo, advocata nostra, illos tuos<br>
+                misericordes oculos ad nos converte;<br>
+                Et Iesum, benedictum fructum ventris tui,<br>
+                nobis post hoc exsilium ostende.<br>
+                O clemens, O pia, O dulcis Virgo Maria.
+            </div>
+            <div class="col-pt">
+                Salve Rainha, Mãe de misericórdia,<br>
+                vida, doçura e esperança nossa, salve.<br>
+                A vós bradamos, os degredados filhos de Eva,<br>
+                a vós suspiramos, gemendo e chorando<br>
+                neste vale de lágrimas.<br><br>
+                Eia, pois, advogada nossa,<br>
+                esses vossos olhos misericordiosos a nós volvei;<br>
+                e depois deste desterro mostrai-nos Jesus,<br>
+                bendito fruto do vosso ventre.<br>
+                Ó clemente, ó piedosa, ó doce Virgem Maria.
+            </div>
+        </div>
+        
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Sancte Michael (Contra os Combates)</div>
+            <div class="col-lat">
+                Sancte Michael Archangele, defende nos in proelio;<br>
+                contra nequitiam et insidias diaboli esto praesidium.<br>
+                Imperet illi Deus, supplices deprecamur:<br>
+                tuque, Princeps militiae caelestis,<br>
+                Satanam aliosque spiritus malignos,<br>
+                qui ad perditionem animarum pervagantur in mundo,<br>
+                divina virtute, in infernum detrude. Amen.
+            </div>
+            <div class="col-pt">
+                São Miguel Arcanjo, defendei-nos no combate;<br>
+                sede o nosso refúgio contra as maldades e ciladas do demônio.<br>
+                Ordene-lhe Deus, instantemente o pedimos:<br>
+                e vós, príncipe da milícia celeste,<br>
+                pela virtude divina, precipitai no inferno a satanás<br>
+                e aos outros espíritos malignos<br>
+                que andam pelo mundo para perder as almas. Amém.
+            </div>
+        </div>
+
+    </section>
+
+    <section id="sec-missa" class="content-section">
+        <h2 class="section-title">Diálogos do Rito Romano</h2>
+        <p class="drop-cap">A participação ativa exigida pelo Concílio Vaticano II pressupõe que os fiéis saibam unir suas vozes à do Sacerdote. Conhecer as respostas fundamentais da Santa Missa em latim é conectar-se ao coro de santos que, por séculos, rezaram com as exatas mesmas palavras.</p>
+
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Rito Inicial & Saudação</div>
+            <div class="col-lat">
+                <span class="rubrica-ator">Sacerdos:</span>
+                In nomine Patris, et Filii, et Spiritus Sancti.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Populus:</span>
+                Amen.<br><br>
+                <span class="rubrica-ator">Sacerdos:</span>
+                Dominus vobiscum.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Populus:</span>
+                Et cum spiritu tuo.
+            </div>
+            <div class="col-pt">
+                <span class="rubrica-ator">Sacerdote:</span>
+                Em nome do Pai, e do Filho, e do Espírito Santo.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Povo:</span>
+                Amém.<br><br>
+                <span class="rubrica-ator">Sacerdote:</span>
+                O Senhor esteja convosco.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Povo:</span>
+                Ele está no meio de nós. (Lit: E com o teu espírito).
+            </div>
+        </div>
+
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Evangelho</div>
+            <div class="col-lat">
+                <span class="rubrica-ator">Sacerdos:</span>
+                Dominus vobiscum.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Populus:</span>
+                Et cum spiritu tuo.<br><br>
+                <span class="rubrica-ator">Sacerdos:</span>
+                Lectio sancti Evangelii secundum N.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Populus:</span>
+                Gloria tibi, Domine.
+            </div>
+            <div class="col-pt">
+                <span class="rubrica-ator">Sacerdote:</span>
+                O Senhor esteja convosco.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Povo:</span>
+                Ele está no meio de nós.<br><br>
+                <span class="rubrica-ator">Sacerdote:</span>
+                Proclamação do Evangelho de Jesus Cristo segundo N.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Povo:</span>
+                Glória a vós, Senhor.
+            </div>
+        </div>
+
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Início da Oração Eucarística (Prefácio)</div>
+            <div class="col-lat">
+                <span class="rubrica-ator">Sacerdos:</span>
+                Sursum corda.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Populus:</span>
+                Habemus ad Dominum.<br><br>
+                <span class="rubrica-ator">Sacerdos:</span>
+                Gratias agamus Domino Deo nostro.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Populus:</span>
+                Dignum et iustum est.
+            </div>
+            <div class="col-pt">
+                <span class="rubrica-ator">Sacerdote:</span>
+                Corações ao alto.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Povo:</span>
+                O nosso coração está em Deus.<br><br>
+                <span class="rubrica-ator">Sacerdote:</span>
+                Demos graças ao Senhor, nosso Deus.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Povo:</span>
+                É nosso dever e nossa salvação. (Lit: É digno e justo).
+            </div>
+        </div>
+
+        <div class="bilingual-grid">
+            <div class="bilingual-header">Rito da Comunhão & Despedida</div>
+            <div class="col-lat">
+                <span class="rubrica-ator">Sacerdos:</span>
+                Ecce Agnus Dei, ecce qui tollit peccata mundi.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Populus:</span>
+                Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea.<br><br>
+                <span class="rubrica-ator">Sacerdos:</span>
+                Ite, missa est.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Populus:</span>
+                Deo gratias.
+            </div>
+            <div class="col-pt">
+                <span class="rubrica-ator">Sacerdote:</span>
+                Eis o Cordeiro de Deus, que tira o pecado do mundo.<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Povo:</span>
+                Senhor, eu não sou digno(a) de que entreis em minha morada, mas dizei uma palavra e serei salvo(a).<br><br>
+                <span class="rubrica-ator">Sacerdote:</span>
+                Ide em paz e o Senhor vos acompanhe. (Lit: Ide, a missão foi dada).<br>
+                <span class="rubrica-ator" style="margin-top:10px;">Povo:</span>
+                Graças a Deus.
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-canto" class="content-section">
+        <img src="https://images.unsplash.com/photo-1548102245-c79faeea7e08?q=80&w=1200&auto=format&fit=crop" alt="Partitura de Canto Gregoriano" class="imagem-decorativa" style="object-position: top;">
+        
+        <h2 class="section-title">O Canto Próprio da Liturgia Romana</h2>
+        <p class="drop-cap">A Igreja reconhece o Canto Gregoriano como o canto próprio da liturgia romana e, portanto, ele deve ter o <strong>primeiro lugar</strong> nas ações litúrgicas (SC 116). O Gregoriano não foi feito para ser acompanhado por instrumentos; ele é pura <em>monodia vocálica</em>, um sopro do Espírito cantado a uma só voz pela Igreja.</p>
+        
+        <p>A união entre o Latim e o Gregoriano é indissolúvel. As melodias (neumas) foram esculpidas ao redor dos acentos naturais das palavras latinas, de modo que traduzir uma partitura gregoriana para o português destrói a engenharia musical da oração.</p>
+
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-book-journal-whills"></i></div>
+                <h3>O Ordinário (Kyriale)</h3>
+                <p>São os cantos cujos textos nunca mudam na Missa: <em>Kyrie, Gloria, Credo, Sanctus</em> e <em>Agnus Dei</em>. A Igreja possui 18 "missas" gregorianas em seu repertório, como a famosa Missa VIII (De Angelis) ou a Missa XI (Orbis Factor).</p>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-scroll"></i></div>
+                <h3>O Próprio (Graduale)</h3>
+                <p>São os cantos complexos que mudam a cada domingo, acompanhando o tempo litúrgico: <em>Intróito, Gradual, Aleluia, Ofertório</em> e <em>Comunhão</em>. Eles vestem a liturgia da Palavra do dia com meditações profundas.</p>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-music"></i></div>
+                <h3>Hinos e Antífonas</h3>
+                <p>Composições estróficas poéticas e peças curtas usadas sobretudo na Liturgia das Horas (Breviário) e na adoração Eucarística (Ex: <em>Pange Lingua, Tantum Ergo, Veni Creator</em> e as 4 grandes antífonas Marianas).</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-glossario" class="content-section">
+        <h2 class="section-title" style="text-align: center; border: none; margin-bottom: 10px;">Glossário Litúrgico e Teológico</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--texto-claro);">O vocabulário da fé católica, desde a Santa Missa até aos dogmas da Igreja.</p>
+        
+        <div class="controles-busca">
+            <input type="text" id="latinSearch" class="input-busca" placeholder="🔍 Pesquisar termo em latim ou significado..." onkeyup="filtrarGlossario()">
+            <br>
+            <button class="btn-filtro ativo" onclick="filtrarCategoria('todos')">Todos</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('missa')">Liturgia</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('teologia')">Dogma e Teologia</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('titulos')">Títulos Sagrados</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table class="tabela-liturgica" id="tabelaLatim" style="border-radius: 12px; margin-top: 0;">
+                <tbody>
+                    <tr data-cat="missa"><td class="termo-latim">Introibo ad altare Dei</td><td>Entrarei no altar de Deus. (Início da Missa Tridentina).</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Kyrie eleison</td><td>(Grego latinizado) Senhor, tende piedade de nós.</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Gloria in excelsis Deo</td><td>Glória a Deus nas maiores alturas.</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Mea culpa, mea maxima culpa</td><td>Por minha culpa, minha tão grande culpa.</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Oremus</td><td>Oremos. Convite à oração sacerdotal (Coleta).</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Sanctus, Sanctus, Sanctus</td><td>Santo, Santo, Santo.</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Hoc est enim Corpus meum</td><td>Isto é o meu Corpo. (Palavras da Consagração e Transubstanciação).</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Mysterium Fidei</td><td>Mistério da Fé.</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Agnus Dei</td><td>Cordeiro de Deus.</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Ite, missa est</td><td>Ide, a missa terminou (lit: Ide, o envio foi feito).</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">Deo Gratias</td><td>Demos Graças a Deus.</td></tr>
+                    <tr data-cat="missa"><td class="termo-latim">In saecula saeculorum</td><td>Pelos séculos dos séculos (Amém).</td></tr>
+
+                    <tr data-cat="teologia"><td class="termo-latim">Transubstantiatio</td><td>Transubstanciação. A mudança da substância do pão e do vinho no Corpo e Sangue de Cristo.</td></tr>
+                    <tr data-cat="teologia"><td class="termo-latim">Ex Cathedra</td><td>"Da Cadeira". Pronunciamento infalível do Papa como Pastor Universal.</td></tr>
+                    <tr data-cat="teologia"><td class="termo-latim">Ad Orientem</td><td>Voltado para o Oriente (para o altar litúrgico/cruz), aguardando a volta gloriosa de Cristo.</td></tr>
+                    <tr data-cat="teologia"><td class="termo-latim">In Persona Christi Capitis</td><td>Na pessoa de Cristo Cabeça. O estado sacramental do sacerdote ao celebrar a Eucaristia ou Absolver os pecados.</td></tr>
+                    <tr data-cat="teologia"><td class="termo-latim">Lex orandi, lex credendi</td><td>A lei da oração é a lei da crença. A liturgia dita a doutrina da Igreja.</td></tr>
+                    <tr data-cat="teologia"><td class="termo-latim">Filioque</td><td>"E do Filho". Cláusula do Credo afirmando que o Espírito Santo procede do Pai e do Filho.</td></tr>
+                    <tr data-cat="teologia"><td class="termo-latim">Extra Ecclesiam nulla salus</td><td>Fora da Igreja não há salvação (Axioma dogmático dos Padres da Igreja).</td></tr>
+
+                    <tr data-cat="titulos"><td class="termo-latim">Mater Dei / Theotokos</td><td>Mãe de Deus. Dogma mariano supremo definido em Éfeso.</td></tr>
+                    <tr data-cat="titulos"><td class="termo-latim">Rex Regum</td><td>Rei dos Reis (Título de Jesus Cristo).</td></tr>
+                    <tr data-cat="titulos"><td class="termo-latim">Pontifex Maximus</td><td>Sumo Pontífice. O Construtor Supremo de Pontes (O Santo Padre, o Papa).</td></tr>
+                    <tr data-cat="titulos"><td class="termo-latim">Servus servorum Dei</td><td>Servo dos servos de Deus. Título de humildade adotado pelos Papas desde São Gregório Magno.</td></tr>
+                    <tr data-cat="titulos"><td class="termo-latim">Corpus Christi</td><td>O Corpo de Cristo (A Eucaristia e a própria Igreja).</td></tr>
+                    <tr data-cat="titulos"><td class="termo-latim">Stella Maris</td><td>Estrela do Mar (Título de proteção mariana).</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // ----------------------------------------------------------------
+    // SISTEMA DE ABAS
+    // ----------------------------------------------------------------
+    function mudarAba(idAlvo) {
+        document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.santo-tab').forEach(tab => tab.classList.remove('active'));
+        
+        document.getElementById('sec-' + idAlvo).classList.add('active');
+        event.currentTarget.classList.add('active');
+        
+        window.scrollTo({ top: 40, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------------------
+    // SISTEMA DE BUSCA E FILTRO DO GLOSSÁRIO
+    // ----------------------------------------------------------------
+    function filtrarGlossario() {
+        const termo = document.getElementById('latinSearch').value.toLowerCase();
+        const categoriaAtiva = document.querySelector('.btn-filtro.ativo').getAttribute('onclick').split("'")[1];
+        const linhas = document.querySelectorAll('#tabelaLatim tr');
+
+        linhas.forEach(linha => {
+            const textoLinha = linha.innerText.toLowerCase();
+            const categoriaLinha = linha.getAttribute('data-cat');
+            
+            // Remove acentos para uma busca inteligente (ex: "gloria" acha "glória")
+            const textoLimpo = textoLinha.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const termoLimpo = termo.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            const bateBusca = textoLimpo.includes(termoLimpo);
+            const bateCategoria = (categoriaAtiva === 'todos') || (categoriaAtiva === categoriaLinha);
+
+            if (bateBusca && bateCategoria) {
+                linha.style.display = '';
+            } else {
+                linha.style.display = 'none';
+            }
+        });
+    }
+
+    function filtrarCategoria(cat) {
+        document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('ativo'));
+        event.target.classList.add('ativo');
+        filtrarGlossario();
+    }
+</script>
+
+</body>
+</html>

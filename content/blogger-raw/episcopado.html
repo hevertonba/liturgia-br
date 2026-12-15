@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Episcopatus | Insígnias e a Plenitude da Ordem</title>
+<style>
+    /* =========================================
+       1. IDENTIDADE VISUAL EPISCOPAL (VATICANO)
+       ========================================= */
+    #navbar-iframe { display: none !important; }
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+    :root {
+        --episcopal-purple: #6a0d45; /* Roxo-magenta dos Bispos (Amaranto) */
+        --cardinal-red: #b80f0a;     /* Vermelho dos Cardeais (Escarlate) */
+        --papal-white: #fdfdfd;      /* Branco Papal */
+        --gold-leaf: #cda434;        /* Dourado Nobre */
+        --paper-bg: #f5f4f0;         /* Creme Códice */
+        --ink-dark: #1a1a1a;
+        --ink-light: #555;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background-color: var(--paper-bg);
+        color: var(--ink-dark);
+        font-family: 'Lora', serif;
+        line-height: 1.8;
+        font-size: 18px;
+        background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+    }
+
+    h1, h2, h3, .latin-term { font-family: 'Cinzel', serif; }
+    h1 { margin: 0; line-height: 1.1; }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* =========================================
+       2. CABEÇALHO (HERO)
+       ========================================= */
+    header {
+        background: linear-gradient(135deg, #111 0%, #2a0a1a 100%);
+        color: var(--papal-white);
+        padding: 80px 20px 100px 20px;
+        text-align: center;
+        border-bottom: 6px double var(--gold-leaf);
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .hero-icon { font-size: 3rem; color: var(--gold-leaf); margin-bottom: 10px; line-height: 1; }
+    header h1 { font-size: 3.5rem; letter-spacing: 2px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    header p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; color: #ccc; margin-top: 10px; }
+
+    /* =========================================
+       3. SEÇÃO: O QUE É O EPISCOPADO?
+       ========================================= */
+    .theology-section {
+        background: var(--papal-white);
+        padding: 60px 80px;
+        margin-top: -40px;
+        position: relative;
+        border-radius: 4px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        border: 1px solid #e0e0e0;
+        margin-bottom: 60px;
+    }
+
+    .section-title {
+        color: var(--episcopal-purple);
+        font-size: 2.2rem;
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 30px;
+        border-bottom: 1px solid var(--gold-leaf);
+        padding-bottom: 15px;
+    }
+
+    .drop-cap {
+        float: left;
+        font-family: 'Cinzel', serif;
+        font-size: 4em;
+        line-height: 0.8;
+        color: var(--episcopal-purple);
+        padding-right: 10px;
+        padding-top: 5px;
+    }
+
+    .hierarchy-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px;
+    }
+
+    .hier-card {
+        background: var(--paper-bg);
+        border: 1px solid #ddd;
+        padding: 20px;
+        text-align: center;
+        border-top: 4px solid var(--episcopal-purple);
+    }
+    .hier-card.cardinal { border-top-color: var(--cardinal-red); }
+    .hier-card.pope { border-top-color: var(--gold-leaf); background: #fffdf5; }
+
+    .hier-card h3 { margin-top: 0; font-size: 1.1rem; color: var(--ink-dark); }
+    .hier-card p { font-size: 0.9rem; color: var(--ink-light); margin-bottom: 0; line-height: 1.5; }
+
+    /* =========================================
+       4. INTERATIVO DAS INSÍGNIAS
+       ========================================= */
+    .insignia-section { margin-bottom: 80px; }
+
+    .nav-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .nav-item {
+        background: var(--papal-white);
+        padding: 15px 10px;
+        text-align: center;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        font-family: 'Cinzel', serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--ink-light);
+        border-bottom: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+        transform: translateY(-3px);
+        color: var(--episcopal-purple);
+        border-color: var(--episcopal-purple);
+    }
+
+    .nav-item.active {
+        background: var(--episcopal-purple);
+        color: var(--papal-white);
+        border-color: var(--episcopal-purple);
+        border-bottom: 3px solid #3e0728;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(106, 13, 69, 0.3);
+    }
+
+    /* Display do Conteúdo */
+    .display-area {
+        background: var(--papal-white);
+        padding: 50px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        border: 1px solid #eee;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 50px;
+        align-items: start;
+        min-height: 500px;
+        border-left: 5px solid var(--gold-leaf);
+    }
+
+    .display-image-container {
+        text-align: center;
+        background: var(--paper-bg);
+        padding: 20px;
+        border: 1px dashed #ccc;
+        position: sticky;
+        top: 20px;
+    }
+
+    .display-image {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        border: 3px double var(--gold-leaf);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .img-caption {
+        font-size: 0.8rem; font-style: italic; color: #777; margin-top: 10px; font-family: 'Lora', serif;
+    }
+
+    .display-title {
+        color: var(--episcopal-purple);
+        font-size: 2.5rem;
+        margin-top: 0;
+        margin-bottom: 5px;
+        line-height: 1;
+    }
+
+    .latin-term {
+        display: inline-block;
+        font-size: 1rem;
+        color: var(--cardinal-red);
+        margin-bottom: 25px;
+        font-style: italic;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+    }
+
+    .data-text { text-align: justify; margin-bottom: 20px; }
+
+    .meaning-box {
+        background-color: #fcf4f8; /* Fundo magenta muito claro */
+        border-left: 4px solid var(--episcopal-purple);
+        padding: 20px 25px;
+        margin: 30px 0;
+    }
+    .meaning-title {
+        font-family: 'Cinzel', serif;
+        color: var(--episcopal-purple);
+        font-weight: bold;
+        font-size: 1.1rem;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .usage-rules {
+        font-size: 0.95rem;
+        color: #444;
+        background: #fdfdfd;
+        border: 1px solid #eee;
+        padding: 15px 20px;
+    }
+    .usage-rules strong { color: var(--ink-dark); font-family: 'Cinzel', serif; }
+
+    /* Animação do JS */
+    .fade-in { animation: fadeIn 0.5s ease forwards; }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateX(20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* =========================================
+       5. RODAPÉ
+       ========================================= */
+    footer {
+        text-align: center;
+        padding: 50px 20px;
+        background: #111;
+        color: #888;
+        border-top: 3px solid var(--gold-leaf);
+        font-family: 'Cinzel', serif;
+        font-size: 0.9rem;
+    }
+    footer span { display: block; font-family: 'Lora', serif; font-size: 0.8rem; margin-top: 10px; color: #555; }
+
+    /* =========================================
+       6. RESPONSIVO
+       ========================================= */
+    @media (max-width: 850px) {
+        .theology-section { padding: 40px 25px; margin-top: 0; }
+        .hierarchy-grid { grid-template-columns: 1fr; }
+        .display-area { grid-template-columns: 1fr; padding: 30px 20px; gap: 30px; }
+        .display-image-container { position: static; }
+        header h1 { font-size: 2.5rem; }
+        .nav-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="hero-icon"></div>
+    <h1>O Episcopado</h1>
+    <p>A Plenitude do Sacerdócio e as Insígnias do Pastor</p>
+</header>
+
+<div class="container">
+
+    <section class="theology-section">
+        <h2 class="section-title">A Sucessão Apostólica</h2>
+        <p>
+            <span class="drop-cap">O</span> Sacramento da Ordem possui três graus: o Diaconato (para o serviço), o Presbiterado (os padres, para o ministério) e o <strong>Episcopado</strong> (os Bispos, para o sumo sacerdócio e o pastoreio). O Bispo não é apenas um "padre com um cargo administrativo maior"; ele recebeu a <em>plenitude</em> do Sacramento da Ordem.
+        </p>
+        <p>
+            Pela Consagração Episcopal, o Bispo torna-se um legítimo sucessor dos Doze Apóstolos. Ele recebe, de forma ininterrupta através da imposição das mãos (Sucessão Apostólica), a tríplice missão de Cristo: <strong>Ensinar</strong> (Magistério), <strong>Santificar</strong> (celebrar e administrar todos os sacramentos, sendo o ministro originário da Crisma e o único da Ordem) e <strong>Governar</strong> a Igreja local (sua Diocese).
+        </p>
+        
+        <h3 style="text-align:center; font-family:'Cinzel', serif; color:var(--gold-leaf); margin-top:50px;">Os Graus dentro do Episcopado</h3>
+        <p style="text-align:center; font-size:0.95rem; color:#666; margin-bottom:30px;">Embora sacramentalmente todo bispo seja igual, jurisdicionalmente (em termos de governo) existem distinções de honra e função:</p>
+        
+        <div class="hierarchy-grid">
+            <div class="hier-card">
+                <h3>O Bispo (e Arcebispo)</h3>
+                <p>O Bispo governa uma Diocese. O <strong>Arcebispo</strong> governa uma Arquidiocese (uma diocese principal) e preside uma Província Eclesiástica, orientando os bispos sufragâneos ao seu redor.</p>
+            </div>
+            <div class="hier-card cardinal">
+                <h3 style="color: var(--cardinal-red);">O Cardeal</h3>
+                <p>Título de altíssima honra ("Príncipes da Igreja"). São bispos escolhidos diretamente pelo Papa para auxiliá-lo no governo da Igreja universal e, acima de tudo, para eleger o novo Papa no Conclave. Vestem-se de vermelho-escarlate, simbolizando a disposição de derramar o próprio sangue pela fé.</p>
+            </div>
+            <div class="hier-card pope">
+                <h3 style="color: var(--gold-leaf);">O Papa</h3>
+                <p>O Bispo de Roma. Como sucessor direto de São Pedro, o Papa é o Vigário de Cristo na terra. Ele é o Princípio visível e o fundamento da unidade da Igreja Católica, possuindo poder supremo, pleno, imediato e universal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="insignia-section">
+        <h2 class="section-title" style="border:none; margin-bottom:10px;">As Insígnias Episcopais</h2>
+        <p style="text-align:center; font-style:italic; color:#666; margin-bottom:40px;">Sinais visíveis da autoridade invisível concedida pelo Espírito Santo.</p>
+
+        <div class="nav-grid">
+            <div class="nav-item active" onclick="carregarInsignia('mitra', this)">Mitra</div>
+            <div class="nav-item" onclick="carregarInsignia('baculo', this)">Báculo</div>
+            <div class="nav-item" onclick="carregarInsignia('anel', this)">Anel Episcopal</div>
+            <div class="nav-item" onclick="carregarInsignia('cruz', this)">Cruz Peitoral</div>
+            <div class="nav-item" onclick="carregarInsignia('solideu', this)">Solidéu</div>
+            <div class="nav-item" onclick="carregarInsignia('palio', this)">Pálio</div>
+        </div>
+
+        <div id="display-area" class="display-area">
+            </div>
+    </section>
+
+</div>
+
+<footer>
+    Ad Maiorem Dei Gloriam
+    <span>© 2026 Liturgia.br — Preservando o Sagrado Magistério</span>
+</footer>
+
+<script>
+    // --- BANCO DE DADOS DE ALTA PRECISÃO TEOLÓGICA ---
+    const insignias = {
+        'mitra': {
+            titulo: "A Mitra",
+            latim: "Mitra",
+            imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS40FifPusvuzNXfqHVeN6AKqyZyeszI8hrEQ&s", 
+            descricao: "É a cobertura de cabeça litúrgica por excelência dos bispos (e de alguns abades). É formada por duas pontas rígidas (cornos) na parte superior e duas faixas de tecido (ínfulas) que caem sobre as costas do prelado. Existem três categorias litúrgicas de Mitra: a <strong>Mitra Preciosa</strong> (ornamentada com pedrarias e bordados em ouro, usada em festas solenes), a <strong>Mitra Aurifrigiata</strong> (de tecido dourado sem pedras, usada em tempos menos solenes ou ao concelebrar) e a <strong>Mitra Simples</strong> (de linho ou seda branca, usada em funerais, na Sexta-Feira Santa e na presença do Papa).",
+            significado: "As duas pontas superiores simbolizam os dois testamentos (Antigo e Novo), cujo profundo conhecimento o Bispo deve possuir para ensinar o rebanho com as Sagradas Escrituras. A oração de imposição da Mitra a descreve como o 'capacete da salvação' para que o Bispo se defenda contra os ataques do 'inimigo antigo' com a força da Palavra de Deus.",
+            uso: "A Mitra só é usada <strong>dentro</strong> de celebrações litúrgicas. O bispo a usa na procissão de entrada, ao fazer a homilia (sentado ou em pé), ao dar a bênção solene, ao conferir sacramentos (como Crisma e Ordem) e sempre que estiver caminhando liturgicamente. É retirada durante a oração eucarística e a leitura do Evangelho."
+        },
+        'baculo': {
+            titulo: "O Báculo Pastoral",
+            latim: "Baculus Pastoralis",
+            imagem: "https://images.tcdn.com.br/img/img_prod/666632/baculo_3705_cordeiro_com_bandeira_1001859_1_d00069a8bfe7d824fefdf8d0316f25d4_20241009132854.jpg",
+            descricao: "Um cajado longo, geralmente de metal (ouro, prata, bronze) ou madeira nobre, cuja extremidade superior é recurvada em formato de caracol, e a extremidade inferior possui uma ponta (esporão). É o símbolo máximo de jurisdição.",
+            significado: "Simboliza diretamente a figura de Cristo, o <strong>Bom Pastor</strong>. O simbolismo antigo resume o Báculo em três funções (segundo Santo Tomás): a extremidade curva serve para <em>atrair as ovelhas desviadas</em>; a haste reta e forte serve para <em>sustentar os fracos e guiar os fortes</em>; a ponta inferior afiada serve para <em>estimular os preguiçosos e afastar os lobos hereges</em> do rebanho.",
+            uso: "O bispo carrega o báculo na mão <strong>esquerda</strong>, deixando a direita livre para abençoar o povo. A parte curva (caracol) deve estar sempre apontada <strong>para a frente</strong> (para as ovelhas, indicando jurisdição sobre elas). O Papa não usa báculo curvo, mas sim uma Férula (um cajado terminado em cruz), indicando seu poder ilimitado."
+        },
+        'anel': {
+            titulo: "O Anel Episcopal",
+            latim: "Annulus Episcopalis",
+            imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4dIpE90zfHNMgOMFkZuDW_tiWsD6ZhgA7bw&s",
+            descricao: "Um anel proeminente usado pelo Bispo no dedo anelar da mão direita. Antigamente, era comum que fosse feito de ouro contendo uma pedra preciosa (como a ametista, símbolo de sobriedade e cura) ou o brasão do Bispo para ser usado como sinete para selar documentos oficiais da Diocese com cera.",
+            significado: "O anel é, essencialmente, o símbolo da <strong>fidelidade</strong>. Ele representa o casamento espiritual indissolúvel do Bispo com a Santa Igreja Católica, e de modo específico, com a sua Igreja Particular (Diocese). Ele sela a promessa de proteger a 'Esposa de Cristo' em pureza e fé inviolável.",
+            uso: "Diferente da Mitra e do Báculo, o Anel é usado <strong>sempre</strong>, tanto dentro quanto fora da liturgia. É costume secular entre os fiéis ajoelhar-se ou fazer uma profunda reverência para beijar o anel do Bispo, em sinal de respeito e submissão à autoridade de Cristo que o prelado carrega."
+        },
+        'cruz': {
+            titulo: "A Cruz Peitoral",
+            latim: "Crux Pectoralis",
+            imagem: "https://images.tcdn.com.br/img/img_prod/280297/cruz_peitoral_prata_f7pn_4507_1_20220621175218.jpg",
+            descricao: "Uma cruz (não um crucifixo necessariamente, pois pode não ter o corpo de Cristo) de tamanho médio, suspensa por uma corrente ou por um cordão eclesiástico. Originalmente, as cruzes peitorais funcionavam como relicários, contendo fragmentos do Lenho da Cruz (Vera Cruz) ou relíquias de mártires.",
+            significado: "Não se trata de uma peça de joalheria ou adorno estético, mas de uma profissão de fé e coragem. Usar a cruz sobre o peito (próximo ao coração) indica que o Bispo abraça a Paixão do Senhor e glorifica a Cruz de Cristo, estando disposto a sofrer e dar a vida pelo seu rebanho.",
+            uso: "Quando o Bispo está de hábito coral (Batina violeta), a Cruz é sustentada por um cordão de seda entrelaçado de verde e dourado (para Bispos e Arcebispos) ou vermelho e dourado (para Cardeais). Durante a Santa Missa, a Cruz Peitoral fica <strong>por baixo</strong> da casula e do pálio, embora a prática moderna de deixá-la por fora tenha se popularizado (mesmo não sendo a recomendação cerimonial rigorosa)."
+        },
+        'solideu': {
+            titulo: "O Solidéu",
+            latim: "Soli Deo / Zucchetto",
+            imagem: "https://dw0jruhdg6fis.cloudfront.net/producao/3972156/G/solidu.jpg",
+            descricao: "Um pequeno barrete hemisférico feito de seda ou tecido fino, composto por oito gomos costurados, que cobre o vértice (o topo) da cabeça do prelado. A cor do Solidéu indica a hierarquia de quem o veste: <strong>Branco</strong> para o Papa, <strong>Vermelho</strong> para os Cardeais, e <strong>Violáceo (Amaranto)</strong> para Bispos e Arcebispos. Padres e Abades usam preto (embora raro hoje em dia).",
+            significado: "O nome vem da expressão latina <em>Soli Deo tollitur</em>, que significa 'Tira-se somente a Deus'. Historicamente, protegia a cabeça tonsurada (raspada) do frio. Simbolicamente, representa o respeito reverencial constante e a submissão hierárquica.",
+            uso: "É usado tanto em trajes civis/corais quanto sob a Mitra na Liturgia. A regra litúrgica mais estrita do Solidéu é a sua retirada: O Bispo deve <strong>tirar o Solidéu</strong> no início do Prefácio da Missa, antes de invocar o Espírito Santo, e só volta a cobrir a cabeça após a purificação dos vasos sagrados. Ele só tira a cobertura da cabeça diante de Deus (o Santíssimo Sacramento)."
+        },
+        'palio': {
+            titulo: "O Pálio Arquiepiscopal",
+            latim: "Pallium",
+            imagem: "https://www.arquidiocesedesantarem.org.br/imagens/upload/palio-arquie_27-10-2021-16-00-52.jpg",
+            descricao: "Uma faixa estreita de tecido circular, tecida exclusivamente com a lã branca de dois cordeiros abençoados pelo Papa no dia de Santa Inês (21 de Janeiro). O Pálio repousa sobre os ombros, possuindo duas pontas curtas (uma caindo no peito, outra nas costas), sendo decorado com seis cruzes de seda preta. É cravado com três alfinetes preciosos.",
+            significado: "É um símbolo de jurisdição fortíssimo. Em primeiro lugar, simboliza o jugo de Cristo. Em segundo, a lã representa a ovelha perdida, doente e fraca que o Bom Pastor coloca sobre os Seus próprios ombros para salvar. Por fim, como o Pálio é entregue pelo Papa, ele é o símbolo máximo do vínculo de comunhão e obediência daquela Província Eclesiástica com a Sé de Pedro (Roma).",
+            uso: "O Pálio é insígnia <strong>exclusiva do Papa e dos Arcebispos Metropolitanos</strong> (bispos normais não usam). O Arcebispo só pode usá-lo quando celebra a Missa <strong>dentro do território</strong> da sua Província (sua jurisdição). Se ele viajar para a diocese de outro Arcebispo, não veste o Pálio. O Papa, entretanto, usa o Pálio em qualquer lugar do mundo."
+        }
+    };
+
+    // FUNÇÃO DE CARREGAMENTO DINÂMICO
+    function carregarInsignia(chave, elemento) {
+        const dados = insignias[chave];
+        const display = document.getElementById('display-area');
+        const botoes = document.querySelectorAll('.nav-item');
+
+        // Atualiza estado visual dos botões
+        if(elemento) {
+            botoes.forEach(btn => btn.classList.remove('active'));
+            elemento.classList.add('active');
+        }
+
+        // Gera a imagem (com tratamento se estiver vazia)
+        let imgHtml = "";
+        if (dados.imagem && dados.imagem.length > 10) {
+            imgHtml = `<img src="${dados.imagem}" alt="${dados.titulo}" class="display-image">`;
+        } else {
+            imgHtml = `<div class="display-image" style="background:#f0f0f0; min-height:300px; display:flex; align-items:center; justify-content:center; color:#999; border:none; box-shadow:none;">[Inserir Imagem de ${dados.titulo}]</div>`;
+        }
+
+        // Transição Suave: Reseta o container para forçar a re-animação
+        display.style.opacity = '0';
+        
+        setTimeout(() => {
+            display.innerHTML = `
+                <div class="display-image-container fade-in">
+                    ${imgHtml}
+                    <div class="img-caption">${dados.titulo} Litúrgica</div>
+                </div>
+                <div class="display-text fade-in" style="animation-delay: 0.1s;">
+                    <h2 class="display-title">${dados.titulo}</h2>
+                    <span class="latin-term">Traditio: ${dados.latim}</span>
+                    
+                    <div class="data-text">
+                        <strong>Definição e Natureza:</strong> ${dados.descricao}
+                    </div>
+                    
+                    <div class="meaning-box">
+                        <span class="meaning-title">⚜️ Simbolismo Teológico</span>
+                        ${dados.significado}
+                    </div>
+
+                    <div class="usage-rules">
+                        <strong>📌 Rubricas de Uso:</strong><br>
+                        ${dados.uso}
+                    </div>
+                </div>
+            `;
+            display.style.opacity = '1';
+        }, 150);
+    }
+
+    // INICIALIZAÇÃO DA PÁGINA
+    document.addEventListener('DOMContentLoaded', () => {
+        // Pega o primeiro botão e simula o clique para iniciar a página com a Mitra
+        const primeiroBotao = document.querySelector('.nav-item');
+        carregarInsignia('mitra', primeiroBotao);
+    });
+
+</script>
+
+</body>
+</html>

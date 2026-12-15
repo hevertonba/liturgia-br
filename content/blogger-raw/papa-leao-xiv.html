@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papa Leão XIV | Biografia Oficial</title>
+<style>
+    /* --- 1. ESTILO E TIPOGRAFIA (Sóbrio e Acadêmico) --- */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap');
+
+    :root {
+        --vatican-gold: #c5a059;
+        --vatican-red: #8a1c1c;
+        --bg-paper: #f9f7f1; /* Cor de papel off-white */
+        --text-dark: #222;
+        --text-meta: #555;
+        --border-color: #ddd;
+    }
+
+    body {
+        background-color: #f0f0f0;
+        font-family: 'Lora', serif; /* Fonte excelente para leitura longa */
+        color: var(--text-dark);
+        margin: 0;
+        padding: 0;
+        line-height: 1.7;
+    }
+
+    /* --- 2. LAYOUT GERAL --- */
+    .page-wrapper {
+        max-width: 1200px;
+        margin: 40px auto;
+        background-color: #fff;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        display: grid;
+        grid-template-columns: 1fr 350px; /* Conteúdo + Sidebar */
+    }
+
+    /* --- 3. CABEÇALHO --- */
+    header.main-header {
+        grid-column: 1 / -1;
+        background: linear-gradient(to right, #1a1a1a, #2c2c2c);
+        color: #fff;
+        padding: 40px;
+        border-bottom: 5px solid var(--vatican-gold);
+        text-align: center;
+    }
+
+    h1.pope-name {
+        font-family: 'Cinzel', serif;
+        font-size: 3.5rem;
+        margin: 0;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .pope-subtitle {
+        font-family: 'Cinzel', serif;
+        color: var(--vatican-gold);
+        font-size: 1.2rem;
+        margin-top: 10px;
+        letter-spacing: 1px;
+    }
+
+    /* --- 4. CONTEÚDO PRINCIPAL --- */
+    main.content-area {
+        padding: 50px;
+    }
+
+    h2 {
+        font-family: 'Cinzel', serif;
+        color: var(--vatican-red);
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+        margin-top: 40px;
+        font-size: 1.8rem;
+    }
+
+    h3 {
+        font-family: 'Lato', sans-serif;
+        color: #444;
+        font-size: 1.3rem;
+        margin-top: 30px;
+    }
+
+    p { margin-bottom: 20px; text-align: justify; }
+
+    /* Citação / Homilia */
+    blockquote {
+        border-left: 4px solid var(--vatican-gold);
+        margin: 30px 0;
+        padding: 10px 30px;
+        background-color: var(--bg-paper);
+        font-style: italic;
+        color: #444;
+    }
+
+    /* --- 5. INFOBOX (SIDEBAR - Ficha Técnica) --- */
+    aside.sidebar {
+        background-color: var(--bg-paper);
+        border-left: 1px solid var(--border-color);
+        padding: 30px;
+        font-size: 0.95rem;
+    }
+
+    .infobox {
+        border: 1px solid #ccc;
+        background: #fff;
+        margin-bottom: 30px;
+    }
+
+    .infobox-header {
+        background-color: var(--vatican-gold);
+        color: #000;
+        font-family: 'Cinzel', serif;
+        text-align: center;
+        padding: 10px;
+        font-weight: bold;
+    }
+
+    .infobox-image {
+        width: 100%;
+        display: block;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .infobox-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .infobox-table th, .infobox-table td {
+        padding: 8px 12px;
+        border-bottom: 1px solid #eee;
+        vertical-align: top;
+    }
+
+    .infobox-table th {
+        text-align: left;
+        color: #666;
+        width: 40%;
+        font-weight: normal;
+        font-size: 0.85rem;
+    }
+
+    .infobox-table td {
+        font-weight: bold;
+        color: #222;
+    }
+
+    /* --- 6. ELEMENTOS ESPECÍFICOS --- */
+    .drop-cap {
+        float: left;
+        font-family: 'Cinzel', serif;
+        font-size: 4rem;
+        line-height: 0.8;
+        padding-right: 10px;
+        padding-top: 5px;
+        color: var(--vatican-gold);
+    }
+
+    .doc-list li {
+        margin-bottom: 10px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+        .page-wrapper { grid-template-columns: 1fr; margin: 0; }
+        aside.sidebar { border-left: none; border-top: 1px solid var(--border-color); order: -1; } /* Sidebar sobe no mobile */
+        h1.pope-name { font-size: 2.5rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <header class="main-header">
+        <h1 class="pope-name">Papa Leão XIV</h1>
+        <div class="pope-subtitle">267.º Papa da Igreja Católica • Bispo de Roma • Soberano do Vaticano</div>
+    </header>
+
+    <main class="content-area">
+        
+        <p><strong>Leão XIV</strong> (em latim: <em>Leo XIV</em>), nascido <strong>Robert Francis Prevost</strong> (Chicago, 14 de setembro de 1955), é o atual Papa da Igreja Católica, Bispo de Roma e Soberano da Cidade do Vaticano desde 8 de maio de 2025.</p>
+
+        <p>Membro da Ordem de Santo Agostinho (O.S.A.), foi missionário no Peru, Bispo de Chiclayo e Prefeito do Dicastério para os Bispos antes de sua eleição. É o primeiro papa norte-americano, o primeiro cidadão peruano (por naturalização) a ocupar o trono de Pedro e o primeiro pontífice agostiniano da história.</p>
+
+        <h2>Biografia e Formação</h2>
+        <p><span class="drop-cap">N</span>ascido em Chicago, Illinois, em 14 de setembro de 1955, filho de Louis Marius Prevost (de ascendência francesa e italiana) e Mildred Martínez (de raízes espanholas). Estudou Matemática na Universidade Villanova (1977) e Teologia na União Teológica Católica.</p>
+        <p>Ingressou na Ordem de Santo Agostinho em 1977, fazendo seus votos solenes em 1981. Foi ordenado sacerdote em Roma, em 19 de junho de 1982. Possui Doutorado em Direito Canônico pela Pontifícia Universidade São Tomás de Aquino (Angelicum).</p>
+
+        <h2>Trajetória Eclesiástica</h2>
+        <ul>
+            <li><strong>Missão no Peru (1985–1998):</strong> Atuou como chanceler, professor de seminário e juiz do tribunal eclesiástico em Trujillo.</li>
+            <li><strong>Prior Geral (2001–2013):</strong> Eleito para liderar toda a Ordem Agostiniana mundial, residindo em Roma.</li>
+            <li><strong>Episcopado (2014–2023):</strong> Nomeado por Papa Francisco como Bispo de Chiclayo, Peru.</li>
+            <li><strong>Cúria Romana (2023–2025):</strong> Nomeado Prefeito do Dicastério para os Bispos e criado Cardeal em 30 de setembro de 2023.</li>
+        </ul>
+
+        <h2>Eleição e Pontificado</h2>
+        <p>No <strong>Conclave de 2025</strong>, Prevost foi considerado um "azarão" e um candidato de compromisso. Foi eleito na quarta votação, em 8 de maio de 2025. Escolheu o nome <strong>Leão XIV</strong> em homenagem a Leão XIII e sua doutrina social (<em>Rerum Novarum</em>), sinalizando atenção aos desafios da Quarta Revolução Industrial e da Inteligência Artificial.</p>
+
+        <h3>Primeiros Atos</h3>
+        <p>Diferente de seu antecessor, Leão XIV optou por residir no <strong>Palácio Apostólico</strong> e utilizou a mozeta papal completa em sua apresentação. Sua missa de inauguração ocorreu em 18 de maio de 2025.</p>
+        
+        <blockquote>
+            “A Igreja de Roma é herdeira de uma grande história... e tem uma única missão: ser Mater omnium Ecclesiarum, Mãe de todas as Igrejas.”
+            <br><small>— Homilia de Posse da Cátedra de Latrão, 25 de maio de 2025.</small>
+        </blockquote>
+
+        <h3>Principais Eventos e Viagens</h3>
+        <ul>
+            <li><strong>Concílio de Niceia (1700 anos):</strong> Viajou a İznik (Turquia) em novembro de 2025, encontrando-se com o Patriarca Bartolomeu I.</li>
+            <li><strong>Aproximação Anglicana:</strong> Recebeu o Rei Carlos III no Vaticano em 23 de outubro de 2025, orando juntos pela primeira vez na história recente.</li>
+            <li><strong>Canonizações:</strong> Canonizou os jovens <strong>Carlo Acutis</strong> e <strong>Pier Giorgio Frassati</strong> em 7 de setembro de 2025.</li>
+            <li><strong>Doutor da Igreja:</strong> Proclamou São John Henry Newman como Doutor da Igreja.</li>
+        </ul>
+
+        <h2>Magistério e Visões</h2>
+        <p>Leão XIV mantém uma postura firme na defesa da sacralidade da vida e da família tradicional.</p>
+        
+        <ul class="doc-list">
+            <li><strong>Documento <em>Una Caro</em> (2025):</strong> Elogio à monogamia, criticando o poliamor e reafirmando o casamento indissolúvel.</li>
+            <li><strong>Exortação <em>Dilexi Te</em> (2025):</strong> Primeira exortação apostólica de seu pontificado.</li>
+            <li><strong>Questões Sociais:</strong> Defensor dos migrantes e crítico das políticas anti-imigração. Opõe-se firmemente à ideologia de gênero nas escolas e à ordenação de diaconisas.</li>
+        </ul>
+
+    </main>
+
+    <aside class="sidebar">
+        
+        <div class="infobox">
+            <div class="infobox-header">Sua Santidade<br>Papa Leão XIV</div>
+            <img src="https://www.vatican.va/etc/designs/vatican/library/clientlibs/themes/vatican-v2/images/leo-xiv.png" alt="Papa Leão XIV" class="infobox-image">
+            
+            <table class="infobox-table">
+                <tr>
+                    <th colspan="2" style="text-align:center; background:#f4f4f4; color:#000;">Pontificado</th>
+                </tr>
+                <tr>
+                    <th>Eleição</th>
+                    <td>8 de maio de 2025</td>
+                </tr>
+                <tr>
+                    <th>Entronização</th>
+                    <td>18 de maio de 2025</td>
+                </tr>
+                <tr>
+                    <th>Predecessor</th>
+                    <td>Francisco</td>
+                </tr>
+                <tr>
+                    <th>Lema</th>
+                    <td><em>In Illo Uno Unum</em><br><small>(No Único somos um)</small></td>
+                </tr>
+                
+                <tr>
+                    <th colspan="2" style="text-align:center; background:#f4f4f4; color:#000;">Dados Pessoais</th>
+                </tr>
+                <tr>
+                    <th>Nome Civil</th>
+                    <td>Robert Francis Prevost</td>
+                </tr>
+                <tr>
+                    <th>Nascimento</th>
+                    <td>14 de set. de 1955<br>Chicago, EUA</td>
+                </tr>
+                <tr>
+                    <th>Nacionalidade</th>
+                    <td>Estadunidense<br>Peruano (nat.)</td>
+                </tr>
+                <tr>
+                    <th>Ordem</th>
+                    <td>Santo Agostinho (O.S.A.)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="infobox">
+            <div class="infobox-header">Cardinalato</div>
+            <table class="infobox-table">
+                <tr>
+                    <th>Criação</th>
+                    <td>30 de set. de 2023<br>por Papa Francisco</td>
+                </tr>
+                <tr>
+                    <th>Título Anterior</th>
+                    <td>Cardeal-bispo de Albano (2025)</td>
+                </tr>
+                <tr>
+                    <th>Função Anterior</th>
+                    <td>Prefeito do Dicastério para os Bispos</td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="https://www.vatican.va/content/leo-xiv/pt.html" target="_blank" style="display:block; background:var(--vatican-red); color:white; padding:15px; text-decoration:none; font-family:'Cinzel'; font-weight:bold; border-radius:4px;">
+                Perfil Oficial no Vaticano 🇻🇦
+            </a>
+        </div>
+
+    </aside>
+
+</div>
+
+</body>
+</html>

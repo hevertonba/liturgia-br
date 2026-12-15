@@ -1,0 +1,486 @@
+<!--
+  SANTO ROSÁRIO · LITURGIA.BR
+  Fragmento completo para substituir o conteúdo da página Blogger /p/rosario.html.
+  Conteúdo formativo e orações; o modo guiado funciona localmente, sem API externa.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@400;500;600;700&display=swap');
+#lb-rosario{--rs-bg:#f7f5f0;--rs-paper:#fff;--rs-paper2:#f0ede8;--rs-text:#1a1714;--rs-sub:#6b6560;--rs-border:#e2ddd6;--rs-green:#2e7d32;--rs-green-dark:#1c5120;--rs-gold:#8a6d1f;--rs-shadow:rgba(0,0,0,.07);--rs-serif:'Cormorant Garamond',Georgia,serif;--rs-sans:'Outfit',system-ui,sans-serif;width:100%;min-width:0;background:var(--rs-bg);color:var(--rs-text);font:16px/1.65 var(--rs-sans);overflow-wrap:anywhere;isolation:isolate}
+#lb-rosario[data-theme="dark"]{--rs-bg:#111009;--rs-paper:#1d1b17;--rs-paper2:#252320;--rs-text:#f0ede8;--rs-sub:#aaa49d;--rs-border:#38352f;--rs-green:#75b77a;--rs-green-dark:#a7d5aa;--rs-gold:#d4b25c;--rs-shadow:rgba(0,0,0,.3)}
+#lb-rosario * ,#lb-rosario *::before,#lb-rosario *::after{box-sizing:border-box}
+#lb-rosario [hidden]{display:none!important}
+#lb-rosario :focus-visible{outline:3px solid rgba(46,125,50,.46);outline-offset:3px}
+#lb-rosario a{color:inherit;text-decoration:none}
+#lb-rosario button,#lb-rosario select,#lb-rosario input{font:inherit}
+#lb-rosario button{cursor:pointer}
+#lb-rosario .rs-shell{width:100%;max-width:1120px;margin:0 auto;padding:0 24px 56px}
+#lb-rosario .rs-masthead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:2px solid var(--rs-green)}
+#lb-rosario .rs-brand{font:700 1.35rem/1 var(--rs-serif);letter-spacing:-.02em}
+#lb-rosario .rs-brand span{color:var(--rs-green);font-style:italic}
+#lb-rosario .rs-brand small{display:block;margin-top:5px;color:var(--rs-sub);font:600 .58rem/1.2 var(--rs-sans);letter-spacing:.18em;text-transform:uppercase}
+#lb-rosario .rs-tools{display:flex;align-items:center;gap:8px}
+#lb-rosario .rs-icon-btn{display:inline-flex;min-width:40px;min-height:40px;align-items:center;justify-content:center;padding:8px 12px;border:1px solid var(--rs-border);border-radius:999px;background:var(--rs-paper);color:var(--rs-sub);font-size:.78rem;font-weight:700}
+#lb-rosario .rs-icon-btn:hover{border-color:var(--rs-green);color:var(--rs-green)}
+#lb-rosario .rs-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.6fr);gap:18px;margin:20px 0 16px}
+#lb-rosario .rs-hero-main{position:relative;overflow:hidden;padding:clamp(28px,5vw,54px);border:1px solid var(--rs-border);border-left:5px solid var(--rs-green);border-radius:16px;background:linear-gradient(120deg,var(--rs-paper) 0%,var(--rs-paper) 68%,var(--rs-paper2) 100%);box-shadow:0 4px 18px var(--rs-shadow)}
+#lb-rosario .rs-hero-main:after{content:'✦';position:absolute;right:5%;top:-58px;color:rgba(46,125,50,.08);font:clamp(12rem,28vw,20rem)/1 Georgia,serif;pointer-events:none}
+#lb-rosario .rs-hero-copy{position:relative;z-index:1;max-width:720px}
+#lb-rosario .rs-eyebrow{display:inline-block;margin-bottom:8px;color:var(--rs-gold);font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+#lb-rosario h1,#lb-rosario h2,#lb-rosario h3,#lb-rosario h4{font-family:var(--rs-serif);line-height:1.12}
+#lb-rosario h1{margin:0 0 8px;font-size:clamp(2.8rem,7vw,5rem);font-weight:600;letter-spacing:-.03em}
+#lb-rosario .rs-hero-copy p{max-width:660px;margin:0;color:var(--rs-sub);font-size:clamp(1rem,2vw,1.13rem)}
+#lb-rosario .rs-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+#lb-rosario .rs-btn{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border:1px solid var(--rs-green);border-radius:999px;background:var(--rs-green);color:#fff;font-size:.82rem;font-weight:700;text-align:center;transition:transform .18s,filter .18s}
+#lb-rosario .rs-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#lb-rosario .rs-btn.secondary{background:var(--rs-paper);color:var(--rs-green-dark)}
+#lb-rosario .rs-btn.gold{border-color:var(--rs-gold);background:var(--rs-gold);color:#fff}
+#lb-rosario .rs-today{display:flex;flex-direction:column;justify-content:center;padding:22px;border:1px solid var(--rs-border);border-radius:16px;background:var(--rs-paper2)}
+#lb-rosario .rs-today .rs-date{color:var(--rs-sub);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#lb-rosario .rs-today h2{margin:7px 0 5px;color:var(--rs-green);font-size:1.75rem}
+#lb-rosario .rs-today p{margin:0;color:var(--rs-sub);font-size:.85rem}
+#lb-rosario .rs-today select{width:100%;min-height:44px;margin-top:14px;padding:8px 10px;border:1px solid var(--rs-border);border-radius:9px;background:var(--rs-paper);color:var(--rs-text)}
+#lb-rosario .rs-nav{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin;scrollbar-color:var(--rs-green) transparent}
+#lb-rosario .rs-nav a{flex:0 0 auto;padding:8px 13px;border:1px solid var(--rs-border);border-radius:999px;background:var(--rs-paper);color:var(--rs-sub);font-size:.76rem;font-weight:700;white-space:nowrap}
+#lb-rosario .rs-nav a:hover{border-color:var(--rs-green);color:var(--rs-green)}
+#lb-rosario .rs-section{margin:28px 0 0;scroll-margin-top:18px}
+#lb-rosario .rs-section-head{margin:0 0 16px}
+#lb-rosario .rs-section-title{display:flex;align-items:center;gap:12px;margin:0 0 5px;font-size:clamp(1.65rem,4vw,2.2rem);font-weight:600}
+#lb-rosario .rs-section-title:after{content:'';flex:1;height:1px;background:var(--rs-border)}
+#lb-rosario .rs-section-title .rs-mark{color:var(--rs-green);font-family:var(--rs-sans);font-size:1.05rem}
+#lb-rosario .rs-lede{max-width:780px;margin:0;color:var(--rs-sub);font-size:.88rem}
+#lb-rosario .rs-card{min-width:0;padding:clamp(16px,2.6vw,24px);border:1px solid var(--rs-border);border-radius:14px;background:var(--rs-paper);box-shadow:0 3px 14px var(--rs-shadow)}
+#lb-rosario .rs-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#lb-rosario .rs-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#lb-rosario .rs-card h3{margin:0 0 8px;color:var(--rs-green);font-size:1.45rem}
+#lb-rosario .rs-card p{margin:0 0 10px;color:var(--rs-sub);font-size:.87rem}
+#lb-rosario .rs-card p:last-child{margin-bottom:0}
+#lb-rosario .rs-callout{padding:13px 15px;border-left:4px solid var(--rs-gold);border-radius:0 10px 10px 0;background:var(--rs-paper2);color:var(--rs-sub);font-size:.82rem}
+#lb-rosario .rs-callout strong{color:var(--rs-text)}
+#lb-rosario .rs-step-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:rsstep}
+#lb-rosario .rs-step{position:relative;min-height:118px;padding:16px 14px 14px 48px;border:1px solid var(--rs-border);border-radius:12px;background:var(--rs-paper)}
+#lb-rosario .rs-step:before{counter-increment:rsstep;content:counter(rsstep);position:absolute;left:13px;top:14px;display:grid;width:26px;height:26px;place-items:center;border-radius:50%;background:rgba(46,125,50,.12);color:var(--rs-green);font-size:.75rem;font-weight:700}
+#lb-rosario .rs-step b{display:block;margin-bottom:4px;font-size:.84rem}
+#lb-rosario .rs-step span{display:block;color:var(--rs-sub);font-size:.75rem;line-height:1.45}
+#lb-rosario .rs-schedule{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#lb-rosario .rs-schedule button{min-height:96px;padding:13px 10px;border:1px solid var(--rs-border);border-radius:12px;background:var(--rs-paper);color:var(--rs-text);text-align:left}
+#lb-rosario .rs-schedule button[aria-pressed="true"]{border-color:var(--rs-green);box-shadow:inset 0 0 0 1px var(--rs-green)}
+#lb-rosario .rs-schedule b{display:block;color:var(--rs-green);font:600 1.25rem/1.1 var(--rs-serif)}
+#lb-rosario .rs-schedule span{display:block;margin-top:5px;color:var(--rs-sub);font-size:.7rem;line-height:1.3}
+#lb-rosario .rs-tablist{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}
+#lb-rosario .rs-tab{min-height:42px;padding:8px 14px;border:1px solid var(--rs-border);border-radius:999px;background:var(--rs-paper);color:var(--rs-sub);font-size:.78rem;font-weight:700}
+#lb-rosario .rs-tab[aria-selected="true"]{border-color:var(--rs-green);background:var(--rs-green);color:#fff}
+#lb-rosario .rs-mystery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#lb-rosario .rs-mystery{padding:17px;border:1px solid var(--rs-border);border-radius:12px;background:var(--rs-paper)}
+#lb-rosario .rs-mystery .rs-number{color:var(--rs-gold);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#lb-rosario .rs-mystery h3{margin:5px 0 6px;color:var(--rs-green);font-size:1.36rem}
+#lb-rosario .rs-mystery .rs-scripture{display:inline-block;margin:0 0 8px;padding:3px 9px;border-radius:999px;background:var(--rs-paper2);color:var(--rs-gold);font-size:.7rem;font-weight:700}
+#lb-rosario .rs-mystery p{margin:0 0 7px;color:var(--rs-sub);font-size:.81rem}
+#lb-rosario .rs-mystery .rs-fruit{margin:0;color:var(--rs-text);font-size:.75rem}
+#lb-rosario .rs-mystery .rs-fruit b{color:var(--rs-green)}
+#lb-rosario details.rs-prayer{margin:0 0 10px;border:1px solid var(--rs-border);border-radius:11px;background:var(--rs-paper);overflow:hidden}
+#lb-rosario details.rs-prayer summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;cursor:pointer;list-style:none;color:var(--rs-text);font-weight:700;font-size:.88rem}
+#lb-rosario details.rs-prayer summary::-webkit-details-marker{display:none}
+#lb-rosario details.rs-prayer summary:after{content:'+';color:var(--rs-green);font-size:1.3rem;font-weight:500}
+#lb-rosario details.rs-prayer[open] summary:after{content:'−'}
+#lb-rosario .rs-prayer-body{padding:0 17px 17px;border-top:1px solid var(--rs-border)}
+#lb-rosario .rs-prayer-body p{margin:13px 0 0;color:var(--rs-text);font-family:var(--rs-serif);font-size:1.14rem;line-height:1.55}
+#lb-rosario .rs-prayer-body .rs-note{color:var(--rs-sub);font:400 .78rem/1.55 var(--rs-sans)}
+#lb-rosario .rs-litany-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:13px 0 10px;padding:11px 13px;border-radius:9px;background:var(--rs-paper2);color:var(--rs-sub);font-size:.78rem}
+#lb-rosario .rs-litany-intro strong{color:var(--rs-green)}
+#lb-rosario .rs-litany-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#lb-rosario .rs-litany-group{padding:16px;border:1px solid var(--rs-border);border-radius:12px;background:var(--rs-paper)}
+#lb-rosario .rs-litany-group h3{margin:0 0 9px;color:var(--rs-gold);font-size:1.2rem}
+#lb-rosario .rs-litany-group ul{margin:0;padding:0;list-style:none}
+#lb-rosario .rs-litany-group li{padding:6px 0;border-bottom:1px solid var(--rs-border);font-size:.82rem;line-height:1.45}
+#lb-rosario .rs-litany-group li:last-child{border-bottom:0}
+#lb-rosario .rs-response{display:block;margin-top:2px;color:var(--rs-green);font-size:.73rem;font-weight:700}
+#lb-rosario .rs-guide-shell{border:1px solid var(--rs-border);border-radius:15px;background:var(--rs-paper);box-shadow:0 4px 18px var(--rs-shadow);overflow:hidden}
+#lb-rosario .rs-guide-settings{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:17px;border-bottom:1px solid var(--rs-border);background:var(--rs-paper2)}
+#lb-rosario .rs-guide-settings label{display:flex;align-items:center;gap:8px;color:var(--rs-text);font-size:.78rem;font-weight:600}
+#lb-rosario .rs-guide-settings select{min-height:42px;max-width:100%;padding:7px 10px;border:1px solid var(--rs-border);border-radius:8px;background:var(--rs-paper);color:var(--rs-text)}
+#lb-rosario .rs-guide-settings input[type="text"]{width:min(320px,100%);min-height:42px;padding:8px 10px;border:1px solid var(--rs-border);border-radius:8px;background:var(--rs-paper);color:var(--rs-text)}
+#lb-rosario .rs-guide-settings .rs-check{display:flex;align-items:center;gap:7px}
+#lb-rosario .rs-guide-settings input{accent-color:var(--rs-green)}
+#lb-rosario .rs-guide-stage{padding:clamp(18px,4vw,34px)}
+#lb-rosario .rs-guide-progress{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--rs-sub);font-size:.72rem;font-weight:700}
+#lb-rosario .rs-progress-track{height:6px;flex:1;overflow:hidden;border-radius:999px;background:var(--rs-paper2)}
+#lb-rosario .rs-progress-fill{height:100%;width:0;border-radius:inherit;background:var(--rs-green);transition:width .25s ease}
+#lb-rosario .rs-guide-stage h3{margin:0 0 8px;color:var(--rs-green);font-size:clamp(1.55rem,4vw,2.1rem)}
+#lb-rosario .rs-guide-stage .rs-guide-kicker{display:block;margin-bottom:4px;color:var(--rs-gold);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#lb-rosario .rs-guide-text{max-width:760px;margin:0;color:var(--rs-text);font:400 clamp(1.08rem,2.7vw,1.38rem)/1.65 var(--rs-serif);white-space:pre-line}
+#lb-rosario .rs-guide-hint{margin:14px 0 0;color:var(--rs-sub);font-size:.78rem}
+#lb-rosario .rs-guide-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:24px}
+#lb-rosario .rs-beads{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+#lb-rosario .rs-bead{display:grid;width:39px;height:39px;place-items:center;border:1px solid var(--rs-border);border-radius:50%;background:var(--rs-paper);color:var(--rs-sub);font-size:.72rem;font-weight:700}
+#lb-rosario .rs-bead.is-done{border-color:var(--rs-green);background:var(--rs-green);color:#fff}
+#lb-rosario .rs-guide-footnote{margin:0;padding:13px 17px;border-top:1px solid var(--rs-border);color:var(--rs-sub);font-size:.74rem}
+#lb-rosario .rs-intention{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+#lb-rosario .rs-intention input{flex:1 1 200px;min-height:43px;padding:8px 12px;border:1px solid var(--rs-border);border-radius:8px;background:var(--rs-paper);color:var(--rs-text)}
+#lb-rosario .rs-intention p{flex-basis:100%;margin:0;color:var(--rs-sub);font-size:.75rem}
+#lb-rosario .rs-source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+#lb-rosario .rs-source-list a{display:block;padding:11px 13px;border:1px solid var(--rs-border);border-radius:9px;background:var(--rs-paper);color:var(--rs-green-dark);font-size:.78rem;font-weight:600}
+#lb-rosario .rs-footer-note{margin-top:14px;color:var(--rs-sub);font-size:.73rem}
+#lb-rosario .rs-sticky-mobile{display:none}
+#lb-rosario.rs-prayer-mode .rs-masthead,#lb-rosario.rs-prayer-mode .rs-hero,#lb-rosario.rs-prayer-mode .rs-nav,#lb-rosario.rs-prayer-mode #entenda,#lb-rosario.rs-prayer-mode #como-rezar,#lb-rosario.rs-prayer-mode #intencoes,#lb-rosario.rs-prayer-mode #mistérios,#lb-rosario.rs-prayer-mode #orações,#lb-rosario.rs-prayer-mode #ladainha,#lb-rosario.rs-prayer-mode #outras-oracoes,#lb-rosario.rs-prayer-mode #fontes{display:none!important}
+#lb-rosario.rs-prayer-mode .rs-shell{max-width:900px;padding-top:14px}
+#lb-rosario.rs-prayer-mode #guia{margin-top:0}
+#lb-rosario.rs-prayer-mode .rs-sticky-mobile{display:block;margin:0 0 10px;text-align:right}
+@media(max-width:900px){#lb-rosario .rs-hero{grid-template-columns:1fr}.rs-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}#lb-rosario .rs-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#lb-rosario .rs-shell{padding:0 16px 80px}#lb-rosario .rs-masthead{padding:12px 0}#lb-rosario .rs-brand{font-size:1.2rem}#lb-rosario .rs-hero{margin-top:13px}#lb-rosario .rs-hero-main{padding:27px 20px;border-left-width:4px;border-radius:13px}#lb-rosario .rs-hero-main:after{right:-15%;top:-26px;font-size:12rem}#lb-rosario h1{font-size:clamp(2.5rem,12vw,3.5rem)}#lb-rosario .rs-today{padding:17px}#lb-rosario .rs-section{margin-top:23px}#lb-rosario .rs-grid-2,#lb-rosario .rs-grid-3,#lb-rosario .rs-mystery-grid,#lb-rosario .rs-litany-grid,#lb-rosario .rs-source-list{grid-template-columns:1fr}#lb-rosario .rs-step-list{grid-template-columns:1fr 1fr;gap:8px}#lb-rosario .rs-step{min-height:112px;padding:14px 10px 12px 43px}#lb-rosario .rs-schedule{grid-template-columns:1fr 1fr;gap:8px}#lb-rosario .rs-schedule button{min-height:89px;padding:11px 9px}#lb-rosario .rs-card{padding:15px;border-radius:12px}#lb-rosario .rs-guide-settings{align-items:stretch;flex-direction:column;padding:13px}#lb-rosario .rs-guide-settings label{align-items:flex-start;flex-direction:column}#lb-rosario .rs-guide-settings select{width:100%}#lb-rosario .rs-guide-settings .rs-check{flex-direction:row;align-items:center}#lb-rosario .rs-guide-stage{padding:20px 16px}#lb-rosario .rs-guide-actions .rs-btn{flex:1 1 135px}#lb-rosario .rs-bead{width:36px;height:36px}#lb-rosario .rs-nav{margin-inline:-16px;padding-inline:16px}#lb-rosario .rs-sticky-mobile{display:block}}
+@media(max-width:380px){#lb-rosario .rs-shell{padding-inline:12px}#lb-rosario .rs-tools .rs-icon-btn{min-width:36px;padding:7px 9px}#lb-rosario .rs-step-list{grid-template-columns:1fr}#lb-rosario .rs-schedule button{min-height:84px}#lb-rosario .rs-nav{margin-inline:-12px;padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){#lb-rosario *,#lb-rosario *::before,#lb-rosario *::after{scroll-behavior:auto!important;transition-duration:.001ms!important;animation-duration:.001ms!important}}
+@media print{#lb-rosario{background:#fff!important;color:#111!important}#lb-rosario .rs-masthead,#lb-rosario .rs-nav,#lb-rosario .rs-hero-actions,#lb-rosario .rs-guide-settings,#lb-rosario .rs-guide-actions,#lb-rosario .rs-sticky-mobile{display:none!important}#lb-rosario .rs-shell{max-width:none;padding:0}#lb-rosario .rs-card,#lb-rosario .rs-mystery,#lb-rosario .rs-litany-group,#lb-rosario details.rs-prayer{break-inside:avoid;box-shadow:none}#lb-rosario details.rs-prayer:not([open]) .rs-prayer-body{display:block!important}#lb-rosario .rs-section{break-before:auto}}
+/* Neutraliza contêineres fixos de alguns temas Blogger em telefones sem alterar o desktop. */
+html.lb-rosario-mobile,html.lb-rosario-mobile body{min-width:0!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-x:clip!important}
+html.lb-rosario-mobile .content-outer,html.lb-rosario-mobile .content-fauxcolumn-outer,html.lb-rosario-mobile .region-inner,html.lb-rosario-mobile .main-inner,html.lb-rosario-mobile .content-inner,html.lb-rosario-mobile .main-outer,html.lb-rosario-mobile .columns-inner,html.lb-rosario-mobile .column-center-outer,html.lb-rosario-mobile .column-center-inner,html.lb-rosario-mobile .post-outer,html.lb-rosario-mobile .post-body{box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important}
+</style>
+<div id="lb-rosario">
+  <div class="rs-shell">
+    <header class="rs-masthead">
+      <a class="rs-brand" href="https://liturgia-br.blogspot.com/p/home.html" aria-label="Liturgia.br, voltar à página inicial">Liturgia<span>.br</span><small>Pax Vobiscum · oração e formação</small></a>
+      <div class="rs-tools">
+        <button class="rs-icon-btn" id="rsTextDown" type="button" aria-label="Diminuir o tamanho do texto">A−</button>
+        <button class="rs-icon-btn" id="rsTextUp" type="button" aria-label="Aumentar o tamanho do texto">A+</button>
+        <button class="rs-icon-btn" id="rsTheme" type="button" aria-label="Alternar tema claro ou escuro">◐</button>
+        <button class="rs-icon-btn" id="rsShare" type="button" aria-label="Compartilhar esta página">Compartilhar</button>
+      </div>
+    </header>
+
+    <section class="rs-hero" aria-labelledby="rsTitle">
+      <div class="rs-hero-main">
+        <div class="rs-hero-copy">
+          <span class="rs-eyebrow">Escola de oração · contemplar Cristo com Maria</span>
+          <h1 id="rsTitle">Santo Rosário</h1>
+          <p>Um roteiro completo para rezar o terço ou percorrer as quatro coroas do Rosário. Encontre as orações, os vinte mistérios, a jaculatória de Fátima e a Ladainha de Nossa Senhora — com um guia interativo para acompanhar cada dezena.</p>
+          <div class="rs-hero-actions">
+            <a class="rs-btn" href="#guia">Começar a rezar <span aria-hidden="true">→</span></a>
+            <a class="rs-btn secondary" href="#mistérios">Conhecer os mistérios</a>
+          </div>
+        </div>
+      </div>
+      <aside class="rs-today" aria-live="polite">
+        <span class="rs-date" id="rsTodayDate">Hoje na oração</span>
+        <h2 id="rsTodayGroup">Mistérios do dia</h2>
+        <p id="rsTodayDays">Carregando o calendário semanal…</p>
+        <label for="rsDaySelect" class="rs-date" style="margin-top:12px">Consultar outro dia</label>
+        <select id="rsDaySelect" aria-label="Escolher dia da semana">
+          <option value="0">Domingo</option><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option>
+        </select>
+      </aside>
+    </section>
+
+    <nav class="rs-nav" aria-label="Nesta página">
+      <a href="#entenda">Terço e Rosário</a><a href="#como-rezar">Como rezar</a><a href="#guia">Rezar agora</a><a href="#intencoes">Intenções</a><a href="#mistérios">Os 20 mistérios</a><a href="#orações">Orações completas</a><a href="#ladainha">Ladainha</a>
+    </nav>
+
+    <section class="rs-section" id="entenda" aria-labelledby="rsUnderstandTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsUnderstandTitle"><span class="rs-mark">✦</span> Terço e Rosário</h2><p class="rs-lede">O Rosário é uma oração cristológica e contemplativa: com Maria, percorremos os acontecimentos da vida de Jesus. São João Paulo II o descreveu como uma oração simples na forma e profunda na contemplação.</p></header>
+      <div class="rs-grid-2">
+        <article class="rs-card"><h3>O terço</h3><p>É a oração de uma coroa com cinco dezenas: meditamos cinco mistérios, rezando em cada um um Pai-Nosso, dez Ave-Marias e um Glória ao Pai. A jaculatória de Fátima é uma invocação devocional muito difundida e pode ser acrescentada após cada dezena.</p><p>Na prática mais comum, rezamos a coroa indicada para o dia da semana. A escolha pode ser adaptada por motivo pastoral, litúrgico ou pessoal.</p></article>
+        <article class="rs-card"><h3>O Rosário completo</h3><p>O conjunto tradicional contempla vinte mistérios, organizados em quatro coroas: gozosos, luminosos, dolorosos e gloriosos. Cada coroa tem cinco dezenas. Pode-se rezar o conjunto ao longo dos dias ou, se desejar, rezar as quatro coroas em sequência.</p><p>O Vaticano apresenta a distribuição semanal como orientação, não como obrigação que limite a liberdade de meditação.</p></article>
+      </div>
+      <div class="rs-callout" style="margin-top:12px"><strong>Importante:</strong> a oração não é uma corrida de contagem. Anuncie o mistério, faça uma breve pausa e procure contemplar o Evangelho enquanto reza. O centro de cada dezena é Jesus Cristo.</div>
+    </section>
+
+    <section class="rs-section" id="como-rezar" aria-labelledby="rsHowTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsHowTitle"><span class="rs-mark">✦</span> Como rezar o terço</h2><p class="rs-lede">Este roteiro reúne a forma popular de oração usada no Brasil e as orientações de recitação do Vaticano. Oferecimento, ato de contrição, Credo e três Ave-Marias são práticas tradicionais de abertura; pode haver variações legítimas.</p></header>
+      <div class="rs-step-list" aria-label="Etapas do terço">
+        <div class="rs-step"><b>Preparação</b><span>Faça o sinal da Cruz. Apresente a intenção e, se desejar, reze o oferecimento e o ato de contrição.</span></div>
+        <div class="rs-step"><b>Orações iniciais</b><span>Na cruz, reze o Credo. Na primeira conta grande, o Pai-Nosso. Nas três pequenas, três Ave-Marias; conclua com o Glória.</span></div>
+        <div class="rs-step"><b>Anuncie o mistério</b><span>Leia o título e a referência bíblica. Faça silêncio breve e ofereça a dezena por uma intenção.</span></div>
+        <div class="rs-step"><b>Reze a dezena</b><span>Um Pai-Nosso, dez Ave-Marias, um Glória ao Pai e, se desejar, a jaculatória de Fátima.</span></div>
+        <div class="rs-step"><b>Repita cinco vezes</b><span>Contemple os cinco mistérios da coroa do dia. Em cada dezena, mantenha a meditação em Cristo.</span></div>
+        <div class="rs-step"><b>Conclusão mariana</b><span>Reze a Salve-Rainha. Pode acrescentar o agradecimento e a Ladainha Lauretana, conforme o costume.</span></div>
+        <div class="rs-step"><b>Encerre</b><span>Faça o sinal da Cruz. A oração a São Miguel ou a consagração mariana são devoções opcionais.</span></div>
+        <div class="rs-step"><b>Se for o Rosário completo</b><span>Percorra as quatro coroas, totalizando vinte dezenas. As orações de abertura e encerramento são feitas uma vez.</span></div>
+      </div>
+      <div class="rs-section" style="margin-top:16px">
+        <div class="rs-schedule" id="rsSchedule" aria-label="Distribuição semanal dos mistérios">
+          <button type="button" data-group="gloriosos"><b>Gloriosos</b><span>Domingo e quarta-feira</span></button>
+          <button type="button" data-group="gozosos"><b>Gozosos</b><span>Segunda-feira e sábado</span></button>
+          <button type="button" data-group="dolorosos"><b>Dolorosos</b><span>Terça e sexta-feira</span></button>
+          <button type="button" data-group="luminosos"><b>Luminosos</b><span>Quinta-feira</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-section" id="guia" aria-labelledby="rsGuideTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsGuideTitle"><span class="rs-mark">✦</span> Rezar agora</h2><p class="rs-lede">O guia mostra uma oração por vez e acompanha as dez Ave-Marias de cada dezena. Você controla o ritmo; nada é reproduzido automaticamente.</p></header>
+      <div class="rs-guide-shell">
+        <div class="rs-guide-settings" id="rsGuideSettings">
+          <label for="rsMode">Escolha o percurso
+            <select id="rsMode"><option value="today">Terço de hoje · 5 dezenas</option><option value="full">Rosário completo · 20 dezenas</option><option value="choose">Terço de outra coroa · 5 dezenas</option></select>
+          </label>
+          <label id="rsGroupPickerLabel" for="rsGroupPicker" hidden>Escolha a coroa
+            <select id="rsGroupPicker"><option value="gozosos">Mistérios gozosos</option><option value="luminosos">Mistérios luminosos</option><option value="dolorosos">Mistérios dolorosos</option><option value="gloriosos">Mistérios gloriosos</option></select>
+          </label>
+          <label class="rs-check"><input type="checkbox" id="rsIncludeFatima" checked> Incluir a jaculatória de Fátima após cada dezena</label>
+          <label class="rs-check"><input type="checkbox" id="rsIncludeLitany"> Incluir a Ladainha completa no encerramento</label>
+          <label class="rs-check"><input type="checkbox" id="rsIncludeMichael"> Incluir a oração a São Miguel no encerramento</label>
+          <label for="rsIntentionInput">Minha intenção, se desejar
+            <input type="text" id="rsIntentionInput" maxlength="180" placeholder="Escreva uma intenção pessoal (opcional)" autocomplete="off">
+          </label>
+          <button type="button" class="rs-btn" id="rsStart">Iniciar o guia</button>
+          <button type="button" class="rs-btn secondary" id="rsPrayerMode">Modo oração</button>
+        </div>
+        <div id="rsGuidePanel" hidden>
+          <div class="rs-guide-stage" id="rsGuideStage" aria-live="polite"></div>
+          <p class="rs-guide-footnote">O acompanhamento é feito apenas neste navegador e não salva suas intenções nem seu progresso em um servidor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-section" id="intencoes" aria-labelledby="rsIntentionTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsIntentionTitle"><span class="rs-mark">✦</span> Intenções para oferecer</h2><p class="rs-lede">Antes de começar, faça um momento de silêncio. Você pode oferecer o Rosário por uma necessidade concreta, pela Igreja ou por alguém que confia à oração.</p></header>
+      <div class="rs-card"><ul style="margin:0;padding-left:1.2rem;color:var(--rs-sub);font-size:.88rem;line-height:1.9"><li>Pela Igreja, pelo Papa, pelos bispos, sacerdotes, diáconos e todo o povo de Deus.</li><li>Pelas vocações sacerdotais, religiosas e missionárias.</li><li>Pela paz no mundo e pelo fim das guerras.</li><li>Pelas famílias, pelos doentes, pelos pobres e por todos os que sofrem.</li><li>Pelas almas dos fiéis defuntos e por aqueles que mais necessitam de oração.</li><li>Pelas intenções particulares que trazemos no coração.</li></ul><p style="margin:12px 0 0;color:var(--rs-gold);font:italic 1.1rem var(--rs-serif)">Faça agora uma breve pausa para apresentar sua intenção.</p></div>
+    </section>
+
+    <section class="rs-section" id="mistérios" aria-labelledby="rsMysteryTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsMysteryTitle"><span class="rs-mark">✦</span> Os vinte mistérios</h2><p class="rs-lede">Cada título vem acompanhado de uma referência bíblica para a leitura e de uma breve proposta de meditação. As referências ajudam a encontrar o texto na Bíblia; não substituem a leitura orante da passagem.</p></header>
+      <div class="rs-tablist" role="tablist" aria-label="Grupos de mistérios">
+        <button class="rs-tab" role="tab" id="tab-gozosos" aria-controls="panel-mysteries" aria-selected="true" data-group="gozosos">Gozosos</button>
+        <button class="rs-tab" role="tab" id="tab-luminosos" aria-controls="panel-mysteries" aria-selected="false" data-group="luminosos">Luminosos</button>
+        <button class="rs-tab" role="tab" id="tab-dolorosos" aria-controls="panel-mysteries" aria-selected="false" data-group="dolorosos">Dolorosos</button>
+        <button class="rs-tab" role="tab" id="tab-gloriosos" aria-controls="panel-mysteries" aria-selected="false" data-group="gloriosos">Gloriosos</button>
+      </div>
+      <div class="rs-callout" id="rsMysteryDays" style="margin-bottom:12px" aria-live="polite"></div>
+      <div id="panel-mysteries" class="rs-mystery-grid" role="tabpanel" aria-labelledby="tab-gozosos"></div>
+    </section>
+
+    <section class="rs-section" id="orações" aria-labelledby="rsPrayerTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsPrayerTitle"><span class="rs-mark">✦</span> Orações completas</h2><p class="rs-lede">Abra cada oração para rezar ou consultar. As fórmulas devocionais podem apresentar pequenas variações de tradução entre livros e comunidades; os textos abaixo formam um roteiro tradicional em português.</p></header>
+      <details class="rs-prayer"><summary>Sinal da Cruz e oferecimento</summary><div class="rs-prayer-body"><p><strong>Pelo sinal da Santa Cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém.</strong></p><p><strong>Oferecimento do Rosário</strong><br>Divino Jesus, nós vos oferecemos este Rosário que vamos rezar, meditando nos mistérios da nossa Redenção. Concedei-nos, por intercessão da Virgem Maria, vossa Mãe Santíssima, as virtudes de que precisamos para bem rezá-lo e a graça de vivermos segundo o Evangelho. Amém.</p><p class="rs-note">Também se pode iniciar apenas com a fórmula breve: “Em nome do Pai, e do Filho, e do Espírito Santo. Amém.”</p></div></details>
+      <details class="rs-prayer"><summary>Invocação inicial do roteiro do Vaticano</summary><div class="rs-prayer-body"><p>Ó Deus, vinde em nosso auxílio. Senhor, socorrei-nos e salvai-nos. Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.</p><p class="rs-note">Esta invocação pode ser rezada no início do Rosário, depois do sinal da Cruz.</p></div></details>
+      <details class="rs-prayer"><summary>Ato de contrição (opcional)</summary><div class="rs-prayer-body"><p>Meu Deus, eu me arrependo de todo o coração de vos ter ofendido, porque sois tão bom e amável. Prometo, com a vossa graça, esforçar-me para não mais pecar. Meu Jesus, misericórdia. Amém.</p></div></details>
+      <details class="rs-prayer"><summary>Creio — Símbolo dos Apóstolos</summary><div class="rs-prayer-body"><p>Creio em Deus Pai todo-poderoso, criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus; está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna. Amém.</p></div></details>
+      <details class="rs-prayer"><summary>Pai-Nosso</summary><div class="rs-prayer-body"><p>Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p></div></details>
+      <details class="rs-prayer"><summary>Ave-Maria</summary><div class="rs-prayer-body"><p>Ave-Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.</p></div></details>
+      <details class="rs-prayer"><summary>Glória ao Pai</summary><div class="rs-prayer-body"><p>Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.</p></div></details>
+      <details class="rs-prayer"><summary>Jaculatória de Fátima (após cada dezena, opcional)</summary><div class="rs-prayer-body"><p>Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno; levai as almas todas para o Céu, especialmente as que mais precisarem.</p><p class="rs-note">É uma invocação devocional muito difundida após cada dezena. O roteiro do Vaticano também permite acrescentar uma invocação à escolha.</p></div></details>
+      <details class="rs-prayer"><summary>Salve-Rainha</summary><div class="rs-prayer-body"><p>Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.</p></div></details>
+      <details class="rs-prayer"><summary>Agradecimento do Rosário</summary><div class="rs-prayer-body"><p>Infinitas graças vos damos, soberana Rainha, pelos benefícios que todos os dias recebemos de vossas mãos liberais. Dignai-vos, agora e para sempre, tomar-nos debaixo do vosso poderoso amparo e, para mais vos obrigar, vos saudamos com uma Salve-Rainha.</p></div></details>
+      <details class="rs-prayer"><summary>Consagração a Nossa Senhora (opcional)</summary><div class="rs-prayer-body"><p>Ó minha Senhora e minha Mãe, eu me ofereço todo(a) a vós e, em prova da minha devoção para convosco, vos consagro, neste dia, os meus olhos, os meus ouvidos, a minha boca, o meu coração e inteiramente todo o meu ser. E, porque assim sou vosso(a), ó incomparável Mãe, guardai-me e defendei-me como coisa e propriedade vossa. Amém.</p></div></details>
+    </section>
+
+    <section class="rs-section" id="ladainha" aria-labelledby="rsLitanyTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsLitanyTitle"><span class="rs-mark">✦</span> Ladainha de Nossa Senhora</h2><p class="rs-lede">A Ladainha Lauretana é uma súplica responsorial. Uma pessoa proclama cada invocação; todos respondem conforme indicado. Pode ser rezada ao final do Rosário ou em outro momento de oração mariana.</p></header>
+      <div class="rs-litany-intro"><span><strong>Resposta inicial:</strong> tende piedade de nós.</span><span><strong>Resposta às invocações de Maria:</strong> rogai por nós.</span></div>
+      <div class="rs-litany-grid">
+        <section class="rs-litany-group"><h3>Súplica à Santíssima Trindade</h3><ul>
+          <li>Senhor, tende piedade de nós.<span class="rs-response">Todos: Senhor, tende piedade de nós.</span></li>
+          <li>Cristo, tende piedade de nós.<span class="rs-response">Todos: Cristo, tende piedade de nós.</span></li>
+          <li>Senhor, tende piedade de nós.<span class="rs-response">Todos: Senhor, tende piedade de nós.</span></li>
+          <li>Cristo, ouvi-nos.<span class="rs-response">Todos: Cristo, atendei-nos.</span></li>
+          <li>Deus Pai do céu.<span class="rs-response">Todos: Tende piedade de nós.</span></li>
+          <li>Deus Filho, Redentor do mundo.<span class="rs-response">Todos: Tende piedade de nós.</span></li>
+          <li>Deus Espírito Santo.<span class="rs-response">Todos: Tende piedade de nós.</span></li>
+          <li>Santíssima Trindade, que sois um só Deus.<span class="rs-response">Todos: Tende piedade de nós.</span></li>
+        </ul></section>
+        <section class="rs-litany-group"><h3>Mãe de Deus</h3><ul>
+          <li>Santa Maria.<span class="rs-response">Todos: Rogai por nós.</span></li><li>Santa Mãe de Deus.</li><li>Santa Virgem das virgens.</li><li>Mãe de Cristo.</li><li>Mãe da Igreja.</li><li>Mãe de misericórdia.</li><li>Mãe da divina graça.</li><li>Mãe da esperança.</li><li>Mãe puríssima.</li><li>Mãe castíssima.</li><li>Mãe sempre virgem.</li><li>Mãe imaculada.</li><li>Mãe digna de amor.</li><li>Mãe admirável.</li><li>Mãe do bom conselho.</li><li>Mãe do Criador.</li><li>Mãe do Salvador.</li>
+        </ul><p class="rs-note">A resposta “Rogai por nós” é dita por todos após cada invocação acima.</p></section>
+        <section class="rs-litany-group"><h3>Virgem e imagens de perfeição</h3><ul>
+          <li>Virgem prudentíssima.<span class="rs-response">Todos: Rogai por nós.</span></li><li>Virgem venerável.</li><li>Virgem louvável.</li><li>Virgem poderosa.</li><li>Virgem clemente.</li><li>Virgem fiel.</li><li>Espelho de perfeição.</li><li>Sede da Sabedoria.</li><li>Fonte de nossa alegria.</li><li>Vaso espiritual.</li><li>Tabernáculo da eterna glória.</li><li>Moradia consagrada a Deus.</li><li>Rosa mística.</li><li>Torre de Davi.</li><li>Torre de marfim.</li><li>Casa de ouro.</li><li>Arca da aliança.</li><li>Porta do céu.</li><li>Estrela da manhã.</li>
+        </ul><p class="rs-note">A resposta “Rogai por nós” é dita por todos após cada invocação acima.</p></section>
+        <section class="rs-litany-group"><h3>Saúde e auxílio</h3><ul>
+          <li>Saúde dos enfermos.<span class="rs-response">Todos: Rogai por nós.</span></li><li>Refúgio dos pecadores.</li><li>Socorro dos migrantes.</li><li>Consoladora dos aflitos.</li><li>Auxílio dos cristãos.</li>
+        </ul><p class="rs-note">A resposta “Rogai por nós” é dita por todos após cada invocação acima.</p></section>
+        <section class="rs-litany-group"><h3>Rainha de todos os Santos</h3><ul>
+          <li>Rainha dos Anjos.<span class="rs-response">Todos: Rogai por nós.</span></li><li>Rainha dos Patriarcas.</li><li>Rainha dos Profetas.</li><li>Rainha dos Apóstolos.</li><li>Rainha dos Mártires.</li><li>Rainha dos confessores da fé.</li><li>Rainha das Virgens.</li><li>Rainha de todos os Santos.</li><li>Rainha concebida sem pecado original.</li><li>Rainha assunta ao céu.</li><li>Rainha do santo Rosário.</li><li>Rainha da paz.</li>
+        </ul><p class="rs-note">A resposta “Rogai por nós” é dita por todos após cada invocação acima.</p></section>
+        <section class="rs-litany-group"><h3>Cordeiro de Deus</h3><ul>
+          <li>Cordeiro de Deus, que tirais os pecados do mundo.<span class="rs-response">Todos: Perdoai-nos, Senhor.</span></li>
+          <li>Cordeiro de Deus, que tirais os pecados do mundo.<span class="rs-response">Todos: Ouvi-nos, Senhor.</span></li>
+          <li>Cordeiro de Deus, que tirais os pecados do mundo.<span class="rs-response">Todos: Tende piedade de nós.</span></li>
+          <li>Rogai por nós, Santa Mãe de Deus.<span class="rs-response">Todos: Para que sejamos dignos das promessas de Cristo.</span></li>
+        </ul></section>
+      </div>
+      <details class="rs-prayer" style="margin-top:12px"><summary>Oração conclusiva do Rosário</summary><div class="rs-prayer-body"><p><strong>Oremos.</strong><br>Ó Deus, cujo Unigênito, por sua vida, morte e ressurreição, nos alcançou o prêmio da salvação eterna, concedei-nos, nós vos pedimos, que, meditando estes mistérios do Santíssimo Rosário da Bem-aventurada Virgem Maria, imitemos o que eles contêm e alcancemos o que prometem. Por Cristo, nosso Senhor. Amém.</p></div></details>
+    </section>
+
+    <section class="rs-section" id="outras-oracoes" aria-labelledby="rsOtherTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsOtherTitle"><span class="rs-mark">✦</span> Outras orações devocionais</h2><p class="rs-lede">Podem ser acrescentadas conforme o costume pessoal ou comunitário; não substituem as orações próprias da dezena.</p></header>
+      <details class="rs-prayer"><summary>Oração a São Miguel Arcanjo (opcional)</summary><div class="rs-prayer-body"><p>São Miguel Arcanjo, defendei-nos no combate; sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos; e vós, Príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Amém.</p></div></details>
+      <details class="rs-prayer"><summary>Invocação: “Ó Maria concebida sem pecado” (opcional)</summary><div class="rs-prayer-body"><p>Ó Maria, concebida sem pecado, rogai por nós, que recorremos a vós.</p></div></details>
+      <div class="rs-callout">As jaculatórias são breves invocações. Não há uma única lista universal que precise ser recitada integralmente. A oração de Fátima é a mais difundida para o fim de cada dezena; outras invocações podem ser usadas com liberdade e reverência.</div>
+    </section>
+
+    <section class="rs-section" id="fontes" aria-labelledby="rsSourcesTitle">
+      <header class="rs-section-head"><h2 class="rs-section-title" id="rsSourcesTitle"><span class="rs-mark">✦</span> Fontes e orientação</h2><p class="rs-lede">A distribuição dos mistérios, a estrutura de meditação e a Ladainha foram conferidas em fontes da Santa Sé. O roteiro popular de abertura e a jaculatória de Fátima foram comparados com material da CNBB.</p></header>
+      <ul class="rs-source-list">
+        <li><a href="https://www.vatican.va/special/rosary/documents/misteri_po.html" target="_blank" rel="noopener noreferrer">Vaticano · Os Mistérios do Santo Rosário</a></li>
+        <li><a href="https://www.vatican.va/special/rosary/documents/litanie-lauretane_po.html" target="_blank" rel="noopener noreferrer">Vaticano · Ladainha de Nossa Senhora</a></li>
+        <li><a href="https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html" target="_blank" rel="noopener noreferrer">São João Paulo II · Rosarium Virginis Mariae</a></li>
+        <li><a href="https://cnbbne3.org.br/aprenda-a-rezar-o-santo-rosario/" target="_blank" rel="noopener noreferrer">CNBB Regional Nordeste 3 · Aprenda a rezar o Santo Rosário</a></li>
+      </ul>
+      <p class="rs-footer-note">A ordem semanal é uma orientação tradicional. A carta apostólica *Rosarium Virginis Mariae*, n. 38, reconhece a possibilidade de adaptações pessoais, comunitárias e pastorais. As meditações e os frutos apresentados nesta página são sínteses catequéticas para ajudar a oração; leia a Sagrada Escritura para meditar cada passagem.</p>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var root=document.getElementById('lb-rosario');
+  if(!root)return;
+
+  var groups={
+    gozosos:{name:'Mistérios Gozosos',days:'Segundas-feiras e sábados',mysteries:[
+      ['A Anunciação do Anjo a Maria','Lc 1,26-38','Contemplamos o anúncio do Anjo Gabriel e o “sim” livre e confiante de Maria à vontade de Deus.','Humildade e disponibilidade para servir.'],
+      ['A Visitação de Maria a Isabel','Lc 1,39-56','Maria vai ao encontro de Isabel e leva consigo Jesus; sua presença se torna serviço e alegria.','Caridade e prontidão para servir o próximo.'],
+      ['O Nascimento de Jesus em Belém','Lc 2,1-7','O Filho de Deus nasce na simplicidade de Belém e se faz próximo dos pequenos.','Pobreza de espírito, simplicidade e acolhida.'],
+      ['A Apresentação de Jesus no Templo','Lc 2,22-40','Maria e José apresentam Jesus ao Senhor; Simeão reconhece nele a salvação prometida.','Obediência, oferta de si e fidelidade.'],
+      ['O Encontro de Jesus no Templo','Lc 2,41-52','Depois de procurá-lo com angústia, Maria e José encontram Jesus na casa do Pai.','Buscar a vontade de Deus e permanecer junto de Jesus.']
+    ]},
+    luminosos:{name:'Mistérios Luminosos',days:'Quintas-feiras',mysteries:[
+      ['O Batismo de Jesus no Jordão','Mt 3,13-17','Jesus entra nas águas; o Espírito desce sobre ele e o Pai o revela como Filho amado.','Gratidão pelo Batismo e docilidade ao Espírito.'],
+      ['A autorrevelação de Jesus nas Bodas de Caná','Jo 2,1-12','A pedido de Maria, Jesus realiza o primeiro sinal e manifesta a sua glória.','Confiança em Jesus e atenção às necessidades dos outros.'],
+      ['O Anúncio do Reino de Deus e o convite à conversão','Mc 1,14-15','Jesus proclama que o Reino está próximo e chama todos à conversão e à fé no Evangelho.','Conversão contínua e compromisso com o Reino.'],
+      ['A Transfiguração de Jesus','Lc 9,28-36','No monte, a glória de Jesus é manifestada aos discípulos, que são chamados a escutá-lo.','Escuta da Palavra e esperança na glória futura.'],
+      ['A Instituição da Eucaristia','Lc 22,14-20','Na Última Ceia, Jesus oferece seu Corpo e Sangue e deixa à Igreja o memorial de sua entrega.','Amor, adoração e vida eucarística.']
+    ]},
+    dolorosos:{name:'Mistérios Dolorosos',days:'Terças e sextas-feiras',mysteries:[
+      ['A Agonia de Jesus no Horto','Mt 26,36-46','No Getsêmani, Jesus reza em sua angústia e entrega sua vontade à vontade do Pai.','Confiança em Deus nas provações.'],
+      ['A Flagelação de Jesus','Mt 27,26','Jesus sofre a flagelação e assume, por amor, a violência do pecado humano.','Penitência, domínio de si e compaixão.'],
+      ['A Coroação de Espinhos','Mt 27,27-31','Os soldados zombam de Jesus, mas sua realeza se revela no amor humilde e fiel.','Humildade e firmeza diante das humilhações.'],
+      ['Jesus carrega a Cruz','Jo 19,16-17','Jesus caminha para o Calvário levando a cruz; nele contemplamos todos os que sofrem.','Paciência, perseverança e solidariedade.'],
+      ['A Crucifixão e Morte de Jesus','Lc 23,33-46','Na cruz, Jesus entrega a vida e perdoa; Maria permanece junto ao Filho.','Amor, perdão e fidelidade até o fim.']
+    ]},
+    gloriosos:{name:'Mistérios Gloriosos',days:'Quartas-feiras e domingos',mysteries:[
+      ['A Ressurreição de Jesus','Lc 24,1-6','O sepulcro está vazio: Jesus ressuscitou e venceu a morte. A esperança cristã nasce deste anúncio.','Fé e renovação da vida.'],
+      ['A Ascensão de Jesus ao Céu','Mc 16,19','O Ressuscitado é elevado ao céu; os discípulos são enviados como testemunhas.','Esperança e desejo dos bens eternos.'],
+      ['A Vinda do Espírito Santo','At 2,1-4','O Espírito Santo desce sobre Maria e os Apóstolos reunidos e os fortalece para a missão.','Abertura ao Espírito e coragem para testemunhar.'],
+      ['A Assunção de Maria','Lc 1,48-49; tradição da Igreja','Contemplamos Maria, unida plenamente à vitória de Cristo e elevada à glória de Deus.','Esperança na vida eterna e união com Deus.'],
+      ['A Coroação de Maria como Rainha do Céu e da Terra','Ap 12,1','A Igreja contempla Maria glorificada junto de Cristo, como sinal de esperança para o povo de Deus.','Confiança na intercessão de Maria e perseverança.']
+    ]}
+  };
+  var days=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var groupForDay=['gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'];
+  var prayers={
+    cross:'Pelo sinal da Santa Cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém.',
+    opening:'Ó Deus, vinde em nosso auxílio. Senhor, socorrei-nos e salvai-nos. Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
+    offering:'Divino Jesus, nós vos oferecemos este Rosário que vamos rezar, meditando nos mistérios da nossa Redenção. Concedei-nos, por intercessão da Virgem Maria, vossa Mãe Santíssima, as virtudes de que precisamos para bem rezá-lo e a graça de vivermos segundo o Evangelho. Amém.',
+    contrition:'Meu Deus, eu me arrependo de todo o coração de vos ter ofendido, porque sois tão bom e amável. Prometo, com a vossa graça, esforçar-me para não mais pecar. Meu Jesus, misericórdia. Amém.',
+    creed:'Creio em Deus Pai todo-poderoso, criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus; está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna. Amém.',
+    father:'Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.',
+    hail:'Ave-Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.',
+    glory:'Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
+    fatima:'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno; levai as almas todas para o Céu, especialmente as que mais precisarem.',
+    hailQueen:'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.',
+    thanks:'Infinitas graças vos damos, soberana Rainha, pelos benefícios que todos os dias recebemos de vossas mãos liberais. Dignai-vos, agora e para sempre, tomar-nos debaixo do vosso poderoso amparo e, para mais vos obrigar, vos saudamos com uma Salve-Rainha.',
+    final:'Ó Deus, cujo Unigênito, por sua vida, morte e ressurreição, nos alcançou o prêmio da salvação eterna, concedei-nos, nós vos pedimos, que, meditando estes mistérios do Santíssimo Rosário da Bem-aventurada Virgem Maria, imitemos o que eles contêm e alcancemos o que prometem. Por Cristo, nosso Senhor. Amém.',
+    michael:'São Miguel Arcanjo, defendei-nos no combate; sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos; e vós, Príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Amém.'
+  };
+  var litanyGroups=[
+    {title:'Súplica à Santíssima Trindade',response:'Tende piedade de nós.',items:['Senhor, tende piedade de nós. — Senhor, tende piedade de nós.','Cristo, tende piedade de nós. — Cristo, tende piedade de nós.','Senhor, tende piedade de nós. — Senhor, tende piedade de nós.','Cristo, ouvi-nos. — Cristo, atendei-nos.','Deus Pai do céu.','Deus Filho, Redentor do mundo.','Deus Espírito Santo.','Santíssima Trindade, que sois um só Deus.']},
+    {title:'Mãe de Deus',response:'Rogai por nós.',items:['Santa Maria','Santa Mãe de Deus','Santa Virgem das virgens','Mãe de Cristo','Mãe da Igreja','Mãe de misericórdia','Mãe da divina graça','Mãe da esperança','Mãe puríssima','Mãe castíssima','Mãe sempre virgem','Mãe imaculada','Mãe digna de amor','Mãe admirável','Mãe do bom conselho','Mãe do Criador','Mãe do Salvador']},
+    {title:'Virgem e imagens de perfeição',response:'Rogai por nós.',items:['Virgem prudentíssima','Virgem venerável','Virgem louvável','Virgem poderosa','Virgem clemente','Virgem fiel','Espelho de perfeição','Sede da Sabedoria','Fonte de nossa alegria','Vaso espiritual','Tabernáculo da eterna glória','Moradia consagrada a Deus','Rosa mística','Torre de Davi','Torre de marfim','Casa de ouro','Arca da aliança','Porta do céu','Estrela da manhã']},
+    {title:'Saúde e auxílio',response:'Rogai por nós.',items:['Saúde dos enfermos','Refúgio dos pecadores','Socorro dos migrantes','Consoladora dos aflitos','Auxílio dos cristãos']},
+    {title:'Rainha de todos os Santos',response:'Rogai por nós.',items:['Rainha dos Anjos','Rainha dos Patriarcas','Rainha dos Profetas','Rainha dos Apóstolos','Rainha dos Mártires','Rainha dos confessores da fé','Rainha das Virgens','Rainha de todos os Santos','Rainha concebida sem pecado original','Rainha assunta ao céu','Rainha do santo Rosário','Rainha da paz']},
+    {title:'Cordeiro de Deus',response:'',items:['Cordeiro de Deus, que tirais os pecados do mundo. — Perdoai-nos, Senhor.','Cordeiro de Deus, que tirais os pecados do mundo. — Ouvi-nos, Senhor.','Cordeiro de Deus, que tirais os pecados do mundo. — Tende piedade de nós.','Rogai por nós, Santa Mãe de Deus. — Para que sejamos dignos das promessas de Cristo.']}
+  ];
+
+  function updateMobile(){
+    var media=!!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
+    var physical=window.screen&&Number(window.screen.width)>0&&Number(window.screen.width)<=760;
+    document.documentElement.classList.toggle('lb-rosario-mobile',media||physical);
+  }
+  document.querySelectorAll('meta[name="viewport"]').forEach(function(meta){meta.parentNode.removeChild(meta);});
+  var viewport=document.createElement('meta');viewport.name='viewport';viewport.content='width=device-width, initial-scale=1, viewport-fit=cover';document.head.appendChild(viewport);
+  updateMobile();window.addEventListener('resize',updateMobile,{passive:true});
+
+  function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function currentGroup(){var picker=root.querySelector('#rsDaySelect');return groupForDay[picker?Number(picker.value):new Date().getDay()];}
+  function renderGroup(key){
+    var group=groups[key];if(!group)return;
+    var panel=root.querySelector('#panel-mysteries');
+    panel.innerHTML=group.mysteries.map(function(m,i){return '<article class="rs-mystery"><span class="rs-number">'+(i+1)+'º mistério · '+esc(group.name)+'</span><h3>'+esc(m[0])+'</h3><span class="rs-scripture">'+esc(m[1])+'</span><p>'+esc(m[2])+'</p><p class="rs-fruit"><b>Fruto para meditar:</b> '+esc(m[3])+'</p></article>';}).join('');
+    root.querySelector('#rsMysteryDays').innerHTML='<strong>'+esc(group.name)+'.</strong> '+esc(group.days)+'. Em cada dezena: um Pai-Nosso, dez Ave-Marias e um Glória; a jaculatória pode ser acrescentada.';
+    root.querySelector('#panel-mysteries').setAttribute('aria-labelledby','tab-'+key);
+    root.querySelectorAll('.rs-tab').forEach(function(tab){var active=tab.dataset.group===key;tab.setAttribute('aria-selected',active?'true':'false');tab.tabIndex=active?0:-1;});
+    root.querySelectorAll('#rsSchedule button').forEach(function(btn){btn.setAttribute('aria-pressed',btn.dataset.group===key?'true':'false');});
+  }
+  function setToday(day){
+    var key=groupForDay[day];var now=new Date();
+    root.querySelector('#rsDaySelect').value=String(day);
+    root.querySelector('#rsTodayDate').textContent=day===now.getDay()?'Hoje · '+days[day].replace(/^./,function(c){return c.toUpperCase();}):'Mistérios para '+days[day].replace(/^./,function(c){return c.toUpperCase();});
+    root.querySelector('#rsTodayGroup').textContent=groups[key].name;
+    root.querySelector('#rsTodayDays').textContent='Para '+days[day]+': '+groups[key].name.toLowerCase()+'. '+groups[key].days+'.';
+    renderGroup(key);
+  }
+  root.querySelector('#rsDaySelect').addEventListener('change',function(){setToday(Number(this.value));});
+  root.querySelectorAll('.rs-tab').forEach(function(tab){tab.addEventListener('click',function(){renderGroup(tab.dataset.group);});tab.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var tabs=Array.prototype.slice.call(root.querySelectorAll('.rs-tab'));var i=tabs.indexOf(tab);tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length].focus();tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length].click();}});});
+  root.querySelectorAll('#rsSchedule button').forEach(function(btn){btn.addEventListener('click',function(){renderGroup(btn.dataset.group);root.querySelector('#mistérios').scrollIntoView({behavior:'smooth',block:'start'});});});
+
+  var mode=root.querySelector('#rsMode'),groupPickerLabel=root.querySelector('#rsGroupPickerLabel'),groupPicker=root.querySelector('#rsGroupPicker');
+  mode.addEventListener('change',function(){groupPickerLabel.hidden=mode.value!=='choose';});
+  var guideSteps=[],guideIndex=0,beadCount=0;
+  function step(title,kicker,text,hint,type){guideSteps.push({title:title,kicker:kicker,text:text,hint:hint||'',type:type||'prayer'});}
+  function addCrown(key){
+    var group=groups[key];step(group.name,'Coroa dos mistérios', 'Contemple os cinco acontecimentos da vida de Jesus nesta coroa. A cada dezena, anuncie o mistério e apresente sua intenção.','Ao longo do Rosário completo, as orações iniciais são rezadas apenas uma vez.','chapter');
+    group.mysteries.forEach(function(m,i){
+      step((i+1)+'º mistério: '+m[0],group.name+' · '+m[1],m[2]+'\n\nFruto para meditar: '+m[3],'Faça uma pausa em silêncio e apresente sua intenção.','mystery');
+      step('Pai-Nosso','Dezena '+(i+1)+' de '+group.name,prayers.father,'Reze uma vez.','prayer');
+      step('Dez Ave-Marias','Dezena '+(i+1)+' de '+group.name,prayers.hail,'Toque em “Marcar Ave-Maria” depois de cada oração. O contador ajuda a acompanhar; reze no seu ritmo.','beads');
+      step('Glória ao Pai','Conclusão da dezena',prayers.glory,'Reze uma vez, oferecendo a glória ao Pai, ao Filho e ao Espírito Santo.','prayer');
+      if(root.querySelector('#rsIncludeFatima').checked)step('Jaculatória de Fátima','Após a dezena',prayers.fatima,'Invocação devocional opcional, rezada por muitos fiéis ao final de cada dezena.','prayer');
+    });
+  }
+  function buildSession(){
+    guideSteps=[];guideIndex=0;beadCount=0;
+    step('Sinal da Cruz','Início',prayers.cross,'Comece em nome da Santíssima Trindade.','prayer');
+    step('Invocação inicial','Roteiro do Vaticano',prayers.opening,'Peça o auxílio de Deus e louve a Santíssima Trindade.','prayer');
+    step('Oferecimento','Preparação',prayers.offering,'Apresente a intenção do seu Rosário.','prayer');
+    var personalIntent=(root.querySelector('#rsIntentionInput').value||'').trim();
+    if(personalIntent)step('Intenção pessoal','Oferecimento',personalIntent,'Apresente esta intenção a Deus com confiança. O texto fica apenas nesta sessão do navegador.','prayer');
+    step('Ato de contrição','Preparação · opcional',prayers.contrition,'Faça um breve exame do coração; esta oração pode ser omitida.','prayer');
+    step('Creio','Na cruz do terço',prayers.creed,'Professe a fé da Igreja.','prayer');
+    step('Pai-Nosso','Primeira conta grande',prayers.father,'Reze uma vez.','prayer');
+    ['Fé','Esperança','Caridade'].forEach(function(virtue,i){step('Ave-Maria '+(i+1)+' de 3','Pelas virtudes teologais · '+virtue,prayers.hail,'Reze uma Ave-Maria.','prayer');});
+    step('Glória ao Pai','Orações iniciais',prayers.glory,'Conclua as orações iniciais.','prayer');
+    if(mode.value==='full'){['gozosos','luminosos','dolorosos','gloriosos'].forEach(addCrown);}
+    else addCrown(mode.value==='choose'?groupPicker.value:currentGroup());
+    step('Agradecimento','Encerramento',prayers.thanks,'Agradeça as graças recebidas.','prayer');
+    step('Salve-Rainha','Encerramento mariano',prayers.hailQueen,'Reze esta oração mariana.','prayer');
+    step('Invocação final','Resposta', 'V. Rogai por nós, Santa Mãe de Deus.\nR. Para que sejamos dignos das promessas de Cristo.','Responda com fé.','prayer');
+    if(root.querySelector('#rsIncludeLitany').checked){
+      var litanyText=litanyGroups.map(function(g){return g.title+'\n'+g.items.map(function(item){return item+(g.response?' — '+g.response:'');}).join('\n');}).join('\n\n');
+      step('Ladainha de Nossa Senhora','Encerramento · opcional',litanyText,'Proclame cada invocação e responda como indicado.','litany');
+      step('Oração conclusiva','Oremos',prayers.final,'Conclua a Ladainha e o Rosário.','prayer');
+    }else step('Oração conclusiva','Encerramento · opcional',prayers.final,'Esta oração pode ser rezada ao final do Rosário.','prayer');
+    if(root.querySelector('#rsIncludeMichael').checked)step('Oração a São Miguel','Devoção opcional',prayers.michael,'Pode ser rezada ao final, conforme o costume pessoal.','prayer');
+    step('Sinal da Cruz','Fim do Rosário', 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.','A sua oração foi concluída.','finish');
+    root.querySelector('#rsGuidePanel').hidden=false;
+    root.querySelector('#rsGuideSettings').hidden=true;
+    root.classList.add('rs-prayer-mode');
+    renderGuideStep();
+    root.querySelector('#guia').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function renderGuideStep(){
+    var stage=root.querySelector('#rsGuideStage');var s=guideSteps[guideIndex];if(!s)return;
+    beadCount=0;
+    var percent=Math.round((guideIndex/Math.max(1,guideSteps.length-1))*100);
+    var html='<div class="rs-guide-progress"><span>Etapa '+(guideIndex+1)+' de '+guideSteps.length+'</span><span class="rs-progress-track"><span class="rs-progress-fill" style="display:block;width:'+percent+'%"></span></span><span>'+percent+'%</span></div><span class="rs-guide-kicker">'+esc(s.kicker)+'</span><h3>'+esc(s.title)+'</h3><p class="rs-guide-text">'+esc(s.text)+'</p>';
+    if(s.type==='beads'){
+      html+='<div class="rs-beads" aria-label="Contador de dez Ave-Marias">'+Array.from({length:10},function(_,i){return '<span class="rs-bead" data-bead="'+(i+1)+'">'+(i+1)+'</span>';}).join('')+'</div><button type="button" class="rs-btn" id="rsMarkBead">Marcar Ave-Maria <span id="rsBeadStatus">0/10</span></button>';
+    }
+    if(s.hint)html+='<p class="rs-guide-hint">'+esc(s.hint)+'</p>';
+    html+='<div class="rs-guide-actions"><button type="button" class="rs-btn secondary" id="rsPreviousStep" '+(guideIndex===0?'disabled':'')+'>← Voltar</button><button type="button" class="rs-btn secondary" id="rsExitGuide">Sair do modo oração</button>';
+    html+='<button type="button" class="rs-btn" id="rsNextStep" '+(s.type==='beads'?'disabled':'')+'>'+(guideIndex===guideSteps.length-1?'Concluir':'Próxima etapa →')+'</button></div>';
+    if(s.type==='finish')html+='<div class="rs-intention"><p>Que a meditação dos mistérios conduza sempre a Cristo. Amém.</p></div>';
+    stage.innerHTML=html;
+    var prev=root.querySelector('#rsPreviousStep');if(prev)prev.addEventListener('click',function(){if(guideIndex>0){guideIndex--;renderGuideStep();}});
+    var next=root.querySelector('#rsNextStep');if(next)next.addEventListener('click',function(){if(guideIndex<guideSteps.length-1){guideIndex++;renderGuideStep();}else exitGuide();});
+    var exit=root.querySelector('#rsExitGuide');if(exit)exit.addEventListener('click',exitGuide);
+    var mark=root.querySelector('#rsMarkBead');if(mark)mark.addEventListener('click',function(){if(beadCount>=10)return;beadCount++;var bead=root.querySelector('.rs-bead[data-bead="'+beadCount+'"]');if(bead)bead.classList.add('is-done');root.querySelector('#rsBeadStatus').textContent=beadCount+'/10';if(beadCount===10){root.querySelector('#rsNextStep').disabled=false;root.querySelector('#rsNextStep').focus();}});
+  }
+  function exitGuide(){root.querySelector('#rsGuidePanel').hidden=true;root.querySelector('#rsGuideSettings').hidden=false;root.classList.remove('rs-prayer-mode');root.querySelector('#guia').scrollIntoView({behavior:'smooth',block:'start'});}
+  root.querySelector('#rsStart').addEventListener('click',buildSession);
+  root.querySelector('#rsPrayerMode').addEventListener('click',function(){root.classList.toggle('rs-prayer-mode');});
+  root.querySelector('#rsTextDown').addEventListener('click',function(){var size=Number(root.dataset.fontSize||100);size=Math.max(90,size-5);root.dataset.fontSize=String(size);root.style.fontSize=size+'%';});
+  root.querySelector('#rsTextUp').addEventListener('click',function(){var size=Number(root.dataset.fontSize||100);size=Math.min(125,size+5);root.dataset.fontSize=String(size);root.style.fontSize=size+'%';});
+  root.querySelector('#rsTheme').addEventListener('click',function(){var dark=root.dataset.theme!=='dark';if(dark)root.dataset.theme='dark';else root.removeAttribute('data-theme');try{localStorage.setItem('liturgia-rosario-theme',dark?'dark':'light');}catch(e){}});
+  try{if(localStorage.getItem('liturgia-rosario-theme')==='dark')root.dataset.theme='dark';}catch(e){}
+  root.querySelector('#rsShare').addEventListener('click',function(){var data={title:'Santo Rosário · Liturgia.br',text:'Roteiro completo para rezar o terço ou o Santo Rosário.',url:location.href};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){root.querySelector('#rsShare').textContent='Link copiado';setTimeout(function(){root.querySelector('#rsShare').textContent='Compartilhar';},1800);}).catch(function(){window.prompt('Copie o link desta página:',data.url);});}else window.prompt('Copie o link desta página:',data.url);});
+  setToday(new Date().getDay());
+})();
+</script>

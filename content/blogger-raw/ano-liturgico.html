@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Ano Litúrgico | Liturgia.br</title>
+<meta name="description" content="Guia completo do Ano Litúrgico Católico: Advento, Natal, Quaresma, Páscoa, Tempo Comum, cores litúrgicas, festas e muito mais.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ============================================================
+   VARIÁVEIS
+============================================================ */
+:root {
+  --fundo:       #f7f5f0;
+  --sup:         #ffffff;
+  --sup2:        #f0ede8;
+  --texto:       #1a1714;
+  --sub:         #6b6560;
+  --borda:       #e2ddd6;
+  --sombra:      rgba(0,0,0,0.07);
+  --sombra-h:    rgba(0,0,0,0.15);
+  --ouro:        #c9a84c;
+  --ouro-rgb:    201,168,76;
+  --serif:       'Cormorant Garamond', serif;
+  --sans:        'Outfit', sans-serif;
+  --t:           0.3s ease;
+  --r:           12px;
+
+  /* Cores dos tempos litúrgicos */
+  --advento:     #6a0dad;
+  --natal:       #c9a84c;
+  --quaresma:    #7b3f00;
+  --pascal:      #d4af37;
+  --comum:       #2e7d32;
+  --vermelho:    #c62828;
+  --rosa:        #e91e8c;
+  --branco:      #f5f5f0;
+}
+
+/* ============================================================
+   BLOGGER OVERRIDES
+============================================================ */
+.Header,.header-widget,.Navbar,.blog-title,.header-outer,
+.footer-outer,.attribution,.bg-photo-overlay,.date-header,
+.post-footer,.blog-pager,.sidebar,.feed-links{display:none!important}
+
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--fundo);
+  font-family:var(--sans);
+  color:var(--texto);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Grain overlay */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:1;
+}
+
+.container{width:100%;max-width:1100px;margin:0 auto;padding:0 24px;position:relative}
+a{text-decoration:none;color:inherit}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero{
+  background:var(--texto);
+  color:#f7f5f0;
+  padding:80px 0 70px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(106,13,173,0.1) 0%, transparent 60%);
+}
+.hero::after{
+  content:'ANNO DOMINI';
+  position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  font-family:var(--serif);font-size:9rem;font-weight:700;
+  color:rgba(255,255,255,0.03);letter-spacing:4px;
+  pointer-events:none;white-space:nowrap;
+}
+
+.hero-inner{position:relative;z-index:1}
+.hero-breadcrumb{
+  font-size:0.75rem;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--ouro);margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-breadcrumb a{color:rgba(255,255,255,0.5);transition:var(--t)}
+.hero-breadcrumb a:hover{color:var(--ouro)}
+
+.hero h1{
+  font-family:var(--serif);font-size:clamp(2.8rem,6vw,5rem);
+  font-weight:300;line-height:1.1;margin-bottom:20px;
+  letter-spacing:-1px;
+}
+.hero h1 em{font-style:italic;color:var(--ouro)}
+
+.hero-lead{
+  font-size:1.05rem;color:rgba(255,255,255,0.7);
+  max-width:640px;line-height:1.7;margin-bottom:32px;
+}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hero-chip{
+  padding:6px 14px;border-radius:20px;font-size:0.75rem;
+  font-weight:700;letter-spacing:0.5px;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.8);
+}
+
+/* ============================================================
+   STICKY NAV (sumário interno)
+============================================================ */
+.sticky-nav{
+  background:var(--sup);
+  border-bottom:2px solid var(--borda);
+  position:sticky;top:0;z-index:900;
+  box-shadow:0 2px 12px var(--sombra);
+}
+.sticky-nav-inner{
+  display:flex;gap:0;overflow-x:auto;
+  scrollbar-width:none;
+}
+.sticky-nav-inner::-webkit-scrollbar{display:none}
+.nav-pill{
+  flex-shrink:0;padding:16px 20px;
+  font-size:0.8rem;font-weight:700;letter-spacing:0.5px;
+  text-transform:uppercase;color:var(--sub);
+  border-bottom:3px solid transparent;
+  transition:var(--t);cursor:pointer;white-space:nowrap;
+}
+.nav-pill:hover{color:var(--texto);border-bottom-color:var(--borda)}
+.nav-pill.active{color:var(--texto);border-bottom-color:var(--ouro)}
+
+/* ============================================================
+   SEÇÕES GERAIS
+============================================================ */
+.page-section{padding:72px 0;position:relative}
+.page-section:nth-child(even){background:var(--sup)}
+
+.section-label{
+  font-size:0.7rem;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--ouro);
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--ouro)}
+
+.section-title{
+  font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);
+  font-weight:400;line-height:1.15;margin-bottom:20px;letter-spacing:-0.5px;
+}
+.section-title em{font-style:italic;color:var(--ouro)}
+
+.section-lead{
+  font-size:1rem;color:var(--sub);max-width:680px;
+  line-height:1.75;margin-bottom:44px;
+}
+
+/* ============================================================
+   RODA DO ANO LITÚRGICO
+============================================================ */
+.wheel-section{background:var(--texto);color:#f7f5f0;padding:80px 0}
+.wheel-section .section-lead{color:rgba(255,255,255,0.6)}
+.wheel-section .section-title{color:#f7f5f0}
+
+.wheel-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+}
+.wheel-img-wrap{
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.wheel-img-wrap::before{
+  content:'';position:absolute;
+  width:110%;height:110%;
+  background:radial-gradient(circle,rgba(201,168,76,0.15) 0%,transparent 70%);
+  border-radius:50%;
+}
+.wheel-img{
+  width:100%;max-width:460px;border-radius:50%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  position:relative;z-index:1;
+  transition:transform 0.6s ease;
+}
+.wheel-img:hover{transform:scale(1.03) rotate(2deg)}
+
+.wheel-legend{display:flex;flex-direction:column;gap:16px}
+.wheel-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 18px;border-radius:var(--r);
+  border:1px solid rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.03);
+  transition:var(--t);cursor:default;
+}
+.wheel-item:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.12)}
+.wheel-dot{
+  width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:3px;
+}
+.wheel-item-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;margin-bottom:2px}
+.wheel-item-sub{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.5}
+
+/* ============================================================
+   O QUE É O ANO LITÚRGICO
+============================================================ */
+.intro-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:40px;align-items:start;
+}
+.intro-text p{margin-bottom:18px;color:var(--sub);line-height:1.8}
+.intro-text p:first-child{
+  font-family:var(--serif);font-size:1.35rem;
+  color:var(--texto);font-weight:400;line-height:1.6;
+}
+.intro-stats{display:flex;flex-direction:column;gap:16px}
+.stat-card{
+  background:var(--sup2);border:1px solid var(--borda);
+  border-radius:var(--r);padding:24px;
+  border-left:4px solid var(--ouro);
+  transition:var(--t);
+}
+.stat-card:hover{transform:translateX(6px);box-shadow:0 4px 20px var(--sombra)}
+.stat-num{
+  font-family:var(--serif);font-size:2.5rem;color:var(--ouro);
+  font-weight:300;line-height:1;margin-bottom:6px;
+}
+.stat-label{font-size:0.85rem;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:1px}
+.stat-desc{font-size:0.88rem;color:var(--sub);margin-top:6px;line-height:1.5}
+
+/* ============================================================
+   TEMPOS LITÚRGICOS — CARDS VERTICAIS
+============================================================ */
+.tempos-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;
+}
+
+.tempo-card{
+  border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--borda);background:var(--sup);
+  transition:var(--t);position:relative;
+}
+.tempo-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px var(--sombra-h)}
+
+.tempo-header{
+  padding:28px 28px 20px;position:relative;
+  background:var(--texto);color:#f7f5f0;
+  overflow:hidden;
+}
+.tempo-header::after{
+  content:'';position:absolute;
+  bottom:-30px;right:-30px;
+  width:100px;height:100px;border-radius:50%;
+  background:rgba(255,255,255,0.04);
+}
+.tempo-cor{
+  width:12px;height:12px;border-radius:50%;
+  display:inline-block;margin-right:8px;
+  vertical-align:middle;flex-shrink:0;
+}
+.tempo-badge{
+  display:inline-flex;align-items:center;
+  background:rgba(255,255,255,0.1);
+  padding:4px 12px;border-radius:20px;
+  font-size:0.72rem;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:14px;
+}
+.tempo-name{
+  font-family:var(--serif);font-size:1.9rem;
+  font-weight:400;line-height:1.1;margin-bottom:6px;
+}
+.tempo-latin{
+  font-family:var(--serif);font-style:italic;
+  font-size:1rem;color:rgba(255,255,255,0.45);
+}
+
+.tempo-body{padding:24px 28px}
+.tempo-desc{font-size:0.9rem;color:var(--sub);line-height:1.75;margin-bottom:20px}
+
+.tempo-info-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.info-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:0.85rem;
+}
+.info-item i{color:var(--ouro);margin-top:2px;width:14px;flex-shrink:0}
+.info-item strong{color:var(--texto);margin-right:4px}
+.info-item span{color:var(--sub);line-height:1.5}
+
+.tempo-semanas{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--sup2);border:1px solid var(--borda);
+  padding:6px 14px;border-radius:20px;
+  font-size:0.78rem;font-weight:600;color:var(--sub);
+}
+
+/* ============================================================
+   CORES LITÚRGICAS
+============================================================ */
+.cores-section{background:var(--texto);color:#f7f5f0;padding:80px 0}
+.cores-section .section-title{color:#f7f5f0}
+.cores-section .section-lead{color:rgba(255,255,255,0.6)}
+
+.cores-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.cor-card{
+  border-radius:var(--r);overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  transition:var(--t);
+}
+.cor-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.4)}
+.cor-swatch{height:120px;position:relative;display:flex;align-items:flex-end}
+.cor-swatch::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.4));
+}
+.cor-name{
+  font-family:var(--serif);font-size:1.3rem;font-weight:600;
+  color:#fff;position:relative;z-index:1;padding:12px 16px 10px;
+  text-shadow:0 1px 4px rgba(0,0,0,0.5);
+}
+.cor-body{
+  padding:16px;background:rgba(255,255,255,0.04);
+}
+.cor-usos{
+  font-size:0.82rem;color:rgba(255,255,255,0.55);
+  line-height:1.6;
+}
+.cor-usos strong{color:rgba(255,255,255,0.85);display:block;margin-bottom:4px;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ============================================================
+   FESTAS FIXAS & MÓVEIS
+============================================================ */
+.festas-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+}
+.festas-col h3{
+  font-family:var(--serif);font-size:1.5rem;margin-bottom:24px;
+  padding-bottom:12px;border-bottom:2px solid var(--borda);
+}
+.feast-list{display:flex;flex-direction:column;gap:10px}
+.feast-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 16px;background:var(--sup);
+  border:1px solid var(--borda);border-radius:var(--r);
+  transition:var(--t);
+}
+.feast-item:hover{border-color:var(--ouro);transform:translateX(4px)}
+.feast-date-badge{
+  flex-shrink:0;width:44px;text-align:center;
+  background:var(--sup2);border-radius:8px;padding:6px 4px;
+}
+.feast-date-badge .fd-day{
+  font-family:var(--serif);font-size:1.4rem;font-weight:700;
+  color:var(--ouro);line-height:1;display:block;
+}
+.feast-date-badge .fd-month{
+  font-size:0.65rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.5px;color:var(--sub);display:block;margin-top:2px;
+}
+.feast-info .feast-name{
+  font-weight:600;font-size:0.9rem;color:var(--texto);margin-bottom:2px;
+}
+.feast-info .feast-desc{font-size:0.8rem;color:var(--sub);line-height:1.4}
+
+/* ============================================================
+   CICLOS LITÚRGICOS
+============================================================ */
+.ciclos-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  margin-bottom:40px;
+}
+.ciclo-card{
+  background:var(--sup);border:1px solid var(--borda);border-radius:var(--r);
+  padding:28px;text-align:center;transition:var(--t);
+}
+.ciclo-card:hover{box-shadow:0 8px 24px var(--sombra);transform:translateY(-4px)}
+.ciclo-letra{
+  font-family:var(--serif);font-size:4rem;font-weight:700;
+  color:var(--ouro);line-height:1;margin-bottom:10px;
+}
+.ciclo-nome{font-weight:700;font-size:0.95rem;margin-bottom:8px}
+.ciclo-evangelista{
+  font-family:var(--serif);font-style:italic;
+  font-size:1rem;color:var(--sub);margin-bottom:8px;
+}
+.ciclo-desc{font-size:0.82rem;color:var(--sub);line-height:1.5}
+.ciclo-badge{
+  display:inline-block;margin-top:12px;
+  padding:4px 12px;border-radius:20px;
+  font-size:0.72rem;font-weight:700;text-transform:uppercase;
+  background:rgba(201,168,76,0.1);color:var(--ouro);
+  border:1px solid rgba(201,168,76,0.3);
+}
+
+/* Semanas do Saltério */
+.salterio-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.salterio-card{
+  background:var(--sup);border:1px solid var(--borda);border-radius:var(--r);
+  padding:20px;text-align:center;transition:var(--t);
+}
+.salterio-card:hover{border-color:var(--ouro);box-shadow:0 4px 16px var(--sombra)}
+.salterio-num{
+  font-family:var(--serif);font-size:2.8rem;color:var(--ouro);
+  font-weight:300;line-height:1;margin-bottom:8px;
+}
+.salterio-desc{font-size:0.8rem;color:var(--sub);line-height:1.5}
+
+/* ============================================================
+   TABELA DO ANO LITÚRGICO ATUAL
+============================================================ */
+.tabela-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--borda)}
+table.lit-table{
+  width:100%;border-collapse:collapse;
+  font-size:0.88rem;background:var(--sup);
+}
+.lit-table th{
+  background:var(--texto);color:#f7f5f0;
+  padding:14px 16px;text-align:left;
+  font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+}
+.lit-table td{
+  padding:12px 16px;border-bottom:1px solid var(--borda);
+  color:var(--sub);vertical-align:middle;
+}
+.lit-table tr:last-child td{border-bottom:none}
+.lit-table tr:hover td{background:var(--sup2)}
+.lit-table .td-tempo{
+  display:flex;align-items:center;gap:8px;font-weight:600;color:var(--texto);
+}
+.td-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.td-hoje{background:rgba(201,168,76,0.06)}
+.td-hoje td{border-left:3px solid var(--ouro)}
+
+/* ============================================================
+   LITURGIA DAS HORAS (OFÍCIO DIVINO)
+============================================================ */
+.oficio-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+.oficio-card{
+  background:var(--sup);border:1px solid var(--borda);border-radius:var(--r);
+  padding:24px;transition:var(--t);position:relative;overflow:hidden;
+}
+.oficio-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:4px;height:100%;background:var(--ouro);
+}
+.oficio-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px var(--sombra)}
+.oficio-hora{
+  font-family:var(--serif);font-size:1.5rem;font-weight:600;
+  margin-bottom:4px;
+}
+.oficio-pt{
+  font-size:0.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;color:var(--sub);margin-bottom:10px;
+}
+.oficio-range{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--sup2);padding:4px 10px;border-radius:20px;
+  font-size:0.75rem;color:var(--sub);margin-bottom:14px;
+}
+.oficio-range i{color:var(--ouro);font-size:0.7rem}
+.oficio-desc{font-size:0.85rem;color:var(--sub);line-height:1.6}
+
+/* ============================================================
+   SACRAMENTAIS & DEVOÇÕES
+============================================================ */
+.devocoes-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+.devocao-card{
+  background:var(--sup);border:1px solid var(--borda);border-radius:var(--r);
+  padding:24px;text-align:center;transition:var(--t);
+}
+.devocao-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px var(--sombra);border-color:var(--ouro)}
+.devocao-icon{
+  width:54px;height:54px;border-radius:50%;
+  background:rgba(201,168,76,0.1);border:2px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;font-size:1.3rem;color:var(--ouro);
+}
+.devocao-nome{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin-bottom:8px}
+.devocao-desc{font-size:0.83rem;color:var(--sub);line-height:1.6}
+
+/* ============================================================
+   CTA FINAL
+============================================================ */
+.cta-section{
+  background:var(--texto);color:#f7f5f0;
+  padding:80px 0;text-align:center;
+}
+.cta-section h2{
+  font-family:var(--serif);font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:300;margin-bottom:16px;
+}
+.cta-section h2 em{font-style:italic;color:var(--ouro)}
+.cta-section p{color:rgba(255,255,255,0.6);margin-bottom:36px;font-size:1rem}
+.cta-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-btn{
+  padding:14px 28px;border-radius:30px;font-weight:700;
+  font-size:0.85rem;letter-spacing:0.5px;text-transform:uppercase;
+  transition:var(--t);display:inline-flex;align-items:center;gap:8px;
+}
+.cta-btn.primary{background:var(--ouro);color:var(--texto)}
+.cta-btn.primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.cta-btn.secondary{
+  background:transparent;color:#f7f5f0;
+  border:1px solid rgba(255,255,255,0.25);
+}
+.cta-btn.secondary:hover{border-color:var(--ouro);color:var(--ouro)}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:900px){
+  .wheel-layout,.intro-grid,.festas-layout{grid-template-columns:1fr}
+  .wheel-img{max-width:360px}
+  .ciclos-grid{grid-template-columns:1fr 1fr}
+  .salterio-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .tempos-grid{grid-template-columns:1fr}
+  .ciclos-grid{grid-template-columns:1fr}
+  .salterio-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:2.4rem}
+  .hero::after{display:none}
+}
+
+/* ============================================================
+   ANIMAÇÕES DE ENTRADA
+============================================================ */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity 0.65s ease,transform 0.65s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+\n/* ============================================================
+   LITURGIA.BR — IDENTIDADE E RESPONSIVIDADE DA HOME
+============================================================ */
+:root{--liturgica:#2e7d32;--liturgica-rgb:46,125,50;--ouro:var(--liturgica);--ouro-rgb:var(--liturgica-rgb);--r:12px}
+html{scroll-padding-top:132px}
+body{background:var(--fundo);overflow-x:hidden}
+.site-topbar{position:sticky;top:0;z-index:1000;background:var(--sup);border-bottom:2px solid var(--liturgica,#2e7d32);box-shadow:0 2px 10px var(--sombra)}
+.site-topbar .topbar-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.site-brand{display:block;font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1;letter-spacing:-.5px;color:var(--texto)}
+.site-brand span{color:var(--liturgica,#2e7d32);font-style:italic}
+.site-brand small{display:block;margin-top:4px;font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--sub)}
+.home-link{display:inline-flex;min-height:44px;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--borda);border-radius:24px;color:var(--texto);font-size:.85rem;font-weight:600;transition:var(--t)}
+.home-link:hover{border-color:var(--liturgica,#2e7d32);color:var(--liturgica,#2e7d32)}
+.container{max-width:1120px}
+/* Abertura editorial clara, semelhante ao cartão principal da Home */
+.hero{background:var(--sup);color:var(--texto);padding:42px 0 38px;border-bottom:1px solid var(--borda)}
+.hero::before,.hero::after{display:none}
+.hero h1{font-size:clamp(2.35rem,5vw,3.7rem);font-weight:500;color:var(--texto);letter-spacing:-.5px;margin-bottom:12px}
+.hero h1 em,.section-title em{color:var(--liturgica,#2e7d32)}
+.hero-breadcrumb{color:var(--liturgica,#2e7d32);margin-bottom:12px}
+.hero-breadcrumb a{color:var(--sub)}
+.hero-breadcrumb a:hover{color:var(--liturgica,#2e7d32)}
+.hero-lead{color:var(--sub);margin-bottom:22px}
+.hero-chip{border:1px solid var(--borda);background:var(--fundo);color:var(--sub)}
+.sticky-nav{top:72px;border-bottom:1px solid var(--borda);box-shadow:0 2px 8px var(--sombra)}
+.sticky-nav-inner{max-width:1120px;margin:0 auto;padding:0 24px}
+.nav-pill{padding:13px 15px;font-size:.72rem}
+.nav-pill:hover{color:var(--liturgica,#2e7d32);border-bottom-color:var(--borda)}
+.nav-pill.active{color:var(--liturgica,#2e7d32);border-bottom-color:var(--liturgica,#2e7d32)}
+.nav-pill{display:inline-flex;align-items:center;text-decoration:none}
+.page-section{padding:54px 0}
+.page-section:nth-child(even){background:transparent}
+.section-title{font-weight:500}
+.section-title em{font-style:italic}
+.section-label{color:var(--liturgica,#2e7d32)}
+.section-label::before{background:var(--liturgica,#2e7d32)}
+.section-lead{margin-bottom:30px}
+.wheel-section,.cores-section,.cta-section{background:var(--sup);color:var(--texto);padding:54px 0}
+.wheel-section .section-lead,.cores-section .section-lead,.cta-section p{color:var(--sub)}
+.wheel-section .section-title,.cores-section .section-title,.cta-section h2{color:var(--texto)}
+.wheel-section .wheel-img{box-shadow:0 8px 26px var(--sombra)}
+.wheel-item{background:var(--sup);border:1px solid var(--borda);color:var(--texto)}
+.wheel-item:hover{background:var(--fundo);border-color:var(--borda)}
+.wheel-item-title{color:var(--texto)}
+.wheel-item-sub{color:var(--sub)}
+.tempo-header{background:var(--sup2)!important;color:var(--texto)!important;border-bottom:1px solid var(--borda)}
+.tempo-header::after{background:rgba(46,125,50,.05)}
+.tempo-name{color:var(--texto)}
+.tempo-latin{color:var(--sub)}
+.tempo-badge{background:rgba(46,125,50,.08);color:var(--liturgica,#2e7d32)}
+.tempo-semanas{border-radius:20px}
+.tempo-card,.cor-card,.ciclo-card,.salterio-card,.oficio-card,.devocao-card,.feast-item,.stat-card{border-radius:12px;box-shadow:0 2px 12px var(--sombra)}
+.tempo-card:hover,.cor-card:hover,.ciclo-card:hover,.oficio-card:hover,.devocao-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px var(--sombra-h)}
+.cores-section .cor-card{background:var(--sup);border-color:var(--borda)}
+.cores-section .cor-body{background:var(--sup);}
+.cores-section .cor-usos{color:var(--sub)}
+.cores-section .cor-usos strong{color:var(--texto)}
+.cta-section{border-top:1px solid var(--borda);text-align:left}
+.cta-section h2 em{color:var(--liturgica,#2e7d32)}
+.cta-btn{border-radius:22px}
+.cta-btn.primary{background:var(--liturgica,#2e7d32);color:#fff}
+.cta-btn.secondary{color:var(--texto);border-color:var(--borda)}
+.cta-btn.secondary:hover{border-color:var(--liturgica,#2e7d32);color:var(--liturgica,#2e7d32)}
+.lit-table th{background:var(--sup2);color:var(--texto)}
+.lit-table tr:hover td{background:var(--sup2)}
+.td-hoje{background:rgba(46,125,50,.06)}
+.td-hoje td{border-left-color:var(--liturgica,#2e7d32)}
+.site-footer{padding:28px 0 36px;border-top:1px solid var(--borda);color:var(--sub);font-size:.8rem;text-align:center}
+.site-footer a{color:var(--texto);font-weight:600}
+#o-que-e,#roda,#tempos,#cores,#festas,#ciclos,#oficio,#devocoes,#tabela{scroll-margin-top:132px}
+@media(max-width:768px){
+ .site-topbar .topbar-inner{height:auto;min-height:66px;padding-top:8px;padding-bottom:8px}
+ .sticky-nav{top:66px}
+ .sticky-nav-inner{padding:0 12px;gap:2px}
+ .nav-pill{min-height:44px;padding:11px 13px;font-size:.68rem}
+ .page-section,.wheel-section,.cores-section,.cta-section{padding:38px 0}
+ .hero{padding:32px 0}
+ .wheel-layout{gap:26px}
+ .wheel-img{max-width:min(340px,82vw)}
+ .section-title{font-size:clamp(1.85rem,7vw,2.5rem)}
+ .section-lead{margin-bottom:25px}
+ .festas-layout{gap:28px}
+ .intro-grid{gap:24px}
+ .intro-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stat-card{padding:16px}
+ .stat-num{font-size:2rem}
+ .tempos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .tempo-header{padding:20px 18px 16px}
+ .tempo-body{padding:18px}
+ .tempo-name{font-size:1.55rem}
+ .tempo-info-list{gap:9px}
+ .info-item{font-size:.82rem}
+ .cores-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .cor-swatch{height:90px}
+ .cor-name{font-size:1.08rem;padding:9px 10px}
+ .cor-body{padding:12px}
+ .cor-usos{font-size:.76rem}
+ .ciclos-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .ciclo-card{padding:18px}
+ .ciclo-letra{font-size:3.1rem}
+ .salterio-grid{gap:10px}
+ .oficio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .oficio-card,.devocao-card{padding:18px}
+ .devocoes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .feast-item{gap:10px;padding:12px}
+ .site-footer{padding-bottom:84px}
+}
+@media(max-width:480px){
+ html{scroll-padding-top:112px}
+ .container{padding:0 16px}
+ .site-topbar .topbar-inner{min-height:60px}
+ .site-brand{font-size:1.7rem}
+ .home-link{padding:8px 11px;font-size:.77rem}
+ .home-link span{display:none}
+ .sticky-nav{top:60px}
+ .sticky-nav-inner{padding:0 8px}
+ .nav-pill{min-height:43px;padding:10px 12px;font-size:.66rem}
+ .hero{padding:26px 0 24px}
+ .hero h1{font-size:2.35rem;margin-bottom:10px}
+ .hero-lead{font-size:.93rem;margin-bottom:17px}
+ .hero-chip{font-size:.64rem;padding:5px 9px}
+ .hero-chips{gap:6px}
+ .page-section,.wheel-section,.cores-section,.cta-section{padding:31px 0}
+ .section-title{font-size:1.9rem;margin-bottom:14px}
+ .section-lead{font-size:.9rem;margin-bottom:20px}
+ .wheel-layout{gap:20px}
+ .wheel-img{max-width:270px}
+ .wheel-legend{gap:9px}
+ .wheel-item{padding:12px;gap:10px}
+ .wheel-item-sub{font-size:.78rem}
+ .intro-text p:first-child{font-size:1.18rem}
+ .intro-text p{font-size:.9rem;margin-bottom:14px}
+ .intro-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat-card{padding:13px;border-left-width:3px}
+ .stat-num{font-size:1.75rem}
+ .stat-label{font-size:.68rem;letter-spacing:.5px}
+ .stat-desc{font-size:.75rem}
+ .tempos-grid{grid-template-columns:1fr;gap:12px}
+ .tempo-header{padding:19px 18px 15px}
+ .tempo-name{font-size:1.6rem}
+ .tempo-body{padding:17px}
+ .tempo-desc{font-size:.87rem;margin-bottom:15px}
+ .info-item{font-size:.8rem}
+ .cores-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cor-swatch{height:82px}
+ .cor-name{font-size:1rem}
+ .cor-body{padding:10px}
+ .cor-usos{font-size:.74rem}
+ .festas-col h3{font-size:1.32rem;margin-bottom:16px}
+ .feast-item{gap:9px;padding:11px 10px}
+ .feast-date-badge{width:39px}
+ .feast-info .feast-name{font-size:.84rem}
+ .feast-info .feast-desc{font-size:.75rem}
+ .ciclos-grid{grid-template-columns:1fr;gap:10px}
+ .ciclo-card{padding:18px;text-align:left;display:grid;grid-template-columns:54px 1fr;column-gap:12px;align-items:center}
+ .ciclo-letra{grid-column:1;grid-row:1/5;font-size:2.7rem;margin:0}
+ .ciclo-nome,.ciclo-evangelista,.ciclo-desc,.ciclo-badge{grid-column:2}
+ .ciclo-nome{margin-bottom:2px}
+ .ciclo-evangelista{margin-bottom:4px}
+ .ciclo-desc{font-size:.78rem}
+ .ciclo-badge{justify-self:start}
+ .salterio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .salterio-card{padding:15px 12px}
+ .salterio-num{font-size:2.2rem}
+ .salterio-desc{font-size:.75rem}
+ .oficio-grid,.devocoes-grid{grid-template-columns:1fr;gap:10px}
+ .oficio-card,.devocao-card{padding:17px}
+ .oficio-hora{font-size:1.32rem}
+ .devocao-card{text-align:left;display:grid;grid-template-columns:48px 1fr;column-gap:12px;align-items:center}
+ .devocao-icon{grid-column:1;grid-row:1/4;width:44px;height:44px;margin:0;font-size:1rem}
+ .devocao-nome,.devocao-desc{grid-column:2}
+ .devocao-nome{font-size:1.05rem}
+ .devocao-desc{font-size:.8rem}
+ .tabela-wrap{border-radius:8px}
+ table.lit-table{min-width:720px;font-size:.8rem}
+ .cta-section{text-align:center}
+ .cta-btns{gap:9px}
+ .cta-btn{justify-content:center;width:100%;padding:12px 18px}
+ .site-footer{padding-bottom:88px}
+}
+/* Neutraliza a largura mínima de 1107px do tema Simple do Blogger. */
+html,body{width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:hidden!important}
+#outer-wrapper,.content-outer,.content-fauxcolumn-outer,.region-inner,.content-inner,.main-outer,.main-inner,.columns,.column-center-outer,.column-center-inner,.main,.post-outer,.post,.post-body,.entry-content{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.content-inner{padding-left:0!important;padding-right:0!important}
+.main-inner .columns,.main-inner .column-center-inner,.post-outer{padding-left:0!important;padding-right:0!important}
+.post-body img,.entry-content img{height:auto;max-width:100%}
+@media(max-width:768px){.content-inner,.post-body,.entry-content{padding-left:0!important;padding-right:0!important}.container{width:100%!important;max-width:100%!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+</style>
+</head>
+<body>
+<!-- Cabeçalho no padrão visual da Home -->
+<header class="site-topbar"><div class="container topbar-inner"><a class="site-brand" href="https://liturgia-br.blogspot.com/p/home.html">Liturgia<span>.br</span><small>In Meridie</small></a><a class="home-link" href="https://liturgia-br.blogspot.com/p/home.html" aria-label="Voltar para a página inicial"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Voltar para Home</span></a></div></header>
+
+
+
+<!-- ============================================================
+   HERO
+============================================================ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-breadcrumb">
+      <a href="https://liturgia-br.blogspot.com/">Liturgia.br</a>
+      <i class="fas fa-chevron-right" style="font-size:0.6rem;opacity:0.5"></i>
+      <span>O Ano Litúrgico</span>
+    </div>
+    <h1>O <em>Ano Litúrgico</em><br>da Igreja Católica</h1>
+    <p class="hero-lead">
+      A Igreja santifica o tempo celebrando o Mistério Pascal de Cristo ao longo de um ciclo anual de festas, tempos e memórias. Conheça cada etapa desta jornada sagrada.
+    </p>
+    <div class="hero-chips">
+      <span class="hero-chip" id="current-season-chip" aria-live="polite">Tempo litúrgico atual</span>
+      <span class="hero-chip">6 Tempos Litúrgicos</span>
+      <span class="hero-chip">Ciclos A, B e C</span>
+      <span class="hero-chip">4 Semanas do Saltério</span>
+      <span class="hero-chip">7 Horas Canônicas</span>
+      <span class="hero-chip">7 Cores Litúrgicas</span>
+    </div>
+  </div>
+</section>
+
+<!-- SUMÁRIO STICKY -->
+<nav class="sticky-nav">
+  <div class="container sticky-nav-inner">
+    <a class="nav-pill active" href="#o-que-e">O que é</a>
+    <a class="nav-pill" href="#roda">A Roda</a>
+    <a class="nav-pill" href="#tempos">Os Tempos</a>
+    <a class="nav-pill" href="#cores">As Cores</a>
+    <a class="nav-pill" href="#festas">As Festas</a>
+    <a class="nav-pill" href="#ciclos">Os Ciclos</a>
+    <a class="nav-pill" href="#oficio">Ofício Divino</a>
+    <a class="nav-pill" href="#devocoes">Devoções</a>
+    <a class="nav-pill" href="#tabela">Calendário</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+   O QUE É O ANO LITÚRGICO
+============================================================ -->
+<section class="page-section" id="o-que-e">
+  <div class="container">
+    <div class="section-label">Fundamento</div>
+    <h2 class="section-title reveal">O que é o <em>Ano Litúrgico</em></h2>
+    <div class="intro-grid">
+      <div class="intro-text reveal reveal-delay-1">
+        <p>O Ano Litúrgico é o ciclo anual pelo qual a Igreja Católica celebra e revive os mistérios da salvação operados por Jesus Cristo — desde a Encarnação até a Ascensão, Pentecostes e a espera pela Parúsia.</p>
+        <p>Não se trata de uma simples comemoração histórica, mas de uma <em>atualização sacramental</em> dos eventos da redenção. Cada tempo litúrgico tem sua própria espiritualidade, suas cores, suas orações e sua maneira de nos conduzir ao encontro com Deus.</p>
+        <p>O ano litúrgico não coincide com o ano civil. Ele começa no <strong>1º Domingo do Advento</strong>, geralmente no final de novembro ou início de dezembro, e encerra com a Solenidade de <strong>Cristo Rei do Universo</strong>, no último domingo do Tempo Comum.</p>
+        <p>A principal referência normativa é a <em>Sacrosanctum Concilium</em> (Constituição sobre a Sagrada Liturgia do Concílio Vaticano II, 1963) e o <em>Calendário Romano Geral</em>, promulgado por Paulo VI em 1969 e revisado por João Paulo II e Bento XVI.</p>
+        <p>Cada dia da semana também possui um caráter próprio: o <strong>Domingo</strong> é o Dia do Senhor, a pequena Páscoa semanal; a <strong>Sexta-feira</strong> é dia de penitência em memória da Paixão; o <strong>Sábado</strong> é dedicado à Virgem Maria.</p>
+      </div>
+      <div class="intro-stats reveal reveal-delay-2">
+        <div class="stat-card">
+          <div class="stat-num">52</div>
+          <div class="stat-label">Domingos por ano</div>
+          <div class="stat-desc">O domingo é o fundamento e núcleo de todo o ano litúrgico, dia da Ressurreição do Senhor.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Tempos litúrgicos</div>
+          <div class="stat-desc">Advento · Natal · Tempo Comum I · Quaresma · Páscoa · Tempo Comum II</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Ciclos anuais (A, B, C)</div>
+          <div class="stat-desc">Cada ciclo privilegia um evangelista sinótico: Mateus, Marcos e Lucas.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Ciclos feriais (I e II)</div>
+          <div class="stat-desc">Para os dias de semana (de ano em ano), garantindo ampla proclamação da Escritura.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">~3.000</div>
+          <div class="stat-label">Santos no calendário</div>
+          <div class="stat-desc">Entre memórias obrigatórias, facultativas, festas e solenidades de santos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   A RODA DO ANO LITÚRGICO
+============================================================ -->
+<section class="wheel-section page-section" id="roda">
+  <div class="container">
+    <div class="section-label" style="color:var(--ouro)">Visualização</div>
+    <h2 class="section-title reveal" style="color:#f7f5f0">A <em>Roda</em> do Ano Litúrgico</h2>
+    <p class="section-lead reveal reveal-delay-1">O diagrama circular ilustra como os tempos litúrgicos se sucedem ao longo do ano, girando em torno do eixo central: o Mistério Pascal de Cristo.</p>
+
+    <div class="wheel-layout">
+      <div class="wheel-img-wrap reveal reveal-delay-1">
+        <img src="https://static.wixstatic.com/media/8619ac_9d66660652a8481a8f0524f11738acef~mv2.png/v1/fill/w_568,h_574,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/8619ac_9d66660652a8481a8f0524f11738acef~mv2.png" 
+             alt="Roda do Ano Litúrgico"
+             class="wheel-img"
+             onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Liturgical_Year_Diagram.svg/600px-Liturgical_Year_Diagram.svg.png'">
+      </div>
+      <div class="wheel-legend reveal reveal-delay-2">
+        <div class="wheel-item">
+          <div class="wheel-dot" style="background:#6a0dad"></div>
+          <div>
+            <div class="wheel-item-title">Advento</div>
+            <div class="wheel-item-sub">4 semanas de espera e preparação para o Natal. Cor: Roxo (penitência e esperança).</div>
+          </div>
+        </div>
+        <div class="wheel-item">
+          <div class="wheel-dot" style="background:#c9a84c"></div>
+          <div>
+            <div class="wheel-item-title">Tempo do Natal</div>
+            <div class="wheel-item-sub">Do Natal (25/Dez) à Epifania (6/Jan) e Batismo do Senhor. Cor: Branco/Dourado.</div>
+          </div>
+        </div>
+        <div class="wheel-item">
+          <div class="wheel-dot" style="background:#2e7d32"></div>
+          <div>
+            <div class="wheel-item-title">Tempo Comum I</div>
+            <div class="wheel-item-sub">Após o Batismo do Senhor até a 4ª feira de Cinzas. Cor: Verde.</div>
+          </div>
+        </div>
+        <div class="wheel-item">
+          <div class="wheel-dot" style="background:#6a0dad"></div>
+          <div>
+            <div class="wheel-item-title">Quaresma</div>
+            <div class="wheel-item-sub">40 dias de penitência e conversão até o Tríduo Pascal. Cor: Roxo/Violeta.</div>
+          </div>
+        </div>
+        <div class="wheel-item">
+          <div class="wheel-dot" style="background:#d4af37"></div>
+          <div>
+            <div class="wheel-item-title">Tempo Pascal</div>
+            <div class="wheel-item-sub">50 dias de aleluia, da Páscoa a Pentecostes. Cor: Branco/Dourado.</div>
+          </div>
+        </div>
+        <div class="wheel-item">
+          <div class="wheel-dot" style="background:#2e7d32"></div>
+          <div>
+            <div class="wheel-item-title">Tempo Comum II</div>
+            <div class="wheel-item-sub">Após Pentecostes até Cristo Rei. O maior tempo do ano. Cor: Verde.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   OS TEMPOS LITÚRGICOS (DETALHADOS)
+============================================================ -->
+<section class="page-section" id="tempos">
+  <div class="container">
+    <div class="section-label">Aprofundamento</div>
+    <h2 class="section-title reveal">Os <em>Tempos</em> Litúrgicos</h2>
+    <p class="section-lead reveal reveal-delay-1">Cada tempo do Ano Litúrgico possui espiritualidade, leituras, orações e práticas próprias. Conheça cada um em profundidade.</p>
+
+    <div class="tempos-grid">
+
+      <!-- ADVENTO -->
+      <div class="tempo-card reveal reveal-delay-1">
+        <div class="tempo-header" style="background:linear-gradient(135deg,#3a0070,#6a0dad)">
+          <div class="tempo-badge"><span class="tempo-cor" style="background:#9c4dcc"></span> Roxo · Esperança</div>
+          <div class="tempo-name">Advento</div>
+          <div class="tempo-latin">Adventus Domini</div>
+        </div>
+        <div class="tempo-body">
+          <p class="tempo-desc">O Advento ("vinda" em latim) é o início do Ano Litúrgico. A Igreja contempla simultaneamente três venidas do Senhor: a histórica (Encarnação), a interior (na alma por graça) e a escatológica (no fim dos tempos). É tempo de vigilância, conversão e alegria esperançosa.</p>
+          <div class="tempo-info-list">
+            <div class="info-item"><i class="fas fa-calendar-alt"></i><span><strong>Duração:</strong> 4 semanas (22 a 28 dias), do 1º domingo a 24/Dez</span></div>
+            <div class="info-item"><i class="fas fa-palette"></i><span><strong>Cor:</strong> Roxo/Violeta. No 3º domingo (Gaudete) pode-se usar Rosa</span></div>
+            <div class="info-item"><i class="fas fa-book"></i><span><strong>Espírito:</strong> Conversão, oração, penitência moderada, esperança</span></div>
+            <div class="info-item"><i class="fas fa-cross"></i><span><strong>Destaque:</strong> Coroa do Advento com 4 velas (3 roxas + 1 rosa)</span></div>
+            <div class="info-item"><i class="fas fa-music"></i><span><strong>Aleluia:</strong> Não é cantado; usa-se aclamação alternativa</span></div>
+            <div class="info-item"><i class="fas fa-star"></i><span><strong>Patronos:</strong> João Batista (precursor), Nossa Senhora (Imaculada, 8/Dez)</span></div>
+            <div class="info-item"><i class="fas fa-ban"></i><span><strong>Proibido:</strong> Enfeites de Natal antes da vigília (pastoralmente)</span></div>
+          </div>
+          <span class="tempo-semanas"><i class="fas fa-circle-dot" style="color:var(--advento)"></i> 4 semanas</span>
+        </div>
+      </div>
+
+      <!-- NATAL -->
+      <div class="tempo-card reveal reveal-delay-2">
+        <div class="tempo-header" style="background:linear-gradient(135deg,#7a5c00,#c9a84c)">
+          <div class="tempo-badge"><span class="tempo-cor" style="background:#fff"></span> Branco · Alegria</div>
+          <div class="tempo-name">Tempo do Natal</div>
+          <div class="tempo-latin">Tempus Nativitatis</div>
+        </div>
+        <div class="tempo-body">
+          <p class="tempo-desc">O Tempo do Natal celebra o grande mistério da Encarnação: o Filho de Deus feito carne no seio de Maria. A alegria da salvação se manifesta plenamente. A Igreja contempla a infância de Jesus, a visita dos magos, a fuga ao Egito e o início da vida oculta em Nazaré.</p>
+          <div class="tempo-info-list">
+            <div class="info-item"><i class="fas fa-calendar-alt"></i><span><strong>Duração:</strong> De 25/Dez ao Batismo do Senhor (≈ 2 semanas)</span></div>
+            <div class="info-item"><i class="fas fa-palette"></i><span><strong>Cor:</strong> Branco (ou dourado). Na Missa de Galo: excepcional</span></div>
+            <div class="info-item"><i class="fas fa-star"></i><span><strong>Festas principais:</strong> Sagrada Família (Dom. após Natal), Santa Maria (1/Jan), Epifania (6/Jan), Batismo do Senhor</span></div>
+            <div class="info-item"><i class="fas fa-book"></i><span><strong>Espírito:</strong> Contemplação, ação de graças, adoração ao Menino Deus</span></div>
+            <div class="info-item"><i class="fas fa-music"></i><span><strong>Aleluia:</strong> Cantado com solenidade</span></div>
+            <div class="info-item"><i class="fas fa-cross"></i><span><strong>Destaque:</strong> Presépio, canto do "In Principio" no Evangelho de João</span></div>
+          </div>
+          <span class="tempo-semanas"><i class="fas fa-circle-dot" style="color:var(--natal)"></i> ~2 semanas</span>
+        </div>
+      </div>
+
+      <!-- TEMPO COMUM -->
+      <div class="tempo-card reveal reveal-delay-3">
+        <div class="tempo-header" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">
+          <div class="tempo-badge"><span class="tempo-cor" style="background:#66bb6a"></span> Verde · Crescimento</div>
+          <div class="tempo-name">Tempo Comum</div>
+          <div class="tempo-latin">Tempus per Annum</div>
+        </div>
+        <div class="tempo-body">
+          <p class="tempo-desc">O Tempo Comum ("per annum") não é tempo vazio ou de segundo plano — é o tempo do crescimento espiritual ordinário, da escuta sistemática do Evangelho e da aplicação da mensagem de Cristo à vida cotidiana. O verde simboliza a esperança viva e o crescimento da fé. É dividido em dois períodos: antes da Quaresma e após Pentecostes.</p>
+          <div class="tempo-info-list">
+            <div class="info-item"><i class="fas fa-calendar-alt"></i><span><strong>Duração:</strong> ~33-34 semanas no total (o maior tempo do ano)</span></div>
+            <div class="info-item"><i class="fas fa-palette"></i><span><strong>Cor:</strong> Verde</span></div>
+            <div class="info-item"><i class="fas fa-book"></i><span><strong>Espírito:</strong> Discipulado, crescimento, missão, vida cristã cotidiana</span></div>
+            <div class="info-item"><i class="fas fa-star"></i><span><strong>Destaque II:</strong> Ss. Trindade, Corpus Christi, Sagrado Coração, Cristo Rei</span></div>
+            <div class="info-item"><i class="fas fa-music"></i><span><strong>Aleluia:</strong> Cantado normalmente</span></div>
+            <div class="info-item"><i class="fas fa-cross"></i><span><strong>Encerra:</strong> Na solenidade de Cristo Rei (último dom. do ano litúrgico)</span></div>
+          </div>
+          <span class="tempo-semanas"><i class="fas fa-circle-dot" style="color:var(--comum)"></i> 33–34 semanas</span>
+        </div>
+      </div>
+
+      <!-- QUARESMA -->
+      <div class="tempo-card reveal reveal-delay-1">
+        <div class="tempo-header" style="background:linear-gradient(135deg,#4a1500,#6a0dad)">
+          <div class="tempo-badge"><span class="tempo-cor" style="background:#6a0dad"></span> Roxo · Penitência</div>
+          <div class="tempo-name">Quaresma</div>
+          <div class="tempo-latin">Quadragesima</div>
+        </div>
+        <div class="tempo-body">
+          <p class="tempo-desc">A Quaresma é o tempo de maior intensidade penitencial do Ano Litúrgico — 40 dias que evocam os 40 anos de Israel no deserto, os 40 dias de Moisés no Sinai e, sobretudo, os 40 dias de jejum de Jesus no deserto. É preparação direta para o Tríduo Pascal. Os três pilares da Quaresma são: oração, jejum e esmola (obras de misericórdia).</p>
+          <div class="tempo-info-list">
+            <div class="info-item"><i class="fas fa-calendar-alt"></i><span><strong>Início:</strong> 4ª feira de Cinzas (46 dias antes da Páscoa)</span></div>
+            <div class="info-item"><i class="fas fa-calendar-alt"></i><span><strong>Duração:</strong> 40 dias (domingos não contam no jejum)</span></div>
+            <div class="info-item"><i class="fas fa-palette"></i><span><strong>Cor:</strong> Roxo/Violeta. Na Sexta-feira da Paixão: Vermelho</span></div>
+            <div class="info-item"><i class="fas fa-ban"></i><span><strong>Suprimido:</strong> Aleluia, Glória (exceto nas solenidades)</span></div>
+            <div class="info-item"><i class="fas fa-cross"></i><span><strong>Destaque:</strong> Domingo de Ramos, Semana Santa, Via Sacra</span></div>
+            <div class="info-item"><i class="fas fa-book"></i><span><strong>Jejum:</strong> Obrigatório nas 4ªs Cinzas e Sexta-feira Santa para maiores de 18 anos</span></div>
+            <div class="info-item"><i class="fas fa-fish"></i><span><strong>Abstinência:</strong> De carne nas sextas-feiras (e outros dias pelos bispos)</span></div>
+          </div>
+          <span class="tempo-semanas"><i class="fas fa-circle-dot" style="color:#7b3f00"></i> 6 semanas</span>
+        </div>
+      </div>
+
+      <!-- TRÍDUO PASCAL -->
+      <div class="tempo-card reveal reveal-delay-2">
+        <div class="tempo-header" style="background:linear-gradient(135deg,#7a0000,#c62828)">
+          <div class="tempo-badge"><span class="tempo-cor" style="background:#ef9a9a"></span> Verm./Branco · Paixão–Glória</div>
+          <div class="tempo-name">Tríduo Pascal</div>
+          <div class="tempo-latin">Triduum Paschale</div>
+        </div>
+        <div class="tempo-body">
+          <p class="tempo-desc">O Tríduo Pascal é o coração de todo o Ano Litúrgico e de toda a fé cristã — os três dias santos que celebram a Paixão, Morte e Ressurreição de Cristo. É único: as três celebrações formam UMA única liturgia prolongada por três dias. Não há Missa no Sábado Santo durante o dia — a Igreja permanece em silêncio e contemplação diante do sepulcro.</p>
+          <div class="tempo-info-list">
+            <div class="info-item"><i class="fas fa-moon"></i><span><strong>Quinta-feira Santa:</strong> Missa da Ceia do Senhor (tarde/noite) — instituição da Eucaristia e do sacerdócio</span></div>
+            <div class="info-item"><i class="fas fa-cross"></i><span><strong>Sexta-feira Santa:</strong> Celebração da Paixão do Senhor — adoração da Cruz</span></div>
+            <div class="info-item"><i class="fas fa-circle"></i><span><strong>Sábado Santo:</strong> Dia de silêncio — a Igreja vela junto ao túmulo</span></div>
+            <div class="info-item"><i class="fas fa-sun"></i><span><strong>Vigília Pascal:</strong> A "mãe de todas as vigílias" — batismos, confirmações</span></div>
+            <div class="info-item"><i class="fas fa-palette"></i><span><strong>Cores:</strong> Vermelho (5ª/6ª) → Branco (Vigília/Domingo)</span></div>
+          </div>
+          <span class="tempo-semanas"><i class="fas fa-circle-dot" style="color:var(--vermelho)"></i> 3 dias sagrados</span>
+        </div>
+      </div>
+
+      <!-- TEMPO PASCAL -->
+      <div class="tempo-card reveal reveal-delay-3">
+        <div class="tempo-header" style="background:linear-gradient(135deg,#7a6000,#d4af37)">
+          <div class="tempo-badge"><span class="tempo-cor" style="background:#fff"></span> Branco/Ouro · Ressurreição</div>
+          <div class="tempo-name">Tempo Pascal</div>
+          <div class="tempo-latin">Tempus Paschale</div>
+        </div>
+        <div class="tempo-body">
+          <p class="tempo-desc">O Tempo Pascal é o ápice do Ano Litúrgico — 50 dias de alegria em que a Igreja celebra a Ressurreição de Cristo. O Aleluia ressoa em toda liturgia. A "Páscoa das Páscoas" se estende por sete semanas, culminando em Pentecostes, quando o Espírito Santo é derramado sobre a Igreja nascente. É um único e grande domingo.</p>
+          <div class="tempo-info-list">
+            <div class="info-item"><i class="fas fa-calendar-alt"></i><span><strong>Duração:</strong> 50 dias — do Domingo da Páscoa a Pentecostes</span></div>
+            <div class="info-item"><i class="fas fa-palette"></i><span><strong>Cor:</strong> Branco/Dourado. Vermelho em Pentecostes</span></div>
+            <div class="info-item"><i class="fas fa-music"></i><span><strong>Destaque:</strong> Aleluia duplo e triplo; Sequências litúrgicas</span></div>
+            <div class="info-item"><i class="fas fa-star"></i><span><strong>Festas:</strong> Ascensão (40° dia), Pentecostes (50° dia)</span></div>
+            <div class="info-item"><i class="fas fa-book"></i><span><strong>Leituras:</strong> Atos dos Apóstolos nas primeiras leituras</span></div>
+            <div class="info-item"><i class="fas fa-cross"></i><span><strong>Oitava de Páscoa:</strong> Os 8 dias após a Páscoa são tratados como um só</span></div>
+          </div>
+          <span class="tempo-semanas"><i class="fas fa-circle-dot" style="color:var(--pascal)"></i> 7 semanas (50 dias)</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   AS CORES LITÚRGICAS
+============================================================ -->
+<section class="cores-section page-section" id="cores">
+  <div class="container">
+    <div class="section-label" style="color:var(--ouro)">Simbologia</div>
+    <h2 class="section-title reveal">As <em>Cores</em> Litúrgicas</h2>
+    <p class="section-lead reveal reveal-delay-1">As cores das vestes litúrgicas expressam visualmente o espírito de cada tempo ou celebração, formando uma linguagem sagrada que fala aos olhos antes de chegar à mente.</p>
+
+    <div class="cores-grid reveal reveal-delay-2">
+
+      <div class="cor-card">
+        <div class="cor-swatch" style="background:linear-gradient(135deg,#6a0dad,#9c27b0)">
+          <span class="cor-name">Roxo / Violeta</span>
+        </div>
+        <div class="cor-body">
+          <div class="cor-usos">
+            <strong>Quando usar</strong>
+            Advento · Quaresma · Missas de Requiem (pode-se usar preto) · Ritos de penitência. Simboliza conversão, mortificação, penitência e esperança vigilante.
+          </div>
+        </div>
+      </div>
+
+      <div class="cor-card">
+        <div class="cor-swatch" style="background:linear-gradient(135deg,#e8e0cc,#f5f5f0)">
+          <span class="cor-name" style="color:#333">Branco</span>
+        </div>
+        <div class="cor-body">
+          <div class="cor-usos">
+            <strong>Quando usar</strong>
+            Natal · Epifania · Páscoa · Tempo Pascal · Festas de Nossa Senhora · Festas de Santos não mártires · Batismo · Casamento · Corpus Christi. Simboliza pureza, alegria e glória.
+          </div>
+        </div>
+      </div>
+
+      <div class="cor-card">
+        <div class="cor-swatch" style="background:linear-gradient(135deg,#c9a84c,#d4af37)">
+          <span class="cor-name">Dourado</span>
+        </div>
+        <div class="cor-body">
+          <div class="cor-usos">
+            <strong>Quando usar</strong>
+            Substitui o branco, vermelho ou verde em solenidades maiores. Símbolo de majestade, riqueza divina e glória celeste. Usado especialmente na Vigília Pascal e no Natal.
+          </div>
+        </div>
+      </div>
+
+      <div class="cor-card">
+        <div class="cor-swatch" style="background:linear-gradient(135deg,#b71c1c,#c62828)">
+          <span class="cor-name">Vermelho</span>
+        </div>
+        <div class="cor-body">
+          <div class="cor-usos">
+            <strong>Quando usar</strong>
+            Domingo de Ramos · Sexta-feira Santa · Pentecostes · Festas de Apóstolos · Festas de Evangelistas · Festas de Mártires. Simboliza o sangue do martirio e o fogo do Espírito Santo.
+          </div>
+        </div>
+      </div>
+
+      <div class="cor-card">
+        <div class="cor-swatch" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">
+          <span class="cor-name">Verde</span>
+        </div>
+        <div class="cor-body">
+          <div class="cor-usos">
+            <strong>Quando usar</strong>
+            Tempo Comum (todos os domingos e dias feriais sem festa especial). Simboliza a esperança que não se apaga, a vida que brota e o crescimento da semente do Evangelho.
+          </div>
+        </div>
+      </div>
+
+      <div class="cor-card">
+        <div class="cor-swatch" style="background:linear-gradient(135deg,#ad1457,#e91e8c)">
+          <span class="cor-name">Rosa</span>
+        </div>
+        <div class="cor-body">
+          <div class="cor-usos">
+            <strong>Quando usar</strong>
+            3º Domingo do Advento (Gaudete) · 4º Domingo da Quaresma (Laetare). É o roxo "aliviado", expressando que a alegria da festa se aproxima em meio ao tempo de conversão.
+          </div>
+        </div>
+      </div>
+
+      <div class="cor-card">
+        <div class="cor-swatch" style="background:linear-gradient(135deg,#1a1a1a,#333)">
+          <span class="cor-name">Preto</span>
+        </div>
+        <div class="cor-body">
+          <div class="cor-usos">
+            <strong>Quando usar</strong>
+            Missas de Requiem (Ofício dos Mortos) e Dia de Finados (2/Nov), conforme tradição pré-conciliar e permissão do bispo. Simboliza luto e morte. Hoje pode ser substituído pelo roxo.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   AS FESTAS: FIXAS E MÓVEIS
+============================================================ -->
+<section class="page-section" id="festas">
+  <div class="container">
+    <div class="section-label">Calendário</div>
+    <h2 class="section-title reveal">As <em>Festas</em> Litúrgicas</h2>
+    <p class="section-lead reveal reveal-delay-1">As celebrações do Ano Litúrgico se dividem em festas fixas (sempre na mesma data) e festas móveis (que variam conforme a Páscoa). Além disso, classificam-se em três graus: Solenidade, Festa e Memória.</p>
+
+    <!-- Hierarquia -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:48px">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-num" style="font-size:1.8rem">Solenidade</div>
+        <div class="stat-label">Grau máximo</div>
+        <div class="stat-desc">As celebrações mais importantes. Têm I e II Vésperas, Ofício de Leituras próprio, Glória e Credo na Missa. Ex.: Páscoa, Natal, Pentecostes, Corpus Christi.</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-num" style="font-size:1.8rem">Festa</div>
+        <div class="stat-label">Grau intermediário</div>
+        <div class="stat-desc">Celebrações importantes mas sem o peso de solenidade. Têm Glória na Missa mas não têm I Vésperas (exceto festas do Senhor em domingo). Ex.: São João Batista, São Pedro e Paulo.</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-num" style="font-size:1.8rem">Memória</div>
+        <div class="stat-label">Obrigatória ou Facultativa</div>
+        <div class="stat-desc">Celebração de santos. Obrigatórias prevalecem sobre o Tempo Comum; facultativas podem ser omitidas. Compõem a maior parte do Calendário Romano.</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-4">
+        <div class="stat-num" style="font-size:1.8rem">Feria</div>
+        <div class="stat-label">Dia comum</div>
+        <div class="stat-desc">Dias sem festa especial. As férias privilegiadas (Cinzas, Semana Santa) prevalecem sobre qualquer memória facultativa. Os domingos prevalecem sobre festas.</div>
+      </div>
+    </div>
+
+    <div class="festas-layout reveal reveal-delay-1">
+
+      <!-- FESTAS MÓVEIS -->
+      <div class="festas-col">
+        <h3>Festas Móveis <em style="font-style:italic;color:var(--sub);font-size:0.85rem">(dependem da Páscoa)</em></h3>
+        <div class="feast-list">
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">-46</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">4ª feira de Cinzas</div><div class="feast-desc">Início da Quaresma. Imposição das cinzas. Jejum e abstinência.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">-7</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">Domingo de Ramos</div><div class="feast-desc">Início da Semana Santa. Procissão com palmas e bênção dos ramos.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">-3</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">Quinta-Feira Santa</div><div class="feast-desc">Missa da Ceia do Senhor. Lava-pés. Adoração ao Santíssimo.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">-2</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">Sexta-Feira Santa</div><div class="feast-desc">Celebração da Paixão. Adoração da Cruz. Dia de jejum obrigatório.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">P</span><span class="fd-month">Páscoa</span></div>
+            <div class="feast-info"><div class="feast-name">Domingo de Páscoa</div><div class="feast-desc">A festa das festas. Ressurreição do Senhor. Coração do Ano Litúrgico.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">+39</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">Ascensão do Senhor</div><div class="feast-desc">Subida de Cristo aos céus. Solenidade (Quinta ou Domingo, conforme conferência episcopal).</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">+49</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">Pentecostes</div><div class="feast-desc">Descida do Espírito Santo. "Aniversário" da Igreja. Cor: vermelho.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">+56</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">Santíssima Trindade</div><div class="feast-desc">1º domingo após Pentecostes. Contemplação do mistério trinitário.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">+60</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">Corpus Christi</div><div class="feast-desc">Solenidade do Corpo e Sangue de Cristo. Procissão eucarística solene.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">+68</span><span class="fd-month">dias</span></div>
+            <div class="feast-info"><div class="feast-name">Sagrado Coração de Jesus</div><div class="feast-desc">Solenidade. Sexta-feira após Corpus Christi. Consagração do mundo.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FESTAS FIXAS -->
+      <div class="festas-col">
+        <h3>Festas Fixas <em style="font-style:italic;color:var(--sub);font-size:0.85rem">(sempre na mesma data)</em></h3>
+        <div class="feast-list">
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">01</span><span class="fd-month">Jan</span></div>
+            <div class="feast-info"><div class="feast-name">Santa Maria, Mãe de Deus</div><div class="feast-desc">Solenidade. Dia Mundial da Paz. Abertura do Ano Civil sob proteção de Maria.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">06</span><span class="fd-month">Jan</span></div>
+            <div class="feast-info"><div class="feast-name">Epifania do Senhor</div><div class="feast-desc">Manifestação de Cristo aos gentios (os Magos). Bênção do ouro, incenso e mirra.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">02</span><span class="fd-month">Fev</span></div>
+            <div class="feast-info"><div class="feast-name">Apresentação do Senhor</div><div class="feast-desc">"Candelária". Procissão com velas. Encontro de Cristo com Simeão.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">25</span><span class="fd-month">Mar</span></div>
+            <div class="feast-info"><div class="feast-name">Anunciação do Senhor</div><div class="feast-desc">Solenidade. Gabriel anuncia a Maria. 9 meses antes do Natal.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">24</span><span class="fd-month">Jun</span></div>
+            <div class="feast-info"><div class="feast-name">Natividade de João Batista</div><div class="feast-desc">Solenidade. A única natividade de santo celebrada no calendário universal.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">29</span><span class="fd-month">Jun</span></div>
+            <div class="feast-info"><div class="feast-name">Ss. Pedro e Paulo</div><div class="feast-desc">Solenidade dos Príncipes dos Apóstolos, pilares da Igreja. Cor: Vermelho.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">15</span><span class="fd-month">Ago</span></div>
+            <div class="feast-info"><div class="feast-name">Assunção de Nossa Senhora</div><div class="feast-desc">Solenidade. Dogma definido por Pio XII em 1950. Feriado em muitos países.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">12</span><span class="fd-month">Out</span></div>
+            <div class="feast-info"><div class="feast-name">Nossa Sra. Aparecida (BR)</div><div class="feast-desc">Solenidade no Brasil. Feriado nacional. Padroeira do Brasil.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">01</span><span class="fd-month">Nov</span></div>
+            <div class="feast-info"><div class="feast-name">Todos os Santos</div><div class="feast-desc">Solenidade. Celebração de todos os santos, nomeados ou anônimos.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">08</span><span class="fd-month">Dez</span></div>
+            <div class="feast-info"><div class="feast-name">Imaculada Conceição</div><div class="feast-desc">Solenidade. Dogma definido por Pio IX em 1854. Feriado em muitos países.</div></div>
+          </div>
+          <div class="feast-item">
+            <div class="feast-date-badge"><span class="fd-day">25</span><span class="fd-month">Dez</span></div>
+            <div class="feast-info"><div class="feast-name">Natividade do Senhor</div><div class="feast-desc">Natal. Solenidade. Três Missas: Galo, Aurora e do Dia.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   OS CICLOS LITÚRGICOS
+============================================================ -->
+<section class="page-section" id="ciclos" style="background:var(--sup)">
+  <div class="container">
+    <div class="section-label">Lecionário</div>
+    <h2 class="section-title reveal">Os <em>Ciclos</em> Litúrgicos</h2>
+    <p class="section-lead reveal reveal-delay-1">O Lecionário Romano organiza a proclamação das Escrituras em ciclos anuais, garantindo que ao longo de três anos o povo ouça os quatro evangelhos e a maior parte da Bíblia.</p>
+
+    <div class="ciclos-grid reveal reveal-delay-2">
+      <div class="ciclo-card">
+        <div class="ciclo-letra">A</div>
+        <div class="ciclo-nome">Ciclo A</div>
+        <div class="ciclo-evangelista">Evangelho de Mateus</div>
+        <div class="ciclo-desc">Mateus apresenta Jesus como o novo Moisés, o Messias prometido a Israel. Ênfase no Sermão da Montanha e nas parábolas do Reino. Anos divisíveis por 3.</div>
+        <div class="ciclo-badge" id="ciclo-badge-a"></div>
+      </div>
+      <div class="ciclo-card">
+        <div class="ciclo-letra">B</div>
+        <div class="ciclo-nome">Ciclo B</div>
+        <div class="ciclo-evangelista">Evangelho de Marcos</div>
+        <div class="ciclo-desc">Marcos — o mais breve e dinâmico — apresenta Jesus como o Filho de Deus que age com poder. Suplementado pelo capítulo 6 de João (Pão da Vida). Anos: resto 1 na divisão por 3.</div>
+        <div class="ciclo-badge" id="ciclo-badge-b"></div>
+      </div>
+      <div class="ciclo-card">
+        <div class="ciclo-letra">C</div>
+        <div class="ciclo-nome">Ciclo C</div>
+        <div class="ciclo-evangelista">Evangelho de Lucas</div>
+        <div class="ciclo-desc">Lucas, o evangelista da misericórdia, apresenta Jesus como o Salvador de todos, especialmente dos pobres e excluídos. O Pai Misericordioso, o Filho Pródigo, Zaqueu. Anos: resto 2.</div>
+        <div class="ciclo-badge" id="ciclo-badge-c"></div>
+      </div>
+    </div>
+
+    <div style="background:var(--fundo);border:1px solid var(--borda);border-radius:var(--r);padding:24px;margin-bottom:48px" class="reveal">
+      <p style="font-size:0.9rem;color:var(--sub);margin-bottom:10px"><strong style="color:var(--texto)">João (4º Evangelho):</strong> É proclamado em todos os ciclos nos momentos mais solenes: durante a Quaresma, o Tríduo Pascal, o Tempo Pascal e nas solenidades maiores. Não tem um ciclo exclusivo por sua profundidade teológica que transcende os ciclos sinóticos.</p>
+    </div>
+
+    <h3 class="section-title" style="font-size:1.6rem;margin-bottom:24px" class="reveal">O <em>Saltério</em> das 4 Semanas</h3>
+    <p class="section-lead" style="margin-bottom:32px">A Liturgia das Horas é organizada em quatro semanas de salmos, que se repetem ao longo do ano. Cada domingo indica a semana do saltério correspondente:</p>
+
+    <div class="salterio-grid reveal reveal-delay-1">
+      <div class="salterio-card">
+        <div class="salterio-num">I</div>
+        <div class="salterio-desc">1ª, 5ª, 9ª, 13ª... semana do Tempo Comum. Também nas solenidades e festas que caem nestas semanas.</div>
+      </div>
+      <div class="salterio-card">
+        <div class="salterio-num">II</div>
+        <div class="salterio-desc">2ª, 6ª, 10ª, 14ª... semana. O saltério se renova a cada quatro semanas, assegurando variação nas orações.</div>
+      </div>
+      <div class="salterio-card">
+        <div class="salterio-num">III</div>
+        <div class="salterio-desc">3ª, 7ª, 11ª, 15ª... semana. Os 150 salmos são distribuídos pelas 4 semanas e 7 horas canônicas do dia.</div>
+      </div>
+      <div class="salterio-card">
+        <div class="salterio-num">IV</div>
+        <div class="salterio-desc">4ª, 8ª, 12ª, 16ª... semana. Ao fim da 4ª semana, reinicia-se do saltério I, em ciclo perpétuo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   OFÍCIO DIVINO / LITURGIA DAS HORAS
+============================================================ -->
+<section class="page-section" id="oficio">
+  <div class="container">
+    <div class="section-label">Oração da Igreja</div>
+    <h2 class="section-title reveal">O <em>Ofício Divino</em> — Liturgia das Horas</h2>
+    <p class="section-lead reveal reveal-delay-1">A Liturgia das Horas (ou Ofício Divino) é a oração pública e oficial da Igreja Católica. Santifica as diversas horas do dia e da noite, prolongando o louvor eucarístico ao longo de todo o dia. É obrigatória para clérigos e religiosos; recomendada a todos os fiéis.</p>
+
+    <div class="oficio-grid reveal reveal-delay-2">
+      <div class="oficio-card">
+        <div class="oficio-hora">Vigílias / Matinas</div>
+        <div class="oficio-pt">Ofício de Leituras</div>
+        <div class="oficio-range"><i class="fas fa-moon"></i> A qualquer hora</div>
+        <div class="oficio-desc">O Ofício de Leituras pode ser rezado a qualquer hora. Contém hinos, salmos, leituras bíblicas longas e patrísticas. Nas vigílias, precede Laudes à noite.</div>
+      </div>
+      <div class="oficio-card">
+        <div class="oficio-hora">Laudes</div>
+        <div class="oficio-pt">Oração da Manhã</div>
+        <div class="oficio-range"><i class="fas fa-sun"></i> 06:00 — 09:00</div>
+        <div class="oficio-desc">A "hora principal" da manhã. Santifica o início do dia. Contém salmos laudatórios, cântico de Zacarias (Benedictus), intercessões e o Pai-Nosso. É considerado, com Vésperas, o eixo do Ofício.</div>
+      </div>
+      <div class="oficio-card">
+        <div class="oficio-hora">Hora Intermédia</div>
+        <div class="oficio-pt">Tércia · Sexta · Noa</div>
+        <div class="oficio-range"><i class="fas fa-cloud-sun"></i> 09:00 — 18:00</div>
+        <div class="oficio-desc">Três pequenas horas que distribuem a oração ao longo do dia: Tércia (9h), Sexta (12h) e Noa (15h). Em uso regular, escolhe-se a que mais se aproxima da hora atual. São breves e práticas.</div>
+      </div>
+      <div class="oficio-card">
+        <div class="oficio-hora">Vésperas</div>
+        <div class="oficio-pt">Oração da Tarde</div>
+        <div class="oficio-range"><i class="fas fa-cloud-sun-rain"></i> 18:00 — 21:00</div>
+        <div class="oficio-desc">Segunda "hora principal" do Ofício. Celebra o pôr do sol e o fim do dia como imagem da entrega de Cristo na Cruz. Contém o Magnificat de Maria. O incenso é oferecido neste horário.</div>
+      </div>
+      <div class="oficio-card">
+        <div class="oficio-hora">Completas</div>
+        <div class="oficio-pt">Oração da Noite</div>
+        <div class="oficio-range"><i class="fas fa-moon"></i> 21:00 — 00:00</div>
+        <div class="oficio-desc">Última oração do dia, antes do repouso. Contém o Cântico de Simeão (Nunc Dimittis): "Agora, Senhor, podes deixar teu servo partir em paz...". Termina com a Antífona mariana da estação.</div>
+      </div>
+    </div>
+
+    <div style="background:var(--sup2);border:1px solid var(--borda);border-radius:var(--r);padding:28px;margin-top:32px" class="reveal">
+      <h4 style="font-family:var(--serif);font-size:1.3rem;margin-bottom:12px">Antífonas Marianas das Estações</h4>
+      <p style="font-size:0.9rem;color:var(--sub);line-height:1.7;margin-bottom:14px">Ao fim de Completas, a Igreja entoa uma das quatro antífonas marianas conforme o tempo litúrgico:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+        <div style="background:var(--sup);border:1px solid var(--borda);border-radius:8px;padding:14px">
+          <strong style="color:var(--ouro);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">Advento ao 2 Fev</strong>
+          <em style="font-family:var(--serif);font-size:1rem">Alma Redemptoris Mater</em>
+        </div>
+        <div style="background:var(--sup);border:1px solid var(--borda);border-radius:8px;padding:14px">
+          <strong style="color:var(--ouro);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">2 Fev à Quarta-Feira Santa</strong>
+          <em style="font-family:var(--serif);font-size:1rem">Ave Regina Caelorum</em>
+        </div>
+        <div style="background:var(--sup);border:1px solid var(--borda);border-radius:8px;padding:14px">
+          <strong style="color:var(--ouro);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">Tempo Pascal</strong>
+          <em style="font-family:var(--serif);font-size:1rem">Regina Caeli Laetare</em>
+        </div>
+        <div style="background:var(--sup);border:1px solid var(--borda);border-radius:8px;padding:14px">
+          <strong style="color:var(--ouro);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">Tempo Comum</strong>
+          <em style="font-family:var(--serif);font-size:1rem">Salve Regina</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   DEVOÇÕES E SACRAMENTAIS DO ANO LITÚRGICO
+============================================================ -->
+<section class="page-section" id="devocoes" style="background:var(--sup)">
+  <div class="container">
+    <div class="section-label">Piedade Popular</div>
+    <h2 class="section-title reveal">Devoções do <em>Ano Litúrgico</em></h2>
+    <p class="section-lead reveal reveal-delay-1">A liturgia é enriquecida pela piedade popular e pelos sacramentais — ritos abençoados pela Igreja que dispõem os fiéis para receber a graça dos sacramentos e santificam os momentos da vida.</p>
+
+    <div class="devocoes-grid reveal reveal-delay-2">
+      <div class="devocao-card">
+        <div class="devocao-icon"><i class="fas fa-leaf"></i></div>
+        <div class="devocao-nome">Coroa do Advento</div>
+        <div class="devocao-desc">Quatro velas representam os quatro domingos do Advento: três roxas (esperança, fé, alegria) e uma rosa (Gaudete). Uma é acesa a cada domingo.</div>
+      </div>
+      <div class="devocao-card">
+        <div class="devocao-icon"><i class="fas fa-star"></i></div>
+        <div class="devocao-nome">Presépio</div>
+        <div class="devocao-desc">Tradição originada com São Francisco de Assis (1223). A encenação do Natal é sacramental que auxilia a contemplação do mistério da Encarnação durante o Tempo do Natal.</div>
+      </div>
+      <div class="devocao-card">
+        <div class="devocao-icon"><i class="fas fa-fire"></i></div>
+        <div class="devocao-nome">Cinzas</div>
+        <div class="devocao-desc">Sinal de penitência e mortalidade. As cinzas dos ramos do ano anterior são impostas com as palavras: "Converte-te e crê no Evangelho" ou "Lembra-te que és pó...".</div>
+      </div>
+      <div class="devocao-card">
+        <div class="devocao-icon"><i class="fas fa-cross"></i></div>
+        <div class="devocao-nome">Via Sacra</div>
+        <div class="devocao-desc">14 estações meditando a Paixão de Cristo, do julgamento ao sepulcro. Prática especialmente quaresmal, com indulgência plenária concedida pela Igreja.</div>
+      </div>
+      <div class="devocao-card">
+        <div class="devocao-icon"><i class="fas fa-hands-praying"></i></div>
+        <div class="devocao-nome">Santo Rosário</div>
+        <div class="devocao-nome" style="font-size:0.85rem;margin-bottom:6px">Outubro — Mês do Rosário</div>
+        <div class="devocao-desc">Meditação dos mistérios de Cristo e Maria por meio de 20 mistérios distribuídos em quatro grupos: Gozosos, Luminosos, Dolorosos e Gloriosos.</div>
+      </div>
+      <div class="devocao-card">
+        <div class="devocao-icon"><i class="fas fa-wheat-awn"></i></div>
+        <div class="devocao-nome">Procissão de Corpus Christi</div>
+        <div class="devocao-desc">Procissão solene com o Santíssimo Sacramento pelas ruas, com tapetes floridos. Manifesta publicamente a fé na presença real de Cristo na Eucaristia.</div>
+      </div>
+      <div class="devocao-card">
+        <div class="devocao-icon"><i class="fas fa-heart"></i></div>
+        <div class="devocao-nome">Sagrado Coração de Jesus</div>
+        <div class="devocao-nome" style="font-size:0.85rem;margin-bottom:6px">Junho — Mês do Sagrado Coração</div>
+        <div class="devocao-desc">Aparições a Santa Margarida Maria Alacoque (século XVII). Consagração das famílias. A entronização da imagem do Sagrado Coração nos lares.</div>
+      </div>
+      <div class="devocao-card">
+        <div class="devocao-icon"><i class="fas fa-skull"></i></div>
+        <div class="devocao-nome">Finados e Sufrágio</div>
+        <div class="devocao-nome" style="font-size:0.85rem;margin-bottom:6px">1–2 de novembro</div>
+        <div class="devocao-desc">Dia de Todos os Santos (1/Nov) e Dia dos Fiéis Defuntos (2/Nov). Visita aos cemitérios, orações pelas almas do Purgatório, indulgências por sufrágio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   TABELA DO ANO LITÚRGICO ATUAL
+============================================================ -->
+<section class="page-section" id="tabela">
+  <div class="container">
+    <div class="section-label">Referência</div>
+    <h2 class="section-title reveal">Calendário <em>Atual</em></h2>
+    <p class="section-lead reveal reveal-delay-1">Datas calculadas automaticamente para o ano em curso, com destaque para o período presente.</p>
+
+    <div class="tabela-wrap reveal reveal-delay-2">
+      <table class="lit-table" id="tabelaAnual">
+        <thead>
+          <tr>
+            <th>Tempo</th>
+            <th>Início</th>
+            <th>Fim</th>
+            <th>Duração</th>
+            <th>Cor</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   CTA FINAL
+============================================================ -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <h2>Viva o Ano Litúrgico <em>profundamente</em></h2>
+    <p>Explore a Liturgia Diária, o Santo do Dia e muito mais no Liturgia.br</p>
+    <div class="cta-btns">
+      <a class="cta-btn primary" href="https://liturgia-br.blogspot.com/p/liturgia.html"><i class="fas fa-book-open"></i> Liturgia de Hoje</a>
+      <a class="cta-btn secondary" href="https://liturgia-br.blogspot.com/p/santo-do-dia.html"><i class="fas fa-hands-praying"></i> Santo do Dia</a>
+      <a class="cta-btn secondary" href="https://liturgia-br.blogspot.com/"><i class="fas fa-house"></i> Página Inicial</a>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   CÁLCULO DO ANO LITÚRGICO
+============================================================ */
+function getEaster(y){
+  const f=Math.floor,G=y%19,C=f(y/100);
+  const H=(C-f(C/4)-f((8*C+13)/25)+19*G+15)%30;
+  const I=H-f(H/28)*(1-f(29/(H+1))*f((21-G)/11));
+  const J=(y+f(y/4)+I+2-C+f(C/4))%7;
+  const L=I-J,m=3+f((L+40)/44),d=L+28-31*f(m/4);
+  return new Date(y,m-1,d,0,0,0);
+}
+
+function getAdventStart(y){
+  const d=new Date(y,10,27,0,0,0);
+  d.setDate(d.getDate()+(7-d.getDay())%7);
+  return d;
+}
+
+function addDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r;}
+
+function setLiturgicalTheme(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const y=today.getFullYear(),e=getEaster(y),ash=addDays(e,-46),palm=addDays(e,-7),advent=getAdventStart(y),christmas=new Date(y,11,25);
+  const gaudete=addDays(advent,14),laetare=addDays(e,-21),pentecost=addDays(e,49);
+  let name='Tempo Comum',color='#2e7d32',rgb='46,125,50';
+  if(today>=advent&&today<christmas){
+    if(today.getTime()===gaudete.getTime()){name='Domingo Gaudete · Rosa';color='#e91e8c';rgb='233,30,140';}
+    else{name='Advento · Roxo';color='#6a0dad';rgb='106,13,173';}
+  }else if(today>=christmas || (today.getMonth()===0&&today<=new Date(y,0,13))){
+    name='Tempo do Natal · Branco';color='#b59a4b';rgb='181,154,75';
+  }else if(today>=ash&&today<palm){
+    if(today.getTime()===laetare.getTime()){name='Domingo Laetare · Rosa';color='#e91e8c';rgb='233,30,140';}
+    else{name='Quaresma · Roxo';color='#6a0dad';rgb='106,13,173';}
+  }else if(today>=palm&&today<e){
+    const day=Math.round((today-palm)/86400000);
+    if(day===0||day===5){name=day===0?'Domingo de Ramos · Vermelho':'Sexta-feira Santa · Vermelho';color='#c62828';rgb='198,40,40';}
+    else if(day===4||day===6){name='Tríduo Pascal · Branco';color='#b59a4b';rgb='181,154,75';}
+    else{name='Semana Santa · Roxo';color='#6a0dad';rgb='106,13,173';}
+  }else if(today>=e&&today<=pentecost){
+    if(today.getTime()===pentecost.getTime()){name='Pentecostes · Vermelho';color='#c62828';rgb='198,40,40';}
+    else{name='Tempo Pascal · Branco';color='#b59a4b';rgb='181,154,75';}
+  }
+  const root=document.documentElement;
+  root.style.setProperty('--liturgica',color);root.style.setProperty('--liturgica-rgb',rgb);
+  root.style.setProperty('--ouro',color);root.style.setProperty('--ouro-rgb',rgb);
+  const chip=document.getElementById('current-season-chip');if(chip)chip.textContent=name;
+}
+
+function fmtDate(d){
+  return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+function diffDays(a,b){
+  return Math.round((b-a)/(1000*60*60*24));
+}
+
+/* ============================================================
+   CICLO LITÚRGICO
+============================================================ */
+function getCycle(year){
+  // O ciclo é identificado pelo ano civil em que começa o Advento:
+  // 2025–2026 = A; 2026–2027 = B; 2027–2028 = C.
+  const r=((year%3)+3)%3;
+  if(r===0) return 'A';
+  if(r===1) return 'B';
+  return 'C';
+}
+
+/* ============================================================
+   TABELA DO ANO LITÚRGICO
+============================================================ */
+function buildTable(){
+  const now=new Date(); now.setHours(0,0,0,0);
+  const y=now.getFullYear();
+  const e=getEaster(y);
+  const ashWed=addDays(e,-46);
+  const palmSun=addDays(e,-7);
+  const pentecost=addDays(e,49);
+  const trinidade=addDays(e,56);
+  const corpus=addDays(e,60);
+  const sagCoracaoDia=addDays(e,68);
+  const adventoAnt=getAdventStart(y-1);
+  const natalAnt=new Date(y-1,11,25,0,0,0);
+  const epiphany=new Date(y,0,6,0,0,0);
+  const batismo=(() => {
+    // Domingo após 6 de jan, ou 6 jan se for domingo
+    const d=new Date(y,0,6);
+    const dow=d.getDay();
+    if(dow===0) return d;
+    const r=new Date(d); r.setDate(d.getDate()+(7-dow)); return r;
+  })();
+  const adventoAno=getAdventStart(y);
+  const natal=new Date(y,11,25,0,0,0);
+  const cristoRei=addDays(adventoAno,-7);
+
+  const rows=[
+    { tempo:'Tempo do Natal',   cor:'#c9a84c', rgb:'201,168,76',  ini:natalAnt,     fim:addDays(batismo,-1), obs:'Do Natal do ano anterior à Epifania / Batismo do Senhor'},
+    { tempo:'Tempo Comum I',    cor:'#2e7d32', rgb:'46,125,50',   ini:batismo,      fim:addDays(ashWed,-1),  obs:'Do Batismo do Senhor até a véspera das Cinzas'},
+    { tempo:'Quaresma',         cor:'#6a0dad', rgb:'106,13,173',  ini:ashWed,       fim:addDays(e,-4),       obs:'40 dias de penitência — Cinzas ao Tríduo Pascal'},
+    { tempo:'Tríduo Pascal',    cor:'#c62828', rgb:'198,40,40',   ini:addDays(e,-3),fim:e,                   obs:'Qui-feira Santa, Sex-feira Santa, Sáb. Santo + Domingo'},
+    { tempo:'Tempo Pascal',     cor:'#d4af37', rgb:'212,175,55',  ini:e,            fim:pentecost,           obs:'50 dias — Páscoa a Pentecostes'},
+    { tempo:'Tempo Comum II',   cor:'#2e7d32', rgb:'46,125,50',   ini:addDays(pentecost,1), fim:cristoRei,   obs:'De Pentecostes até Cristo Rei (último Dom. do Tempo Comum)'},
+    { tempo:'Advento',          cor:'#6a0dad', rgb:'106,13,173',  ini:adventoAno,   fim:addDays(natal,-1),   obs:'4 semanas de espera — início do novo Ano Litúrgico'},
+    { tempo:'Tempo do Natal',   cor:'#c9a84c', rgb:'201,168,76',  ini:natal,        fim:new Date(y+1,0,6,0,0,0), obs:'Inicia novo ciclo: 25/Dez ao Batismo do Senhor (ano seguinte)'},
+  ];
+
+  const tbody=document.getElementById('tabelaBody');
+  tbody.innerHTML='';
+  rows.forEach(r=>{
+    const dur=diffDays(r.ini,r.fim)+1;
+    const isNow=now>=r.ini&&now<=r.fim;
+    const tr=document.createElement('tr');
+    if(isNow) tr.className='td-hoje';
+    tr.innerHTML=`
+      <td><div class="td-tempo"><div class="td-dot" style="background:${r.cor}"></div>${r.tempo}${isNow?' <span style="background:rgba('+r.rgb+',0.15);color:${r.cor};padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:700;margin-left:6px">ATUAL</span>':''}</div></td>
+      <td>${fmtDate(r.ini)}</td>
+      <td>${fmtDate(r.fim)}</td>
+      <td>${dur} dias</td>
+      <td><div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;border-radius:50%;background:${r.cor};flex-shrink:0"></div><span style="font-size:0.82rem">${r.cor}</span></div></td>
+      <td style="font-size:0.82rem">${r.obs}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Solenidades móveis na tabela
+  const solenidades=[
+    { tempo:'Cinzas',            cor:'#555', rgb:'85,85,85',      ini:ashWed,      fim:ashWed,      obs:'Início da Quaresma. Jejum e abstinência.' },
+    { tempo:'Domingo de Ramos',  cor:'#c62828', rgb:'198,40,40',  ini:palmSun,     fim:palmSun,     obs:'Início da Semana Santa. Bênção dos Ramos.' },
+    { tempo:'Ascensão',          cor:'#d4af37', rgb:'212,175,55', ini:addDays(e,39),fim:addDays(e,39),obs:'39º dia após a Páscoa (ou Dom. seguinte por conferência).' },
+    { tempo:'Pentecostes',       cor:'#c62828', rgb:'198,40,40',  ini:pentecost,   fim:pentecost,   obs:'50º dia após a Páscoa. Nascimento da Igreja.' },
+    { tempo:'Ss. Trindade',      cor:'#c9a84c', rgb:'201,168,76', ini:trinidade,   fim:trinidade,   obs:'1º Dom. após Pentecostes.' },
+    { tempo:'Corpus Christi',    cor:'#c9a84c', rgb:'201,168,76', ini:corpus,      fim:corpus,      obs:'60º dia após a Páscoa.' },
+    { tempo:'Sagrado Coração',   cor:'#c9a84c', rgb:'201,168,76', ini:sagCoracaoDia,fim:sagCoracaoDia,obs:'6ª feira após Corpus Christi.' },
+    { tempo:'Cristo Rei',        cor:'#c9a84c', rgb:'201,168,76', ini:cristoRei,   fim:cristoRei,   obs:'Última solenidade do Ano Litúrgico.' },
+  ];
+
+  // Seção de solenidades móveis
+  const wrap=document.createElement('div');
+  wrap.style.cssText='margin-top:32px';
+  wrap.innerHTML='<h3 style="font-family:var(--serif);font-size:1.4rem;margin-bottom:16px;color:var(--texto)">Solenidades Móveis — <em>'+y+'</em></h3>';
+  const tbl=document.createElement('div');
+  tbl.className='tabela-wrap';
+  let html='<table class="lit-table"><thead><tr><th>Solenidade</th><th>Data</th><th>Dia da Semana</th><th>Observação</th></tr></thead><tbody>';
+  solenidades.forEach(s=>{
+    const isNow=s.ini.toDateString()===now.toDateString();
+    const dow=s.ini.toLocaleDateString('pt-BR',{weekday:'long'});
+    html+=`<tr${isNow?' class="td-hoje"':''}>
+      <td><div class="td-tempo"><div class="td-dot" style="background:${s.cor}"></div>${s.tempo}${isNow?' <span style="background:rgba('+s.rgb+',0.15);color:'+s.cor+';padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:700;margin-left:6px">HOJE</span>':''}</div></td>
+      <td>${fmtDate(s.ini)}</td>
+      <td style="text-transform:capitalize">${dow}</td>
+      <td style="font-size:0.82rem">${s.obs}</td>
+    </tr>`;
+  });
+  html+='</tbody></table>';
+  tbl.innerHTML=html;
+  wrap.appendChild(tbl);
+  document.getElementById('tabela').querySelector('.container').appendChild(wrap);
+}
+
+/* ============================================================
+   BADGES DOS CICLOS
+============================================================ */
+function setCycleBadges(){
+  const y=new Date().getFullYear();
+  const adv=getAdventStart(y);
+  const now=new Date(); now.setHours(0,0,0,0);
+  const litYear=now>=adv?y:y-1;
+  const cycle=getCycle(litYear);
+  const labels={A:'Ciclo Atual',B:'Ciclo Atual',C:'Ciclo Atual'};
+  ['A','B','C'].forEach(c=>{
+    const el=document.getElementById('ciclo-badge-'+c.toLowerCase());
+    if(el){
+      el.textContent=cycle===c?'✦ Ciclo Atual ('+litYear+'–'+(litYear+1)+')':'';
+      el.style.display=cycle===c?'inline-block':'none';
+    }
+  });
+}
+
+/* ============================================================
+   SCROLL SUAVE DO SUMÁRIO
+============================================================ */
+function scrollTo(id){
+  const el=document.querySelector(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* Highlight do nav pill conforme scroll */
+function updateNavPills(){
+  const sections=['o-que-e','roda','tempos','cores','festas','ciclos','oficio','devocoes','tabela'];
+  const pills=document.querySelectorAll('.nav-pill');
+  let current='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<=120) current=id;
+  });
+  pills.forEach((p,i)=>{
+    p.classList.toggle('active',sections[i]===current||(current===''&&i===0));
+  });
+}
+window.addEventListener('scroll',updateNavPills,{passive:true});
+
+/* ============================================================
+   REVEAL ON SCROLL
+============================================================ */
+function setupReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible')});
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+(function init(){
+  setLiturgicalTheme();
+  buildTable();
+  setCycleBadges();
+  setupReveal();
+})();
+</script>
+
+
+<footer class="site-footer"><div class="container"><p><em>Ad Maiorem Dei Gloriam</em> · <a href="https://liturgia-br.blogspot.com/p/home.html">Liturgia.br</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Doutrina Social da Igreja | Liturgia.br</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    /* =========================================
+       1. VARIÁVEIS E SISTEMA DE CORES
+       ========================================= */
+    :root {
+        --liturgia-primaria: #8b0000; /* Vermelho Cardinalício */
+        --liturgia-dourado: #DAA520; /* Ouro do Vaticano */
+        --texto-escuro: #1e293b;
+        --texto-claro: #475569;
+        --fundo-pagina: #fafafa;
+        --fundo-card: #ffffff;
+        --fundo-pergaminho: #fffdf5;
+        --borda: #e2e8f0;
+        --sombra-leve: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        --sombra-forte: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        --transicao: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset Blogger */
+    #navbar-iframe, .navbar, .blog-admin, .widget-editing-tool, .sidebar, .post-footer, #header { 
+        display: none !important; 
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        background-color: var(--fundo-pagina);
+        margin: 0;
+        padding: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--texto-escuro);
+        line-height: 1.8;
+    }
+
+    /* =========================================
+       2. CONTAINER MESTRE E CABEÇALHO
+       ========================================= */
+    .livro-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        background: var(--fundo-card);
+        padding: 60px;
+        border-radius: 24px;
+        box-shadow: var(--sombra-leve);
+    }
+
+    header.page-header { text-align: center; margin-bottom: 50px; }
+    
+    .latin-sub {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+        font-weight: 700;
+        color: var(--liturgia-dourado);
+        margin-bottom: 10px;
+        display: inline-block;
+        border-bottom: 1px solid var(--liturgia-dourado);
+        padding-bottom: 5px;
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 6vw, 4.2rem);
+        color: var(--liturgia-primaria);
+        margin: 10px 0 20px 0;
+        line-height: 1.1;
+        font-weight: 800;
+    }
+
+    p { text-align: justify; margin-bottom: 20px; font-size: 1.15rem; color: #334155; }
+
+    /* Letra Capitular (Drop Cap) */
+    .drop-cap::first-letter {
+        color: var(--liturgia-primaria);
+        font-family: 'UnifrakturMaguntia', cursive;
+        font-size: 6rem;
+        float: left;
+        line-height: 0.7;
+        margin-right: 18px;
+        margin-top: 10px;
+        text-shadow: 2px 2px 0px rgba(218, 165, 32, 0.2);
+    }
+
+    .citacao-magisterio {
+        background: var(--fundo-pergaminho);
+        border-left: 5px solid var(--liturgia-dourado);
+        padding: 30px;
+        margin: 40px 0;
+        border-radius: 0 16px 16px 0;
+        box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+    }
+    
+    .citacao-magisterio p {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-style: italic;
+        color: var(--liturgia-primaria);
+        margin: 0 0 15px 0;
+        line-height: 1.6;
+        text-align: center;
+    }
+    
+    .citacao-magisterio span {
+        display: block;
+        text-align: center;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: var(--texto-claro);
+    }
+
+    h2.section-title {
+        font-family: 'Playfair Display', serif; 
+        color: var(--liturgia-primaria); 
+        font-size: 2.2rem; 
+        border-bottom: 2px solid var(--borda); 
+        padding-bottom: 10px; 
+        margin-top: 80px; /* Maior espaçamento para texto corrido */
+        margin-bottom: 30px;
+    }
+
+    /* Divisor Elegante entre seções */
+    .section-divider {
+        text-align: center;
+        margin: 60px 0;
+        color: var(--liturgia-dourado);
+        font-size: 1.5rem;
+        letter-spacing: 15px;
+        opacity: 0.5;
+    }
+
+    /* =========================================
+       3. BENTO GRID (Estudos)
+       ========================================= */
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .bento-card {
+        background: var(--fundo-card);
+        border: 1px solid var(--borda);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: var(--sombra-leve);
+        transition: var(--transicao);
+        position: relative;
+    }
+
+    .bento-card:hover { transform: translateY(-5px); box-shadow: var(--sombra-forte); border-color: var(--liturgia-dourado); }
+
+    .bento-icon {
+        font-size: 2.5rem;
+        color: var(--liturgia-primaria);
+        margin-bottom: 20px;
+    }
+
+    .bento-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        color: var(--texto-escuro);
+        margin: 0 0 15px 0;
+    }
+
+    .bento-card p {
+        font-size: 1.05rem;
+        color: var(--texto-claro);
+        margin: 0;
+        text-align: left;
+    }
+
+    /* =========================================
+       4. TABELAS (Documentos)
+       ========================================= */
+    .tabela-liturgica {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 20px;
+        background: var(--fundo-card);
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--sombra-leve);
+    }
+    .tabela-liturgica th { 
+        background: #f1f5f9; 
+        color: var(--texto-escuro); 
+        padding: 18px 20px; 
+        text-align: left; 
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .tabela-liturgica td { border-bottom: 1px solid var(--borda); padding: 18px 20px; font-size: 1.05rem; vertical-align: top;}
+    .tabela-liturgica tr:last-child td { border-bottom: none; }
+    
+    .doc-titulo { font-weight: 700; color: var(--liturgia-primaria); font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 5px; display: block;}
+    .doc-papa { font-style: italic; color: var(--liturgia-dourado); font-size: 0.95rem; display: block; margin-bottom: 10px; font-weight: bold;}
+    .doc-desc { color: var(--texto-claro); }
+
+    /* Imagem Decorativa */
+    .imagem-decorativa {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin: 30px 0;
+        box-shadow: var(--sombra-forte);
+        border: 1px solid var(--borda);
+    }
+
+    /* =========================================
+       5. RESPONSIVIDADE
+       ========================================= */
+    @media (max-width: 800px) {
+        .livro-container { padding: 40px 20px; margin: 0; border-radius: 0; }
+        h1 { font-size: 2.2rem; }
+        .tabela-liturgica th, .tabela-liturgica td { padding: 15px; font-size: 0.95rem; display: block; width: 100%;}
+        .tabela-liturgica thead { display: none; }
+        .tabela-liturgica tr { border-bottom: 4px solid var(--borda); display: block; }
+    }
+</style>
+</head>
+<body>
+
+<div class="livro-container">
+
+    <header class="page-header">
+        <span class="latin-sub">Compendium Doctrinae Socialis Ecclesiae</span>
+        <h1>Doutrina Social da Igreja</h1>
+        <p style="text-align: center; color: var(--texto-claro); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem;">O Ensino Moral da Igreja Aplicado à Sociedade</p>
+    </header>
+
+    <section>
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEMBTM9KpspEstnBlZz8s_E-aC_97mOmB8e0LG23Re7hJjPQtsIsPE8Wxja2m6TZ0qQWwphqQIMsmoxMEjltldqSTlO4fjURiONkI_vVObNU3Y-29EswQPCGYAPKnDudkE_573WLN1leFa/w640-h424/Catolicos.jpg" alt="Igreja e Sociedade" class="imagem-decorativa" style="object-position: center;">
+
+        <p class="drop-cap">A Doutrina Social da Igreja (DSI) não é uma ideologia política, não é um sistema econômico e, definitivamente, não é uma "terceira via" entre o capitalismo liberal e o socialismo marxista. Ela pertence estritamente ao campo da <strong>Teologia Moral</strong>.</p>
+        
+        <p>A DSI é a cuidadosa formulação dos resultados de uma atenta reflexão sobre as complexas realidades da existência humana, na sociedade e no contexto internacional, à luz da fé e da Tradição da Igreja Católica. Seu objetivo principal é interpretar essas realidades, examinando a sua conformidade ou diformidade com as linhas do ensinamento do Evangelho, a fim de orientar o comportamento cristão (cf. João Paulo II, <em>Sollicitudo Rei Socialis</em>, 41).</p>
+
+        <div class="citacao-magisterio">
+            <p>"A Igreja não tem soluções técnicas a oferecer e não pretende de forma alguma imiscuir-se na política dos Estados. Contudo, tem uma missão de verdade a cumprir, para uma sociedade à medida do homem, da sua dignidade e da sua vocação."</p>
+            <span>Papa Bento XVI, Encíclica Caritas in Veritate (2009), nº 9</span>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 50px;">O Fundamento: A Dignidade da Pessoa Humana</h2>
+        <p>Toda a DSI repousa sobre um alicerce inegociável: o homem foi criado à imagem e semelhança de Deus (<em>Imago Dei</em>). Portanto, a pessoa humana não é um meio para atingir um fim (seja o lucro do mercado ou a utopia do Estado), mas é o princípio, o sujeito e o fim de todas as instituições sociais. Dessa dignidade intrínseca, que não depende de raça, classe, saúde ou utilidade econômica, derivam os direitos humanos fundamentais.</p>
+    </section>
+
+    <div class="section-divider">✦ ✦ ✦</div>
+
+    <section>
+        <h2 class="section-title" style="margin-top: 0;">Os Pilares da Sociedade Cristã</h2>
+        <p>A Doutrina Social da Igreja articula-se em torno de quatro princípios fundamentais, que estão intimamente ligados entre si. Eles não podem ser aplicados isoladamente; a supervalorização de um em detrimento de outro gera desequilíbrios ideológicos profundos.</p>
+        
+        <div class="bento-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-people-group"></i></div>
+                <h3>1. O Bem Comum</h3>
+                <p>Não é a mera soma dos bens individuais, nem o esmagamento do indivíduo pela coletividade. O Bem Comum é "o conjunto das condições de vida social que permitem, tanto aos grupos como a cada membro, alcançar mais plena e facilmente a própria perfeição" (Gaudium et Spes, 26). Exige a paz, a organização justa do Estado e a garantia das necessidades básicas para todos.</p>
+            </div>
+            
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-boxes-stacked"></i></div>
+                <h3>2. Destino Universal dos Bens</h3>
+                <p>Deus destinou a terra e tudo o que ela contém ao uso de todos os homens. Este princípio afirma que toda propriedade privada tem uma "hipoteca social". O direito à propriedade privada é válido e necessário (contra o comunismo), mas não é um direito absoluto e intocável (contra o liberalismo selvagem). Quem tem bens deve usá-los também em benefício dos outros.</p>
+            </div>
+            
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-sitemap"></i></div>
+                <h3>3. O Princípio de Subsidiariedade</h3>
+                <p>Uma sociedade de ordem superior (o Estado) não deve interferir na vida interna de uma sociedade de ordem inferior (a família, o município, o sindicato), privando-a de suas competências. Ao contrário, deve apoiá-la em caso de necessidade. É a grande defesa da Igreja contra o Estado Totalitário e a centralização burocrática abusiva.</p>
+            </div>
+
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-handshake-angle"></i></div>
+                <h3>4. O Princípio de Solidariedade</h3>
+                <p>A determinação firme e perseverante de se empenhar pelo bem comum; isto é, pelo bem de todos e de cada um, porque todos nós somos verdadeiramente responsáveis por todos. A solidariedade combate as "estruturas de pecado", como a sede exclusiva de lucro e a sede de poder a qualquer preço.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider">✦ ✦ ✦</div>
+
+    <section>
+        <h2 class="section-title" style="margin-top: 0;">O Trabalho, o Capital e a Economia</h2>
+        <p>A Igreja interveio modernamente no campo social a partir de 1891, com o Papa Leão XIII, diante da Revolução Industrial. A Igreja constatou que o trabalhador estava sendo tratado como uma "coisa", uma mera peça de engrenagem no capitalismo primitivo, enquanto o socialismo prometia uma falsa solução que destruía a família e a religião.</p>
+
+        <div class="bento-grid">
+            <div class="bento-card">
+                <h3 style="font-size: 1.4rem;"><i class="fas fa-hammer" style="color: var(--liturgia-dourado);"></i> A Dignidade do Trabalho</h3>
+                <p>O trabalho não é uma punição, mas a participação do homem na obra criadora de Deus. O trabalho existe para o homem, e não o homem para o trabalho. A Igreja defende o direito a um <strong>salário justo</strong> (que sustente o trabalhador e sua família), ao descanso dominical e à liberdade sindical.</p>
+            </div>
+            <div class="bento-card">
+                <h3 style="font-size: 1.4rem;"><i class="fas fa-chart-line" style="color: var(--liturgia-dourado);"></i> O Livre Mercado</h3>
+                <p>A Igreja reconhece a justa função do lucro, do empreendedorismo e do livre mercado como instrumentos eficientes de distribuição de recursos. Contudo, adverte que o mercado não é Deus; ele não pode regular toda a vida humana e necessita de freios jurídicos e morais para não esmagar os pobres.</p>
+            </div>
+        </div>
+
+        <div class="citacao-magisterio" style="border-left-color: var(--liturgia-primaria);">
+            <p>"É ilusão fundamental do socialismo achar que a luta de classes é inevitável. E a solução do socialismo (a abolição da propriedade privada) é, em si mesma, muito pior que o mal que tenta curar, pois fere os direitos dos legítimos proprietários, altera a missão do Estado e perturba a ordem social."</p>
+            <span>Síntese da Encíclica Rerum Novarum, Papa Leão XIII (1891)</span>
+        </div>
+        
+        <h3 style="font-family: 'Playfair Display'; color: var(--texto-escuro); margin-top: 40px; font-size: 1.6rem;">Opção Preferencial Pelos Pobres</h3>
+        <p>Não se trata de uma preferência sociológica exclusiva (como na Teologia da Libertação), mas de uma primazia no exercício da caridade cristã, testemunhada por toda a Tradição da Igreja. Cristo identificou-se misteriosamente com os famintos, sedentos, nus e prisioneiros (cf. Mt 25). Ignorar o pobre é ignorar a Deus.</p>
+    </section>
+
+    <div class="section-divider">✦ ✦ ✦</div>
+
+    <section>
+        <h2 class="section-title" style="margin-top: 0;">A Família: A Célula Vital da Sociedade</h2>
+        
+        <img src="https://media.vaticannews.va/media/content/dam-archive/vaticannews/multimedia/2020/03/23/II-Domenica-di-Quaresima-nuova-scheda-per-la-preghiera-personale-o-in-famiglia_articleimag.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg" alt="Família" class="imagem-decorativa" style="height: 300px; object-position: center; margin-top: 10px;">
+        
+        <p>A doutrina social da Igreja não trata a sociedade como um aglomerado de indivíduos soltos, mas como uma "sociedade de sociedades", cuja base intransponível é a Família. Sem famílias fortes, fundamentadas no matrimônio indissolúvel entre homem e mulher, o Estado desmorona e a sociedade adoece.</p>
+
+        <div class="bento-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-baby"></i></div>
+                <h3>O Santuário da Vida</h3>
+                <p>O primeiro direito humano é o <strong>Direito à Vida</strong>. A DSI opõe-se frontalmente à cultura de morte (aborto, eutanásia, suicídio assistido). Se a sociedade não protege a vida no ventre materno ou no leito de enfermidade, a raiz de todos os outros direitos humanos fica destruída.</p>
+            </div>
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-school"></i></div>
+                <h3>Educação dos Filhos</h3>
+                <p>Os pais são os primeiros e principais educadores de seus filhos. O Estado não é o dono das crianças. O princípio da subsidiariedade exige que o Estado garanta o direito das famílias de escolher a educação moral e religiosa de seus filhos, sem imposições ideológicas governamentais.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider">✦ ✦ ✦</div>
+
+    <section>
+        <h2 class="section-title" style="margin-top: 0;">O Magistério Social através da História</h2>
+        <p>A resposta da Igreja às crises de cada época formou um corpo formidável de documentos magisteriais. Eles não se contradizem, mas se aprofundam organicamente, aplicando os princípios eternos do Evangelho aos problemas econômicos e bélicos de cada século.</p>
+
+        <div style="overflow-x: auto;">
+            <table class="tabela-liturgica">
+                <thead>
+                    <tr>
+                        <th width="30%">Documento</th>
+                        <th width="20%">Ano e Papa</th>
+                        <th>Contexto e Síntese Teológica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="doc-titulo">Rerum Novarum</span>
+                            <span style="font-size: 0.85rem; color: #888;">(Das Coisas Novas)</span>
+                        </td>
+                        <td>
+                            <span class="doc-papa">Leão XIII</span>
+                            <strong>1891</strong>
+                        </td>
+                        <td class="doc-desc"><strong>A Carta Magna da DSI.</strong> Escrita durante a Revolução Industrial. Condenou os abusos do capitalismo liberal (jornadas desumanas) e rechaçou a solução do socialismo marxista, defendendo o direito de propriedade privada, a dignidade do operário e a formação de sindicatos cristãos.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="doc-titulo">Quadragesimo Anno</span>
+                        </td>
+                        <td>
+                            <span class="doc-papa">Pio XI</span>
+                            <strong>1931</strong>
+                        </td>
+                        <td class="doc-desc">Escrita nos 40 anos da <em>Rerum Novarum</em>, no contexto da Grande Depressão e da ascensão dos totalitarismos fascista e comunista. O Papa introduz formalmente o conceito de "Princípio de Subsidiariedade" e critica severamente a ditadura econômica internacional.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="doc-titulo">Pacem in Terris</span>
+                            <span style="font-size: 0.85rem; color: #888;">(Paz na Terra)</span>
+                        </td>
+                        <td>
+                            <span class="doc-papa">S. João XXIII</span>
+                            <strong>1963</strong>
+                        </td>
+                        <td class="doc-desc">Publicada no auge da Guerra Fria (após a crise dos mísseis de Cuba). É a primeira encíclica dirigida "a todos os homens de boa vontade". Aborda fortemente os Direitos Humanos universais, o desarmamento e a paz baseada na verdade, justiça e caridade.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="doc-titulo">Centesimus Annus</span>
+                            <span style="font-size: 0.85rem; color: #888;">(O Centenário)</span>
+                        </td>
+                        <td>
+                            <span class="doc-papa">S. João Paulo II</span>
+                            <strong>1991</strong>
+                        </td>
+                        <td class="doc-desc">Escrita logo após a queda do Muro de Berlim e o colapso do comunismo soviético. O Papa analisa a derrota da ideologia marxista, mas alerta o Ocidente para os perigos de um capitalismo radical (neoliberalismo) esvaziado de um núcleo ético e religioso.</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="doc-titulo">Caritas in Veritate</span>
+                            <span style="font-size: 0.85rem; color: #888;">(A Caridade na Verdade)</span>
+                        </td>
+                        <td>
+                            <span class="doc-papa">Bento XVI</span>
+                            <strong>2009</strong>
+                        </td>
+                        <td class="doc-desc">Aborda o desenvolvimento humano integral no contexto da globalização moderna e da crise financeira de 2008. Ensina que a economia precisa da ética e introduz a necessidade do princípio da gratuidade e da fraternidade dentro da própria lógica do mercado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <p style="text-align: center; margin-top: 40px; color: var(--texto-claro); font-size: 0.95rem; background: var(--fundo-pergaminho); padding: 20px; border-radius: 12px; border: 1px dashed var(--liturgia-dourado);">
+            <i class="fas fa-book-open" style="color: var(--liturgia-primaria); margin-right: 5px;"></i> Para um estudo aprofundado, a Igreja publicou em 2004 o <strong>Compêndio da Doutrina Social da Igreja</strong>, uma síntese autorizada de todo o ensinamento católico sobre a sociedade.
+        </p>
+    </section>
+
+</div>
+
+</body>
+</html>

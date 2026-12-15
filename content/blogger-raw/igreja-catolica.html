@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>A Igreja Católica | Liturgia.br</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    /* =========================================
+       1. VARIÁVEIS E SISTEMA DE CORES
+       ========================================= */
+    :root {
+        --liturgia-primaria: #8b0000; /* Vermelho Cardinalício / Sangue dos Mártires */
+        --liturgia-dourado: #DAA520; /* Ouro do Vaticano */
+        --liturgia-amarelo-vaticano: #FFE000;
+        --texto-escuro: #1e293b;
+        --texto-claro: #475569;
+        --fundo-pagina: #fafafa;
+        --fundo-card: #ffffff;
+        --borda: #e2e8f0;
+        --sombra-leve: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        --sombra-forte: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        --transicao: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset Blogger */
+    #navbar-iframe, .navbar, .blog-admin, .widget-editing-tool, .sidebar, .post-footer, #header { 
+        display: none !important; 
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        background-color: var(--fundo-pagina);
+        margin: 0;
+        padding: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--texto-escuro);
+        line-height: 1.8;
+    }
+
+    /* =========================================
+       2. CONTAINER MESTRE E CABEÇALHO
+       ========================================= */
+    .livro-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        background: var(--fundo-card);
+        padding: 60px;
+        border-radius: 24px;
+        box-shadow: var(--sombra-leve);
+    }
+
+    header.page-header { text-align: center; margin-bottom: 50px; }
+    
+    .latin-sub {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+        font-weight: 700;
+        color: var(--liturgia-dourado);
+        margin-bottom: 10px;
+        display: inline-block;
+        border-bottom: 1px solid var(--liturgia-dourado);
+        padding-bottom: 5px;
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.8rem, 6vw, 4.5rem);
+        color: var(--liturgia-primaria);
+        margin: 10px 0 20px 0;
+        line-height: 1.1;
+        font-weight: 800;
+    }
+
+    p { text-align: justify; margin-bottom: 20px; font-size: 1.15rem; color: #334155; }
+
+    /* Letra Capitular (Drop Cap) */
+    .drop-cap::first-letter {
+        color: var(--liturgia-primaria);
+        font-family: 'UnifrakturMaguntia', cursive;
+        font-size: 6rem;
+        float: left;
+        line-height: 0.7;
+        margin-right: 18px;
+        margin-top: 10px;
+        text-shadow: 2px 2px 0px rgba(218, 165, 32, 0.2);
+    }
+
+    /* Citação Destaque */
+    .citacao-magisterio {
+        background: #fffdf5;
+        border-left: 5px solid var(--liturgia-dourado);
+        padding: 30px;
+        margin: 40px 0;
+        border-radius: 0 16px 16px 0;
+        box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+    }
+    
+    .citacao-magisterio p {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-style: italic;
+        color: var(--liturgia-primaria);
+        margin: 0 0 15px 0;
+        line-height: 1.6;
+        text-align: center;
+    }
+    
+    .citacao-magisterio span {
+        display: block;
+        text-align: center;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: var(--texto-claro);
+    }
+
+    /* =========================================
+       3. NAVEGAÇÃO / ABAS
+       ========================================= */
+    .santo-nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 50px;
+        background: #f1f5f9;
+        padding: 10px;
+        border-radius: 50px;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .santo-tab {
+        background: transparent;
+        border: none;
+        padding: 12px 24px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--texto-claro);
+        cursor: pointer;
+        border-radius: 40px;
+        transition: var(--transicao);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .santo-tab:hover { color: var(--liturgia-primaria); background: #e2e8f0; }
+
+    .santo-tab.active {
+        background: var(--liturgia-primaria);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+    }
+
+    .content-section { display: none; animation: fadeIn 0.6s ease-out; }
+    .content-section.active { display: block; }
+
+    /* =========================================
+       4. PERFIL DO PAPA (O Santo Padre)
+       ========================================= */
+    .papa-profile {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        background: #f8fafc;
+        border: 1px solid var(--borda);
+        border-radius: 24px;
+        padding: 40px;
+        margin-top: 30px;
+        box-shadow: var(--sombra-leve);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .papa-profile::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 8px;
+        background: linear-gradient(90deg, var(--liturgia-amarelo-vaticano), #ffffff);
+    }
+
+    .papa-imagem-col {
+        flex: 1;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .papa-foto {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 16px;
+        box-shadow: var(--sombra-forte);
+        border: 4px solid #fff;
+    }
+
+    .papa-brasao {
+        width: 120px;
+        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    .papa-info-col {
+        flex: 2;
+        min-width: 300px;
+    }
+
+    .papa-titulo {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: var(--liturgia-primaria);
+        margin: 0 0 5px 0;
+        line-height: 1;
+    }
+
+    .papa-subtitulo {
+        font-size: 1.1rem;
+        color: var(--liturgia-dourado);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .papa-titulos-oficiais {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 30px 0;
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .papa-titulos-oficiais li {
+        font-size: 0.95rem;
+        color: var(--texto-escuro);
+        padding: 8px 0;
+        border-bottom: 1px dashed var(--borda);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .papa-titulos-oficiais li:last-child { border-bottom: none; }
+    .papa-titulos-oficiais i { color: var(--liturgia-dourado); }
+
+    /* =========================================
+       5. BENTO GRID (Marcas da Igreja & Dogmas)
+       ========================================= */
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .bento-card {
+        background: var(--fundo-card);
+        border: 1px solid var(--borda);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: var(--sombra-leve);
+        transition: var(--transicao);
+        position: relative;
+    }
+
+    .bento-card:hover { transform: translateY(-5px); box-shadow: var(--sombra-forte); border-color: var(--liturgia-dourado); }
+
+    .bento-icon {
+        font-size: 2.5rem;
+        color: var(--liturgia-primaria);
+        margin-bottom: 20px;
+    }
+
+    .bento-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: var(--texto-escuro);
+        margin: 0 0 15px 0;
+    }
+
+    .bento-card p {
+        font-size: 1.05rem;
+        color: var(--texto-claro);
+        margin: 0;
+        text-align: left;
+    }
+
+    /* =========================================
+       6. HIERARQUIA (Pirâmide Visual)
+       ========================================= */
+    .hierarquia-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 40px;
+    }
+
+    .nivel-hierarquia {
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nivel-hierarquia::before {
+        content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+    }
+    .nivel-papa::before { background: var(--liturgia-amarelo-vaticano); }
+    .nivel-cardeal::before { background: var(--liturgia-primaria); }
+    .nivel-bispo::before { background: #8e24aa; } /* Fúcsia Episcopal */
+    .nivel-padre::before { background: var(--texto-escuro); }
+    .nivel-diacono::before { background: #64748b; }
+    .nivel-leigo::before { background: var(--liturgia-dourado); }
+
+    .hierarquia-icon {
+        width: 80px;
+        height: 80px;
+        background: #f8fafc;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--texto-escuro);
+        flex-shrink: 0;
+    }
+
+    .hierarquia-texto h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        margin: 0 0 8px 0;
+        color: var(--texto-escuro);
+    }
+    .hierarquia-texto p { margin: 0; font-size: 1rem; color: var(--texto-claro); text-align: left; }
+
+    /* =========================================
+       7. ANIMAÇÕES & RESPONSIVIDADE
+       ========================================= */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 800px) {
+        .livro-container { padding: 40px 20px; margin: 0; border-radius: 0; }
+        h1 { font-size: 2.5rem; }
+        .santo-nav { flex-direction: column; width: 100%; border-radius: 20px; }
+        .santo-tab { width: 100%; justify-content: center; }
+        .papa-profile { padding: 25px; }
+        .nivel-hierarquia { flex-direction: column; text-align: center; }
+        .nivel-hierarquia::before { width: 100%; height: 8px; left: 0; top: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="livro-container">
+
+    <header class="page-header">
+        <span class="latin-sub">Una, Sancta, Catholica et Apostolica</span>
+        <h1>A Igreja Católica</h1>
+    </header>
+
+    <nav class="santo-nav">
+        <button class="santo-tab active" onclick="mudarAba('fundacao')"><i class="fas fa-church"></i> Fundação e Missão</button>
+        <button class="santo-tab" onclick="mudarAba('papa')"><i class="fas fa-key"></i> O Santo Padre</button>
+        <button class="santo-tab" onclick="mudarAba('marcas')"><i class="fas fa-cross"></i> As 4 Marcas</button>
+        <button class="santo-tab" onclick="mudarAba('hierarquia')"><i class="fas fa-sitemap"></i> Hierarquia</button>
+        <button class="santo-tab" onclick="mudarAba('dogmas')"><i class="fas fa-book-bible"></i> Dogmas e Doutrina</button>
+    </nav>
+
+    <section id="sec-fundacao" class="content-section active">
+        <p class="drop-cap">"Tu és Pedro, e sobre esta pedra edificarei a minha Igreja, e as portas do inferno não prevalecerão contra ela" (Mt 16,18). A Igreja Católica não é uma mera invenção humana ou uma ONG piedosa; ela é o Corpo Místico de Cristo, nascida do coração transpassado de Jesus na cruz e manifestada ao mundo no dia de Pentecostes pelo derramamento do Espírito Santo.</p>
+        
+        <p>A palavra "Igreja" (do grego <em>Ekklesía</em>) significa "convocação". Deus convoca seu povo de todos os confins da terra. A sua missão no mundo não é política nem puramente social, mas <strong>soteriológica</strong> (salvífica): ela existe para evangelizar, para administrar os sacramentos e para conduzir as almas à bem-aventurança eterna.</p>
+
+        <div class="citacao-magisterio">
+            <p>"A Igreja é, em Cristo, como que o sacramento, ou seja, o sinal e o instrumento da união íntima com Deus e da unidade de todo o gênero humano."</p>
+            <span>Constituição Dogmática Lumen Gentium, 1 (Concílio Vaticano II)</span>
+        </div>
+
+        <h2 style="font-family: 'Playfair Display'; color: var(--liturgia-primaria); font-size: 2rem; border-bottom: 2px solid var(--borda); padding-bottom: 10px; margin-top: 50px;">A Tradição, o Magistério e as Escrituras</h2>
+        <p>A fé católica repousa sobre um tripé inseparável, instituído pelo próprio Cristo para garantir que a Revelação Divina seja transmitida sem erros através dos séculos:</p>
+        
+        <div class="bento-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="bento-card" style="padding: 25px;">
+                <h3 style="font-size: 1.4rem;"><i class="fas fa-book-open" style="color: var(--liturgia-dourado);"></i> Sagrada Escritura</h3>
+                <p style="font-size: 0.95rem;">A Palavra de Deus escrita sob inspiração do Espírito Santo. A Bíblia foi compilada e canonizada pela própria Igreja Católica nos Concílios de Hipona e Cartago (séc. IV).</p>
+            </div>
+            <div class="bento-card" style="padding: 25px;">
+                <h3 style="font-size: 1.4rem;"><i class="fas fa-scroll" style="color: var(--liturgia-dourado);"></i> Sagrada Tradição</h3>
+                <p style="font-size: 0.95rem;">A Palavra de Deus não-escrita, transmitida oralmente e através da vivência litúrgica desde os Apóstolos e os Padres da Igreja até os dias de hoje.</p>
+            </div>
+            <div class="bento-card" style="padding: 25px;">
+                <h3 style="font-size: 1.4rem;"><i class="fas fa-landmark" style="color: var(--liturgia-dourado);"></i> O Magistério</h3>
+                <p style="font-size: 0.95rem;">O ofício de ensinar, confiado exclusivamente ao Papa e aos Bispos em comunhão com ele. É o Magistério que interpreta autenticamente a Escritura e a Tradição.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-papa" class="content-section">
+        <p class="drop-cap">O Romano Pontífice, como Sucessor de São Pedro, é o perpétuo e visível princípio e fundamento da unidade, tanto dos bispos como da multidão dos fiéis. Ele goza, por instituição divina, de poder supremo, pleno, imediato e universal sobre o cuidado das almas.</p>
+
+        <div class="papa-profile">
+            <div class="papa-imagem-col">
+                <img src="https://j.pucsp.br/sites/default/files/papa_leao_xiv.jpeg" alt="Sua Santidade" class="papa-foto" style="object-fit: cover; height: 350px;">
+                
+                <img src="https://s2-oglobo.glbimg.com/d-hdQbhQW-Ns02oCXrGNBRkF4Eg=/0x0:741x1024/600x0/smart/filters:gifv():strip_icc()/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2025/i/Y/cmBJVASw6XR0NuGY6hew/brasao-pap.png" alt="Brasão Papal" class="papa-brasao">
+            </div>
+            
+            <div class="papa-info-col">
+                <h2 class="papa-titulo">Leão XIV</h2>
+                <div class="papa-subtitulo">Sua Santidade, Gloriosamente Reinante</div>
+                
+                <p>O pontificado de <strong>Sua Santidade, o Papa Leão XIV</strong>, guia a Barca de Pedro nos tempos atuais. Como Supremo Pastor da Igreja Universal, seu ministério é marcado pela defesa inabalável da fé, pela promoção da Doutrina Social da Igreja e pelo zelo apostólico em manter a unidade do rebanho de Cristo em meio aos desafios da modernidade.</p>
+
+                <h4 style="font-family: 'Playfair Display'; color: var(--texto-escuro); margin-top: 30px; font-size: 1.3rem;">Títulos Oficiais do Pontífice:</h4>
+                <ul class="papa-titulos-oficiais">
+                    <li><i class="fas fa-cross"></i> Bispo de Roma</li>
+                    <li><i class="fas fa-crown"></i> Vigário de Jesus Cristo (Vicarius Christi)</li>
+                    <li><i class="fas fa-key"></i> Sucessor do Príncipe dos Apóstolos</li>
+                    <li><i class="fas fa-globe"></i> Sumo Pontífice da Igreja Universal</li>
+                    <li><i class="fas fa-dove"></i> Primaz da Itália e Arcebispo da Província Romana</li>
+                    <li><i class="fas fa-hands-holding"></i> Soberano do Estado da Cidade do Vaticano</li>
+                    <li><i class="fas fa-hands-praying"></i> Servo dos Servos de Deus (Servus Servorum Dei)</li>
+                </ul>
+                
+                <p style="font-size: 0.95rem; color: var(--texto-claro); font-style: italic;">"Ubi Petrus, ibi ecclesia" (Onde está Pedro, ali está a Igreja) - Santo Ambrósio de Milão.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-marcas" class="content-section">
+        <p class="drop-cap">No Símbolo Niceno-Constantinopolitano (o Credo), nós professamos: <em>"Creio na Igreja Una, Santa, Católica e Apostólica"</em>. Estas quatro notas não são qualidades que a Igreja deu a si mesma, mas dons essenciais concedidos por Cristo através do Espírito Santo.</p>
+
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-fingerprint"></i></div>
+                <h3>1. Una</h3>
+                <p>A Igreja é Única. Ela tem uma só fé, uma só vida sacramental, uma única sucessão apostólica, uma só esperança e uma só caridade. Assim como Deus é um só, a Esposa de Cristo não pode ser dividida em múltiplas "igrejas" independentes.</p>
+            </div>
+            
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-dove"></i></div>
+                <h3>2. Santa</h3>
+                <p>A Igreja é Santa não porque seus membros (nós) não pecam, mas porque seu Fundador (Cristo) é santo, porque o Espírito Santo a vivifica, e porque ela possui os meios autênticos de santificação (os 7 Sacramentos) que geram Santos.</p>
+            </div>
+            
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-globe-americas"></i></div>
+                <h3>3. Católica</h3>
+                <p>Católica significa "Universal" ou "Segundo o Todo". Ela foi enviada por Cristo em missão à totalidade do gênero humano. Ela contém a plenitude dos meios de salvação e abraça todas as nações, culturas e tempos, sem fronteiras.</p>
+            </div>
+            
+            <div class="bento-card">
+                <div class="bento-icon"><i class="fas fa-link"></i></div>
+                <h3>4. Apostólica</h3>
+                <p>A Igreja é edificada sobre o alicerce sólido dos 12 Apóstolos. Ela guarda e transmite ininterruptamente o depósito da fé recebido deles, e continua a ser ensinada, santificada e dirigida pelos sucessores dos Apóstolos: os Bispos, unidos ao Papa.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-hierarquia" class="content-section">
+        <p class="drop-cap">Para apascentar e aumentar continuamente o Povo de Deus, Cristo Senhor instituiu na sua Igreja diversos ministérios que tendem ao bem de todo o Corpo. Os ministros, revestidos do poder sagrado pela <strong>Sacramento da Ordem</strong>, servem a seus irmãos para que todos alcancem a salvação.</p>
+
+        <div class="hierarquia-container">
+            
+            <div class="nivel-hierarquia nivel-papa">
+                <div class="hierarquia-icon" style="color: var(--liturgia-dourado);"><i class=" "></i></div>
+                <div class="hierarquia-texto">
+                    <h4>O Romano Pontífice (Papa)</h4>
+                    <p>O Bispo de Roma, sucessor de São Pedro. Exerce o poder supremo, pleno e imediato sobre toda a Igreja Católica. É a cabeça visível do Colégio dos Bispos.</p>
+                </div>
+            </div>
+
+            <div class="nivel-hierarquia nivel-cardeal">
+                <div class="hierarquia-icon" style="color: var(--liturgia-primaria);"><i class=" "></i></div> <div class="hierarquia-texto">
+                    <h4>Colégio dos Cardeais</h4>
+                    <p>Altos dignitários escolhidos pessoalmente pelo Papa. Sua principal função é aconselhar o Santo Padre na governança da Igreja e, reunidos em Conclave após a morte ou renúncia do Papa, eleger o seu sucessor.</p>
+                </div>
+            </div>
+
+            <div class="nivel-hierarquia nivel-bispo">
+                <div class="hierarquia-icon" style="color: #8e24aa;"><i class=" "></i></div>
+                <div class="hierarquia-texto">
+                    <h4>O Episcopado (Bispos e Arcebispos)</h4>
+                    <p>Os legítimos sucessores dos Apóstolos. Possuem a plenitude do sacramento da Ordem. A eles é confiado o pastoreio de uma Igreja Particular (Diocese ou Arquidiocese), exercendo o múnus de ensinar, santificar e governar.</p>
+                </div>
+            </div>
+
+            <div class="nivel-hierarquia nivel-padre">
+                <div class="hierarquia-icon"><i class=" "></i></div>
+                <div class="hierarquia-texto">
+                    <h4>O Presbiterado (Padres)</h4>
+                    <p>Cooperadores obedientes do Bispo. São consagrados para pregar o Evangelho, apascentar os fiéis e celebrar o culto divino, principalmente a Santa Missa e o Sacramento da Confissão, atuando <em>in persona Christi Capitis</em>.</p>
+                </div>
+            </div>
+
+            <div class="nivel-hierarquia nivel-diacono">
+                <div class="hierarquia-icon"><i class=" "></i></div>
+                <div class="hierarquia-texto">
+                    <h4>O Diaconado (Diáconos)</h4>
+                    <p>Ministros ordenados não para o sacerdócio, mas para o ministério do serviço (caridade, proclamação do Evangelho, batismos e assistência aos casamentos). O diaconado pode ser transitório (rumo ao sacerdócio) ou permanente (homens casados).</p>
+                </div>
+            </div>
+
+            <div class="nivel-hierarquia nivel-leigo">
+                <div class="hierarquia-icon" style="color: var(--texto-claro);"><i class=" "></i></div>
+                <div class="hierarquia-texto">
+                    <h4>Fiéis Leigos e Vida Consagrada</h4>
+                    <p>A imensa maioria da Igreja. Pelo Batismo, participam do múnus sacerdotal, profético e real de Cristo. A vocação dos leigos é buscar o Reino de Deus ordenando as realidades temporais (política, família, trabalho). Inclui monges, freiras e religiosos consagrados.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="sec-dogmas" class="content-section">
+        <p class="drop-cap">O Magistério da Igreja empenha plenamente a autoridade que recebeu de Cristo quando define <strong>Dogmas</strong>. Um dogma é uma verdade contida na Revelação Divina (Bíblia e Tradição) que o Magistério propõe à crença de todos os fiéis de forma definitiva e infalível. Negar um dogma é cair em heresia.</p>
+
+        <h2 style="font-family: 'Playfair Display'; color: var(--liturgia-primaria); font-size: 2rem; border-bottom: 2px solid var(--borda); padding-bottom: 10px; margin-top: 50px;">Dogmas Fundamentais</h2>
+        
+        <div class="bento-grid">
+            <div class="bento-card">
+                <h3><i class=" " style="color: var(--liturgia-dourado);"></i> Santíssima Trindade</h3>
+                <p>O mistério central da fé cristã. Existe um só e único Deus em três Pessoas divinas, consubstanciais, coeternas e coiguais: Pai, Filho e Espírito Santo. Não são três deuses, mas um só Deus verdadeiro.</p>
+            </div>
+            
+            <div class="bento-card">
+                <h3><i class=" " style="color: var(--liturgia-dourado);"></i> União Hipostática</h3>
+                <p>Jesus Cristo é o Verbo Divino encarnado. Ele é verdadeira e integralmente Deus e verdadeira e integralmente homem. Ele possui duas naturezas (divina e humana) unidas, sem confusão ou divisão, em uma única Pessoa Divina.</p>
+            </div>
+            
+            <div class="bento-card">
+                <h3><i class="f " style="color: var(--liturgia-dourado);"></i> Transubstanciação</h3>
+                <p>Na Santa Missa, após a consagração, as substâncias do pão e do vinho deixam de existir e tornam-se, real e verdadeiramente, o Corpo, Sangue, Alma e Divindade de Jesus Cristo, permanecendo apenas as aparências (acidentes).</p>
+            </div>
+
+            <div class="bento-card">
+                <h3><i class=" " style="color: var(--liturgia-dourado);"></i> Infalibilidade Papal</h3>
+                <p>Proclamado no Concílio Vaticano I (1870). O Papa goza de infalibilidade imune de erro quando, no exercício do seu múnus de Pastor Supremo (pronunciamento <em>Ex Cathedra</em>), define uma doutrina de fé ou moral que deve ser sustentada por toda a Igreja.</p>
+            </div>
+        </div>
+
+        <h2 style="font-family: 'Playfair Display'; color: var(--liturgia-primaria); font-size: 2rem; border-bottom: 2px solid var(--borda); padding-bottom: 10px; margin-top: 50px;">Os Quatro Dogmas Marianos</h2>
+        <p>A Virgem Maria ocupa um lugar central e singular na história da Salvação. Tudo o que a Igreja ensina sobre Maria ilumina e protege a fé em Cristo.</p>
+
+        <div class="bento-grid">
+            <div class="bento-card">
+                <h3>1. Maternidade Divina (Theotokos)</h3>
+                <p>Definido no Concílio de Éfeso (431 d.C). Como Jesus é Deus e Maria é a mãe de Jesus, Maria é verdadeiramente a Mãe de Deus.</p>
+            </div>
+            <div class="bento-card">
+                <h3>2. Virgindade Perpétua</h3>
+                <p>Definido no Concílio de Latrão (649 d.C). Maria permaneceu real e perpetuamente virgem antes do parto, durante o parto e perpétuamente depois do parto.</p>
+            </div>
+            <div class="bento-card">
+                <h3>3. Imaculada Conceição</h3>
+                <p>Definido pelo Papa Pio IX (1854). Maria, desde o primeiro instante de sua concepção, por graça e privilégio singular de Deus e em vista dos méritos de Cristo, foi preservada imune de toda mancha de pecado original.</p>
+            </div>
+            <div class="bento-card">
+                <h3>4. Assunção Aos Céus</h3>
+                <p>Definido pelo Papa Pio XII (1950). Terminada a sua vida terrestre, a Virgem Maria foi elevada de corpo e alma à glória celestial.</p>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    // Lógica para alternar as abas
+    function mudarAba(idAlvo) {
+        // Esconde o conteúdo de todas as abas
+        document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+        
+        // Remove o "active" de todos os botões (abas)
+        document.querySelectorAll('.santo-tab').forEach(tab => tab.classList.remove('active'));
+        
+        // Mostra a seção clicada
+        document.getElementById('sec-' + idAlvo).classList.add('active');
+        
+        // Adiciona a classe "active" ao botão que foi clicado
+        event.currentTarget.classList.add('active');
+        
+        // Suaviza a rolagem de volta para o topo do container
+        window.scrollTo({ top: 40, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>

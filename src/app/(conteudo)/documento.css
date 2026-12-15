@@ -1,0 +1,10 @@
+/* Documentos institucionais (Sobre, Privacidade, Termos). */
+.pg-documento .ed-texto { max-width: 68ch; }
+.pg-documento h2 {
+  font-family: var(--sans); font-size: .86rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--liturgica); margin: 2.4em 0 .9em;
+}
+.pg-documento h2::after { background: rgba(var(--liturgica-rgb), .2); }
+.pg-documento p { text-align: justify; hyphens: auto; }
+.pg-sobre .ed-texto > p:first-child { font-family: var(--serif); font-size: 1.3em; line-height: 1.55; text-align: left; }
+.pg-sobre h2 { font-family: var(--serif); font-size: 1.6rem; letter-spacing: 0; text-transform: none; color: var(--texto); }

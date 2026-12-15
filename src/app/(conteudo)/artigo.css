@@ -1,0 +1,13 @@
+/* Artigos de formação (Santa Missa, Eucaristia, Missal Romano). */
+.pg-artigo .ed-abertura h1 { max-width: 24ch; font-size: clamp(2rem, 4.2vw, 2.9rem); }
+.pg-artigo .ed-corpo > p:first-of-type { font-size: 1.12em; }
+.pg-artigo table.simple-table { display: table; }
+.pg-artigo table.simple-table th { width: auto; }
+
+/* Missal Romano: índice das partes do livro */
+.pg-missal .index-box { margin: 1.8em 0; padding: 20px 22px; background: var(--superficie); border: 1px solid var(--borda); border-left: 4px solid var(--rubrica); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.pg-missal .index-box h3 { margin-top: 0; }
+.pg-missal .index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.pg-missal .index-item { padding: 12px 14px; background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); font-size: .84em; line-height: 1.45; color: var(--texto-sub); }
+.pg-missal .index-titulo { display: block; font-weight: 600; color: var(--texto); margin-bottom: 2px; }
+.pg-missal a.index-titulo { color: var(--liturgica); }

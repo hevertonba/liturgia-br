@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>, | Guia de Orações</title>
+<style>
+    /* =========================================
+       1. ESTÉTICA LITÚRGICA E VARIÁVEIS TEMÁTICAS
+       ========================================= */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=UnifrakturMaguntia&display=swap');
+
+    :root {
+        /* Tema Diurno (Pergaminho) */
+        --bg-corpo: #0c0c0c;
+        --papel: #fbf9f4;
+        --sidebar: #f4f1ea;
+        --tinta: #151515;
+        --rubrica: #a61a1a;
+        --ouro: #c5a059;
+        --borda: #d4d0c7;
+        --cinza-texto: #555;
+        --hover-nav: #e9e6df;
+        --card-bg: #ffffff;
+        --card-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    }
+
+    [data-theme="completas"] {
+        /* Tema Noturno (Completas) */
+        --bg-corpo: #000000;
+        --papel: #1a1a18;
+        --sidebar: #121211;
+        --tinta: #e8e6e1;
+        --rubrica: #c94040;
+        --ouro: #a38242;
+        --borda: #33312c;
+        --cinza-texto: #999;
+        --hover-nav: #2a2824;
+        --card-bg: #1f1e1c;
+        --card-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Reset Blogger Oculto */
+    #navbar-iframe, .navbar, .blog-admin, .widget-editing-tool { display: none !important; }
+    
+    * { box-sizing: border-box; transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease; }
+
+    body {
+        margin: 0;
+        background-color: var(--bg-corpo);
+        color: var(--tinta);
+        font-family: 'Lora', serif;
+        line-height: 1.8;
+        font-size: 18px;
+    }
+
+    /* =========================================
+       2. ESTRUTURA (LAYOUT LIVRO)
+       ========================================= */
+    .livro-container {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        max-width: 1400px;
+        margin: 0 auto;
+        min-height: 100vh;
+        background-color: var(--papel);
+        box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    }
+
+    /* SIDEBAR (Índice Fixo) */
+    nav.sidebar {
+        background-color: var(--sidebar);
+        border-right: 1px solid var(--borda);
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        overflow-y: auto;
+        padding: 40px 25px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--ouro) transparent;
+    }
+    nav.sidebar::-webkit-scrollbar { width: 4px; }
+    nav.sidebar::-webkit-scrollbar-thumb { background-color: var(--ouro); border-radius: 2px; }
+
+    .brand-mark {
+        font-family: 'UnifrakturMaguntia', cursive;
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 25px;
+        color: var(--rubrica);
+        border-bottom: 2px solid var(--tinta);
+        padding-bottom: 15px;
+    }
+
+    /* Controle de Tema */
+    .theme-switch-wrapper {
+        display: flex; align-items: center; justify-content: center; margin-bottom: 30px;
+        font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 1px; color: var(--cinza-texto);
+    }
+    .theme-switch { display: inline-block; height: 24px; position: relative; width: 50px; margin: 0 10px; }
+    .theme-switch input { display: none; }
+    .slider { background-color: #ccc; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; border-radius: 34px; }
+    .slider:before { background-color: #fff; bottom: 4px; content: ""; height: 16px; left: 4px; position: absolute; transition: .4s; width: 16px; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--ouro); }
+    input:checked + .slider:before { transform: translateX(26px); }
+
+    .search-box {
+        width: 100%; padding: 12px; border: 1px solid var(--borda); border-radius: 4px;
+        font-family: 'Lora', serif; margin-bottom: 20px; background: var(--card-bg); color: var(--tinta); outline: none;
+    }
+    .search-box:focus { border-color: var(--ouro); }
+
+    .nav-cat {
+        font-family: 'Cinzel', serif; font-size: 0.85rem; color: var(--rubrica); text-transform: uppercase;
+        letter-spacing: 2px; margin: 30px 0 10px 0; font-weight: 700; border-bottom: 1px dashed var(--borda); padding-bottom: 5px;
+    }
+
+    .nav-link {
+        display: block; padding: 8px 10px; color: var(--tinta); text-decoration: none; font-size: 0.95rem;
+        border-radius: 2px; transition: 0.2s; border-left: 3px solid transparent;
+    }
+    .nav-link:hover { background-color: var(--hover-nav); border-left-color: var(--rubrica); padding-left: 15px; }
+
+    /* CONTEÚDO PRINCIPAL */
+    main.content { padding: 60px 80px; scroll-behavior: smooth; }
+
+    /* =========================================
+       3. TIPOGRAFIA DAS ORAÇÕES
+       ========================================= */
+    h1 { font-family: 'Cinzel', serif; font-size: 3.5rem; text-align: center; margin-bottom: 5px; color: var(--tinta); letter-spacing: 3px; }
+    .subtitle-page { text-align: center; font-family: 'Lora', serif; font-style: italic; color: var(--cinza-texto); margin-bottom: 60px; font-size: 1.15rem; }
+
+    h2 { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--rubrica); border-bottom: 1px solid var(--ouro); padding-bottom: 10px; margin-top: 70px; margin-bottom: 40px; }
+
+    .prayer-card {
+        background: var(--card-bg); border: 1px solid var(--borda); padding: 50px; margin-bottom: 40px;
+        box-shadow: var(--card-shadow); position: relative; border-radius: 2px;
+    }
+    .prayer-card::before {
+        content: '☩'; position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+        color: var(--ouro); font-size: 1.3rem;
+    }
+
+    .prayer-title { font-family: 'Cinzel', serif; font-size: 1.6rem; text-align: center; margin-bottom: 5px; font-weight: 700; color: var(--tinta); }
+    .prayer-latin { font-family: 'Lora', serif; font-style: italic; text-align: center; color: var(--cinza-texto); font-size: 0.95rem; margin-bottom: 30px; }
+
+    .prayer-text { text-align: justify; font-size: 1.15rem; line-height: 1.9; }
+    
+    .capitular::first-letter {
+        float: left; font-family: 'UnifrakturMaguntia', cursive; font-size: 4rem; line-height: 0.8;
+        padding-right: 12px; padding-top: 6px; color: var(--rubrica);
+    }
+
+    .rubrica { color: var(--rubrica); font-size: 0.9rem; font-style: italic; display: block; text-align: center; margin: 15px 0; }
+    
+    .versiculo { display: block; margin-top: 12px; }
+    .v { color: var(--rubrica); font-weight: bold; font-family: 'Cinzel', serif; margin-right: 5px; }
+    
+    .amen { text-align: center; font-family: 'Cinzel', serif; font-weight: 700; margin-top: 30px; font-size: 1rem; letter-spacing: 3px; color: var(--rubrica); }
+
+    /* =========================================
+       4. GRID PARA JACULATÓRIAS
+       ========================================= */
+    .jaculatoria-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;
+    }
+    .jac-card {
+        background: var(--card-bg); border: 1px dashed var(--ouro); padding: 25px; text-align: center;
+        border-radius: 4px; box-shadow: var(--card-shadow);
+    }
+    .jac-text { font-size: 1.1rem; font-style: italic; color: var(--tinta); margin-bottom: 10px; }
+    .jac-indulgencia { font-size: 0.75rem; color: var(--rubrica); font-family: 'Cinzel', serif; text-transform: uppercase; }
+
+    /* Aviso de Busca Vazia */
+    #noResults { display: none; text-align: center; font-style: italic; color: var(--cinza-texto); padding: 50px; font-size: 1.2rem; }
+
+    /* Responsivo */
+    @media (max-width: 1000px) {
+        .livro-container { grid-template-columns: 1fr; }
+        nav.sidebar { height: auto; position: relative; border-bottom: 2px solid var(--ouro); padding: 30px 20px; }
+        main.content { padding: 40px 20px; }
+        h1 { font-size: 2.5rem; }
+        .prayer-card { padding: 30px 20px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="livro-container">
+
+    <nav class="sidebar">
+        <div class="brand-mark">Liturgia.br</div>
+        
+        <div class="theme-switch-wrapper">
+            <span>DIURNO</span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" onchange="toggleTheme(this)">
+                <div class="slider"></div>
+            </label>
+            <span>NOTURNO</span>
+        </div>
+        
+        <input type="text" id="searchInput" class="search-box" onkeyup="filtrarOrações()" placeholder="O que buscais?">
+
+        <div class="nav-cat">Ordinárias</div>
+        <a href="#sinal-cruz" class="nav-link">Sinal da Cruz</a>
+        <a href="#pai-nosso" class="nav-link">Pai Nosso</a>
+        <a href="#ave-maria" class="nav-link">Ave Maria</a>
+        <a href="#gloria" class="nav-link">Glória ao Pai</a>
+        <a href="#credo-apostolos" class="nav-link">Credo (Apóstolos)</a>
+        <a href="#credo-niceno" class="nav-link">Credo (Niceno)</a>
+        <a href="#oferecimento-do-dia" class="nav-link">Oferecimento do Dia</a>
+        <a href="#oracao-da-manha" class="nav-link">Oração da Manhã</a>
+        <a href="#oracao-da-noite" class="nav-link">Oração da Noite</a>
+        <a href="#bencao-antes-refeicoes" class="nav-link">Bênção Antes das Refeições</a>
+        <a href="#bencao-depois-refeicoes" class="nav-link">Bênção Depois das Refeições</a>
+        
+      
+        <div class="nav-cat">Penitenciais</div>
+        <a href="#confiteor" class="nav-link">Confesso a Deus</a>
+        <a href="#ato-contricao" class="nav-link">Ato de Contrição</a>
+        <a href="#atos-teologais" class="nav-link">Atos Teologais</a>
+      
+     
+        <div class="nav-cat">Marianas</div>
+        <a href="#salve-rainha" class="nav-link">Salve Rainha</a>
+        <a href="#sub-tuum" class="nav-link">À Vossa Proteção</a>
+        <a href="#angelus" class="nav-link">Angelus</a>
+        <a href="#regina-caeli" class="nav-link">Regina Caeli (Páscoa)</a>
+        <a href="#memorare" class="nav-link">Lembrai-vos</a>
+        <a href="#magnificat" class="nav-link">Magnificat</a>
+
+        <div class="nav-cat">Ao Espírito Santo</div>
+        <a href="#veni-creator" class="nav-link">Veni Creator</a>
+        <a href="#vinde-espirito" class="nav-link">Vinde Espírito Santo</a>
+
+        <div class="nav-cat">Eucarísticas / Missa</div>
+        <a href="#sao-tomas" class="nav-link">Antes da Missa (S. Tomás)</a>
+        <a href="#alma-de-cristo" class="nav-link">Alma de Cristo</a>
+        <a href="#adoro-te" class="nav-link">Adoro te Devote</a>
+        <a href="#tantum-ergo" class="nav-link">Tão Sublime Sacramento</a>
+
+        <div class="nav-cat">Anjos e Santos</div>
+        <a href="#santo-anjo" class="nav-link">Santo Anjo</a>
+        <a href="#sao-miguel" class="nav-link">São Miguel Arcanjo</a>
+        <a href="#sao-jose" class="nav-link">A Vós, São José</a>
+
+        <div class="nav-cat">Jaculatórias</div>
+        <a href="#jaculatorias" class="nav-link">Preces Breves</a>
+
+        <div class="nav-cat">Pelos Defuntos</div>
+        <a href="#requiem" class="nav-link">Repouso Eterno</a>
+    </nav>
+
+    <main class="content">
+        <h1>Orações</h1>
+        <div class="subtitle-page">Compêndio das Orações da Santa Igreja Católica</div>
+
+        <div id="noResults">Nenhuma prece encontrada para esta busca.</div>
+
+        <h2 id="ordinarias">Orationes Quotidianae (Diárias)</h2>
+
+        <div id="sinal-cruz" class="prayer-card filterable">
+            <div class="prayer-title">Sinal da Cruz</div>
+            <div class="prayer-latin">Signum Crucis</div>
+            <span class="rubrica">Faz-se o sinal da cruz, tocando a testa, o peito, o ombro esquerdo e o direito.</span>
+            <div class="prayer-text capitular">
+                Em nome do Pai, e do Filho, e do Espírito Santo.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <div id="pai-nosso" class="prayer-card filterable">
+            <div class="prayer-title">Pai Nosso</div>
+            <div class="prayer-latin">Pater Noster</div>
+            <div class="prayer-text capitular">
+                Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu.
+                <br><br>
+                O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <div id="ave-maria" class="prayer-card filterable">
+            <div class="prayer-title">Ave Maria</div>
+            <div class="prayer-latin">Ave Maria</div>
+            <div class="prayer-text capitular">
+                Ave, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus.
+                <br><br>
+                Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <div id="gloria" class="prayer-card filterable">
+            <div class="prayer-title">Glória ao Pai</div>
+            <div class="prayer-latin">Gloria Patri</div>
+            <span class="rubrica">Inclina-se a cabeça ao dizer os nomes das Divinas Pessoas.</span>
+            <div class="prayer-text capitular">
+                Glória ao Pai, e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre, por todos os séculos dos séculos.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <div id="credo-apostolos" class="prayer-card filterable">
+            <div class="prayer-title">Credo (Símbolo dos Apóstolos)</div>
+            <div class="prayer-latin">Symbolum Apostolorum</div>
+            <div class="prayer-text capitular">
+                Creio em Deus Pai todo-poderoso, criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado. Desceu à mansão dos mortos; ressuscitou ao terceiro dia, subiu aos céus; está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos.
+                <br><br>
+                Creio no Espírito Santo; na Santa Igreja Católica; na comunhão dos santos; na remissão dos pecados; na ressurreição da carne; na vida eterna.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+      
+      
+      <div id="credo-niceno" class="prayer-card filterable">
+    <div class="prayer-title">Credo (Símbolo Niceno-Constantinopolitano)</div>
+    <div class="prayer-latin">Symbolum Nicaeno-Constantinopolitanum</div>
+    <div class="prayer-text capitular">
+        Creio em um só Deus, Pai todo-poderoso, criador do céu e da terra, de todas as coisas visíveis e invisíveis.
+        <br><br>
+        Creio em um só Senhor, Jesus Cristo, Filho Unigênito de Deus, nascido do Pai antes de todos os séculos: Deus de Deus, Luz da Luz, Deus verdadeiro de Deus verdadeiro; gerado, não criado, consubstancial ao Pai. Por Ele todas as coisas foram feitas.
+        <br><br>
+        E por nós, homens, e para nossa salvação, desceu dos céus: e se encarnou pelo Espírito Santo, no seio da Virgem Maria, e se fez homem. Também por nós foi crucificado sob Pôncio Pilatos; padeceu e foi sepultado. Ressuscitou ao terceiro dia, conforme as Escrituras; e subiu aos céus, onde está sentado à direita do Pai. E de novo há de vir, em sua glória, para julgar os vivos e os mortos; e o seu reino não terá fim.
+        <br><br>
+        Creio no Espírito Santo, Senhor que dá a vida, e procede do Pai e do Filho; e com o Pai e o Filho é adorado e glorificado: Ele que falou pelos profetas.
+        <br><br>
+        Creio na Igreja una, santa, católica e apostólica. Professo um só batismo para remissão dos pecados. E espero a ressurreição dos mortos e a vida do mundo que há de vir.
+    </div>
+    <div class="amen">Amém.</div>
+</div>
+      
+      
+      <div id="oferecimento-do-dia" class="prayer-card filterable">
+    <div class="prayer-title">Oferecimento do Dia</div>
+    <div class="prayer-latin">Oblatio Diei</div>
+
+    <div class="prayer-text capitular">
+        Ó Jesus, por meio do Imaculado Coração de Maria,
+        <br>eu vos ofereço as orações, obras, alegrias e sofrimentos deste dia,
+        <br>em reparação dos meus pecados,
+        <br>pelas intenções do vosso Sagrado Coração
+        <br>e em união com o Santo Sacrifício da Missa celebrado no mundo inteiro.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      <div id="oracao-da-manha" class="prayer-card filterable">
+    <div class="prayer-title">Oração da Manhã</div>
+    <div class="prayer-latin">Oratio Matutina</div>
+
+    <div class="prayer-text capitular">
+        Senhor Deus todo-poderoso,
+        <br>que nos fizestes chegar ao princípio deste dia,
+        <br>salvai-nos hoje pelo vosso poder,
+        <br>para que não caiamos em pecado,
+        <br>mas que todas as nossas palavras, pensamentos e ações
+        <br>sejam dirigidos segundo a vossa santa lei.
+        <br>Por Cristo, Senhor nosso.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      <div id="oracao-da-noite" class="prayer-card filterable">
+    <div class="prayer-title">Oração da Noite</div>
+    <div class="prayer-latin">Oratio Nocturna</div>
+
+    <div class="prayer-text capitular">
+        Senhor meu Deus,
+        <br>agradeço-vos por todos os benefícios que hoje me concedestes.
+        <br>Perdoai as faltas que cometi
+        <br>e guardai-me nesta noite sob a vossa proteção.
+        <br>Que os vossos santos anjos me acompanhem
+        <br>e que eu descanse na vossa paz.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      <div id="bencao-antes-refeicoes" class="prayer-card filterable">
+    <div class="prayer-title">Bênção Antes das Refeições</div>
+    <div class="prayer-latin">Benedictio Ante Mensam</div>
+
+    <div class="prayer-text capitular">
+        Abençoai-nos, Senhor,
+        <br>e a estes alimentos que vamos receber,
+        <br>da vossa bondade.
+        <br>Por Cristo, Senhor nosso.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      <div id="bencao-depois-refeicoes" class="prayer-card filterable">
+    <div class="prayer-title">Bênção Depois das Refeições</div>
+    <div class="prayer-latin">Gratiarum Actio Post Mensam</div>
+
+    <div class="prayer-text capitular">
+        Nós vos damos graças, Deus todo-poderoso,
+        <br>por todos os vossos benefícios,
+        <br>vós que viveis e reinais pelos séculos dos séculos.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      
+      <div id="atos-teologais" class="prayer-card filterable">
+    <div class="prayer-title">Atos Teologais</div>
+    <div class="prayer-latin">Actus Theologales</div>
+
+    <div class="prayer-text">
+        Chamam-se <strong>Atos Teologais</strong> porque se referem diretamente a Deus
+        e correspondem às três virtudes infusas no Batismo:
+        <br><br>
+        <strong>Fé</strong> — crer em Deus e em tudo o que Ele revelou.<br>
+        <strong>Esperança</strong> — confiar nas promessas de Cristo.<br>
+        <strong>Caridade</strong> — amar a Deus sobre todas as coisas e ao próximo por amor d’Ele.
+        <br><br>
+        São tradicionalmente rezados após a Confissão ou como exercício diário de vida espiritual.
+    </div>
+
+    <details class="latin-toggle">
+        <summary>Rezar os Atos</summary>
+
+        <div class="prayer-text capitular" style="margin-top:15px;">
+
+            <strong>✠ Ato de Fé</strong><br><br>
+            Meu Deus, porque sois verdade infalível,
+            <br>creio firmemente tudo o que revelastes
+            <br>e que a Santa Igreja nos propõe para crer,
+            <br>porque não podeis enganar-vos nem enganar-nos.
+            <br><br>
+
+            <strong>✠ Ato de Esperança</strong><br><br>
+            Meu Deus, espero com firme confiança
+            <br>que, pelos merecimentos de Nosso Senhor Jesus Cristo,
+            <br>me haveis de dar a vida eterna
+            <br>e as graças necessárias para a alcançar,
+            <br>porque Vós o prometestes
+            <br>e sois infinitamente misericordioso e fiel às vossas promessas.
+            <br><br>
+
+            <strong>✠ Ato de Caridade</strong><br><br>
+            Meu Deus, amo-vos de todo o meu coração
+            <br>e sobre todas as coisas,
+            <br>porque sois infinitamente bom e digno de ser amado;
+            <br>e por amor de Vós,
+            <br>amo o meu próximo como a mim mesmo.
+        </div>
+
+        <div class="amen" style="margin-top:10px;">AMÉM</div>
+    </details>
+</div>
+      
+      
+      
+      
+      
+        <h2 id="penitenciais">Orationes Pænitentiales (Penitenciais)</h2>
+
+        <div id="confiteor" class="prayer-card filterable">
+            <div class="prayer-title">Confesso a Deus</div>
+            <div class="prayer-latin">Confiteor</div>
+            <span class="rubrica">Bate-se no peito três vezes na expressão "por minha culpa".</span>
+            <div class="prayer-text capitular">
+                Confesso a Deus todo-poderoso e a vós, irmãos e irmãs, que pequei muitas vezes por pensamentos e palavras, atos e omissões, <span style="font-style:italic;">(bate-se no peito)</span> por minha culpa, minha tão grande culpa. E peço à Virgem Maria, aos anjos e santos e a vós, irmãos e irmãs, que rogueis por mim a Deus, nosso Senhor.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <div id="ato-contricao" class="prayer-card filterable">
+            <div class="prayer-title">Ato de Contrição</div>
+            <div class="prayer-latin">Actus Contritionis</div>
+            <div class="prayer-text capitular">
+                Meu Deus, eu me arrependo de todo o coração de todos os meus pecados e os detesto, porque ofendi a Vós, sumo bem, digno de ser amado sobre todas as coisas. Proponho firmemente, com a ajuda da Vossa graça, não mais pecar e fugir das ocasiões de pecado.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <h2 id="marianas">Ad Beatam Virginem Mariam</h2>
+
+        <div id="salve-rainha" class="prayer-card filterable">
+            <div class="prayer-title">Salve Rainha</div>
+            <div class="prayer-latin">Salve Regina</div>
+            <div class="prayer-text capitular">
+                Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria.
+            </div>
+            <div class="versiculo"><span class="v">V.</span> Rogai por nós, Santa Mãe de Deus.</div>
+            <div class="versiculo"><span class="v">R.</span> Para que sejamos dignos das promessas de Cristo.</div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <div id="sub-tuum" class="prayer-card filterable">
+            <div class="prayer-title">À Vossa Proteção</div>
+            <div class="prayer-latin">Sub Tuum Praesidium</div>
+            <span class="rubrica">A mais antiga oração dedicada à Santíssima Virgem conhecida.</span>
+            <div class="prayer-text capitular">
+                À vossa proteção recorremos, santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <div id="regina-caeli" class="prayer-card filterable">
+            <div class="prayer-title">Rainha do Céu (Tempo Pascal)</div>
+            <div class="prayer-latin">Regina Caeli</div>
+            <span class="rubrica">Substitui o Angelus do Domingo de Páscoa até Pentecostes.</span>
+            <div class="versiculo"><span class="v">V.</span> Rainha do Céu, alegrai-vos, aleluia.</div>
+            <div class="versiculo"><span class="v">R.</span> Porque aquele que merecestes trazer em vosso seio, aleluia.</div>
+            <div class="versiculo"><span class="v">V.</span> Ressuscitou como disse, aleluia.</div>
+            <div class="versiculo"><span class="v">R.</span> Rogai a Deus por nós, aleluia.</div>
+            <div class="versiculo"><span class="v">V.</span> Exultai e alegrai-vos, ó Virgem Maria, aleluia.</div>
+            <div class="versiculo"><span class="v">R.</span> Porque o Senhor ressuscitou verdadeiramente, aleluia.</div>
+            <div class="prayer-text" style="margin-top:20px;">
+                <strong>Oremos:</strong> Ó Deus, que vos dignastes alegrar o mundo com a ressurreição do vosso Filho Jesus Cristo, Senhor nosso, concedei-nos, vos suplicamos, que por sua Mãe, a Virgem Maria, alcancemos as alegrias da vida eterna. Por Cristo, Senhor nosso.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <h2 id="eucaristicas">Ad SS. Eucharistiam et Missam</h2>
+
+        <div id="sao-tomas" class="prayer-card filterable">
+            <div class="prayer-title">Preparação para a Missa</div>
+            <div class="prayer-latin">Oratio S. Thomæ Aquinatis ante Missam</div>
+            <div class="prayer-text capitular">
+                Deus eterno e todo-poderoso, eis que me aproximo do sacramento do vosso Filho único, nosso Senhor Jesus Cristo. Aproximo-me como doente do médico da vida, como impuro da fonte da misericórdia, como cego da luz da eterna clareza, como pobre e indigente do Senhor do céu e da terra.
+                <br><br>
+                Rogo, pois, à vossa infinita generosidade que vos digneis curar minha enfermidade, lavar minha impureza, iluminar minha cegueira, enriquecer minha pobreza e vestir minha nudez, para que eu receba o Pão dos anjos, o Rei dos reis e o Senhor dos senhores, com tanta reverência e humildade, com tanta contrição e devoção, com tanta pureza e fé, com tal propósito e intenção, como convém à salvação da minha alma.
+            </div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <div id="tantum-ergo" class="prayer-card filterable">
+            <div class="prayer-title">Tão Sublime Sacramento</div>
+            <div class="prayer-latin">Tantum Ergo Sacramentum</div>
+            <div class="prayer-text capitular">
+                Tão sublime Sacramento, adoremos neste altar,<br>
+                Pois o Antigo Testamento deu ao Novo seu lugar.<br>
+                Venha a Fé por suplemento os sentidos completar.<br><br>
+                Ao eterno Pai cantemos e a Jesus, o Salvador.<br>
+                Ao Espírito exaltemos, na Trindade eterno amor.<br>
+                Ao Deus Uno, e Trino, demos a alegria do louvor.
+            </div>
+            <div class="versiculo"><span class="v">V.</span> Do céu lhes destes o Pão.</div>
+            <div class="versiculo"><span class="v">R.</span> Que contém todo o sabor.</div>
+            <div class="amen">AMÉM</div>
+        </div>
+
+        <h2 id="jaculatorias">Jaculatoriae (Preces Breves)</h2>
+        <div class="subtitle-page" style="margin-bottom: 20px;">Pequenas elevações da mente a Deus para o decorrer do dia.</div>
+        
+        <div class="jaculatoria-grid">
+            <div class="jac-card filterable">
+                <div class="jac-text">"Jesus, Maria, José, eu vos dou meu coração e minha alma."</div>
+                <div class="jac-indulgencia">Indulgência Parcial</div>
+            </div>
+            <div class="jac-card filterable">
+                <div class="jac-text">"Ó Jesus, manso e humilde de coração, fazei o nosso coração semelhante ao vosso."</div>
+                <div class="jac-indulgencia">Sagrado Coração</div>
+            </div>
+            <div class="jac-card filterable">
+                <div class="jac-text">"Ó Maria, concebida sem pecado, rogai por nós que recorremos a vós."</div>
+                <div class="jac-indulgencia">Medalha Milagrosa</div>
+            </div>
+            <div class="jac-card filterable">
+                <div class="jac-text">"Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."</div>
+                <div class="jac-indulgencia">Oração de Fátima</div>
+            </div>
+            <div class="jac-card filterable">
+                <div class="jac-text">"Graças e louvores se deem a todo o momento, ao Santíssimo e Diviníssimo Sacramento."</div>
+                <div class="jac-indulgencia">Louvor Eucarístico</div>
+            </div>
+            <div class="jac-card filterable">
+                <div class="jac-text">"Senhor Jesus Cristo, Filho de Deus, tende piedade de mim, pecador."</div>
+                <div class="jac-indulgencia">Oração de Jesus (Oriente)</div>
+            </div>
+        </div>
+
+        <h2 id="defuntos">Pro Fidelibus Defunctis</h2>
+
+        <div id="requiem" class="prayer-card filterable">
+            <div class="prayer-title">Oração pelas Almas</div>
+            <div class="prayer-latin">Requiem Aeternam</div>
+            <span class="rubrica">Garante-se indulgência ao rezar ao passar por um cemitério.</span>
+            <div class="versiculo"><span class="v">V.</span> Dai-lhes, Senhor, o repouso eterno.</div>
+            <div class="versiculo"><span class="v">R.</span> E brilhe para eles a vossa luz.</div>
+            <div class="versiculo"><span class="v">V.</span> Descansem em paz.</div>
+            <div class="versiculo"><span class="v">R.</span> Amém.</div>
+        </div>
+
+      
+      
+      
+      
+      <div id="angelus" class="prayer-card filterable">
+    <div class="prayer-title">Angelus</div>
+    <div class="prayer-latin">Angelus Domini</div>
+    <span class="rubrica">Reza-se tradicionalmente às 6h, 12h e 18h (exceto no Tempo Pascal).</span>
+
+    <div class="versiculo"><span class="v">V.</span> O Anjo do Senhor anunciou a Maria.</div>
+    <div class="versiculo"><span class="v">R.</span> E ela concebeu do Espírito Santo.</div>
+
+    <div class="prayer-text" style="margin-top:15px;">
+        <strong>Ave Maria...</strong>
+    </div>
+
+    <div class="versiculo"><span class="v">V.</span> Eis aqui a serva do Senhor.</div>
+    <div class="versiculo"><span class="v">R.</span> Faça-se em mim segundo a vossa palavra.</div>
+
+    <div class="prayer-text" style="margin-top:15px;">
+        <strong>Ave Maria...</strong>
+    </div>
+
+    <div class="versiculo"><span class="v">V.</span> E o Verbo se fez carne.</div>
+    <div class="versiculo"><span class="v">R.</span> E habitou entre nós.</div>
+
+    <div class="prayer-text" style="margin-top:15px;">
+        <strong>Ave Maria...</strong>
+        <br><br>
+        <strong>Oremos:</strong> Infundi, Senhor, em nossas almas a vossa graça, para que nós, que conhecemos pela anunciação do Anjo a encarnação de Jesus Cristo, vosso Filho, cheguemos, por sua paixão e cruz, à glória da ressurreição. Por Cristo, Senhor nosso.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+    
+      
+      <div id="alma-de-cristo" class="prayer-card filterable">
+    <div class="prayer-title">Alma de Cristo</div>
+    <div class="prayer-latin">Anima Christi</div>
+
+    <div class="prayer-text capitular">
+        Alma de Cristo, santificai-me.
+        <br>Corpo de Cristo, salvai-me.
+        <br>Sangue de Cristo, inebriai-me.
+        <br>Água do lado de Cristo, lavai-me.
+        <br>Paixão de Cristo, confortai-me.
+        <br>Ó bom Jesus, ouvi-me.
+        <br>Dentro de vossas chagas, escondei-me.
+        <br>Não permitais que eu me separe de vós.
+        <br>Do espírito maligno defendei-me.
+        <br>Na hora da minha morte chamai-me.
+        <br>E mandai-me ir para vós,
+        <br>para que com os vossos santos vos louve
+        <br>por todos os séculos dos séculos.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      <div id="sao-miguel" class="prayer-card filterable">
+    <div class="prayer-title">Oração a São Miguel Arcanjo</div>
+    <div class="prayer-latin">Oratio ad Sanctum Michaelem Archangelum</div>
+
+    <div class="prayer-text capitular">
+        São Miguel Arcanjo, defendei-nos no combate.
+        <br>Sede nosso refúgio contra as maldades e ciladas do demônio.
+        <br>Ordene-lhe Deus, instantemente o pedimos;
+        <br>e vós, Príncipe da milícia celeste,
+        <br>pelo poder divino, precipitai no inferno a Satanás
+        <br>e aos outros espíritos malignos
+        <br>que andam pelo mundo para perder as almas.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      <div id="sao-jose" class="prayer-card filterable">
+    <div class="prayer-title">A Vós, São José</div>
+    <div class="prayer-latin">Ad Te, Beate Ioseph</div>
+
+    <div class="prayer-text capitular">
+        A vós, São José, recorremos em nossa tribulação e, depois de implorarmos o auxílio de vossa santíssima Esposa, cheios de confiança solicitamos também o vosso patrocínio.
+        <br><br>
+        Pelo laço sagrado de caridade que vos uniu à Virgem Imaculada, Mãe de Deus, e pelo amor paternal que tivestes ao Menino Jesus, ardentemente vos suplicamos que lanceis um olhar favorável sobre a herança que Jesus Cristo conquistou com seu Sangue e nos assistais em nossas necessidades com o vosso auxílio e poder.
+        <br><br>
+        Protegei, ó guarda providente da Sagrada Família, a família eleita de Jesus Cristo; afastai para longe de nós todo o erro e corrupção; assisti-nos do alto do céu, ó nosso fortíssimo sustentáculo, na luta contra o poder das trevas; e, assim como outrora livrastes o Menino Jesus do perigo de morte, defendei agora a Santa Igreja de Deus das ciladas do inimigo e de toda adversidade.
+        <br><br>
+        Amparai a cada um de nós com vosso constante patrocínio, a fim de que, a vosso exemplo e sustentados com vosso auxílio, possamos viver virtuosamente, morrer piedosamente e alcançar no céu a eterna bem-aventurança.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      <div id="memorare" class="prayer-card filterable">
+    <div class="prayer-title">Lembrai-vos</div>
+    <div class="prayer-latin">Memorare</div>
+
+    <div class="prayer-text capitular">
+        Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que tenham recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro, fosse por vós desamparado.
+        <br><br>
+        Animado eu, pois, com igual confiança, a vós, Virgem entre todas singular, como a Mãe recorro; de vós me valho, e gemendo sob o peso dos meus pecados me prostro a vossos pés.
+        <br><br>
+        Não desprezeis as minhas súplicas, ó Mãe do Verbo encarnado, mas dignai-vos ouvi-las propícia e alcançar-me o que vos rogo.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      
+      <div id="magnificat" class="prayer-card filterable">
+    <div class="prayer-title">Magnificat</div>
+    <div class="prayer-latin">Canticum Beatæ Mariæ Virginis</div>
+    <span class="rubrica">Cântico de Nossa Senhora (Lc 1, 46-55).</span>
+
+    <div class="prayer-text capitular">
+        A minha alma engrandece ao Senhor,
+        <br>e meu espírito se alegra em Deus, meu Salvador,
+        <br>porque olhou para a humildade de sua serva.
+        <br><br>
+        Doravante todas as gerações me chamarão bem-aventurada,
+        <br>porque o Todo-poderoso fez em mim maravilhas;
+        <br>Santo é o seu nome.
+        <br><br>
+        A sua misericórdia se estende de geração em geração
+        <br>sobre aqueles que o temem.
+        <br><br>
+        Manifestou o poder do seu braço:
+        <br>dispersou os soberbos de coração.
+        <br><br>
+        Derrubou os poderosos de seus tronos
+        <br>e exaltou os humildes.
+        <br><br>
+        Encheu de bens os famintos
+        <br>e despediu os ricos de mãos vazias.
+        <br><br>
+        Socorreu Israel, seu servo,
+        <br>lembrando-se de sua misericórdia,
+        <br>conforme prometera a nossos pais,
+        <br>em favor de Abraão e de sua descendência, para sempre.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      <div id="veni-creator" class="prayer-card filterable">
+    <div class="prayer-title">Veni Creator Spiritus</div>
+    <div class="prayer-latin">Hymnus ad Spiritum Sanctum</div>
+
+    <div class="prayer-text capitular">
+        Veni, Creator Spiritus,
+        <br>mentes tuorum visita,
+        <br>imple superna gratia
+        <br>quae tu creasti pectora.
+        <br><br>
+        Qui diceris Paraclitus,
+        <br>altissimi donum Dei,
+        <br>fons vivus, ignis, caritas,
+        <br>et spiritalis unctio.
+        <br><br>
+        Tu septiformis munere,
+        <br>digitus paternae dexterae,
+        <br>tu rite promissum Patris,
+        <br>sermone ditans guttura.
+        <br><br>
+        Accende lumen sensibus,
+        <br>infunde amorem cordibus,
+        <br>infirma nostri corporis
+        <br>virtute firmans perpeti.
+        <br><br>
+        Hostem repellas longius,
+        <br>pacemque dones protinus;
+        <br>ductore sic te praevio
+        <br>vitemus omne noxium.
+        <br><br>
+        Per te sciamus da Patrem,
+        <br>noscamus atque Filium,
+        <br>teque utriusque Spiritum
+        <br>credamus omni tempore.
+        <br><br>
+        Deo Patri sit gloria,
+        <br>et Filio, qui a mortuis
+        <br>surrexit, ac Paraclito,
+        <br>in saeculorum saecula.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      <div id="vinde-espirito" class="prayer-card filterable">
+    <div class="prayer-title">Vinde Espírito Santo</div>
+    <div class="prayer-latin">Veni Sancte Spiritus</div>
+
+    <div class="prayer-text capitular">
+        Vinde, Espírito Santo,
+        <br>enchei os corações dos vossos fiéis
+        <br>e acendei neles o fogo do vosso amor.
+        <br><br>
+        Enviai o vosso Espírito
+        <br>e tudo será criado,
+        <br>e renovareis a face da terra.
+        <br><br>
+        Oremos:
+        <br>Ó Deus, que instruístes os corações dos vossos fiéis
+        <br>com a luz do Espírito Santo,
+        <br>fazei que apreciemos retamente todas as coisas
+        <br>segundo o mesmo Espírito
+        <br>e gozemos sempre da sua consolação.
+        <br>Por Cristo, Senhor nosso.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      <div id="santo-anjo" class="prayer-card filterable">
+    <div class="prayer-title">Santo Anjo</div>
+    <div class="prayer-latin">Angele Dei</div>
+
+    <div class="prayer-text capitular">
+        Santo Anjo do Senhor,
+        <br>meu zeloso guardador,
+        <br>pois que a ti me confiou
+        <br>a piedade divina,
+        <br>sempre me rege,
+        <br>guarda,
+        <br>governa
+        <br>e ilumina.
+    </div>
+
+    <div class="amen">AMÉM</div>
+
+    <details class="latin-toggle">
+        <summary>Ver em Latim</summary>
+        <div class="prayer-text">
+            Angele Dei,
+            <br>qui custos es mei,
+            <br>me tibi commissum pietate superna,
+            <br>illumina, custodi,
+            <br>rege et guberna.
+            <br>Amen.
+        </div>
+    </details>
+</div>
+      
+      
+      
+      <div id="adoro-te" class="prayer-card filterable">
+    <div class="prayer-title">Adoro te Devote</div>
+    <div class="prayer-latin">Hymnus Eucharisticus</div>
+
+    <div class="prayer-text capitular">
+        Adoro te devote, latens Deitas,
+        <br>quae sub his figuris vere latitas;
+        <br>tibi se cor meum totum subiicit,
+        <br>quia te contemplans totum deficit.
+        <br><br>
+        Visus, tactus, gustus in te fallitur,
+        <br>sed auditu solo tuto creditur;
+        <br>credo quidquid dixit Dei Filius,
+        <br>nil hoc verbo veritatis verius.
+        <br><br>
+        In cruce latebat sola Deitas,
+        <br>at hic latet simul et humanitas;
+        <br>ambo tamen credens atque confitens,
+        <br>peto quod petivit latro paenitens.
+        <br><br>
+        Plagas, sicut Thomas, non intueor;
+        <br>Deum tamen meum te confiteor;
+        <br>fac me tibi semper magis credere,
+        <br>in te spem habere, te diligere.
+        <br><br>
+        O memoriale mortis Domini,
+        <br>panis vivus, vitam praestans homini,
+        <br>praesta meae menti de te vivere,
+        <br>et te illi semper dulce sapere.
+        <br><br>
+        Pie pellicane, Iesu Domine,
+        <br>me immundum munda tuo sanguine,
+        <br>cuius una stilla salvum facere
+        <br>totum mundum quit ab omni scelere.
+        <br><br>
+        Iesu, quem velatum nunc aspicio,
+        <br>oro fiat illud quod tam sitio:
+        <br>ut te revelata cernens facie,
+        <br>visu sim beatus tuae gloriae.
+    </div>
+
+    <div class="amen">AMÉM</div>
+</div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </main>
+
+</div>
+
+<script>
+    // Função de Busca Avançada
+    function filtrarOrações() {
+        let input = document.getElementById("searchInput").value.toUpperCase();
+        let cards = document.getElementsByClassName("filterable");
+        let hasResults = false;
+
+        for (let i = 0; i < cards.length; i++) {
+            // Pega todo o texto do card (título, latim e texto da oração)
+            let cardText = cards[i].textContent || cards[i].innerText;
+            
+            if (cardText.toUpperCase().indexOf(input) > -1) {
+                cards[i].style.display = "";
+                hasResults = true;
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+
+        // Exibe mensagem se nada for encontrado
+        document.getElementById("noResults").style.display = hasResults ? "none" : "block";
+    }
+
+    // Função Modo "Completas" (Dark Mode)
+    function toggleTheme(checkbox) {
+        if(checkbox.checked) {
+            document.documentElement.setAttribute('data-theme', 'completas');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+    }
+
+    // Scroll Suave compensando a barra de navegação superior (se o Blogger injetar)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

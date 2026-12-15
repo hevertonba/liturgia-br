@@ -1,0 +1,93 @@
+/* Páginas "livro" do Blogger (Sacramentos, Igreja Católica, Latim): cartões, fichas e
+   tabelas, reescritos com os tokens do site. Escopo: .pg-livro */
+
+.pg-livro .ed-abertura { margin-bottom: 30px; }
+.pg-livro .ed-sobretitulo { display: block; }
+.pg-livro :where(.abas__painel) > h2:first-child { margin-top: 0; }
+
+/* Citação em destaque */
+.pg-livro .citacao-magisterio { margin: 34px 0; padding: 26px 30px; background: color-mix(in srgb, var(--ouro) 7%, var(--superficie)); border-left: 4px solid var(--ouro); border-radius: 0 var(--r-md) var(--r-md) 0; text-align: center; }
+.pg-livro .citacao-magisterio p { font-family: var(--serif); font-size: 1.4rem; font-style: italic; line-height: 1.5; color: var(--texto); margin: 0 0 12px; }
+.pg-livro .citacao-magisterio span { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-sub); }
+
+/* Grade de cartões */
+.pg-livro .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 28px 0; }
+.pg-livro .bento-card { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); padding: 26px; box-shadow: var(--ed-sombra); transition: var(--t); }
+.pg-livro .bento-card:hover { transform: translateY(-3px); border-color: var(--ouro); box-shadow: var(--ed-sombra-alta); }
+.pg-livro .bento-icon { font-size: 2rem; color: var(--liturgica); margin-bottom: 14px; }
+.pg-livro .bento-card h3 { font-size: 1.45rem; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+.pg-livro .bento-card h3 i { color: var(--ouro); font-size: .8em; }
+.pg-livro .bento-card p { margin: 0; color: var(--texto-sub); font-size: .97em; }
+
+/* Ficha técnica (matéria, forma, ministro...) */
+.pg-livro .ficha-tecnica { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; padding: 18px; background: color-mix(in srgb, var(--liturgica) 4%, transparent); border: 1px dashed var(--borda); border-radius: var(--r-md); }
+.pg-livro .ficha-item { background: var(--superficie); padding: 16px 18px; border-radius: var(--r-sm); border: 1px solid var(--borda); }
+.pg-livro .ficha-label { display: flex; align-items: center; gap: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--acento, var(--liturgica)); margin-bottom: 6px; }
+.pg-livro .ficha-valor { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+.pg-livro .ficha-valor-texto { font-size: .93em; color: var(--texto-sub); margin-top: 4px; }
+.pg-livro .citacao-biblica { grid-column: 1 / -1; padding: 16px 20px; font-family: var(--serif); font-style: italic; font-size: 1.12em; background: color-mix(in srgb, var(--ouro) 7%, var(--superficie)); border-left: 3px solid var(--acento, var(--ouro)); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.pg-livro .citacao-ref { display: block; margin-top: 6px; font-family: var(--sans); font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--acento, var(--ouro)); }
+
+/* Cartão de sacramento */
+.pg-livro .sacramento-card { position: relative; overflow: hidden; margin-bottom: 32px; padding: 34px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); }
+.pg-livro .sacramento-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--acento, var(--liturgica)), var(--ouro)); }
+.pg-livro .sac-header { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--borda); }
+.pg-livro .sac-icon { flex: 0 0 56px; height: 56px; display: grid; place-items: center; font-size: 1.6rem; color: var(--acento, var(--liturgica)); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-livro .sac-title h2 { display: block; font-size: 2rem; margin: 0; color: var(--acento, var(--liturgica)); }
+.pg-livro .sac-title h2::after { display: none; }
+.pg-livro .sac-latin { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro); }
+.pg-livro .sacramentais-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; }
+.pg-livro .sacramental-card { padding: 26px; text-align: center; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); }
+.pg-livro .sacramental-card i { font-size: 2.1rem; color: var(--ouro); margin-bottom: 14px; }
+.pg-livro .sacramental-card h3 { font-size: 1.4rem; color: var(--liturgica); margin: 0 0 10px; }
+.pg-livro .sacramental-card p { margin: 0; font-size: .95em; color: var(--texto-sub); }
+
+/* Perfil do Papa */
+.pg-livro .papa-profile { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; gap: 34px; margin-top: 20px; padding: 34px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); }
+.pg-livro .papa-profile::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, #e8c547, #fff); }
+.pg-livro .papa-imagem-col { flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.pg-livro .papa-foto { width: 100%; max-width: 330px; border-radius: var(--r-md); border: 4px solid var(--superficie); box-shadow: var(--ed-sombra-alta); }
+.pg-livro .papa-brasao { width: 110px; }
+.pg-livro .papa-info-col { flex: 2 1 300px; }
+.pg-livro .papa-titulo { display: block; font-size: 2.8rem; margin: 0 0 4px; color: var(--liturgica); }
+.pg-livro .papa-titulo::after { display: none; }
+.pg-livro .papa-subtitulo { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); margin-bottom: 20px; }
+.pg-livro .papa-titulos-oficiais { list-style: none; padding: 14px 18px; margin: 0 0 24px; background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-livro .papa-titulos-oficiais li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--borda); font-size: .95em; }
+.pg-livro .papa-titulos-oficiais li:last-child { border-bottom: 0; }
+.pg-livro .papa-titulos-oficiais i { color: var(--ouro); }
+
+/* Hierarquia */
+.pg-livro .hierarquia-container { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.pg-livro .nivel-hierarquia { position: relative; overflow: hidden; display: flex; align-items: center; gap: 22px; padding: 20px 22px 20px 30px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-livro .nivel-hierarquia::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--nivel, var(--ouro)); }
+.pg-livro .nivel-papa { --nivel: #e8c547; }
+.pg-livro .nivel-cardeal { --nivel: #b3261e; }
+.pg-livro .nivel-bispo { --nivel: #8e24aa; }
+.pg-livro .nivel-padre { --nivel: var(--texto); }
+.pg-livro .nivel-diacono { --nivel: #64748b; }
+.pg-livro .nivel-leigo { --nivel: var(--ouro); }
+.pg-livro .hierarquia-icon { flex: 0 0 64px; height: 64px; display: grid; place-items: center; font-size: 1.6rem; background: var(--fundo); border-radius: 50%; color: var(--nivel); }
+.pg-livro .hierarquia-texto h4 { font-size: 1.4rem; margin: 0 0 4px; }
+.pg-livro .hierarquia-texto p { margin: 0; color: var(--texto-sub); font-size: .96em; }
+
+/* Tabelas e textos bilíngues (Latim) */
+.pg-livro .tabela-liturgica { display: table; width: 100%; margin-top: 16px; }
+.pg-livro .tb-regra { font-weight: 700; color: var(--liturgica); }
+.pg-livro .tb-exemplo { font-family: var(--serif); font-style: italic; font-size: 1.12em; color: var(--texto-sub); }
+.pg-livro .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 24px; overflow: hidden; border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-livro .bilingual-header { grid-column: 1 / -1; padding: 12px 22px; text-align: center; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--liturgica); background: color-mix(in srgb, var(--ouro) 8%, var(--superficie)); border-bottom: 1px solid var(--borda); }
+.pg-livro .col-lat { padding: 22px 24px; background: var(--superficie); border-right: 1px solid var(--borda); font-family: var(--serif); font-size: 1.15em; font-weight: 600; }
+.pg-livro .col-pt { padding: 22px 24px; background: var(--fundo); font-style: italic; color: var(--texto-sub); }
+.pg-livro .rubrica-ator { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: .68rem; font-style: normal; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rubrica); }
+.pg-livro .imagem-decorativa { width: 100%; height: 280px; object-fit: cover; border-radius: var(--r-lg); margin: 10px 0 24px; border: 1px solid var(--borda); }
+.pg-livro .termo-latim { width: 35%; font-family: var(--serif); font-size: 1.2em; font-weight: 700; color: var(--liturgica); }
+
+@media (max-width: 700px) {
+  .pg-livro .sacramento-card, .pg-livro .papa-profile { padding: 22px; }
+  .pg-livro .sac-header { flex-direction: column; text-align: center; }
+  .pg-livro .bilingual-grid { grid-template-columns: 1fr; }
+  .pg-livro .col-lat { border-right: 0; border-bottom: 1px solid var(--borda); }
+  .pg-livro .nivel-hierarquia { flex-direction: column; text-align: center; padding: 26px 18px 18px; }
+  .pg-livro .nivel-hierarquia::before { width: 100%; height: 6px; bottom: auto; }
+}

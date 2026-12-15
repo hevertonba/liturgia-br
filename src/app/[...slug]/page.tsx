@@ -1,43 +1,34 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  FRIENDLY_SLUG_ALIASES,
-  FRIENDLY_SLUGS,
-  getBloggerPage,
-  plainText,
-} from "@/lib/blogger";
+import { caminhosPendentes, getBloggerPageByPath, plainText } from "@/lib/blogger";
 import "./blogger-page.css";
 
+// TRANSITÓRIO: exibe as páginas do Blogger ainda não convertidas (ver src/lib/blogger.ts).
 type Props = PageProps<"/[...slug]">;
 
 export const instant = false;
 
 export async function generateStaticParams() {
-  return FRIENDLY_SLUGS.map((slug) => ({ slug: [slug] }));
+  return caminhosPendentes()
+    .filter((c) => c !== "/")
+    .map((c) => ({ slug: c.slice(1).split("/") }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (slug.length !== 1) return {};
-  const legacySlug = FRIENDLY_SLUG_ALIASES[slug[0]] ?? slug[0];
-  const page = await getBloggerPage(legacySlug);
+  const caminho = `/${slug.join("/")}`;
+  const page = await getBloggerPageByPath(caminho);
   if (!page) return {};
-  const description = plainText(page.html).slice(0, 160);
   return {
     title: page.title,
-    description,
-    alternates: {
-      canonical: `/${slug[0]}`,
-    },
+    description: plainText(page.html).slice(0, 160),
+    alternates: { canonical: caminho },
   };
 }
 
 export default async function FriendlyBloggerPage({ params }: Props) {
   const { slug } = await params;
-  if (slug.length !== 1) notFound();
-
-  const legacySlug = FRIENDLY_SLUG_ALIASES[slug[0]] ?? slug[0];
-  const page = await getBloggerPage(legacySlug);
+  const page = await getBloggerPageByPath(`/${slug.join("/")}`);
   if (!page) notFound();
 
   return (

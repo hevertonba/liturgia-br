@@ -1,0 +1,35 @@
+/* Vestes Litúrgicas — convertido do layout "Bula Pontifícia" do Blogger. */
+.pg-vestes {
+  --lit-branco: #f4f1e8; --lit-vermelho: #a3201f; --lit-verde: var(--liturgica);
+  --lit-roxo: #5b2a86; --lit-rosa: #e7a3b8; --lit-preto: #1a1714;
+}
+.pg-vestes .nota-historica { margin: 1.6em 0; padding: 1em 1.2em; border-left: 3px solid var(--ouro); background: color-mix(in srgb, var(--ouro) 8%, var(--superficie)); border-radius: 0 var(--r-md) var(--r-md) 0; font-size: .94em; }
+
+/* Cores litúrgicas */
+.pg-vestes .grid-cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 14px; margin: 1.6em 0; }
+.pg-vestes .card-cor { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); overflow: hidden; text-align: center; padding-bottom: 14px; }
+.pg-vestes .amostra-cor { height: 64px; border-bottom: 1px solid var(--borda); }
+.pg-vestes .nome-cor { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; margin: 10px 10px 4px; line-height: 1.2; }
+.pg-vestes .desc-cor { font-size: .8rem; line-height: 1.45; color: var(--texto-sub); padding: 0 12px; }
+
+/* Cartões das vestes */
+.pg-vestes .veste-container { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); margin: 0 0 28px; overflow: hidden; }
+.pg-vestes .veste-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 16px 22px; background: var(--superficie2); border-bottom: 1px solid var(--borda); }
+.pg-vestes .veste-nome { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--texto); }
+.pg-vestes .veste-latim { font-family: var(--serif); font-style: italic; color: var(--ouro); font-size: 1.1rem; }
+.pg-vestes .veste-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; padding: 24px; align-items: start; }
+.pg-vestes .veste-body > p:last-child { margin-bottom: 0; }
+.pg-vestes #batina .veste-body { display: block; }
+.pg-vestes #batina h3:first-child { margin-top: 0; }
+.pg-vestes #batina img { max-width: 320px; margin: 1em auto; display: block; border: 1px solid var(--borda); }
+.pg-vestes .oracao-box { margin-top: 1.2em; padding: 16px 18px; border-left: 3px solid var(--liturgica); background: rgba(var(--liturgica-rgb), .05); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: .94em; }
+.pg-vestes .oracao-box em { font-family: var(--serif); font-size: 1.12em; }
+.pg-vestes .oracao-titulo { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--liturgica); margin-bottom: 6px; }
+.pg-vestes .simbolo-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px; min-height: 220px; background: var(--fundo); border: 1px dashed var(--borda); border-radius: var(--r-md); }
+.pg-vestes .simbolo-visual img { max-height: 300px; object-fit: contain; }
+.pg-vestes .legenda-imagem { font-size: .78rem; font-style: italic; text-align: center; color: var(--texto-sub); }
+@media (max-width: 720px) {
+  .pg-vestes .veste-body { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+}
+.pg-vestes h3.veste-nome, .pg-vestes h3.nome-cor { margin: 0; color: var(--texto); }
+.pg-vestes h3.nome-cor { margin: 10px 10px 4px; font-size: 1.15rem; }

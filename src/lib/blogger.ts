@@ -1,4 +1,10 @@
+// Camada TRANSITÓRIA: serve, pela rota genérica src/app/[...slug], as páginas do Blogger
+// que ainda não foram convertidas (ROTAS com migrada: false). Cada página migrada ganha
+// rota própria em src/app/(conteudo) e deixa de passar por aqui. Quando todas estiverem
+// migradas, este arquivo, a rota genérica e a dependência sanitize-html serão removidos.
+import { cacheLife } from "next/cache";
 import sanitizeHtml from "sanitize-html";
+import { ROTAS } from "./rotas";
 
 export type BloggerPage = {
   slug: string;
@@ -14,124 +20,56 @@ type AtomEntry = {
   link?: Array<{ rel?: string; href?: string }>;
 };
 
-export const PAGE_TITLES: Record<string, string> = {
-  "musica-sacra_01557338060": "Música Sacra",
-  "musicas-para-missa": "Músicas para Missa",
-  biblia: "Bíblia",
-  "sobre-nos": "Sobre Nós",
-  "politica-de-privacidade": "Política de Privacidade",
-  "termos-e-condicoes-gerais-de-uso": "Termos e Condições Gerais de Uso",
-  "liturgia-das-horas": "Liturgia das Horas",
-  apologetica: "Apologética Católica",
-  dsi: "Doutrina Social da Igreja",
-  "santo-do-dia": "Santo do Dia",
-  chat: "Comunidade",
-  "rito-tridentino": "Rito Tridentino",
-  "lectio-divina": "Lectio Divina",
-  home: "Início",
-  "igreja-local": "Igreja Local",
-  "ministerio-petrino": "Ministério Petrino",
-  episcopado: "Episcopado",
-  "intencoes-da-missa": "Intenções da Missa",
-  oracoes_11: "Orações",
-  "vela-virtual": "Vela Virtual",
-  confissao: "Guia de Confissão",
-  viasacra: "Via Sacra",
-  rosario: "Santo Rosário",
-  liturgiadiaria: "Liturgia Diária",
-  "ritos-iniciais": "Ritos Iniciais",
-  "liturgia-da-palavra": "Liturgia da Palavra",
-  "liturgia-eucaristica": "Liturgia Eucarística",
-  prefacio: "Prefácios",
-  "oracao-eucaristica-criancas": "Oração Eucarística para Crianças",
-  "oracao-eucaristica-rec-ii": "Oração Eucarística sobre a Reconciliação II",
-  "oracao-eucaristica-rec-i": "Oração Eucarística sobre a Reconciliação I",
-  "oracao-eucaristica-div-iv": "Oração Eucarística para Diversas Circunstâncias IV",
-  "oracao-eucaristica-div-iii": "Oração Eucarística para Diversas Circunstâncias III",
-  "oracao-eucaristica-div-ii": "Oração Eucarística para Diversas Circunstâncias II",
-  "oracao-eucaristica-div-i": "Oração Eucarística para Diversas Circunstâncias I",
-  "oracao-eucaristica-v": "Oração Eucarística V",
-  "oracao-eucaristica-iv": "Oração Eucarística IV",
-  "oracao-eucaristica-iii": "Oração Eucarística III",
-  "oracao-eucaristica-ii": "Oração Eucarística II",
-  "oracao-eucaristica-i": "Oração Eucarística I",
-  "oracao-eucaristica": "Orações Eucarísticas",
-  "missal-romano": "Missal Romano",
-  sacramentos: "Os Sacramentos",
-  latim: "Latim Litúrgico",
-  "santa-missa": "A Santa Missa",
-  "livros-liturgicos": "Livros Litúrgicos",
-  "conclave-escolha-do-papa": "O Conclave",
-  "papa-leao-xiv": "Papa Leão XIV",
-  "igreja-catolica": "A Igreja Católica",
-  eucaristia: "A Eucaristia",
-  "objetos-liturgicos": "Objetos Litúrgicos",
-  vestes: "Vestes Litúrgicas",
-};
+const FEED = "https://liturgia-br.blogspot.com/feeds/pages/default";
+const POR_PAGINA = 25; // o Blogger limita o tamanho de cada resposta; é preciso paginar.
 
-export const FRIENDLY_SLUG_ALIASES: Record<string, string> = {
-  "musica-sacra": "musica-sacra_01557338060",
-  oracoes: "oracoes_11",
-  "via-sacra": "viasacra",
-  "santo-do-dia": "santo-do-dia",
-  "vela-virtual": "vela-virtual",
-  "musicas-para-missa": "musicas-para-missa",
-  "liturgia-das-horas": "liturgia-das-horas",
-  "ano-liturgico": "ano-liturgico",
-  biblia: "biblia",
-  "igreja-catolica": "igreja-catolica",
-  sacramentos: "sacramentos",
-  eucaristia: "eucaristia",
-  "santa-missa": "santa-missa",
-  rosario: "rosario",
-  confissao: "confissao",
-  "lectio-divina": "lectio-divina",
-  apologetica: "apologetica",
-  dsi: "dsi",
-  "rito-tridentino": "rito-tridentino",
-  "igreja-local": "igreja-local",
-  "ministerio-petrino": "ministerio-petrino",
-  episcopado: "episcopado",
-  "conclave": "conclave-escolha-do-papa",
-  "papas": "papas",
-};
-
-export const FRIENDLY_SLUGS = Array.from(
-  new Set([
-    ...Object.keys(FRIENDLY_SLUG_ALIASES),
-    ...Object.keys(PAGE_TITLES),
-  ]),
-);
+/** Caminhos ainda servidos pela rota genérica. */
+export function caminhosPendentes() {
+  return ROTAS.filter((r) => !r.migrada).map((r) => r.caminho);
+}
 
 function slugFromUrl(url: string) {
-  const match = url.match(/\/p\/([^/?#]+)\.html(?:$|[?])/);
+  const match = url.match(/\/p\/([^/?#]+)\.html(?:$|[?#])/);
   return match ? decodeURIComponent(match[1]) : "";
 }
 
-export async function getBloggerPages(): Promise<BloggerPage[]> {
-  const response = await fetch(
-    "https://liturgia-br.blogspot.com/feeds/pages/default?alt=json&max-results=500",
-    { cache: "no-store" },
-  );
-  if (!response.ok) throw new Error("Não foi possível carregar as páginas do Blogger.");
-
-  const data = (await response.json()) as { feed?: { entry?: AtomEntry[] } };
-  return (data.feed?.entry ?? []).map((entry) => {
-    const alternate = entry.link?.find((link) => link.rel === "alternate");
-    const slug = slugFromUrl(alternate?.href ?? "");
-    const rawHtml = entry.content?.$t ?? "";
-    return {
-      slug,
-      title: entry.title?.$t?.trim() || PAGE_TITLES[slug] || plainText(rawHtml).slice(0, 80) || "Página",
-      html: sanitizePageHtml(rawHtml),
-      updated: entry.updated?.$t ?? null,
+async function getBloggerPages(): Promise<BloggerPage[]> {
+  "use cache";
+  cacheLife("hours");
+  const entries: AtomEntry[] = [];
+  for (let inicio = 1; ; inicio += POR_PAGINA) {
+    const response = await fetch(`${FEED}?alt=json&start-index=${inicio}&max-results=${POR_PAGINA}`);
+    if (!response.ok) throw new Error("Não foi possível carregar as páginas do Blogger.");
+    const data = (await response.json()) as {
+      feed?: { entry?: AtomEntry[]; openSearch$totalResults?: { $t?: string } };
     };
-  }).filter((page) => page.slug);
+    const lote = data.feed?.entry ?? [];
+    entries.push(...lote);
+    const total = Number(data.feed?.openSearch$totalResults?.$t ?? 0);
+    if (!lote.length || entries.length >= total) break;
+  }
+  return entries
+    .map((entry) => {
+      const alternate = entry.link?.find((link) => link.rel === "alternate");
+      const slug = slugFromUrl(alternate?.href ?? "");
+      const rawHtml = entry.content?.$t ?? "";
+      const rota = ROTAS.find((r) => r.blogger === slug);
+      return {
+        slug,
+        title: rota?.titulo || entry.title?.$t?.trim() || "Página",
+        html: sanitizePageHtml(rawHtml),
+        updated: entry.updated?.$t ?? null,
+      };
+    })
+    .filter((page) => page.slug);
 }
 
-export async function getBloggerPage(slug: string) {
+/** Página do Blogger correspondente a um caminho novo (ex.: "/via-sacra" → viasacra). */
+export async function getBloggerPageByPath(caminho: string) {
+  const rota = ROTAS.find((r) => r.caminho === caminho && !r.migrada);
+  if (!rota) return null;
   const pages = await getBloggerPages();
-  return pages.find((page) => page.slug === slug) ?? null;
+  return pages.find((page) => page.slug === rota.blogger) ?? null;
 }
 
 export function plainText(html: string) {
@@ -148,17 +86,8 @@ export function plainText(html: string) {
 export function sanitizePageHtml(html: string) {
   return sanitizeHtml(html, {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat([
-      "img",
-      "figure",
-      "figcaption",
-      "section",
-      "article",
-      "header",
-      "footer",
-      "aside",
-      "video",
-      "source",
-      "iframe",
+      "img", "figure", "figcaption", "section", "article", "header", "footer", "aside",
+      "video", "source", "iframe",
     ]),
     allowedAttributes: {
       "*": ["id", "class", "title", "aria-label", "role", "hidden"],

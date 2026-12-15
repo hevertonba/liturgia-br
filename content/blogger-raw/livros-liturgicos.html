@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livros Litúrgicos | Liturgia.br</title>
+<meta name="description" content="Acervo digital dos Livros Litúrgicos da Igreja Católica.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    /* ==========================================================================
+       1. RESET & DESIGN SYSTEM "MODERN WEB"
+       ========================================================================== */
+    .Header, .header-widget, .Navbar, .blog-title, .descriptionwrapper,
+    .sidebar-outer, .footer-outer, .comments, #comments, .blog-pager, 
+    .post-footer, .feed-links, .titlewrapper { display: none !important; }
+
+    :root {
+        --bg-body: #F9FAFB; /* Cinza super claro, estilo SaaS */
+        --bg-surface: #FFFFFF;
+        --border-color: #E5E7EB;
+        --text-main: #111827;
+        --text-muted: #6B7280;
+        
+        /* Cores de Destaque */
+        --primary: #991B1B; /* Vermelho Litúrgico Moderno */
+        --primary-hover: #7F1D1D;
+        --gold: #D97706;
+        
+        --radius-lg: 16px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+        
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        
+        --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background-color: var(--bg-body) !important;
+        font-family: 'Inter', system-ui, sans-serif;
+        color: var(--text-main);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT PRINCIPAL (DASHBOARD)
+       ========================================================================== */
+    .app-layout {
+        display: flex;
+        flex-direction: row;
+        min-height: 100vh;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    /* Barra Lateral */
+    .app-sidebar {
+        width: 280px;
+        background-color: var(--bg-surface);
+        border-right: 1px solid var(--border-color);
+        padding: 40px 24px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        z-index: 10;
+    }
+
+    .brand {
+        margin-bottom: 40px;
+    }
+
+    .brand h1 {
+        font-family: 'Cinzel', serif;
+        font-size: 1.5rem;
+        color: var(--text-main);
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .brand p {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 500;
+        margin-top: 4px;
+    }
+
+    .nav-group {
+        margin-bottom: 24px;
+    }
+
+    .nav-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+        padding-left: 12px;
+    }
+
+    .nav-item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        color: var(--text-muted);
+        font-family: 'Inter', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-bottom: 4px;
+    }
+
+    .nav-item:hover {
+        background-color: var(--bg-body);
+        color: var(--text-main);
+    }
+
+    .nav-item.active {
+        background-color: #FEF2F2; /* Fundo avermelhado super claro */
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    /* Área de Conteúdo */
+    .app-content {
+        flex: 1;
+        padding: 60px;
+        max-width: 1000px;
+    }
+
+    .tab-pane {
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+
+    .tab-pane.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       3. TIPOGRAFIA & COMPONENTES DE CONTEÚDO
+       ========================================================================== */
+    .page-title {
+        font-family: 'Cinzel', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 8px;
+        line-height: 1.2;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-bottom: 40px;
+        display: block;
+    }
+
+    .section-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text-main);
+        margin: 48px 0 16px 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .text-body {
+        font-size: 1.05rem;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+    }
+
+    .text-body strong {
+        color: var(--text-main);
+        font-weight: 600;
+    }
+
+    /* Callout */
+    .callout {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-left: 4px solid var(--gold);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        margin: 32px 0;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .callout-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .callout-title svg {
+        width: 18px; height: 18px;
+        color: var(--gold);
+    }
+
+    .callout p {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin: 0;
+    }
+
+    /* Listas modernas */
+    .feature-list {
+        list-style: none;
+        margin: 24px 0;
+    }
+    .feature-list li {
+        position: relative;
+        padding-left: 28px;
+        margin-bottom: 12px;
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+    .feature-list li::before {
+        content: '→';
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    .img-showcase {
+        width: 100%;
+        max-width: 600px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        margin: 32px 0;
+        border: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       4. CARDS DOS LIVROS (DESIGN MODERNO)
+       ========================================================================== */
+    .grid-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .book-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition);
+        text-decoration: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .book-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
+        border-color: #D1D5DB;
+    }
+
+    /* Decoração superior sutil */
+    .book-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        background: var(--primary);
+        opacity: 0.8;
+    }
+    .book-card.lecionario::before { background: #059669; } /* Verde */
+    .book-card.evangeliario::before { background: var(--gold); } /* Ouro */
+    .book-card.horas::before { background: #4B5563; } /* Cinza Escuro */
+    .book-card.pontifical::before { background: #7C3AED; } /* Roxo */
+
+    .book-tag {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--bg-body);
+        color: var(--text-muted);
+        padding: 4px 10px;
+        border-radius: 20px;
+        margin-bottom: 16px;
+        align-self: flex-start;
+        border: 1px solid var(--border-color);
+    }
+
+    .book-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 8px;
+        line-height: 1.3;
+    }
+
+    .book-desc {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 24px;
+        flex-grow: 1;
+    }
+
+    .book-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary);
+        transition: var(--transition);
+    }
+
+    .book-action svg { width: 16px; height: 16px; transition: transform 0.2s; }
+    .book-card:hover .book-action { color: var(--primary-hover); }
+    .book-card:hover .book-action svg { transform: translateX(4px); }
+
+    /* ==========================================================================
+       5. MODAL (VISUALIZADOR PDF / DRIVE)
+       ========================================================================== */
+    .modal-overlay {
+        display: none; /* Alterado via JS para 'flex' */
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(17, 24, 39, 0.7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+    }
+
+    .modal-container {
+        width: 100%;
+        max-width: 1200px;
+        height: 90vh;
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-color);
+        background: var(--bg-surface);
+    }
+
+    .modal-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    .modal-close {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: var(--radius-sm);
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-close:hover {
+        background: var(--bg-body);
+        color: var(--text-main);
+    }
+
+    .modal-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: #F3F4F6;
+    }
+
+    /* Tela de carregamento / Erro no iframe vazio */
+    .empty-state {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: var(--text-muted);
+    }
+    .empty-state svg { width: 48px; height: 48px; margin-bottom: 16px; opacity: 0.5; }
+
+    /* ==========================================================================
+       6. RESPONSIVIDADE (MOBILE FIRST APPROACH)
+       ========================================================================== */
+    @media (max-width: 900px) {
+        .app-layout {
+            flex-direction: column;
+        }
+
+        .app-sidebar {
+            width: 100%;
+            height: auto;
+            position: sticky;
+            top: 0;
+            padding: 16px;
+            border-right: none;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand { margin-bottom: 16px; display: flex; align-items: baseline; gap: 8px;}
+        .brand p { margin-top: 0; }
+
+        .nav-wrapper {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding-bottom: 4px;
+            scrollbar-width: none; 
+        }
+        .nav-wrapper::-webkit-scrollbar { display: none; }
+
+        .nav-group { margin-bottom: 0; display: contents; }
+        .nav-label { display: none; } 
+
+        .nav-item {
+            flex: 0 0 auto;
+            width: auto;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            font-size: 0.85rem;
+        }
+
+        .nav-item.active {
+            background: var(--text-main);
+            color: var(--bg-surface);
+            border-color: var(--text-main);
+        }
+
+        .app-content { padding: 32px 20px; }
+        .page-title { font-size: 2rem; }
+        .section-title { font-size: 1.25rem; margin-top: 32px;}
+        
+        .modal-overlay { padding: 0; }
+        .modal-container { height: 100vh; border-radius: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- BARRA LATERAL (MENU) -->
+    <aside class="app-sidebar">
+        <div class="brand">
+            <h1>Liturgia.br</h1>
+            <p>Acervo Sagrado</p>
+        </div>
+
+        <div class="nav-wrapper">
+            <div class="nav-group">
+                <div class="nav-label">Introibo</div>
+                <button class="nav-item active" onclick="abrirAba(event, 'intro')">Introdução Geral</button>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">A Santa Missa</div>
+                <button class="nav-item" onclick="abrirAba(event, 'missal')">O Missal Romano</button>
+                <button class="nav-item" onclick="abrirAba(event, 'lecionario')">O Lecionário</button>
+                <button class="nav-item" onclick="abrirAba(event, 'evangeliario')">O Evangeliário</button>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">Ofício Divino</div>
+                <button class="nav-item" onclick="abrirAba(event, 'horas')">Liturgia das Horas</button>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">Rituais & Pontificais</div>
+                <button class="nav-item" onclick="abrirAba(event, 'rituais')">Ritual Romano</button>
+                <button class="nav-item" onclick="abrirAba(event, 'pontifical')">Cerimonial dos Bispos</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="app-content">
+
+        <!-- ABA: INTRODUÇÃO GERAL -->
+        <section id="intro" class="tab-pane active">
+            <h2 class="page-title">Livros Litúrgicos</h2>
+            <span class="page-subtitle">Fons et Culmen — A fonte e o ápice.</span>
+
+            <p class="text-body">
+                Na tradição da Igreja Católica, o livro litúrgico não é um simples objeto de uso prático, nem um mero roteiro de cerimônias. Ele é um <strong>sinal sacramental</strong>. O livro contém a memória viva da Igreja; é através dele que a <em>Lex Orandi</em> preserva e manifesta a <em>Lex Credendi</em>.
+            </p>
+            <p class="text-body">
+                Quando o ministro abre um livro sagrado, ele não lê suas próprias palavras, mas empresta sua voz à Esposa (a Igreja) para falar com o Esposo (Cristo). Cada página traduz séculos de tradição, concílios e orações dos santos.
+            </p>
+
+            <h3 class="section-title">A Estrutura Pós-Conciliar</h3>
+            <p class="text-body">
+                Até o Concílio Vaticano II, a tendência era condensar tudo em grandes volumes únicos (como o antigo <em>Missale Romanum</em> que continha até as leituras). A reforma litúrgica desmembrou os livros para destacar funções e ministérios específicos:
+            </p>
+            <ul class="feature-list">
+                <li><strong>Para o Sacerdote (Altar):</strong> O Missal Romano.</li>
+                <li><strong>Para o Leitor/Diácono (Ambão):</strong> O Lecionário e o Evangeliário.</li>
+                <li><strong>Para a Igreja orante:</strong> A Liturgia das Horas.</li>
+                <li><strong>Para os Sacramentos:</strong> Os Rituais (para padres) e Pontificais (para bispos).</li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Rubrica Geral sobre o Trato
+                </div>
+                <p>
+                    "Os livros litúrgicos devem ser tratados com extremo cuidado e reverência, pois deles é proclamada a Palavra de Deus e proferida a oração da Igreja. Não se deve utilizá-los como pastas para folhas avulsas ou anotações."
+                </p>
+            </div>
+
+            <h3 class="section-title">Documento Fundacional</h3>
+            <div class="grid-cards">
+                <a class="book-card missal" onclick="abrirModalPDF('https://www.pnslourdes.com.br/download/missal_romano.pdf', 'Instrução Geral do Missal Romano')">
+                    <span class="book-tag">Regulamento</span>
+                    <h4 class="book-title">IGMR</h4>
+                    <p class="book-desc">A Instrução Geral contém as normas e a teologia litúrgica do espaço sagrado, ministérios e da celebração eucarística.</p>
+                    <div class="book-action">
+                        Ler Documento
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABA: MISSAL ROMANO -->
+        <section id="missal" class="tab-pane">
+            <h2 class="page-title">O Missal Romano</h2>
+            <span class="page-subtitle">Missale Romanum</span>
+
+            <p class="text-body">
+                É o livro que contém todas as orações necessárias para a celebração da Santa Missa presidida pelo sacerdote no Altar. É o eixo central da oração da Igreja Latina, guiando desde o rito de entrada até a bênção final.
+            </p>
+            <p class="text-body">
+                Sua estrutura é dividida entre o <strong>Próprio do Tempo</strong> (Adventos, Quaresma, Páscoa), o <strong>Ordinário da Missa</strong> (as partes fixas e Orações Eucarísticas) e o <strong>Próprio dos Santos</strong> (festas específicas).
+            </p>
+
+            <img src="https://www.boanovacj.com.br/images/noticias/6118/bbead0f5c73e6727af59d453639b0b61.JPG" alt="Missal Romano" class="img-showcase">
+
+            <h3 class="section-title">Acervo Digital</h3>
+            <div class="grid-cards">
+                <a class="book-card missal" onclick="abrirModalPDF('https://drive.google.com/file/d/1FyzTyIBuIBTn2rmNM_wWGe5uEVitEwm_/preview', 'Missal Romano')">
+                    <span class="book-tag">Livro do Altar</span>
+                    <h4 class="book-title">Missal Romano</h4>
+                    <p class="book-desc">Contém o Ordinário da Missa, Orações Eucarísticas, Prefácios e todos os Ritos Próprios.</p>
+                    <div class="book-action">
+                        Abrir Livro
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABA: LECIONÁRIO -->
+        <section id="lecionario" class="tab-pane">
+            <h2 class="page-title">O Lecionário</h2>
+            <span class="page-subtitle">Lectionarium Missalis</span>
+
+            <p class="text-body">
+                Se o Missal é o livro do Altar, o Lecionário é o livro do <strong>Ambão</strong> (a mesa da Palavra). Ele contém os trechos da Sagrada Escritura previamente selecionados pela Igreja para serem proclamados na liturgia.
+            </p>
+
+            <div class="callout">
+                <div class="callout-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Dignidade da Proclamação
+                </div>
+                <p>
+                    A dignidade da Palavra de Deus exige que ela seja proclamada de um livro litúrgico próprio e belo. É considerado um abuso litúrgico fazer as leituras a partir de folhetos descartáveis, pedaços de papel ou aparelhos celulares.
+                </p>
+            </div>
+
+            <h3 class="section-title">Coleção Pós-Conciliar</h3>
+            <div class="grid-cards">
+                <a class="book-card lecionario" onclick="abrirModalPDF('', 'Lecionário Dominical')">
+                    <span class="book-tag">Volume I</span>
+                    <h4 class="book-title">Dominical</h4>
+                    <p class="book-desc">Leituras para os Domingos e Solenidades, divididas nos ciclos Anuais A (Mateus), B (Marcos) e C (Lucas).</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+
+                <a class="book-card lecionario" onclick="abrirModalPDF('', 'Lecionário Semanal')">
+                    <span class="book-tag">Volume II</span>
+                    <h4 class="book-title">Semanal</h4>
+                    <p class="book-desc">Leituras para os dias de semana (Férias) divididas em Anos Ímpar (I) e Par (II).</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+
+                <a class="book-card lecionario" onclick="abrirModalPDF('', 'Lecionário Santoral')">
+                    <span class="book-tag">Volume III</span>
+                    <h4 class="book-title">Santoral</h4>
+                    <p class="book-desc">Leituras próprias e comuns para as memórias e festas dos Santos da Igreja.</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                
+                <a class="book-card pontifical" onclick="abrirModalPDF('', 'Lecionário Pontifical')">
+                    <span class="book-tag">Volume IV</span>
+                    <h4 class="book-title">Diversos</h4>
+                    <p class="book-desc">Textos bíblicos para Rituais, Sacramentos, Missas Votivas e diversas necessidades.</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABA: EVANGELIÁRIO -->
+        <section id="evangeliario" class="tab-pane">
+            <h2 class="page-title">O Evangeliário</h2>
+            <span class="page-subtitle">Evangeliarium</span>
+
+            <p class="text-body">
+                Dentre todos os livros litúrgicos, o <strong>Evangeliário</strong> ocupa o lugar de primazia. Ele é a representação litúrgica do próprio Cristo Mestre, a Palavra encarnada. Por isso, ele é o único livro que entra em procissão, é incensado, beijado e pode ser ladeado por velas.
+            </p>
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxfIh2XOQg69dld0RyTqnfwJwJRQsHzux6iA&s" alt="Evangeliário" class="img-showcase">
+
+            <div class="callout">
+                <div class="callout-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Ministério Próprio
+                </div>
+                <p>
+                    A proclamação do Evangelho é ministério próprio do Diácono. Na sua ausência, cabe ao Sacerdote. Diferente das outras leituras, um leigo nunca pode proclamar o Evangelho durante a Santa Missa.
+                </p>
+            </div>
+
+            <h3 class="section-title">Acervo Digital</h3>
+            <div class="grid-cards">
+                <a class="book-card evangeliario" onclick="abrirModalPDF('', 'Evangeliário Romano')">
+                    <span class="book-tag">Primazia</span>
+                    <h4 class="book-title">Evangeliário</h4>
+                    <p class="book-desc">O Livro Supremo contendo exclusivamente as perícopes dos quatro Evangelhos para os Domingos e Solenidades.</p>
+                    <div class="book-action">Abrir Livro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABA: LITURGIA DAS HORAS -->
+        <section id="horas" class="tab-pane">
+            <h2 class="page-title">Liturgia das Horas</h2>
+            <span class="page-subtitle">Ofício Divino (Liturgia Horarum)</span>
+
+            <p class="text-body">
+                A oração pública e oficial da Igreja destinada a santificar as diversas horas do dia. Ao rezá-la, a Igreja cumpre o mandato apostólico de "orar sem cessar". É estruturada principalmente no Saltério (Salmos), hinos, cânticos e leituras bíblicas e patrísticas.
+            </p>
+            <p class="text-body">
+                As duas "dobradiças" do Ofício são as <strong>Laudes</strong> (oração da manhã) e as <strong>Vésperas</strong> (oração da tarde/início da noite).
+            </p>
+
+            <h3 class="section-title">Os Quatro Volumes</h3>
+            <div class="grid-cards">
+                <a class="book-card horas" onclick="abrirModalPDF('', 'Liturgia das Horas - Vol I')">
+                    <span class="book-tag">Volume I</span>
+                    <h4 class="book-title">Advento & Natal</h4>
+                    <p class="book-desc">Textos próprios para o ciclo da Encarnação do Senhor.</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card horas" onclick="abrirModalPDF('', 'Liturgia das Horas - Vol II')">
+                    <span class="book-tag">Volume II</span>
+                    <h4 class="book-title">Quaresma & Páscoa</h4>
+                    <p class="book-desc">Textos próprios para o ciclo da Redenção (do repouso pascal a Pentecostes).</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card horas" onclick="abrirModalPDF('', 'Liturgia das Horas - Vol III')">
+                    <span class="book-tag">Volume III</span>
+                    <h4 class="book-title">T. Comum (1 a 17)</h4>
+                    <p class="book-desc">Semanas iniciais do Tempo Comum.</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card horas" onclick="abrirModalPDF('', 'Liturgia das Horas - Vol IV')">
+                    <span class="book-tag">Volume IV</span>
+                    <h4 class="book-title">T. Comum (18 a 34)</h4>
+                    <p class="book-desc">Semanas finais do Tempo Comum, rumo à solenidade de Cristo Rei.</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+            </div>
+
+            <h3 class="section-title">Anexos do Ofício</h3>
+            <div class="grid-cards">
+                <a class="book-card horas" onclick="abrirModalPDF('', 'Martirológio Romano')">
+                    <span class="book-tag">Martyrologium</span>
+                    <h4 class="book-title">Martirológio</h4>
+                    <p class="book-desc">O catálogo oficial dos santos e beatos da Igreja, proclamado no ofício e em assembléias monásticas.</p>
+                    <div class="book-action">Consultar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABA: RITUAL ROMANO -->
+        <section id="rituais" class="tab-pane">
+            <h2 class="page-title">O Ritual Romano</h2>
+            <span class="page-subtitle">Rituale Romanum</span>
+
+            <p class="text-body">
+                Coleção de livros litúrgicos (separados em fascículos) utilizados por Presbíteros e Diáconos para a administração dos Sacramentos (exceto a Eucaristia e a Ordem) e os Sacramentais (bênçãos, exéquias, profissões religiosas).
+            </p>
+
+            <h3 class="section-title">Sacramentos & Sacramentais</h3>
+            <div class="grid-cards">
+                <a class="book-card pontifical" onclick="abrirModalPDF('https://www.liturgia.pt/rituais/Baptismo.pdf', 'Ritual do Batismo')">
+                    <span class="book-tag">Iniciação</span>
+                    <h4 class="book-title">Batismo</h4>
+                    <p class="book-desc">Rito do Batismo para crianças e infantes, conduzindo-os à vida em Cristo.</p>
+                    <div class="book-action">Abrir PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card pontifical" onclick="abrirModalPDF('', 'R.I.C.A')">
+                    <span class="book-tag">Iniciação</span>
+                    <h4 class="book-title">R.I.C.A.</h4>
+                    <p class="book-desc">Ritual de Iniciação Cristã de Adultos (Catecumenato).</p>
+                    <div class="book-action">Abrir PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card pontifical" onclick="abrirModalPDF('https://paroquiadecascais.org/wp-content/uploads/2021/11/Uncao-dos-Enfermos-Ritual.pdf', 'Ritual da Unção')">
+                    <span class="book-tag">Cura</span>
+                    <h4 class="book-title">Unção dos Enfermos</h4>
+                    <p class="book-desc">Ritos de assistência, comunhão para doentes e viático.</p>
+                    <div class="book-action">Abrir PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card pontifical" onclick="abrirModalPDF('https://paroquiadebarcelos.org/conteudos/downloads/ritual_da_celebracao_do_matrimonio.pdf', 'Ritual do Matrimônio')">
+                    <span class="book-tag">Vocação</span>
+                    <h4 class="book-title">Matrimônio</h4>
+                    <p class="book-desc">Ritos de união esponsalícia dentro e fora da Santa Missa.</p>
+                    <div class="book-action">Abrir PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card pontifical" onclick="abrirModalPDF('', 'Ritual de Exéquias')">
+                    <span class="book-tag">Esperança</span>
+                    <h4 class="book-title">Exéquias</h4>
+                    <p class="book-desc">Ritos fúnebres e de encomendação, rezando pelo descanso dos fiéis defuntos.</p>
+                    <div class="book-action">Abrir PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card pontifical" onclick="abrirModalPDF('', 'Ritual de Bênçãos')">
+                    <span class="book-tag">Sacramental</span>
+                    <h4 class="book-title">Bênçãos</h4>
+                    <p class="book-desc">De Benedictionibus. Coletânea de bênçãos para pessoas, objetos e lugares.</p>
+                    <div class="book-action">Abrir PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABA: CERIMONIAL DOS BISPOS (PONTIFICAL) -->
+        <section id="pontifical" class="tab-pane">
+            <h2 class="page-title">Pontifical Romano</h2>
+            <span class="page-subtitle">Pontificale Romanum & Caeremoniale Episcoporum</span>
+
+            <p class="text-body">
+                Destinado primordialmente ao Bispo. Contém os ritos para os quais o episcopado é necessário, como a <strong>Ordenação</strong> (Diáconos, Presbíteros e Bispos), o Sacramento da <strong>Crisma</strong>, a Dedicação de Igrejas e Altares, e a Instituição de Ministérios.
+            </p>
+
+            <h3 class="section-title">Livros Episcopais</h3>
+            <div class="grid-cards">
+                <a class="book-card pontifical" onclick="abrirModalPDF('', 'Cerimonial dos Bispos')">
+                    <span class="book-tag">Norma Episcopal</span>
+                    <h4 class="book-title">Cerimonial</h4>
+                    <p class="book-desc">O Caeremoniale Episcoporum regula as grandes liturgias estacionais e o protocolo litúrgico da Igreja Católica.</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card pontifical" onclick="abrirModalPDF('', 'Pontifical: Ordenações')">
+                    <span class="book-tag">Ordem Sagrada</span>
+                    <h4 class="book-title">Ordenações</h4>
+                    <p class="book-desc">Ritos de ordenação de Bispos, Presbíteros e Diáconos.</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+                <a class="book-card pontifical" onclick="abrirModalPDF('', 'Pontifical: Crisma')">
+                    <span class="book-tag">Sacramento</span>
+                    <h4 class="book-title">Confirmação</h4>
+                    <p class="book-desc">Rito para a administração do sacramento do Crisma.</p>
+                    <div class="book-action">Acessar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ==========================================
+     MODAL DE VISUALIZAÇÃO DE PDF (IFRAME)
+     ========================================== -->
+<div id="pdfModal" class="modal-overlay" onclick="fecharModalFora(event)">
+    <div class="modal-container">
+        <div class="modal-header">
+            <span class="modal-title" id="modalTitle">Visualizador de Documentos</span>
+            <button class="modal-close" onclick="fecharModal()" title="Fechar">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        
+        <!-- Iframe carrega Google Drive, PDFs diretos, etc. -->
+        <iframe id="pdfIframe" class="modal-iframe" src="" allowfullscreen></iframe>
+        
+        <!-- Caso o link esteja vazio -->
+        <div id="emptyState" class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
+            <p>O arquivo deste livro ainda não está disponível no acervo.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     JAVASCRIPT: INTERATIVIDADE E MODAL
+     ========================================== -->
+<script>
+    // 1. Função para Alternar as Abas (Navegação Sidebar)
+    function abrirAba(evento, idAba) {
+        // Esconde todo o conteúdo
+        document.querySelectorAll('.tab-pane').forEach(aba => {
+            aba.classList.remove('active');
+        });
+
+        // Remove classe 'active' de todos os botões do menu
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Mostra o conteúdo escolhido
+        document.getElementById(idAba).classList.add('active');
+        
+        // Marca o botão clicado como ativo
+        if (evento) {
+            evento.currentTarget.classList.add('active');
+        }
+    }
+
+    // 2. Lógica do Modal (Iframe de Pré-visualização)
+    const modal = document.getElementById('pdfModal');
+    const iframe = document.getElementById('pdfIframe');
+    const tituloModal = document.getElementById('modalTitle');
+    const emptyState = document.getElementById('emptyState');
+
+    function abrirModalPDF(url, tituloDoLivro) {
+        // Atualiza o Título do Modal
+        tituloModal.textContent = tituloDoLivro;
+
+        if (url && url.trim() !== "") {
+            // Se tem URL, carrega no iframe
+            iframe.style.display = "block";
+            emptyState.style.display = "none";
+            iframe.src = url;
+        } else {
+            // Se NÃO tem URL, mostra uma mensagem amigável no lugar do iframe branco
+            iframe.style.display = "none";
+            emptyState.style.display = "flex";
+            iframe.src = "";
+        }
+
+        // Abre o modal de fato
+        modal.style.display = 'flex';
+        // Impede a rolagem da página atrás do modal
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function fecharModal() {
+        // Esconde o modal e limpa o iframe para parar de carregar
+        modal.style.display = 'none';
+        iframe.src = '';
+        document.body.style.overflow = 'auto'; // Volta a permitir rolagem na página
+    }
+
+    // Fecha o modal ao clicar fora do container principal (na área escura)
+    function fecharModalFora(event) {
+        if (event.target === modal) {
+            fecharModal();
+        }
+    }
+</script>
+
+</body>
+</html>

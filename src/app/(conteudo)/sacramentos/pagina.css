@@ -1,0 +1,7 @@
+/* Os sacramentos de cura levavam cor própria (roxo penitencial) no original. */
+.pg-sacramentos #cura { --acento: #6a2c91; }
+[data-theme=dark] .pg-sacramentos #cura { --acento: #c38fe6; }
+.pg-sacramentos #visao .ficha-tecnica { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding: 0; background: none; border: 0; }
+.pg-sacramentos #visao .ficha-item { border-top: 4px solid var(--ouro); }
+.pg-sacramentos #visao .ficha-item:nth-child(2) { border-top-color: var(--liturgica); }
+.pg-sacramentos #visao .ficha-item:nth-child(3) { border-top-color: var(--texto); }

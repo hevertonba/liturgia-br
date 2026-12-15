@@ -1,0 +1,15 @@
+/* Objetos Litúrgicos — enciclopédia em cartões. */
+.pg-objetos .grid-objetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 22px; margin: 1.6em 0 2.4em; }
+.pg-objetos .grid-objetos > [id]:empty { grid-column: 1 / -1; height: 0; scroll-margin-top: 110px; }
+.pg-objetos .obj-card { display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); overflow: hidden; transition: var(--t); }
+.pg-objetos .obj-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--ouro) 60%, transparent); box-shadow: 0 12px 26px var(--sombra); }
+.pg-objetos .obj-img-area { height: 210px; display: flex; align-items: center; justify-content: center; background: #fff; border-bottom: 1px solid var(--borda); overflow: hidden; }
+.pg-objetos .obj-img-area img { max-width: 100%; max-height: 100%; object-fit: contain; padding: 18px; border-radius: 0; transition: transform .5s ease; }
+.pg-objetos .obj-card:hover .obj-img-area img { transform: scale(1.04); }
+.pg-objetos .obj-info { padding: 18px 20px 20px; font-size: .92em; line-height: 1.6; }
+.pg-objetos .obj-cat { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); }
+.pg-objetos h3.obj-nome { margin: 4px 0 0; font-size: 1.45rem; color: var(--texto); }
+.pg-objetos .obj-latim { display: block; font-family: var(--serif); font-style: italic; color: var(--liturgica); margin-bottom: 10px; }
+.pg-objetos .obj-desc { color: var(--texto); }
+.pg-objetos .nota-liturgica { margin-top: 12px; padding: 10px 12px; font-size: .9em; background: var(--fundo); border-left: 2px solid var(--ouro); border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--texto-sub); }
+.pg-objetos .ed-corpo > section > blockquote { font-size: 1.1em; }

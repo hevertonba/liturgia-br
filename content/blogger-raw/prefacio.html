@@ -1,0 +1,228 @@
+<style>
+    /* --- 1. BLOQUEIO SELETIVO (SÓ O QUE É DO TEMA) --- */
+    .Header, .header-widget, .Navbar, .blog-title, .descriptionwrapper,
+    .sidebar-outer, .footer-outer, .comments, #comments, .blog-pager, 
+    .post-footer, .feed-links, .titlewrapper, .post-title, .date-header { 
+        display: none !important; 
+    }
+
+
+    body, html {
+        margin: 0 !important; padding: 0 !important;
+        background-color: #fdfbf7 !important;
+        width: 100% !important; min-height: 100% !important;
+    }
+
+    /* --- 2. ESTILO MISSAL ROMANO --- */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap');
+
+    .prefacio-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 50px 20px;
+        font-family: 'Lato', sans-serif;
+        color: #1a1a1a;
+        background-color: #fdfbf7;
+    }
+
+    /* Cabeçalho Solene */
+    .missal-header {
+        text-align: center;
+        border-bottom: 5px double #8a0b0b;
+        padding-bottom: 30px;
+        margin-bottom: 50px;
+    }
+
+    .missal-title {
+        font-family: 'Cinzel', serif;
+        font-size: 2.8rem;
+        color: #8a0b0b;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin: 0;
+    }
+
+    .missal-subtitle {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        color: #666;
+        font-style: italic;
+        margin-top: 10px;
+    }
+
+    /* --- 3. ORGANIZAÇÃO POR CATEGORIAS (GRID) --- */
+    .prefacio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+    }
+
+    .category-block {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        padding: 25px;
+        border-top: 3px solid #c5a059; /* Dourado */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .category-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1.1rem;
+        color: #8a0b0b;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Lista de Links */
+    .pref-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .pref-item {
+        margin-bottom: 12px;
+        border-bottom: 1px dotted #eee;
+        padding-bottom: 5px;
+    }
+
+    .pref-link {
+        text-decoration: none;
+        color: #333;
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.2s;
+    }
+
+    .pref-link:hover {
+        color: #8a0b0b;
+        padding-left: 5px;
+    }
+
+    .pref-link span {
+        font-weight: normal;
+        font-size: 0.75rem;
+        color: #999;
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+    }
+
+    /* --- 4. RODAPÉ --- */
+    .footer-nav {
+        text-align: center;
+        margin-top: 60px;
+        padding-top: 30px;
+        border-top: 1px solid #c5a059;
+    }
+
+    .btn-back {
+        display: inline-block;
+        padding: 12px 25px;
+        border: 1px solid #8a0b0b;
+        color: #8a0b0b;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-weight: bold;
+        font-size: 0.85rem;
+        transition: 0.3s;
+    }
+
+    .btn-back:hover {
+        background: #8a0b0b;
+        color: #fff;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .missal-title { font-size: 2rem; }
+        .prefacio-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="prefacio-container">
+
+    <header class="missal-header">
+        <h1 class="missal-title">Praefatio</h1>
+        <div class="missal-subtitle">Gratiarum Actio (Ação de Graças)</div>
+    </header>
+
+    <div class="prefacio-grid">
+
+        <div class="category-block">
+            <h2 class="category-title">Advento e Natal</h2>
+            <ul class="pref-list">
+                <li class="pref-item"><a href="#" class="pref-link">Advento I <span>As duas vindas</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Advento II <span>A espera do Senhor</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Natal I <span>Cristo luz das nações</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Natal II <span>Restauração do universo</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Natal III <span>O intercâmbio no mistério</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Epifania <span>Cristo revelado</span></a></li>
+            </ul>
+        </div>
+
+        <div class="category-block">
+            <h2 class="category-title">Quaresma e Páscoa</h2>
+            <ul class="pref-list">
+                <li class="pref-item"><a href="#" class="pref-link">Quaresma I <span>Combate espiritual</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Quaresma II <span>Penitência espiritual</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Paixão I <span>A força da Cruz</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Páscoa I <span>O mistério pascal</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Páscoa II <span>A vida nova em Cristo</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Ascensão I <span>O mistério da ascensão</span></a></li>
+            </ul>
+        </div>
+
+        <div class="category-block">
+            <h2 class="category-title">Mistérios do Senhor</h2>
+            <ul class="pref-list">
+                <li class="pref-item"><a href="#" class="pref-link">Santíssima Eucaristia I</a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Santíssima Eucaristia II</a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Coração de Jesus</a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Cristo Rei</a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Santíssima Trindade</a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Espírito Santo</a></li>
+            </ul>
+        </div>
+
+        <div class="category-block">
+            <h2 class="category-title">Santos e Maria</h2>
+            <ul class="pref-list">
+                <li class="pref-item"><a href="#" class="pref-link">Virgem Maria I <span>Maternidade</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Virgem Maria II <span>Igreja</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">São José <span>Missão de José</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Apóstolos I e II</a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Santos Mártires</a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Santos Pastores</a></li>
+            </ul>
+        </div>
+
+        <div class="category-block">
+            <h2 class="category-title">Domingos e Comuns</h2>
+            <ul class="pref-list">
+                <li class="pref-item"><a href="#" class="pref-link">Domingos TC I ao VIII</a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Prefácios Comuns I ao VI</a></li>
+            </ul>
+        </div>
+
+        <div class="category-block">
+            <h2 class="category-title">Defuntos</h2>
+            <ul class="pref-list">
+                <li class="pref-item"><a href="#" class="pref-link">Defuntos I <span>A esperança da ressurreição</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Defuntos II <span>Cristo morreu por nós</span></a></li>
+                <li class="pref-item"><a href="#" class="pref-link">Defuntos III <span>Cristo, vida e ressurreição</span></a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-nav">
+        <a href="https://liturgia-br.blogspot.com/p/missal-romano.html" class="btn-back">← Voltar ao Missal</a>
+    </div>
+
+</div>
