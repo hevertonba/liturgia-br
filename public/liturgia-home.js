@@ -209,7 +209,7 @@ const LIT_API='https://liturgia.up.railway.app/v2/',LIT_CK='liturgia_home_cache_
 const litUrl=d=>`${LIT_API}?dia=${d.getDate()}&mes=${d.getMonth()+1}&ano=${d.getFullYear()}`;
 const dayKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const isoDay=d=>{const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
-const liturgyDayUrl=d=>`${SITE}/p/liturgia.html?data=${isoDay(d)}`;
+const liturgyDayUrl=d=>`/liturgia?data=${isoDay(d)}`;
 let litNow=null,litPromise=null;
 
 /* Remove tags e decodifica entidades (&#8212; &amp; &nbsp; ...) sem executar HTML */
