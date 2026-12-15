@@ -16,5 +16,8 @@ export function redirecionamentos(): Redirecionamento[] {
       lista.push({ source: `/${r.blogger}`, destination: r.caminho, permanent: true });
     }
   }
+  // Postagens do Blogger (/2025/03/nome.html) e marcadores (/search/label/Nome) → publicações.
+  lista.push({ source: "/:ano(\\d{4})/:mes(\\d{2})/:nome([\\w-]+).html", destination: "/publicacoes/:nome", permanent: true });
+  lista.push({ source: "/search/label/:marcador", destination: "/publicacoes?marcador=:marcador", permanent: true });
   return lista;
 }

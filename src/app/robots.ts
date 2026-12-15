@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/search", "/share-widget"],
+        disallow: ["/api/", "/search", "/share-widget", "/painel"],
       },
     ],
     sitemap: "https://liturgiabr.vercel.app/sitemap.xml",

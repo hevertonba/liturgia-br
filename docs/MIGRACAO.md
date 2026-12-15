@@ -514,3 +514,13 @@ voltam com `ok: false` e a página avisa. Se o formato da origem mudar, o ajuste
 - **`/liturgia-das-horas/ordinario`**: a parte fixa de cada Hora (Invitatório com os salmos 94, 23, 66 e 99; Ofício das Leituras com o Te Deum; Laudes com o Benedictus e os cinco Glória ao Pai para o canto; Hora Média com as regras da salmodia; Vésperas com o Magnificat; Completas com os hinos, o Nunc dimittis e as antífonas finais de Nossa Senhora). Rubricas em vermelho, V./R./*/† como no breviário e o latim em "Em latim", que se abre ao tocar.
 - Dados em `src/lib/ordinario-das-horas.ts`, gerados do texto organizado pelo liturgiadashoras.online (tradução oficial da CNBB), com pequenas correções de digitação. O marcador do breviário (`marcas.tsx`) é o mesmo da página das Horas.
 - Na Liturgia das Horas, cada Hora tem o link "Como se reza esta Hora? Veja o Ordinário", que abre na parte correspondente; o Ordinário também está no menu Acervo.
+
+## Publicações (sistema próprio, substitui as postagens do Blogger)
+
+- **Leitura pública:** `/publicacoes` (lista com busca e marcadores) e `/publicacoes/<slug>` (artigo). Os cartões "Últimas Publicações" da página inicial leem `/api/publicacoes` e mantêm o mesmo visual.
+- **Painel:** `/painel/publicacoes`, fora do sitemap e com `noindex`. Acesso discreto: 5 toques seguidos no lema "Ad Maiorem Dei Gloriam" do rodapé. Só contas em `ADMIN_UIDS` passam.
+- **Editor no estilo Blogger:** modos Escrever/HTML, formatação, links, imagens (enviadas ao banco já reduzidas), vídeo do YouTube, marcadores, data automática ou definida (data futura = agendada), link permanente, imagem de capa e descrição de pesquisa. Rascunho, publicar, atualizar, reverter para rascunho e excluir.
+- **Segurança:** o HTML é limpo no servidor (sanitize-html, lista fechada de tags, estilos e iframes só do YouTube) antes de ser exibido; o editor também remove scripts e eventos antes de mostrar o HTML.
+- **Endereços antigos:** `/AAAA/MM/nome.html` → `/publicacoes/nome` e `/search/label/X` → `/publicacoes?marcador=X`.
+- **Importar do Blogger:** botão em Ferramentas, no painel (lê o feed e grava as postagens que ainda não foram importadas).
+- **Banco:** `publicacoes/indice`, `publicacoes/textos` e `publicacoes/imagens`. Ao fechar as regras do Firebase, `publicacoes` deve ter leitura e escrita só pelo servidor (rascunhos ficam legíveis enquanto o banco estiver aberto).

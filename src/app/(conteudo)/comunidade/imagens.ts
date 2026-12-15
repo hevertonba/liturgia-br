@@ -1,11 +1,12 @@
 // Prepara imagens no navegador antes de enviar: reduz, recorta (foto quadrada, banner 3:1) e
 // recomprime em WebP (ou JPEG, se o navegador não gerar WebP) até caber no limite do servidor.
 
-export type Uso = "mensagem" | "foto" | "banner";
+export type Uso = "mensagem" | "foto" | "banner" | "artigo";
 const ALVO: Record<Uso, { w: number; h: number; recorte: boolean; bytes: number }> = {
   mensagem: { w: 1600, h: 1600, recorte: false, bytes: 440 * 1024 },
   foto: { w: 400, h: 400, recorte: true, bytes: 78 * 1024 },
   banner: { w: 1500, h: 500, recorte: true, bytes: 250 * 1024 },
+  artigo: { w: 1800, h: 1800, recorte: false, bytes: 680 * 1024 },
 };
 export const urlDaImagem = (id: string) => `/api/comunidade/imagem/${encodeURIComponent(id)}`;
 

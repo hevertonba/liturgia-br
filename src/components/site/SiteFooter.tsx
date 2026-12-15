@@ -1,11 +1,12 @@
 import Link from "@/components/site/LinkInterno";
+import { Lema } from "@/components/site/Lema";
 
 /** Rodapé das páginas internas (mesmo conteúdo do rodapé da página inicial). */
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="motto">Ad Maiorem Dei Gloriam</div>
+        <Lema />
         <div className="footer-columns">
           <div className="footer-column">
             <h2>Liturgia</h2>

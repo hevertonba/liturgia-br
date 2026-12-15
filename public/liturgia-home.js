@@ -54,7 +54,7 @@ function toggleDark(){applyTheme(document.documentElement.getAttribute('data-the
    Grupos sem links são ignorados automaticamente. */
 const ACERVO=[
   {titulo:'Fundamentos',links:[
-    ['Início','/'],['A Igreja Católica','/igreja-catolica'],['Os Sacramentos','/sacramentos'],
+    ['Início','/'],['Publicações','/publicacoes'],['A Igreja Católica','/igreja-catolica'],['Os Sacramentos','/sacramentos'],
     ['Os Santos','/santo-do-dia'],['O Ano Litúrgico','/ano-liturgico'],['Doutrina Social da Igreja','/dsi'],
     ['Latim Litúrgico','/latim'],['Apologética','/apologetica']]},
   {titulo:'A Santa Missa',links:[
@@ -366,30 +366,27 @@ async function shareLiturgiaImage(e){if(e)e.stopPropagation();const ev=readingIt
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);alert('Cartão baixado. Agora você pode publicá-lo no Instagram ou no status.');
 }
 
-/* ===== FEED DO BLOGGER ===== */
+/* ===== ÚLTIMAS PUBLICAÇÕES (sistema próprio, /api/publicacoes) ===== */
 function optimizeImageUrl(u){
   if(!u)return 'https://dummyimage.com/800x500/e2ddd6/888&text=Artigo';
-  return /blogspot|blogger|ggpht|googleusercontent/.test(u)?u.split('=')[0]+'=w800-h500-c':u;
+  return /blogspot|blogger|ggpht|googleusercontent/.test(u)?u.replace(/\/s\d+(-c)?\//,'/w800-h500-c/').replace(/=[swh]\d+[^/]*$/,'=w800-h500-c'):u;
 }
 const MAX_POSTS=12;
 function renderPosts(posts){
   const box=$('latestPostsFeed');box.innerHTML='';
-  posts.slice(0,MAX_POSTS).forEach(en=>{
-    const rawTitle=en.title.$t;let link='';
-    (en.link||[]).forEach(l=>{if(l.rel==='alternate')link=l.href});
-    const date=new Date(en.published.$t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
-    let img='';
-    if(en.media$thumbnail)img=en.media$thumbnail.url;
-    else if(en.summary?.$t){const m=en.summary.$t.match(/<img[^>]+src="([^"]+)"/i);if(m)img=m[1]}
-    const raw=(en.summary?.$t||en.content?.$t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  if(!posts.length){box.innerHTML='<div style="color:var(--texto-sub);font-style:italic;padding:40px;text-align:center;width:100%">Em breve, novas publicações.</div>';return}
+  posts.slice(0,MAX_POSTS).forEach(p=>{
+    const link=new URL(p.url,location.origin).href;
+    const date=new Date(p.data).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
     const card=document.createElement('article');card.className='feed-card';
-    card.innerHTML=`<a class="feed-link"></a><img class="feed-img" alt="" loading="lazy" width="800" height="500"/><div class="feed-conteudo"><div class="feed-meta"><span class="feed-tag">Artigo</span><span></span></div><h3 class="feed-title"></h3><p class="feed-snippet"></p><div class="feed-footer"><span class="feed-readmore">Ler artigo →</span><span class="share"><button type="button" data-share="wpp" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp"></i></button><button type="button" data-share="copy" aria-label="Copiar link"><i class="fas fa-link"></i></button></span></div></div>`;
-    const a=card.querySelector('.feed-link');a.href=link;a.setAttribute('aria-label',rawTitle);
-    card.querySelector('.feed-img').src=optimizeImageUrl(img);
+    card.innerHTML=`<a class="feed-link"></a><img class="feed-img" alt="" loading="lazy" width="800" height="500"/><div class="feed-conteudo"><div class="feed-meta"><span class="feed-tag"></span><span></span></div><h3 class="feed-title"></h3><p class="feed-snippet"></p><div class="feed-footer"><span class="feed-readmore">Ler artigo →</span><span class="share"><button type="button" data-share="wpp" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp"></i></button><button type="button" data-share="copy" aria-label="Copiar link"><i class="fas fa-link"></i></button></span></div></div>`;
+    const a=card.querySelector('.feed-link');a.href=p.url;a.setAttribute('aria-label',p.titulo);
+    card.querySelector('.feed-img').src=optimizeImageUrl(p.capa);
+    card.querySelector('.feed-tag').textContent=p.marcador||'Artigo';
     card.querySelector('.feed-meta span:last-child').textContent=date;
-    card.querySelector('.feed-title').textContent=rawTitle;
-    card.querySelector('.feed-snippet').textContent=raw.substring(0,120)+'…';
-    card.dataset.url=link;card.dataset.title=rawTitle;
+    card.querySelector('.feed-title').textContent=p.titulo;
+    card.querySelector('.feed-snippet').textContent=(p.resumo||'').substring(0,120)+'…';
+    card.dataset.url=link;card.dataset.title=p.titulo;
     box.appendChild(card);
   });
 }
@@ -400,10 +397,12 @@ $('latestPostsFeed').addEventListener('click',e=>{
   else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>{const i=b.querySelector('i');i.className='fas fa-check';setTimeout(()=>i.className='fas fa-link',2000)})}
 });
 function loadLatestPosts(){
-  fetchCached('liturgia_feed_summary_v1','/api/blogger/posts',108e5)
-    .then(t=>renderPosts(JSON.parse(t).feed.entry||[]))
+  fetch('/api/publicacoes?limite=12').then(r=>{if(!r.ok)throw new Error('publicações');return r.json()})
+    .then(j=>renderPosts(j.publicacoes||[]))
     .catch(()=>{$('latestPostsFeed').innerHTML='<div style="color:var(--texto-sub);font-style:italic;padding:40px;text-align:center;width:100%">Não foi possível carregar os artigos no momento.</div>'});
 }
+/* Acesso discreto ao painel: 5 toques seguidos no lema do rodapé. */
+(function(){const m=document.querySelector('.site-footer .motto, footer .motto');if(!m)return;let n=0,t=0;m.addEventListener('click',()=>{const a=Date.now();n=a-t<700?n+1:1;t=a;if(n>=5){n=0;location.href='/painel/publicacoes'}})})();
 function scrollFeed(dir){$('latestPostsFeed').scrollBy({left:dir*600,behavior:'smooth'})}
 
 /* ===== WIDGETS ===== */

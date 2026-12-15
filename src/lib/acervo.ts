@@ -7,6 +7,7 @@ export const ACERVO: GrupoAcervo[] = [
     titulo: "Fundamentos",
     links: [
       ["Início", "/"],
+      ["Publicações", "/publicacoes"],
       ["A Igreja Católica", "/igreja-catolica"],
       ["Os Sacramentos", "/sacramentos"],
       ["Os Santos", "/santo-do-dia"],
