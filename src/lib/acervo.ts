@@ -41,6 +41,8 @@ export const ACERVO: GrupoAcervo[] = [
       ["Orações", "/oracoes"],
       ["O Santo Rosário", "/rosario"],
       ["Novenas", "/novenas"],
+      ["Coroa do Advento", "/coroa-do-advento"],
+      ["Indulgências", "/indulgencias"],
       ["Via Sacra", "/via-sacra"],
       ["Lembretes de Oração", "/lembretes"],
     ],

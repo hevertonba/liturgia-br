@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useArmazenado } from "@/lib/armazenamento";
 import { calendarioDeNovenas, novenaPorId } from "@/lib/novenas";
+import { indulgenciasDeHoje, proximasIndulgencias } from "@/lib/indulgencias";
 import { CHAVE_NOVENAS, VAZIO, diaDaMinhaNovena, hojeIso, type MinhasNovenas } from "./(conteudo)/novenas/progresso";
 
 // Destaques da página inicial: novena em andamento (da Igreja ou do leitor) e o próximo encontro
@@ -86,6 +87,20 @@ export function DestaquesDaInicio() {
         href: encontro.canal ? `/comunidade?local=${encodeURIComponent(`c:${encontro.canal}`)}` : "/comunidade",
         acao: encontro.agora ? "Participar" : "Ver na Comunidade",
         vivo: encontro.agora,
+      });
+    // Indulgência plenária de hoje ou de amanhã (datas especiais do calendário).
+    const indulgenciaHoje = indulgenciasDeHoje(agora)[0];
+    const indulgenciaAmanha = proximasIndulgencias(agora, 1).find((d) => Math.round((d.inicio.getTime() - agora.getTime()) / 86_400_000) <= 1);
+    const indulgencia = indulgenciaHoje ?? indulgenciaAmanha;
+    if (indulgencia)
+      lista.push({
+        chave: "indulgencia",
+        icone: "fa-key",
+        rotulo: indulgenciaHoje ? "Indulgência plenária hoje" : "Indulgência plenária amanhã",
+        titulo: indulgencia.titulo,
+        texto: indulgencia.obra,
+        href: "/indulgencias",
+        acao: "Ver as condições",
       });
     if (!lista.length && calendario[0])
       lista.push({

@@ -1,0 +1,41 @@
+/* Coroa do Advento */
+.pg-coroa .cr-palco { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; min-height: 340px; padding: clamp(18px, 4vw, 40px); color: #f6efe0; background: radial-gradient(ellipse at 30% 70%, #3a2a4c 0%, #1f1830 60%, #15101f 100%); border-radius: var(--r-lg); box-shadow: 0 18px 40px rgba(20, 10, 30, .25); overflow: hidden; }
+.pg-coroa .cr-palco--vespera { background: radial-gradient(ellipse at 30% 75%, #26345a 0%, #131c38 55%, #0b1022 100%); }
+.pg-coroa .cr-palco--natal { background: radial-gradient(ellipse at 30% 70%, #5a4220 0%, #2a1f12 55%, #151009 100%); }
+.pg-coroa .cr-palco--fora { background: radial-gradient(ellipse at 30% 70%, #2c3a2f 0%, #1a231c 60%, #111712 100%); }
+.pg-coroa .cr-palco--carregando { min-height: 340px; background: var(--superficie); box-shadow: none; }
+.pg-coroa .cr-desenho { max-width: 440px; width: 100%; margin: 0 auto; }
+.pg-coroa .cr-sobre { margin: 0 0 4px; font: 700 .74rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #e9c46a; }
+.pg-coroa .cr-palco h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 4vw, 2.4rem); color: #fff8ea; }
+.pg-coroa .cr-palco h2::after { display: none; }
+.pg-coroa .cr-tema { margin: 0 0 18px; font-size: 1.05rem; color: rgba(246, 239, 224, .82); }
+.pg-coroa .cr-acender { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; font: 700 .9rem var(--sans); color: #2a1a05; background: linear-gradient(180deg, #ffe08a, #e9b43c); border: 0; border-radius: 999px; box-shadow: 0 0 0 0 rgba(255, 214, 110, .6); cursor: pointer; animation: cr-chamar 2.4s ease-in-out infinite; }
+.pg-coroa .cr-acender:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@keyframes cr-chamar { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 110, .5); } 50% { box-shadow: 0 0 0 12px rgba(255, 214, 110, 0); } }
+
+.pg-coroa .cr-oracao { max-width: 680px; margin: 30px auto 0; padding: 24px clamp(18px, 4vw, 34px); text-align: center; background: var(--superficie); border: 1px solid var(--borda); border-top: 3px solid var(--ouro); border-radius: var(--r-md); animation: cr-surgir .8s ease both; }
+.pg-coroa .cr-oracao h2 { margin-top: 0; }
+.pg-coroa .cr-sinal { font-size: .92rem; font-style: italic; color: var(--texto-sub); }
+.pg-coroa .cr-texto { font-family: var(--serif); font-size: 1.2rem; line-height: 1.7; }
+.pg-coroa .cr-rubrica { margin-bottom: 0; font: .8rem var(--sans); color: var(--rubrica); }
+@keyframes cr-surgir { from { opacity: 0; transform: translateY(8px); } }
+
+.pg-coroa .cr-semanas { margin-top: 36px; }
+.pg-coroa .cr-semanas ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pg-coroa .cr-semanas li { display: flex; gap: 12px; padding: 14px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-coroa .cr-semanas li:not([data-acesa]) { opacity: .72; }
+.pg-coroa .cr-semanas h3 { margin: 2px 0 4px; font-size: 1.1rem; }
+.pg-coroa .cr-semanas p { margin: 0; font-size: .86rem; color: var(--texto-sub); }
+.pg-coroa .cr-quando { font: 700 .68rem var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--liturgica) !important; }
+.pg-coroa .cr-vela { position: relative; flex: 0 0 12px; height: 46px; margin-top: 14px; background: #6b3b94; border-radius: 3px; }
+.pg-coroa li[data-cor="rosa"] .cr-vela { background: #d97fa3; }
+.pg-coroa li[data-cor="branco"] .cr-vela { background: #efe6d2; border: 1px solid var(--borda); }
+.pg-coroa li[data-acesa] .cr-vela::before { content: ""; position: absolute; left: 50%; top: -14px; width: 8px; height: 13px; margin-left: -4px; background: radial-gradient(ellipse at 50% 70%, #fff3b0, #ffb52e 60%, transparent 70%); border-radius: 50% 50% 45% 45%; animation: coroa-tremular 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.pg-coroa .cr-explica { max-width: 720px; margin: 36px auto 0; }
+
+@media (max-width: 760px) {
+  .pg-coroa .cr-palco { grid-template-columns: 1fr; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-coroa .cr-acender, .pg-coroa .cr-oracao, .pg-coroa li[data-acesa] .cr-vela::before { animation: none; }
+}

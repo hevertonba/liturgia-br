@@ -1,0 +1,37 @@
+/* Coroa do Advento: chamas que tremulam, vela que se acende, céu da véspera e estrela do Natal. */
+.coroa { display: block; width: 100%; height: auto; overflow: visible; }
+.coroa-chama { animation: coroa-tremular 2.6s ease-in-out infinite; }
+.coroa-halo { animation: coroa-pulsar 3.2s ease-in-out infinite; }
+.coroa-chama--acendendo { animation: coroa-acender 1.4s cubic-bezier(.2, .9, .3, 1.3) both, coroa-tremular 2.6s 1.4s ease-in-out infinite; }
+
+@keyframes coroa-tremular {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  25% { transform: scale(.94, 1.06) rotate(-2deg); }
+  50% { transform: scale(1.04, .96) rotate(1.5deg); }
+  75% { transform: scale(.97, 1.04) rotate(-1deg); }
+}
+@keyframes coroa-pulsar { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+@keyframes coroa-acender {
+  0% { transform: scale(0, 0); opacity: 0; }
+  40% { transform: scale(1.5, 1.7); opacity: 1; }
+  100% { transform: scale(1, 1); opacity: 1; }
+}
+
+/* Véspera e Natal: estrelas que cintilam */
+.coroa-ceu circle { animation: coroa-cintilar 3s ease-in-out infinite; }
+@keyframes coroa-cintilar { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+
+/* Natal: estrela de Belém e faíscas douradas */
+.coroa-raios { animation: coroa-girar 24s linear infinite; }
+@keyframes coroa-girar { to { transform: rotate(360deg); } }
+.coroa-faisca { animation: coroa-cair 6s linear infinite; opacity: 0; }
+@keyframes coroa-cair {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(-14px, 210px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coroa-chama, .coroa-halo, .coroa-ceu circle, .coroa-raios, .coroa-faisca { animation: none !important; }
+  .coroa-faisca { display: none; }
+}

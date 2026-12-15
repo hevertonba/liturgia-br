@@ -48,7 +48,7 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button,inp
 .main-content>section{margin-bottom:52px}
 /* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-md);box-shadow:0 2px 14px var(--sombra);overflow:hidden;margin-bottom:20px}
-.hero-date{padding:32px;border-left:5px solid var(--liturgica);transition:border-color var(--tc)}
+.hero-date{position:relative;padding:32px;border-left:5px solid var(--liturgica);transition:border-color var(--tc)}
 .weekday-text{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--texto-sub)}
 .date-row{display:flex;align-items:baseline;gap:10px;margin:2px 0 12px}
 .day-text{font-family:var(--serif);font-size:4.6rem;font-weight:300;line-height:1;color:var(--liturgica);transition:color var(--tc)}
@@ -167,6 +167,13 @@ a.hour-card{display:block;color:inherit;text-decoration:none}a.hour-card:hover,a
 .community-card:hover .community-cta i{transform:translateX(3px)}
 .community-cta i{transition:transform .2s}
 @media(max-width:768px){.community-card{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:20px}.community-icon{width:48px;height:48px;font-size:1.2rem}.community-body b{font-size:1.25rem}.community-cta{grid-column:1/-1;justify-content:center}}
+/* Coroa do Advento discreta no cartão do dia (Advento e Natal) */
+.coroa-inicio{position:absolute;top:14px;right:14px;z-index:2;display:block;width:74px;color:inherit;text-decoration:none;opacity:.9;transition:opacity .3s,transform .3s}
+.coroa-inicio:hover,.coroa-inicio:focus-visible{opacity:1;transform:scale(1.08)}
+.coroa-inicio:focus-visible{outline:2px solid var(--ouro);outline-offset:4px;border-radius:12px}
+.coroa-inicio__legenda{position:absolute;top:calc(100% + 4px);right:0;width:max-content;max-width:200px;padding:5px 9px;font:600 .7rem var(--sans);color:#fff;background:rgba(30,22,40,.92);border-radius:8px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .25s,transform .25s}
+.coroa-inicio:hover .coroa-inicio__legenda,.coroa-inicio:focus-visible .coroa-inicio__legenda{opacity:1;transform:none}
+@media(max-width:768px){.coroa-inicio{top:10px;right:10px;width:60px}}
 /* Destaques da página inicial (novena e encontros) */
 .destaques:has(#destaques-inicio:empty){display:none}
 .destaques-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}

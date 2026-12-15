@@ -502,3 +502,9 @@ abertura comum. A página aceita `?hora=` e `?data=` (os cartões das Horas da p
 `/liturgia-das-horas?hora=laudes` etc.). Datas que a origem ainda não cobre
 voltam com `ok: false` e a página avisa. Se o formato da origem mudar, o ajuste é só em `secao()` e
 `oficioDoDia()`.
+
+## Coroa do Advento e Guia das Indulgências
+
+- **`/coroa-do-advento`** (`src/lib/advento.ts`, `src/components/advento/`): coroa desenhada em SVG com as velas roxo, roxo, rosa (Gaudete) e roxo. A cada domingo do Advento o leitor acende a vela da semana (a chama nasce com um clarão) e aparece a oração da semana; as velas das semanas anteriores já estão acesas. Na véspera do Natal (24/12) as quatro ardem sob um céu estrelado; no Natal acende-se a vela branca de Cristo, com a estrela de Belém e faíscas douradas, e a coroa fica assim até o Batismo do Senhor. Fora do Advento, a página mostra a data do próximo 1º domingo. O que o leitor acendeu fica só no aparelho (`liturgia:coroa`). Para ver outro dia: `?data=AAAA-MM-DD`. As animações respeitam "reduzir movimento".
+- **Página inicial:** no Advento e no Natal, uma coroa pequena aparece no canto do cartão do dia, com as velas da semana acesas; ao passar o dedo ou o mouse, mostra a vela da semana; leva à página da coroa. Fora desses tempos, não aparece.
+- **`/indulgencias`** (`src/lib/indulgencias.ts`): o que são, as quatro condições, as obras de todos os dias e o calendário das indulgências plenárias ligadas a datas, com as móveis calculadas pela Páscoa (sextas da Quaresma, Tríduo, Divina Misericórdia, Pentecostes, Sagrado Coração, Cristo Rei). Base: *Manual das Indulgências* (4ª ed., 1999) e o decreto de 2002 sobre a Divina Misericórdia. Na página inicial, os destaques avisam quando há indulgência plenária hoje ou amanhã.
