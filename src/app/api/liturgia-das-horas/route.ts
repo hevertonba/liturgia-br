@@ -1,7 +1,8 @@
-import { HORAS_DO_OFICIO, oficioDoDia, type HoraDoOficio } from "@/lib/liturgia-das-horas";
+import { HORAS_DO_OFICIO, SALMOS_DO_INVITATORIO, oficioDoDia, type HoraDoOficio, type SalmoDoInvitatorio } from "@/lib/liturgia-das-horas";
 
 // GET /api/liturgia-das-horas?data=2026-12-15&hora=laudes
 // hora: oficio, laudes, terca, sexta, noa, vesperas ou completas.
+// invitatorio=94|23|66|99 (opcional, só no Ofício das Leituras e nas Laudes): começa pelo Invitatório.
 export async function GET(req: Request) {
   const u = new URL(req.url);
   const data = u.searchParams.get("data") ?? "";
@@ -12,8 +13,12 @@ export async function GET(req: Request) {
   if (!(hora in HORAS_DO_OFICIO)) {
     return Response.json({ erro: `Hora inválida. Use: ${Object.keys(HORAS_DO_OFICIO).join(", ")}.` }, { status: 400 });
   }
+  const inv = u.searchParams.get("invitatorio");
+  if (inv !== null && !SALMOS_DO_INVITATORIO.includes(inv as SalmoDoInvitatorio)) {
+    return Response.json({ erro: `Salmo do Invitatório inválido. Use: ${SALMOS_DO_INVITATORIO.join(", ")}.` }, { status: 400 });
+  }
   try {
-    const oficio = await oficioDoDia(data, hora as HoraDoOficio);
+    const oficio = await oficioDoDia(data, hora as HoraDoOficio, inv as SalmoDoInvitatorio | null);
     return Response.json(oficio, {
       headers: { "Cache-Control": oficio.ok ? "public, s-maxage=21600, stale-while-revalidate=86400" : "public, s-maxage=600" },
     });

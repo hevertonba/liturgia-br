@@ -85,6 +85,7 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button,inp
 /* Horas */
 .clock-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
 .hour-card{background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-md);padding:14px 10px;text-align:center;opacity:.6;transition:var(--t);position:relative;overflow:hidden}
+a.hour-card{display:block;color:inherit;text-decoration:none}a.hour-card:hover,a.hour-card:focus-visible{opacity:1;border-color:var(--liturgica);transform:translateY(-2px)}
 .hour-card.is-active{opacity:1;border-color:var(--liturgica);box-shadow:0 4px 16px rgba(var(--liturgica-rgb),.18)}
 .hour-latin{font-family:var(--serif);font-size:1.15rem;font-weight:700;display:block}
 .hour-card.is-active .hour-latin{color:var(--liturgica)}

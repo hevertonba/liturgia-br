@@ -3,6 +3,26 @@
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { OficioDoDia, SecaoDoOficio } from "@/lib/liturgia-das-horas";
 
+const SALMOS_INVITATORIO = [
+  { salmo: "94", nome: "Salmo 94(95)" },
+  { salmo: "23", nome: "Salmo 23(24)" },
+  { salmo: "66", nome: "Salmo 66(67)" },
+  { salmo: "99", nome: "Salmo 99(100)" },
+];
+
+// Link direto para uma Hora: /liturgia-das-horas?hora=laudes&data=2026-12-15 (cartões da página inicial).
+const nada = () => () => {};
+const buscaDaUrl = () => location.search;
+function lerUrl(busca: string): { chave: Chave | null; media: Media | null; data: string | null } {
+  const q = new URLSearchParams(busca);
+  const h = q.get("hora") ?? "";
+  const d = q.get("data") ?? "";
+  const data = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;
+  if (h === "terca" || h === "sexta" || h === "noa") return { chave: "hora_media", media: h, data };
+  if (h === "oficio" || h === "laudes" || h === "vesperas" || h === "completas") return { chave: h, media: null, data };
+  return { chave: null, media: null, data };
+}
+
 // Texto do Ofício Divino (tradução oficial da CNBB), servido por /api/liturgia-das-horas.
 
 type Chave = "oficio" | "laudes" | "hora_media" | "vesperas" | "completas";
@@ -80,20 +100,26 @@ export function OracaoDasHoras() {
   const [escolhida, setEscolhida] = useState<Chave | null>(null);
   const [media, setMedia] = useState<Media | null>(null);
   const [data, setData] = useState<string | null>(null);
+  const [invitatorio, setInvitatorio] = useState<string | null>(null);
+  const [semUrl, setSemUrl] = useState(false);
+  const busca = useSyncExternalStore(nada, buscaDaUrl, () => "");
+  const url = semUrl ? { chave: null, media: null, data: null } : lerUrl(busca);
 
-  const ativa = escolhida ?? automatica;
+  const escolhidaOuUrl = escolhida ?? url.chave;
+  const ativa = escolhidaOuUrl ?? automatica;
   const info = HORAS.find((h) => h.chave === ativa);
-  const chaveMedia = media ?? (hora === null ? "terca" : mediaDoRelogio(hora));
-  const dia = data ?? hoje;
+  const chaveMedia = media ?? url.media ?? (hora === null ? "terca" : mediaDoRelogio(hora));
+  const dia = data ?? url.data ?? hoje;
+  const podeInvitatorio = ativa === "oficio" || ativa === "laudes";
   const chaveDaApi = ativa === "hora_media" ? chaveMedia : ativa;
-  const pedido = dia && chaveDaApi ? `${dia}|${chaveDaApi}` : null;
+  const pedido = dia && chaveDaApi ? `${dia}|${chaveDaApi}|${podeInvitatorio && invitatorio ? invitatorio : ""}` : null;
   const [resposta, setResposta] = useState<{ pedido: string; oficio: OficioDoDia | null } | null>(null);
 
   useEffect(() => {
     if (!pedido) return;
-    const [d, h] = pedido.split("|");
+    const [d, h, inv] = pedido.split("|");
     const controle = new AbortController();
-    fetch(`/api/liturgia-das-horas?data=${d}&hora=${h}`, { signal: controle.signal })
+    fetch(`/api/liturgia-das-horas?data=${d}&hora=${h}${inv ? `&invitatorio=${inv}` : ""}`, { signal: controle.signal })
       .then((r) => (r.ok ? (r.json() as Promise<OficioDoDia>) : Promise.reject(new Error(String(r.status)))))
       .then((oficio) => setResposta({ pedido, oficio }))
       .catch(() => {
@@ -123,10 +149,17 @@ export function OracaoDasHoras() {
           </button>
         ))}
       </div>
-      {escolhida && automatica && escolhida !== automatica ? (
+      {escolhidaOuUrl && automatica && escolhidaOuUrl !== automatica ? (
         <p className="horas__aviso">
           Pelo horário, agora é a hora de <strong>{HORAS.find((h) => h.chave === automatica)?.nome}</strong>.{" "}
-          <button type="button" onClick={() => setEscolhida(null)}>
+          <button
+            type="button"
+            onClick={() => {
+              setEscolhida(null);
+              setMedia(null);
+              setSemUrl(true);
+            }}
+          >
             Voltar a seguir o relógio
           </button>
         </p>
@@ -149,6 +182,28 @@ export function OracaoDasHoras() {
             <p className="horas__titulo">{formatarData(dia)}</p>
             <h2 className="horas__nome">{nomeDaHora}</h2>
             <p className="horas__sobre">{info.sobre}</p>
+            {podeInvitatorio ? (
+              <div className="horas__invitatorio">
+                <p>Se esta for a primeira Hora rezada no dia, você pode começar pelo Invitatório.</p>
+                <div className="horas__invitatorio-escolha">
+                  <button type="button" aria-pressed={!!invitatorio} onClick={() => setInvitatorio(invitatorio ? null : "94")}>
+                    {invitatorio ? "✓ Começando pelo Invitatório" : "Rezar com Invitatório"}
+                  </button>
+                  {invitatorio ? (
+                    <label>
+                      Salmo
+                      <select value={invitatorio} onChange={(e) => setInvitatorio(e.target.value)}>
+                        {SALMOS_INVITATORIO.map((x) => (
+                          <option key={x.salmo} value={x.salmo}>
+                            {x.nome}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
             <div className="horas__data">
               <label>
                 Outro dia
@@ -240,7 +295,7 @@ function Antifona({ texto }: { texto: string }) {
 }
 
 function SecaoDoTexto({ secao }: { secao: SecaoDoOficio }) {
-  const salmo = secao.parte.startsWith("psalmody") || secao.parte === "gospel_canticle";
+  const salmo = secao.parte.startsWith("psalmody") || secao.parte === "gospel_canticle" || secao.parte === "invitatory_psalm";
   return (
     <section className="horas__parte" data-parte={secao.parte}>
       {secao.titulo || secao.referencia ? (

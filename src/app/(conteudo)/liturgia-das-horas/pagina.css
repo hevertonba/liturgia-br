@@ -24,6 +24,14 @@
 .pg-horas .horas__texto .horas__nome { display: block; margin: 0 0 10px; text-align: center; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--liturgica); }
 .pg-horas .horas__sobre { max-width: 560px; margin: 0 auto 22px; text-align: center; color: var(--texto-sub); }
 .pg-horas .horas__data button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+.pg-horas .horas__invitatorio { max-width: 560px; margin: 0 auto 22px; padding: 14px 18px; text-align: center; font-family: var(--sans); background: rgba(var(--liturgica-rgb), .05); border: 1px dashed rgba(var(--liturgica-rgb), .35); border-radius: var(--r-sm); }
+.pg-horas .horas__invitatorio p { margin: 0 0 10px; font-size: .9rem; color: var(--texto-sub); }
+.pg-horas .horas__invitatorio-escolha { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.pg-horas .horas__invitatorio button { padding: 8px 18px; font: 700 .82rem var(--sans); color: var(--liturgica); background: var(--superficie); border: 1px solid var(--liturgica); border-radius: 999px; cursor: pointer; }
+.pg-horas .horas__invitatorio button[aria-pressed=true] { color: #fff; background: var(--liturgica); }
+.pg-horas .horas__invitatorio button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-horas .horas__invitatorio label { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--texto-sub); }
+.pg-horas .horas__invitatorio select { padding: 6px 8px; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 6px; }
 .pg-horas .horas__data { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--borda); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font: .88rem var(--sans); color: var(--texto-sub); }
 .pg-horas .horas__data label { display: flex; align-items: center; gap: 8px; }
 .pg-horas .horas__data input { padding: 6px 8px; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 6px; }

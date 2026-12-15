@@ -497,6 +497,8 @@ O `liturgia-api` não é alterado (é a fonte da Liturgia Diária). A página `/
 completo de cada Hora (tradução oficial da CNBB), lido pela rota `/api/liturgia-das-horas?data=AAAA-MM-DD&hora=…`
 (`oficio`, `laudes`, `terca`, `sexta`, `noa`, `vesperas`, `completas`). A rota consulta pelo servidor a API do
 liturgiadashoras.online (`/api/v1/office`), reduz a resposta a partes simples (título, referência, antífonas e
-texto) e guarda em cache por 6 horas (`src/lib/liturgia-das-horas.ts`). Datas que a origem ainda não cobre
+texto) e guarda em cache por 6 horas (`src/lib/liturgia-das-horas.ts`). Parâmetro opcional `invitatorio=94|23|66|99` (só `oficio` e `laudes`): começa pelo Invitatório no lugar da
+abertura comum. A página aceita `?hora=` e `?data=` (os cartões das Horas da página inicial levam a
+`/liturgia-das-horas?hora=laudes` etc.). Datas que a origem ainda não cobre
 voltam com `ok: false` e a página avisa. Se o formato da origem mudar, o ajuste é só em `secao()` e
 `oficioDoDia()`.

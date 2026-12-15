@@ -102,16 +102,16 @@ const homepageMarkup = `
   <section class="hp">
     <div class="section-header">
       <h2 class="section-title"><i class="far fa-clock"></i> Liturgia das Horas</h2>
-      <p class="section-description">As horas canônicas santificam o dia, unindo a Igreja em oração perpétua. A hora em destaque é a atual.</p>
+      <p class="section-description">As horas canônicas santificam o dia, unindo a Igreja em oração perpétua. A hora em destaque é a atual; toque numa delas para rezar.</p>
     </div>
     <div class="clock-grid" id="clockGrid">
-      <div class="hour-card" data-start="0" data-end="6"><span class="hour-latin">Vigílias</span><span class="hour-pt">Madrugada</span><span class="hour-range">00:00 — 06:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></div>
-      <div class="hour-card" data-start="6" data-end="9"><span class="hour-latin">Laudes</span><span class="hour-pt">Manhã</span><span class="hour-range">06:00 — 09:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></div>
-      <div class="hour-card" data-start="9" data-end="12"><span class="hour-latin">Tércia</span><span class="hour-pt">Hora Terça</span><span class="hour-range">09:00 — 12:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></div>
-      <div class="hour-card" data-start="12" data-end="15"><span class="hour-latin">Sexta</span><span class="hour-pt">Meio-Dia</span><span class="hour-range">12:00 — 15:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></div>
-      <div class="hour-card" data-start="15" data-end="18"><span class="hour-latin">Noa</span><span class="hour-pt">Hora Nona</span><span class="hour-range">15:00 — 18:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></div>
-      <div class="hour-card" data-start="18" data-end="21"><span class="hour-latin">Vésperas</span><span class="hour-pt">Entardecer</span><span class="hour-range">18:00 — 21:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></div>
-      <div class="hour-card" data-start="21" data-end="24"><span class="hour-latin">Completas</span><span class="hour-pt">Noite</span><span class="hour-range">21:00 — 00:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></div>
+      <a class="hour-card" href="/liturgia-das-horas?hora=oficio" data-start="0" data-end="6"><span class="hour-latin">Vigílias</span><span class="hour-pt">Madrugada</span><span class="hour-range">00:00 — 06:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></a>
+      <a class="hour-card" href="/liturgia-das-horas?hora=laudes" data-start="6" data-end="9"><span class="hour-latin">Laudes</span><span class="hour-pt">Manhã</span><span class="hour-range">06:00 — 09:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></a>
+      <a class="hour-card" href="/liturgia-das-horas?hora=terca" data-start="9" data-end="12"><span class="hour-latin">Tércia</span><span class="hour-pt">Hora Terça</span><span class="hour-range">09:00 — 12:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></a>
+      <a class="hour-card" href="/liturgia-das-horas?hora=sexta" data-start="12" data-end="15"><span class="hour-latin">Sexta</span><span class="hour-pt">Meio-Dia</span><span class="hour-range">12:00 — 15:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></a>
+      <a class="hour-card" href="/liturgia-das-horas?hora=noa" data-start="15" data-end="18"><span class="hour-latin">Noa</span><span class="hour-pt">Hora Nona</span><span class="hour-range">15:00 — 18:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></a>
+      <a class="hour-card" href="/liturgia-das-horas?hora=vesperas" data-start="18" data-end="21"><span class="hour-latin">Vésperas</span><span class="hour-pt">Entardecer</span><span class="hour-range">18:00 — 21:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></a>
+      <a class="hour-card" href="/liturgia-das-horas?hora=completas" data-start="21" data-end="24"><span class="hour-latin">Completas</span><span class="hour-pt">Noite</span><span class="hour-range">21:00 — 00:00</span><div class="hour-progress"><div class="hour-progress-fill"></div></div></a>
     </div>
   </section>
 

@@ -16,6 +16,11 @@ export const HORAS_DO_OFICIO = {
 } as const;
 export type HoraDoOficio = keyof typeof HORAS_DO_OFICIO;
 
+/** Salmos do Invitatório (quando o Ofício das Leituras ou as Laudes são a primeira Hora do dia). */
+export const SALMOS_DO_INVITATORIO = ["94", "23", "66", "99"] as const;
+export type SalmoDoInvitatorio = (typeof SALMOS_DO_INVITATORIO)[number];
+export const comInvitatorio = (h: HoraDoOficio) => h === "oficio" || h === "laudes";
+
 export type SecaoDoOficio = {
   parte: string;
   titulo: string;
@@ -99,6 +104,27 @@ function secao(slot: string, c: Bruto): SecaoDoOficio {
   };
 }
 
+/** O Invitatório vem à parte: abertura (V./R.) e salmo com antífona e Glória. */
+function invitatorio(intro: Bruto | undefined): SecaoDoOficio[] {
+  const partes = Object.fromEntries(((intro?.sections as Bruto[] | undefined) ?? []).map((s) => [txt(s.slot), (s.content as Bruto) ?? {}]));
+  const abertura = partes.invitatory_opening;
+  const salmo = partes.invitatory_psalm;
+  if (!abertura || !salmo) return [];
+  const vazio = { referencia: "", subtitulo: "", antifona: "", antifonaFinal: "" };
+  return [
+    { ...vazio, parte: "invitatory_opening", titulo: "Invitatório", texto: `V. ${txt(abertura.verse)}\nR. ${txt(abertura.response)}` },
+    {
+      parte: "invitatory_psalm",
+      titulo: "",
+      referencia: txt(salmo.reference).replace(/^Sl\s*/, "Salmo ") || txt(salmo.title),
+      subtitulo: "",
+      antifona: txt(partes.invitatory_antiphon?.text) || txt((intro?.antiphon as Bruto | undefined)?.text),
+      antifonaFinal: txt(partes.invitatory_final_antiphon?.text),
+      texto: [txt(salmo.text), txt(partes.invitatory_doxology?.text)].filter(Boolean).join("\n\n"),
+    },
+  ];
+}
+
 function diaLiturgico(d: Bruto | null | undefined): DiaLiturgico {
   const cel = (d?.primary_celebration as Bruto | null) ?? null;
   const semana = typeof d?.temporal_week === "number" ? `${d.temporal_week}ª semana` : "";
@@ -111,7 +137,7 @@ function diaLiturgico(d: Bruto | null | undefined): DiaLiturgico {
   };
 }
 
-export async function oficioDoDia(data: string, hora: HoraDoOficio): Promise<OficioDoDia> {
+export async function oficioDoDia(data: string, hora: HoraDoOficio, salmoInvitatorio: SalmoDoInvitatorio | null = null): Promise<OficioDoDia> {
   "use cache";
   cacheLife("hours");
   const q = new URLSearchParams({ date: data, calendar: "brazil_general", hour: HORAS_DO_OFICIO[hora] });
@@ -119,14 +145,18 @@ export async function oficioDoDia(data: string, hora: HoraDoOficio): Promise<Ofi
     q.set("variant", "standard");
     q.set("time_mode", "diurnal");
   }
+  if (salmoInvitatorio && comInvitatorio(hora)) {
+    q.set("introduction", "invitatory");
+    q.set("invitatoryPsalm", salmoInvitatorio);
+  }
   // Falha de rede lança erro (e não entra no cache); "ainda não disponível" é uma resposta válida.
   const r = await fetch(`${ORIGEM}?${q}`, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(15_000) });
   const j = (await r.json().catch(() => null)) as Bruto | null;
   if (!j) throw new Error(`Resposta inválida (${r.status})`);
   const office = (j.result as Bruto | undefined)?.office as Bruto | undefined;
-  const secoes = ((office?.sections as Bruto[] | undefined) ?? [])
+  const secoes = [...invitatorio(office?.introduction as Bruto | undefined), ...((office?.sections as Bruto[] | undefined) ?? [])
     .map((s) => secao(txt(s.slot), (s.content as Bruto) ?? {}))
-    .filter((s) => s.texto || s.antifona || s.opcoes);
+    .filter((s) => s.texto || s.antifona || s.opcoes)];
   if (!String(j.status).startsWith("RESOLVED") || !secoes.length) {
     if (r.status >= 500) throw new Error(`Erro ${r.status}`);
     return { ok: false, data, hora, motivo: "O texto desta Hora ainda não está disponível para este dia. Escolha outra Hora ou uma data mais próxima." };
