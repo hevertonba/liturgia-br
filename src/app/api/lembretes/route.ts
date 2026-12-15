@@ -1,6 +1,5 @@
 import { dentroDoLimite, mesmaOrigem, resposta, sessaoAtual } from "@/lib/conta";
-import { idDaInscricao, lerInscricao, pushConfigurado, removerInscricao, salvarInscricao, validarInscricao } from "@/lib/push";
-import webpush from "web-push";
+import { enviarTeste, lerInscricao, pushConfigurado, removerInscricao, salvarInscricao, validarInscricao } from "@/lib/push";
 
 // Lembretes no celular: o aparelho envia a própria inscrição de push e as preferências.
 // Sem cadastro; a conta só é usada (se houver) para os avisos da Comunidade.
@@ -36,19 +35,22 @@ export async function POST(pedido: Request) {
         return resposta({ ok: true });
       }
       case "testar": {
-        const i = endpoint ? await lerInscricao(endpoint) : null;
-        if (!i) return resposta({ erro: "Ative os lembretes primeiro." }, 404);
-        await webpush.sendNotification(
-          { endpoint: i.endpoint, keys: i.keys },
-          JSON.stringify({ title: "Liturgia.br", body: "Pronto! Os lembretes estão funcionando neste aparelho. 🙏", url: "/lembretes", tag: `teste-${idDaInscricao(endpoint)}` }),
-          { TTL: 600, urgency: "high" },
-        );
-        return resposta({ ok: true });
+        if (!endpoint) return resposta({ erro: "Ative os lembretes primeiro." }, 404);
+        const r = await enviarTeste(endpoint);
+        if (r.ok) return resposta({ ok: true });
+        const erros = {
+          "nao-configurado": "Os lembretes ainda não foram configurados neste site.",
+          "sem-inscricao": "Este aparelho não está inscrito. Toque em Ativar lembretes.",
+          expirada: "A inscrição deste aparelho expirou. Toque em Ativar lembretes de novo.",
+          recusada: "O serviço de notificações recusou o envio. Desative e ative os lembretes de novo.",
+        } as const;
+        return resposta({ erro: erros[r.motivo] }, r.motivo === "nao-configurado" ? 503 : 409);
       }
       default:
         return resposta({ erro: "Ação desconhecida." }, 400);
     }
-  } catch {
+  } catch (e) {
+    console.error("[lembretes] falha em", c.acao, e);
     return resposta({ erro: "Não foi possível salvar agora. Tente novamente." }, 502);
   }
 }

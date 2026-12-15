@@ -109,6 +109,30 @@ async function enviarPara(id: string, i: Inscricao, m: Mensagem) {
   }
 }
 
+/** Notificação de teste para a inscrição deste aparelho. Devolve o motivo, se o serviço de push recusar. */
+export async function enviarTeste(endpoint: string): Promise<{ ok: true } | { ok: false; motivo: "nao-configurado" | "sem-inscricao" | "expirada" | "recusada" }> {
+  if (!configurar()) return { ok: false, motivo: "nao-configurado" };
+  const id = idDaInscricao(endpoint);
+  const i = await ler<Inscricao>(`${RAIZ}/inscricoes/${id}`);
+  if (!i) return { ok: false, motivo: "sem-inscricao" };
+  try {
+    await webpush.sendNotification(
+      { endpoint: i.endpoint, keys: i.keys },
+      JSON.stringify({ title: "Liturgia.br", body: "Pronto! Os lembretes estão funcionando neste aparelho. 🙏", url: "/lembretes", tag: `teste-${Date.now()}` }),
+      { TTL: 600, urgency: "high" },
+    );
+    return { ok: true };
+  } catch (e) {
+    const status = (e as { statusCode?: number }).statusCode;
+    console.error("[lembretes] teste recusado pelo serviço de push", status, String((e as { body?: unknown }).body ?? (e as Error).message).slice(0, 300));
+    if (status === 404 || status === 410) {
+      await removerInscricao(i.endpoint).catch(() => {});
+      return { ok: false, motivo: "expirada" };
+    }
+    return { ok: false, motivo: "recusada" };
+  }
+}
+
 /** Aviso imediato para uma pessoa (ex.: resposta na Comunidade), se ela ativou esse tipo de aviso. */
 export async function notificar(uid: string, tipo: "comunidade", m: Mensagem) {
   if (!pushConfigurado()) return 0;
