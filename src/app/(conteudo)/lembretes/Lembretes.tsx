@@ -118,7 +118,7 @@ export function Lembretes() {
     setOcupado(true);
     try {
       await pedir({ acao: "testar", endpoint: inscricao.endpoint });
-      setMensagem({ tipo: "ok", texto: "Notificação de teste enviada. Ela deve chegar em alguns segundos." });
+      setMensagem({ tipo: "ok", texto: "Notificação de teste enviada. Se não aparecer em 1 minuto, confira nas configurações do celular se as notificações do navegador estão permitidas (e o modo Não perturbe desligado)." });
     } catch (e) {
       setMensagem({ tipo: "erro", texto: (e as Error).message });
     } finally {

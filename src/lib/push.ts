@@ -95,7 +95,7 @@ async function enviarPara(id: string, i: Inscricao, m: Mensagem) {
     await webpush.sendNotification(
       { endpoint: i.endpoint, keys: i.keys },
       JSON.stringify({ title: m.titulo, body: m.corpo, url: m.url, tag: m.tag }),
-      { TTL: 3 * 3600, urgency: "normal" },
+      { TTL: 3 * 3600, urgency: "high" },
     );
     return true;
   } catch (e) {

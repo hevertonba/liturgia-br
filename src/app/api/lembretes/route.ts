@@ -36,13 +36,13 @@ export async function POST(pedido: Request) {
         return resposta({ ok: true });
       }
       case "testar": {
-        if (!dentroDoLimite(`lembretes-teste:${ip}`, 3, 10 * 60_000)) return resposta({ erro: "Aguarde um pouco para testar de novo." }, 429);
+        if (!dentroDoLimite(`lembretes-teste:${ip}`, 3, 10 * 60_000)) return resposta({ erro: "Você já fez 3 testes nos últimos 10 minutos. Aguarde alguns minutos para testar de novo." }, 429);
         const i = endpoint ? await lerInscricao(endpoint) : null;
         if (!i) return resposta({ erro: "Ative os lembretes primeiro." }, 404);
         await webpush.sendNotification(
           { endpoint: i.endpoint, keys: i.keys },
           JSON.stringify({ title: "Liturgia.br", body: "Pronto! Os lembretes estão funcionando neste aparelho. 🙏", url: "/lembretes", tag: `teste-${idDaInscricao(endpoint)}` }),
-          { TTL: 600 },
+          { TTL: 600, urgency: "high" },
         );
         return resposta({ ok: true });
       }
