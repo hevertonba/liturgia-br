@@ -5,7 +5,7 @@ import "./pagina.css";
 
 export const metadata: Metadata = metadadosDaPagina(
   "/via-sacra",
-  "Via-Sacra com as meditações e orações de Santo Afonso Maria de Ligório: as quatorze estações e a Ressurreição, com leitura bíblica, estrofe do Stabat Mater e cronômetro de meditação.",
+  "Via-Sacra com as meditações e orações de Santo Afonso Maria de Ligório: as quatorze estações e a Ressurreição, com leitura bíblica, o canto “A morrer crucificado” sincronizado com cada estação e cronômetro de meditação.",
 );
 
 export default function Pagina() {

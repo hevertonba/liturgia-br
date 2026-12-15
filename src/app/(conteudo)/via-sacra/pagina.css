@@ -43,14 +43,13 @@
 .pg-via-sacra .vs-oracao__rotulo { margin: 0 0 6px; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rubrica); }
 .pg-via-sacra .vs-oracao p:last-child { margin: 0; font-family: var(--serif); font-size: 1.1rem; }
 .pg-via-sacra .vs-instrucao { text-align: center; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ouro); }
-.pg-via-sacra .vs-stabat { margin-top: 18px; padding-top: 16px; text-align: center; font-family: var(--serif); font-size: 1.08rem; border-top: 1px dashed var(--borda); }
+.pg-via-sacra .vs-stabat { margin-top: 12px; text-align: center; font-family: var(--serif); font-size: 1.08rem; }
 .pg-via-sacra .vs-stabat em { color: var(--texto-sub); }
 
 .pg-via-sacra .vs-navegacao { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
 
 .pg-via-sacra .vs-dialogo { width: min(560px, calc(100vw - 24px)); max-height: 86vh; padding: 0; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra-alta); }
 .pg-via-sacra .vs-dialogo::backdrop { background: rgba(10, 8, 6, .6); }
-.pg-via-sacra .vs-dialogo--stabat { width: min(720px, calc(100vw - 24px)); }
 .pg-via-sacra .vs-dialogo__topo { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px; background: var(--superficie); border-bottom: 1px solid var(--borda); }
 .pg-via-sacra .vs-dialogo__topo h2 { margin: 0; font-size: 1.5rem; }
 .pg-via-sacra .vs-dialogo__topo p { margin: 2px 0 0; font-size: .85rem; color: var(--texto-sub); }
@@ -58,11 +57,6 @@
 .pg-via-sacra .vs-lista button { display: block; width: 100%; padding: 10px 12px; text-align: left; font: inherit; color: var(--texto); background: transparent; border: 0; border-radius: var(--r-sm); cursor: pointer; }
 .pg-via-sacra .vs-lista button span { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--vs-roxo); }
 .pg-via-sacra .vs-lista button:hover, .pg-via-sacra .vs-lista button[aria-current] { background: rgba(var(--ouro-rgb), .1); }
-.pg-via-sacra .vs-estrofes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; padding: 18px 20px 24px; }
-.pg-via-sacra .vs-estrofe { font-family: var(--serif); font-size: 1.02rem; }
-.pg-via-sacra .vs-estrofe strong { display: block; font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; color: var(--rubrica); }
-.pg-via-sacra .vs-estrofe p { margin: 4px 0 0; }
-.pg-via-sacra .vs-estrofe em { color: var(--texto-sub); }
 
 @keyframes vs-surgir { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .pg-via-sacra .vs-imagem, .pg-via-sacra .vs-texto { animation: none; } }
@@ -80,3 +74,17 @@
 .pg-via-sacra .vs-voz__tudo { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; font: 600 .82rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
 .pg-via-sacra .vs-voz__tudo:hover { border-color: var(--liturgica); color: var(--liturgica); }
 .pg-via-sacra .vs-voz__nota { font-size: .8rem; color: var(--texto-sub); }
+
+/* Canto "A morrer crucificado": trecho da estação atual */
+.pg-via-sacra .vs-canto { margin-top: 22px; padding: 14px 16px 10px; background: rgba(var(--liturgica-rgb), .04); border: 1px solid var(--borda); border-top: 3px solid var(--ouro); border-radius: var(--r-md); }
+.pg-via-sacra .vs-canto[data-tocando] { border-top-color: var(--liturgica); box-shadow: 0 6px 20px rgba(var(--liturgica-rgb), .12); }
+.pg-via-sacra .vs-canto__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.pg-via-sacra .vs-canto__nome { margin: 0; font: 700 .78rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--liturgica); }
+.pg-via-sacra .vs-canto__nome span { font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--texto-sub); }
+.pg-via-sacra .vs-canto__tocar { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font: 700 .82rem var(--sans); color: #fff; background: var(--liturgica); border: 0; border-radius: 999px; cursor: pointer; }
+.pg-via-sacra .vs-canto__tocar:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-via-sacra .vs-canto__barra { height: 4px; margin: 12px 0 4px; overflow: hidden; background: var(--borda); border-radius: 999px; }
+.pg-via-sacra .vs-canto__barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--liturgica), var(--ouro)); transition: width .25s linear; }
+.pg-via-sacra .vs-canto__nota { margin: 6px 0 2px; font-size: .85rem; text-align: center; color: var(--texto-sub); }
+.pg-via-sacra .vs-ferramentas button[aria-pressed="true"] { color: #fff; background: var(--liturgica); border-color: var(--liturgica); }
+@media (prefers-reduced-motion: reduce) { .pg-via-sacra .vs-canto__barra span { transition: none; } }

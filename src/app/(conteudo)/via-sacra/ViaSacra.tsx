@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type TouchEvent } from "react";
 import { TextoRico } from "@/components/editorial/TextoRico";
-import { ESTACOES, STABAT_MATER } from "./estacoes";
+import { ESTACOES } from "./estacoes";
 import { ControlesDeNarracao, useNarrador, type Bloco } from "@/components/audio/Narrador";
+import { CANTO } from "./canto";
+import { useCanto } from "./useCanto";
 
 // O script do Blogger trocava textos e imagem com innerHTML e escondia blocos com style.display.
 // Aqui a etapa atual vem do endereço (#abertura, #estacao-1 … #estacao-15): o link de cada
@@ -22,10 +24,11 @@ const aoMudarEndereco = (avisar: () => void) => {
 };
 const MINUTOS = 3;
 const formatar = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+// Refrão cantado só depois da estrofe da 1ª estação.
 const REFRAO = ["Pela Virgem dolorosa,", "Vossa Mãe tão piedosa,", "Perdoai-me, bom Jesus."];
 
-/** O que a voz lê em cada etapa, na ordem da página. */
-function falaDaEstacao(i: number): Bloco[] {
+/** O que a voz lê em cada etapa, na ordem da página; no lugar da estrofe, toca o trecho do canto. */
+function falaDaEstacao(i: number, cantar: (i: number) => Promise<void>): Bloco[] {
   const e = ESTACOES[i];
   const estacao = e.rotulo.includes("Estação");
   const b: Bloco[] = [{ texto: `${e.rotulo}. ${e.titulo}.`, pausa: 700 }];
@@ -34,7 +37,7 @@ function falaDaEstacao(i: number): Bloco[] {
   e.meditacao.forEach((m) => b.push({ texto: m, pausa: 600 }));
   if (e.oracao) b.push({ texto: e.oracao, pausa: 900 });
   if (estacao) b.push({ texto: "Rezemos um Pai-Nosso, uma Ave-Maria e um Glória.", pausa: 6000 });
-  if (e.stabat.length) b.push({ texto: `${e.stabat.join(" ")} ${REFRAO.join(" ")}`, pausa: 1500 });
+  b.push({ texto: "", esperar: () => cantar(i), pausa: 1200 });
   return b;
 }
 
@@ -44,19 +47,29 @@ export function ViaSacra() {
   const [timer, setTimer] = useState({ etapa: -1, restante: MINUTOS * 60, rodando: false });
   const [imagemFalhou, setImagemFalhou] = useState<number | null>(null);
   const indice = useRef<HTMLDialogElement>(null);
-  const stabat = useRef<HTMLDialogElement>(null);
   const texto = useRef<HTMLDivElement>(null);
   const toque = useRef<{ x: number; y: number } | null>(null);
   const narrador = useNarrador();
+  const canto = useCanto();
   const [continua, setContinua] = useState(false);
+  const [acompanhar, setAcompanhar] = useState(false);
+
+  // Pausar a narração também pausa o canto (e continuar retoma do mesmo ponto).
+  const estadoDaVoz = narrador.estado;
+  const { pausar: pausarCanto, continuar: continuarCanto } = canto;
+  useEffect(() => {
+    if (estadoDaVoz === "pausado") pausarCanto();
+    if (estadoDaVoz === "falando") continuarCanto();
+  }, [estadoDaVoz, pausarCanto, continuarCanto]);
 
   /** Lê a etapa atual; no modo contínuo, segue sozinha até o fim da Via-Sacra. */
   function ouvir(todas: boolean) {
     setContinua(todas);
+    canto.parar();
     const blocos: Bloco[] = [];
     const ate = todas ? TOTAL : atual + 1;
     for (let i = atual; i < ate; i++) {
-      const fala = falaDaEstacao(i);
+      const fala = falaDaEstacao(i, canto.tocar);
       if (i !== atual) {
         fala[0] = {
           ...fala[0],
@@ -80,6 +93,9 @@ export function ViaSacra() {
   function ir(i: number) {
     if (i < 0 || i >= TOTAL || i === atual) return;
     narrador.parar();
+    // Com "Canto nas estações" ligado, cada estação começa com a sua estrofe.
+    if (acompanhar) canto.tocar(i);
+    else canto.parar();
     setVisitadas((v) => new Set(v).add(i));
     location.hash = ancora(i);
     texto.current?.scrollTo({ top: 0 });
@@ -102,7 +118,7 @@ export function ViaSacra() {
   // Setas do teclado mudam de estação (como no original), exceto com um diálogo aberto.
   useEffect(() => {
     function tecla(ev: KeyboardEvent) {
-      if (ev.altKey || ev.ctrlKey || ev.metaKey || indice.current?.open || stabat.current?.open) return;
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || indice.current?.open) return;
       if (ev.target instanceof Element && ev.target.closest("input, textarea, select, [contenteditable]")) return;
       if (ev.key === "ArrowRight") ir(atual + 1);
       if (ev.key === "ArrowLeft") ir(atual - 1);
@@ -161,14 +177,32 @@ export function ViaSacra() {
           <button type="button" onClick={() => indice.current?.showModal()}>
             <i className="fas fa-list" aria-hidden="true" /> Índice
           </button>
-          <button type="button" onClick={() => stabat.current?.showModal()}>
-            <i className="fas fa-music" aria-hidden="true" /> Stabat Mater
+          <button
+            type="button"
+            aria-pressed={acompanhar}
+            onClick={() => {
+              const ligar = !acompanhar;
+              setAcompanhar(ligar);
+              if (ligar) canto.tocar(atual);
+              else canto.parar();
+            }}
+            title="Toca a estrofe do canto de cada estação ao chegar nela"
+          >
+            <i className="fas fa-music" aria-hidden="true" /> {acompanhar ? "Canto ligado" : "Canto nas estações"}
           </button>
         </div>
       </div>
       {narrador.disponivel ? (
         <div className="vs-voz">
-          <ControlesDeNarracao narrador={narrador} aoOuvir={() => ouvir(false)} rotulo="Ouvir esta estação" />
+          <ControlesDeNarracao
+            narrador={narrador}
+            aoOuvir={() => ouvir(false)}
+            aoParar={() => {
+              canto.parar();
+              setContinua(false);
+            }}
+            rotulo="Ouvir esta estação"
+          />
           {narrador.estado === "parado" ? (
             <button type="button" className="vs-voz__tudo" onClick={() => ouvir(true)}>
               <i className="fas fa-person-walking" aria-hidden="true" /> {atual === 0 ? "Ouvir a Via-Sacra inteira" : "Ouvir daqui até o fim"}
@@ -232,28 +266,51 @@ export function ViaSacra() {
               <span>Pai-Nosso</span> · <span>Ave-Maria</span> · <span>Glória</span>
             </p>
           ) : null}
-          {e.stabat.length ? (
-            <div className="vs-stabat">
-              <p>
-                {e.stabat.map((l, i) => (
-                  <span key={i}>
-                    {i ? <br /> : null}
-                    <TextoRico texto={l} />
-                  </span>
-                ))}
+          <div className="vs-canto" data-tocando={canto.etapa === atual && canto.tocando ? "" : undefined}>
+            <div className="vs-canto__topo">
+              <p className="vs-canto__nome">
+                <i className="fas fa-music" aria-hidden="true" /> {CANTO.titulo} <span>· {CANTO.autor}</span>
               </p>
-              <p>
-                <em>
-                  {REFRAO.map((l, i) => (
+              <button
+                type="button"
+                className="vs-canto__tocar"
+                onClick={() => (canto.etapa === atual && canto.tocando ? canto.pausar() : canto.etapa === atual && canto.progresso > 0 && canto.progresso < 1 ? canto.continuar() : canto.tocar(atual))}
+                aria-label={canto.etapa === atual && canto.tocando ? "Pausar o canto" : ehEstacao ? "Cantar a estrofe desta estação" : "Ouvir a introdução do canto"}
+              >
+                <i className={`fas ${canto.etapa === atual && canto.tocando ? "fa-pause" : "fa-play"}`} aria-hidden="true" />
+                {canto.etapa === atual && canto.tocando ? " Pausar" : ehEstacao || e.stabat.length ? " Cantar esta estrofe" : " Ouvir a introdução"}
+              </button>
+            </div>
+            <div className="vs-canto__barra" aria-hidden="true">
+              <span style={{ width: `${canto.etapa === atual ? canto.progresso * 100 : 0}%` }} />
+            </div>
+            {e.stabat.length ? (
+              <div className="vs-stabat">
+                <p>
+                  {e.stabat.map((l, i) => (
                     <span key={i}>
                       {i ? <br /> : null}
-                      {l}
+                      <TextoRico texto={l} />
                     </span>
                   ))}
-                </em>
-              </p>
-            </div>
-          ) : null}
+                </p>
+                {e.numero === 1 ? (
+                  <p>
+                    <em>
+                      {REFRAO.map((l, i) => (
+                        <span key={i}>
+                          {i ? <br /> : null}
+                          {l}
+                        </span>
+                      ))}
+                    </em>
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <p className="vs-canto__nota">O canto acompanha cada estação com a sua estrofe e para sozinho ao fim dela.</p>
+            )}
+          </div>
         </div>
       </div>
 
@@ -292,42 +349,6 @@ export function ViaSacra() {
         </ol>
       </dialog>
 
-      <dialog ref={stabat} className="vs-dialogo vs-dialogo--stabat" aria-labelledby="vs-stabat-titulo" onClick={(ev) => ev.target === ev.currentTarget && stabat.current?.close()}>
-        <div className="vs-dialogo__topo">
-          <div>
-            <h2 id="vs-stabat-titulo">Stabat Mater</h2>
-            <p>Sequência atribuída a Jacopone da Todi (séc. XIII)</p>
-          </div>
-          <button type="button" onClick={() => stabat.current?.close()} aria-label="Fechar">
-            <i className="fas fa-times" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="vs-estrofes">
-          {STABAT_MATER.map((s) => (
-            <div key={s.numero} className="vs-estrofe">
-              <strong>{s.numero}</strong>
-              <p lang="la">
-                {s.latim.map((l, i) => (
-                  <span key={i}>
-                    {i ? <br /> : null}
-                    {l}
-                  </span>
-                ))}
-              </p>
-              <p>
-                <em>
-                  {s.portugues.map((l, i) => (
-                    <span key={i}>
-                      {i ? <br /> : null}
-                      {l}
-                    </span>
-                  ))}
-                </em>
-              </p>
-            </div>
-          ))}
-        </div>
-      </dialog>
     </div>
   );
 }

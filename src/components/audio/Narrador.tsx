@@ -50,7 +50,14 @@ function escolherVoz(): SpeechSynthesisVoice | null {
   return preferida ?? todas[0] ?? null;
 }
 
-export type Bloco = { texto: string; pausa?: number; aoComecar?: () => void; aoTerminar?: () => void };
+export type Bloco = {
+  texto: string;
+  pausa?: number;
+  aoComecar?: () => void;
+  aoTerminar?: () => void;
+  /** Em vez de falar, espera esta promessa (ex.: um trecho de música) antes de seguir. */
+  esperar?: () => Promise<void>;
+};
 
 export function useNarrador() {
   const disponivel = useSyncExternalStore(nada, temVoz, () => false);
@@ -90,8 +97,18 @@ export function useNarrador() {
           return;
         }
         const b = blocos[i++];
-        const frases = emFrases(b.texto);
         b.aoComecar?.();
+        if (b.esperar) {
+          b.esperar()
+            .catch(() => undefined)
+            .then(() => {
+              if (minha !== geracao.current) return;
+              b.aoTerminar?.();
+              timers.current.push(window.setTimeout(proximo, b.pausa ?? 350));
+            });
+          return;
+        }
+        const frases = emFrases(b.texto);
         let j = 0;
         const frase = () => {
           if (minha !== geracao.current) return;
@@ -142,10 +159,12 @@ const VELOCIDADES = [0.8, 0.9, 1, 1.15, 1.3];
 
 /** Controles: ouvir/pausar/continuar, parar e velocidade. */
 export function ControlesDeNarracao({
-  narrador, aoOuvir, rotulo = "Ouvir", className = "",
+  narrador, aoOuvir, aoParar, rotulo = "Ouvir", className = "",
 }: {
   narrador: Narrador;
   aoOuvir: () => void;
+  /** Chamado junto com "Parar" (ex.: para calar também uma música que acompanha a narração). */
+  aoParar?: () => void;
   rotulo?: string;
   className?: string;
 }) {
@@ -162,7 +181,11 @@ export function ControlesDeNarracao({
           <button type="button" className="narrador__principal" onClick={estado === "falando" ? pausar : continuar} aria-pressed={estado === "falando"}>
             <i className={`fas ${estado === "falando" ? "fa-pause" : "fa-play"}`} aria-hidden="true" /> {estado === "falando" ? "Pausar" : "Continuar"}
           </button>
-          <button type="button" className="narrador__icone" onClick={parar} aria-label="Parar a narração" title="Parar">
+          <button type="button" className="narrador__icone" onClick={() => {
+              parar();
+              aoParar?.();
+            }}
+            aria-label="Parar a narração" title="Parar">
             <i className="fas fa-stop" aria-hidden="true" />
           </button>
         </>

@@ -1,5 +1,5 @@
 // Gerado por scripts/migracao/via-sacra.mjs a partir de content/blogger-raw/viasacra.html.
-// Meditações e orações de Santo Afonso Maria de Ligório; estrofes do Stabat Mater.
+// Meditações e orações de Santo Afonso Maria de Ligório; estrofes do canto "A morrer crucificado".
 
 export type Estacao = {
   numero: number;
@@ -10,7 +10,7 @@ export type Estacao = {
   /** Parágrafos com a marcação mínima aceita por <TextoRico>. */
   meditacao: string[];
   oracao: string;
-  /** Estrofe do Stabat Mater cantada nesta estação (versos). */
+  /** Estrofe do canto "A morrer crucificado" desta estação (versos). */
   stabat: string[];
   imagem: string;
 };
@@ -272,105 +272,3 @@ export const ESTACOES: Estacao[] = [
   },
 ];
 
-export const STABAT_MATER: { numero: string; latim: string[]; portugues: string[] }[] = [
-  {
-    numero: "I",
-    latim: ["Stabat Mater dolorosa", "juxta crucem lacrimosa,", "dum pendebat Filius."],
-    portugues: ["A Mãe, cheia de dores, estava", "junto à cruz, lacrimosa,", "enquanto o Filho ali pendia."],
-  },
-  {
-    numero: "II",
-    latim: ["Cuius animam gementem,", "contristatam et dolentem", "pertransivit gladius."],
-    portugues: ["E a sua alma gemente,", "contristada e sofrente,", "uma espada transpassava."],
-  },
-  {
-    numero: "III",
-    latim: ["O quam tristis et afflicta", "fuit illa benedicta", "Mater Unigeniti!"],
-    portugues: ["Ó quão triste e afligida", "estava aquela bendita", "Mãe do Filho Unigênito!"],
-  },
-  {
-    numero: "IV",
-    latim: ["Quae maerebat et dolebat,", "Pia Mater, dum videbat", "Nati poenas incliti."],
-    portugues: ["Que se consumia de pesar", "e sofria, a Mãe piedosa,", "vendo as penas do ilustre Filho."],
-  },
-  {
-    numero: "V",
-    latim: ["Quis est homo qui non fleret,", "Matrem Christi si videret", "in tanto supplicio?"],
-    portugues: ["Que homem não choraria", "vendo a Mãe de Cristo", "em tão grande suplício?"],
-  },
-  {
-    numero: "VI",
-    latim: ["Quis non posset contristari,", "Christi Matrem contemplari", "dolentem cum Filio?"],
-    portugues: ["Quem não poderia contristar-se,", "ao contemplar a Mãe de Cristo", "sofrendo com o Filho?"],
-  },
-  {
-    numero: "VII",
-    latim: ["Pro peccatis suae gentis", "vidit Jesum in tormentis,", "et flagellis subditum."],
-    portugues: ["Pelos pecados de seu povo", "viu Jesus em tormentos", "e submetido aos açoites."],
-  },
-  {
-    numero: "VIII",
-    latim: ["Vidit suum dulcem Natum", "moriendo desolatum,", "dum emisit spiritum."],
-    portugues: ["Viu o seu doce Filho", "desolado ao morrer,", "quando entregou o espírito."],
-  },
-  {
-    numero: "IX",
-    latim: ["Eia, Mater, fons amoris,", "me sentire vim doloris", "fac, ut tecum lugeam."],
-    portugues: ["Oh, Mãe, fonte de amor,", "faze-me sentir a força da dor,", "para que contigo eu sofra."],
-  },
-  {
-    numero: "X",
-    latim: ["Fac, ut ardeat cor meum", "in amando Christum Deum,", "ut sibi complaceam."],
-    portugues: ["Faze que meu coração arda", "no amor a Cristo Deus,", "para que eu Lhe seja agradável."],
-  },
-  {
-    numero: "XI",
-    latim: ["Sancta Mater, istud agas,", "Crucifixi fige plagas", "cordi meo valide."],
-    portugues: ["Santa Mãe, realiza isto:", "crava as chagas do Crucificado", "firmemente no meu coração."],
-  },
-  {
-    numero: "XII",
-    latim: ["Tui Nati vulnerati,", "tam dignati pro me pati,", "poenas mecum divide."],
-    portugues: ["Partilha comigo as penas", "do teu Filho ferido,", "que se dignou tanto sofrer por mim."],
-  },
-  {
-    numero: "XIII",
-    latim: ["Fac me vere tecum flere,", "Crucifixo condolere,", "donec ego vixero."],
-    portugues: ["Faze-me verdadeiramente chorar contigo,", "condoer-me com o Crucificado,", "enquanto eu viver."],
-  },
-  {
-    numero: "XIV",
-    latim: ["Juxta crucem tecum stare,", "et me tibi sociare", "in planctu desidero."],
-    portugues: ["Desejo estar junto à cruz contigo", "e unir-me a ti", "no pranto."],
-  },
-  {
-    numero: "XV",
-    latim: ["Virgo virginum praeclara,", "mihi jam non sis amara,", "fac me tecum plangere."],
-    portugues: ["Virgem excelsa entre as virgens,", "não me sejas mais amarga;", "faze-me chorar contigo."],
-  },
-  {
-    numero: "XVI",
-    latim: ["Fac, ut portem Christi mortem,", "passionis fac consortem,", "et plagas recolere."],
-    portugues: ["Faze-me carregar a morte de Cristo,", "torna-me partícipe da Paixão", "e meditar em suas chagas."],
-  },
-  {
-    numero: "XVII",
-    latim: ["Fac me plagis vulnerari,", "fac me Cruce inebriari,", "et cruore Filii."],
-    portugues: ["Faze-me ser ferido pelas chagas,", "faze-me embriagar pela Cruz", "e pelo sangue do Filho."],
-  },
-  {
-    numero: "XVIII",
-    latim: ["Inflammatus et accensus,", "per te, Virgo, sim defensus", "in die iudicii."],
-    portugues: ["Inflamado e ardente,", "por ti, Virgem, seja eu defendido", "no dia do juízo."],
-  },
-  {
-    numero: "XIX",
-    latim: ["Fac me Cruce custodiri,", "morte Christi praemuniri,", "confoveri gratia."],
-    portugues: ["Faze-me ser guardado pela Cruz,", "protegido pela morte de Cristo,", "amparado pela graça."],
-  },
-  {
-    numero: "XX",
-    latim: ["Quando corpus morietur,", "fac, ut animae donetur", "Paradisi gloria. Amen."],
-    portugues: ["Quando o corpo morrer,", "faze que à alma seja concedida", "a glória do Paraíso. Amém."],
-  },
-];
