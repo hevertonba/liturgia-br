@@ -251,3 +251,12 @@
   .abas__lista--vertical .abas__aba { flex: 0 0 auto; border-radius: 999px; }
   .abas__grupo { display: none; }
 }
+
+/* Botões das páginas interativas (guias, ferramentas). */
+.ed .ed-botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 20px; font: 600 .8rem var(--sans); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; color: #fff; background: var(--liturgica); border: 1px solid var(--liturgica); border-radius: 999px; cursor: pointer; transition: background var(--t), color var(--t), opacity var(--t); }
+.ed .ed-botao:hover:not(:disabled) { background: color-mix(in srgb, var(--liturgica) 85%, #000); }
+.ed .ed-botao:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.ed .ed-botao:disabled { opacity: .45; cursor: not-allowed; }
+.ed .ed-botao--secundario { color: var(--liturgica); background: transparent; }
+.ed .ed-botao--secundario:hover:not(:disabled) { color: #fff; background: var(--liturgica); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

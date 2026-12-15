@@ -1,0 +1,26 @@
+/* Liturgia das Horas: seletor das Horas e texto do Ofício com rubricas em vermelho. */
+.pg-horas .horas__menu { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+.pg-horas .horas__menu button { display: flex; flex-direction: column; gap: 2px; padding: 12px 10px; text-align: center; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); cursor: pointer; }
+.pg-horas .horas__menu b { font-family: var(--serif); font-size: 1.12rem; }
+.pg-horas .horas__menu span { font-size: .72rem; color: var(--texto-sub); }
+.pg-horas .horas__menu button[aria-selected=true] { color: #fff; background: var(--liturgica); border-color: var(--liturgica); }
+.pg-horas .horas__menu button[aria-selected=true] span { color: rgba(255, 255, 255, .85); }
+.pg-horas .horas__menu button:focus-visible, .pg-horas .horas__medias button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-horas .horas__aviso { margin: 0 0 14px; font-size: .88rem; color: var(--texto-sub); }
+.pg-horas .horas__aviso button { padding: 0; font: inherit; color: var(--liturgica); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.pg-horas .horas__medias { display: flex; gap: 6px; margin-bottom: 14px; }
+.pg-horas .horas__medias button { padding: 6px 16px; font: 600 .8rem var(--sans); color: var(--texto-sub); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.pg-horas .horas__medias button[aria-pressed=true] { color: var(--liturgica); border-color: var(--liturgica); }
+.pg-horas .horas__texto { max-width: 760px; margin: 0 auto; padding: 32px clamp(18px, 4vw, 44px); font-family: var(--serif); font-size: 1.15rem; line-height: 1.75; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-horas .horas__titulo { margin: 0 0 18px; text-align: center; font-family: var(--sans); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro); }
+.pg-horas .horas__secao { margin: 30px 0 10px; font-size: .82rem; font-family: var(--sans); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rubrica); }
+.pg-horas .horas__secao:first-of-type { margin-top: 0; }
+.pg-horas .horas__secao-inline { font-family: var(--sans); font-size: .8em; letter-spacing: .12em; text-transform: uppercase; color: var(--rubrica); }
+.pg-horas .horas__rubrica { font-weight: 700; color: var(--rubrica); }
+.pg-horas .horas__pausa { color: var(--rubrica); }
+.pg-horas .horas__antifona { font-style: italic; }
+.pg-horas .horas__estado { padding: 30px 0; text-align: center; font-family: var(--sans); font-size: 1rem; color: var(--texto-sub); }
+@media (max-width: 760px) {
+  .pg-horas .horas__menu { display: flex; overflow-x: auto; scrollbar-width: thin; }
+  .pg-horas .horas__menu button { flex: 0 0 auto; min-width: 128px; }
+}

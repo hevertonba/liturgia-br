@@ -1,0 +1,57 @@
+/* Intenções da Missa: formulário à esquerda, folha A4 (prévia) à direita; na impressão, só a folha. */
+.pg-intencoes .intencoes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.pg-intencoes .intencoes__painel section { margin-bottom: 26px; padding: 22px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-intencoes .intencoes__painel h2 { margin: 0 0 14px; font-size: 1.35rem; padding-bottom: 8px; border-bottom: 1px solid var(--borda); }
+.pg-intencoes .intencoes__campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.pg-intencoes .intencoes__largo { grid-column: 1 / -1; }
+.pg-intencoes .intencoes label { display: flex; flex-direction: column; gap: 5px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-sub); }
+.pg-intencoes .intencoes input, .pg-intencoes .intencoes select { width: 100%; padding: 10px 12px; font: 400 .98rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-intencoes .intencoes input:focus-visible, .pg-intencoes .intencoes select:focus-visible { outline: 2px solid var(--liturgica); outline-offset: 1px; }
+.pg-intencoes .intencoes__lancar { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "cat obs" "nomes nomes" "botao botao"; gap: 10px; align-items: end; }
+.pg-intencoes .intencoes__lancar > label:nth-child(1) { grid-area: cat; } .pg-intencoes .intencoes__lancar > label:nth-child(2) { grid-area: nomes; } .pg-intencoes .intencoes__lancar > label:nth-child(3) { grid-area: obs; } .pg-intencoes .intencoes__lancar > button { grid-area: botao; justify-self: start; }
+.pg-intencoes .intencoes__lista { margin-top: 18px; }
+.pg-intencoes .intencoes__lista h3 { margin: 14px 0 6px; font-size: 1.1rem; }
+.pg-intencoes .intencoes__lista h3 span { font-family: var(--sans); font-size: .8rem; color: var(--texto-sub); }
+.pg-intencoes .intencoes__lista ul { margin: 0; padding: 0; list-style: none; }
+.pg-intencoes .intencoes__lista li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--borda); }
+.pg-intencoes .intencoes__lista li small { color: var(--texto-sub); }
+.pg-intencoes .intencoes__lista li button { width: 30px; height: 30px; flex: 0 0 auto; color: var(--rubrica); background: transparent; border: 1px solid transparent; border-radius: 50%; cursor: pointer; }
+.pg-intencoes .intencoes__lista li button:hover, .pg-intencoes .intencoes__lista li button:focus-visible { border-color: var(--rubrica); }
+.pg-intencoes .intencoes__limpar { margin-top: 12px; padding: 0; font: 600 .8rem var(--sans); color: var(--rubrica); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.pg-intencoes .intencoes__vazio, .pg-intencoes .intencoes__nota { margin: 12px 0 0; font-size: .86rem; color: var(--texto-sub); }
+.pg-intencoes .intencoes__imprimir { width: 100%; min-height: 50px; font-size: .9rem; }
+
+/* Prévia da folha (A4 em escala) */
+.pg-intencoes .intencoes__previa { position: sticky; top: 90px; overflow: auto; max-height: calc(100vh - 110px); padding: 16px; background: #d9d4cb; border-radius: var(--r-md); }
+[data-theme=dark] .pg-intencoes .intencoes__previa { background: #2a2722; }
+.pg-intencoes .folha { width: 100%; aspect-ratio: 210 / 297; display: flex; flex-direction: column; padding: 9% 8%; font-size: clamp(9px, 1.15vw, 13px); color: #1a1a1a; background: #fff; box-shadow: 0 8px 26px rgba(0, 0, 0, .22); }
+.pg-intencoes .folha p { margin: 0; }
+.pg-intencoes .folha__timbre { display: grid; grid-template-columns: 16% 1fr 16%; align-items: center; padding-bottom: 1.4em; margin-bottom: 2.4em; border-bottom: 3px double; }
+.pg-intencoes .folha__brasao img { display: block; max-width: 100%; max-height: 6em; margin: 0 auto; }
+.pg-intencoes .folha__cabecalho { text-align: center; font-family: var(--serif); }
+.pg-intencoes .folha__diocese { font-size: .95em; letter-spacing: .16em; text-transform: uppercase; }
+.pg-intencoes .folha__paroquia { font-size: 1.75em; font-weight: 700; text-transform: uppercase; line-height: 1.15; }
+.pg-intencoes .folha__cidade { font-size: .95em; }
+.pg-intencoes .folha__titulo { margin-bottom: 2.4em; text-align: center; }
+.pg-intencoes .folha__celebracao { display: inline-block; padding: .5em 1.6em; font-family: var(--serif); font-size: 1.8em; font-weight: 700; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+.pg-intencoes .folha__data { margin-top: 1em !important; text-align: right; font-family: var(--serif); font-style: italic; }
+.pg-intencoes .folha__bloco { margin-bottom: 1.8em; }
+.pg-intencoes .folha__categoria { margin-bottom: .6em !important; font-family: var(--serif); font-weight: 700; font-size: 1.15em; letter-spacing: .08em; text-transform: uppercase; color: #8a0b0b; border-bottom: 1px solid #ddd; }
+.pg-intencoes .folha__nomes { font-family: var(--serif); font-size: 1.25em; line-height: 1.8; text-align: justify; overflow-wrap: anywhere; }
+.pg-intencoes .folha__rodape { margin-top: auto; padding-top: 1.4em; text-align: center; font-size: .8em; letter-spacing: .06em; color: #888; border-top: 1px solid #eee; }
+.pg-intencoes .folha__rodape strong { letter-spacing: .16em; text-transform: uppercase; }
+
+@media (max-width: 1000px) {
+  .pg-intencoes .intencoes { grid-template-columns: minmax(0, 1fr); }
+  .pg-intencoes .intencoes__previa { position: static; max-height: none; }
+  .pg-intencoes .folha { font-size: clamp(7px, 2.2vw, 13px); }
+}
+@media (max-width: 480px) { .pg-intencoes .intencoes__lancar { grid-template-columns: 1fr; grid-template-areas: "cat" "nomes" "obs" "botao"; } }
+
+/* Impressão: só a folha, em A4, sem o cabeçalho e o rodapé do site. */
+@media print {
+  @page { size: A4; margin: 0; }
+  body * { visibility: hidden !important; }
+  .pg-intencoes .folha, .pg-intencoes .folha * { visibility: visible !important; }
+  .pg-intencoes .folha { position: fixed; inset: 0; width: 210mm; height: 297mm; aspect-ratio: auto; padding: 22mm 20mm; font-size: 12pt; box-shadow: none; }
+}

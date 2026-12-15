@@ -1,0 +1,121 @@
+/* Santo Rosário. O original usava um tema próprio (--rs-*); aqui as mesmas peças — herói com
+   o quadro do dia, etapas, calendário semanal, abas, guia com contas — nas cores do site. */
+.pg-rosario { --rs-azul: #2f4f7f; }
+[data-theme=dark] .pg-rosario { --rs-azul: #8fb0e0; }
+
+.pg-rosario .rs-hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 28px; align-items: stretch; padding: 10px 0 30px; border-bottom: 1px solid var(--borda); }
+.pg-rosario .rs-eyebrow { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--liturgica); margin-bottom: 10px; }
+.pg-rosario .rs-hero h1 { margin: 0 0 12px; }
+.pg-rosario .rs-hero-copy > p { font-size: 1.08rem; color: var(--texto-sub); max-width: 60ch; }
+.pg-rosario .rs-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.pg-rosario .rs-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 10px 20px; font: 600 .8rem var(--sans); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; color: #fff; background: var(--liturgica); border: 1px solid var(--liturgica); border-radius: 999px; cursor: pointer; }
+.pg-rosario .rs-btn.secondary { color: var(--liturgica); background: transparent; }
+.pg-rosario .rs-btn:hover { filter: brightness(1.08); }
+.pg-rosario .rs-btn.secondary:hover { color: #fff; background: var(--liturgica); }
+
+.pg-rosario .rs-hoje { display: flex; flex-direction: column; justify-content: center; padding: 24px; color: #fdfbf6; background: linear-gradient(150deg, #1f3a63, #2f4f7f 60%, #3c6296); border-radius: var(--r-lg); box-shadow: var(--ed-sombra-alta); }
+.pg-rosario .rs-hoje__data { margin: 0; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #e9d7a3; }
+.pg-rosario .rs-hoje h2 { margin: 6px 0 6px; color: #fff; font-size: 1.9rem; }
+.pg-rosario .rs-hoje p { margin: 0 0 14px; color: rgba(255, 255, 255, .82); }
+.pg-rosario .rs-hoje label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #e9d7a3; margin-bottom: 6px; }
+.pg-rosario .rs-hoje select { padding: 9px 12px; font: inherit; color: #1a1714; background: #fdfbf6; border: 0; border-radius: var(--r-sm); }
+
+.pg-rosario .rs-nav { position: sticky; top: 74px; z-index: 3; display: flex; gap: 6px; overflow-x: auto; margin: 0 0 10px; padding: 10px 0; background: var(--fundo); border-bottom: 1px solid var(--borda); scrollbar-width: thin; }
+.pg-rosario .rs-nav a { flex: 0 0 auto; padding: 6px 14px; font-size: .78rem; font-weight: 600; text-decoration: none; color: var(--texto-sub); border: 1px solid var(--borda); border-radius: 999px; }
+.pg-rosario .rs-nav a:hover { color: var(--liturgica); border-color: var(--liturgica); }
+
+.pg-rosario .rs-section { padding: 34px 0; border-bottom: 1px solid var(--borda); scroll-margin-top: 140px; }
+.pg-rosario .rs-section .rs-section { padding: 0; border: 0; }
+.pg-rosario .rs-section-head { margin-bottom: 20px; }
+.pg-rosario .rs-section-title { margin: 0 0 8px; }
+.pg-rosario .rs-mark { color: var(--ouro); font-size: .7em; vertical-align: middle; }
+.pg-rosario .rs-lede { margin: 0; max-width: 72ch; color: var(--texto-sub); }
+
+.pg-rosario .rs-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.pg-rosario .rs-card { padding: 22px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-rosario .rs-card h3 { margin-top: 0; }
+.pg-rosario .rs-card ul { margin: 0; padding-left: 1.2rem; line-height: 1.9; }
+.pg-rosario .rs-callout, .pg-rosario .rs-destaque { margin: 14px 0; padding: 14px 18px; background: rgba(var(--ouro-rgb), .1); border-left: 3px solid var(--ouro); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+
+.pg-rosario .rs-step-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; counter-reset: etapa; }
+.pg-rosario .rs-step { position: relative; padding: 18px 18px 18px 56px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); counter-increment: etapa; }
+.pg-rosario .rs-step::before { content: counter(etapa); position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 28px; height: 28px; font-weight: 700; font-size: .85rem; color: #fff; background: var(--liturgica); border-radius: 50%; }
+.pg-rosario .rs-step b { display: block; margin-bottom: 4px; }
+.pg-rosario .rs-step span { font-size: .9rem; color: var(--texto-sub); }
+
+.pg-rosario .rs-semana { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.pg-rosario .rs-semana button { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; text-align: left; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); cursor: pointer; }
+.pg-rosario .rs-semana button b { font-family: var(--serif); font-size: 1.2rem; }
+.pg-rosario .rs-semana button span { font-size: .8rem; color: var(--texto-sub); }
+.pg-rosario .rs-semana button[aria-pressed=true] { border-color: var(--rs-azul); box-shadow: inset 0 0 0 1px var(--rs-azul); }
+
+.pg-rosario .rs-abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.pg-rosario .rs-abas button { padding: 9px 18px; font: 600 .82rem var(--sans); color: var(--texto-sub); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.pg-rosario .rs-abas button[aria-selected=true] { color: #fff; background: var(--rs-azul); border-color: var(--rs-azul); }
+[data-theme=dark] .pg-rosario .rs-abas button[aria-selected=true] { color: #10182a; }
+.pg-rosario .rs-abas button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-rosario .rs-misterios { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.pg-rosario .rs-misterio { display: flex; flex-direction: column; padding: 20px; background: var(--superficie); border: 1px solid var(--borda); border-top: 3px solid var(--rs-azul); border-radius: var(--r-md); }
+.pg-rosario .rs-misterio__numero { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ouro); }
+.pg-rosario .rs-misterio h3 { margin: 6px 0 4px; font-size: 1.3rem; }
+.pg-rosario .rs-misterio__referencia { font-family: var(--serif); font-style: italic; color: var(--rs-azul); }
+.pg-rosario .rs-misterio p { font-size: .92rem; margin: 10px 0 0; }
+.pg-rosario .rs-misterio__fruto { margin-top: auto !important; padding-top: 10px; color: var(--texto-sub); }
+
+.pg-rosario details.rs-prayer { margin-bottom: 10px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-rosario details.rs-prayer summary { padding: 14px 18px; font-family: var(--serif); font-size: 1.18rem; font-weight: 600; cursor: pointer; list-style-position: inside; }
+.pg-rosario details.rs-prayer[open] summary { border-bottom: 1px solid var(--borda); }
+.pg-rosario .rs-prayer-body { padding: 14px 18px; font-family: var(--serif); font-size: 1.12rem; line-height: 1.7; }
+.pg-rosario .rs-prayer-body p { margin: 0 0 .7em; }
+
+.pg-rosario .rs-litany-intro { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; font-size: .92rem; }
+.pg-rosario .rs-litany-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.pg-rosario .rs-litany-group { padding: 18px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-rosario .rs-litany-group h3 { margin: 0 0 10px; font-size: 1.15rem; color: var(--rs-azul); }
+.pg-rosario .rs-litany-group ul { margin: 0; padding: 0; list-style: none; }
+.pg-rosario .rs-litany-group li { padding: 5px 0; border-bottom: 1px dotted var(--borda); font-family: var(--serif); font-size: 1.05rem; }
+.pg-rosario .rs-litany-group li:last-child { border-bottom: 0; }
+.pg-rosario .rs-response { display: block; font-family: var(--sans); font-size: .78rem; font-style: italic; color: var(--rubrica); }
+.pg-rosario .rs-source-list { padding-left: 1.2rem; }
+.pg-rosario .rs-footer-note { font-size: .88rem; color: var(--texto-sub); }
+
+/* Guia */
+.pg-rosario .rs-guia { padding: 24px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); }
+.pg-rosario .rs-guia__opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 20px; }
+.pg-rosario .rs-guia__opcoes > label:not(.rs-guia__marcar) { display: flex; flex-direction: column; gap: 6px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-sub); }
+.pg-rosario .rs-guia__opcoes select, .pg-rosario .rs-guia__opcoes input[type=text] { padding: 10px 12px; font: 400 1rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-rosario .rs-guia__marcar { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; cursor: pointer; }
+.pg-rosario .rs-guia__marcar input { margin-top: 4px; accent-color: var(--liturgica); width: 18px; height: 18px; }
+.pg-rosario .rs-guia__acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.pg-rosario .rs-guia--ativo .rs-guia__acoes { justify-content: space-between; }
+.pg-rosario .rs-guia__nota { margin: 14px 0 0; font-size: .82rem; color: var(--texto-sub); }
+.pg-rosario .rs-guia__progresso { display: flex; align-items: center; gap: 12px; font-size: .78rem; font-weight: 600; color: var(--texto-sub); }
+.pg-rosario .rs-guia__trilho { flex: 1; height: 6px; background: var(--borda); border-radius: 6px; overflow: hidden; }
+.pg-rosario .rs-guia__trilho span { display: block; height: 100%; background: var(--rs-azul); transition: width var(--t); }
+.pg-rosario .rs-guia__palco { margin-top: 18px; padding: 26px 4px 6px; text-align: center; outline: none; }
+.pg-rosario .rs-guia__rubrica { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro); }
+.pg-rosario .rs-guia__palco h3 { margin: 6px 0 16px; font-size: clamp(1.5rem, 4vw, 2.1rem); }
+.pg-rosario .rs-guia__texto { max-width: 62ch; margin: 0 auto; font-family: var(--serif); font-size: 1.25rem; line-height: 1.7; }
+.pg-rosario .rs-guia__palco--ladainha .rs-guia__texto { text-align: left; font-size: 1.05rem; max-height: 55vh; overflow: auto; padding-right: 8px; }
+.pg-rosario .rs-guia__palco--misterio h3, .pg-rosario .rs-guia__palco--capitulo h3 { color: var(--rs-azul); }
+.pg-rosario .rs-guia__dica { margin: 16px auto 0; max-width: 56ch; font-size: .88rem; font-style: italic; color: var(--texto-sub); }
+.pg-rosario .rs-guia__fim { font-family: var(--serif); font-size: 1.2rem; color: var(--liturgica); }
+.pg-rosario .rs-contas { margin-top: 20px; }
+.pg-rosario .rs-contas ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.pg-rosario .rs-contas li { display: grid; place-items: center; width: 34px; height: 34px; font-size: .78rem; font-weight: 700; color: var(--texto-sub); border: 2px solid var(--borda); border-radius: 50%; transition: all var(--t); }
+.pg-rosario .rs-contas li.is-rezada { color: #fff; background: var(--rs-azul); border-color: var(--rs-azul); }
+[data-theme=dark] .pg-rosario .rs-contas li.is-rezada { color: #10182a; }
+
+/* Modo oração: só o guia na tela (como a classe rs-prayer-mode do original). */
+.pg-rosario .rs--modo-oracao > :not(#guia) { display: none; }
+.pg-rosario .rs--modo-oracao #guia { border-bottom: 0; padding-top: 0; }
+
+@media (max-width: 800px) {
+  .pg-rosario .rs-hero { grid-template-columns: minmax(0, 1fr); }
+  .pg-rosario .rs-nav { top: 0; position: static; }
+  .pg-rosario .rs-section { scroll-margin-top: 80px; }
+  .pg-rosario .rs-guia { padding: 18px 14px; }
+  .pg-rosario .rs-guia--ativo .rs-guia__acoes { display: grid; grid-template-columns: 1fr 1fr; }
+  .pg-rosario .rs-guia--ativo .rs-guia__acoes .ed-botao:last-child { grid-column: 1 / -1; grid-row: 1; }
+}
+@media print { .pg-rosario .rs-nav, .pg-rosario #guia, .pg-rosario .rs-hero-actions { display: none; } .pg-rosario details.rs-prayer > :not(summary) { display: block; } }

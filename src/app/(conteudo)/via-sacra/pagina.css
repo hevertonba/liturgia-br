@@ -1,0 +1,76 @@
+/* Via-Sacra: o "missal" do original (imagem à esquerda, texto à direita, rubricas em vermelho)
+   com as cores do site. A paleta da Quaresma (roxo) fica restrita aos detalhes. */
+.pg-via-sacra { --vs-roxo: #5b2a86; }
+[data-theme=dark] .pg-via-sacra { --vs-roxo: #b48ce0; }
+
+.pg-via-sacra .vs { scroll-margin-top: 80px; }
+.pg-via-sacra .vs-barra { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px 18px; padding: 12px 16px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md) var(--r-md) 0 0; }
+.pg-via-sacra .vs-contador { margin: 0; font-size: .82rem; color: var(--texto-sub); white-space: nowrap; }
+.pg-via-sacra .vs-contador strong { color: var(--texto); }
+.pg-via-sacra .vs-pontos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pg-via-sacra .vs-pontos button { display: block; width: 12px; height: 12px; padding: 0; background: var(--borda); border: 0; border-radius: 50%; cursor: pointer; transition: transform var(--t), background var(--t); }
+.pg-via-sacra .vs-pontos button.is-visitada { background: rgba(var(--ouro-rgb), .55); }
+.pg-via-sacra .vs-pontos button[aria-current] { background: var(--vs-roxo); transform: scale(1.35); }
+.pg-via-sacra .vs-pontos button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-via-sacra .vs-relogio { display: flex; align-items: center; gap: 6px; }
+.pg-via-sacra .vs-relogio span { min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; font-size: .9rem; color: var(--texto-sub); }
+.pg-via-sacra .vs-relogio span.is-rodando { color: var(--vs-roxo); }
+.pg-via-sacra .vs-relogio button, .pg-via-sacra .vs-ferramentas button, .pg-via-sacra .vs-dialogo__topo button { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 10px; font: 600 .76rem var(--sans); color: var(--texto); background: transparent; border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.pg-via-sacra .vs-ferramentas { display: flex; gap: 6px; }
+.pg-via-sacra .vs-ferramentas button { display: inline-flex; gap: 6px; align-items: center; }
+.pg-via-sacra .vs-relogio button:hover, .pg-via-sacra .vs-ferramentas button:hover { border-color: var(--vs-roxo); color: var(--vs-roxo); }
+
+.pg-via-sacra .vs-progresso { height: 4px; background: var(--borda); }
+.pg-via-sacra .vs-progresso span { display: block; height: 100%; background: linear-gradient(90deg, var(--vs-roxo), var(--ouro)); transition: width .5s ease; }
+
+.pg-via-sacra .vs-corpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--superficie); border: 1px solid var(--borda); border-top: 0; border-radius: 0 0 var(--r-md) var(--r-md); overflow: hidden; touch-action: pan-y; }
+.pg-via-sacra .vs-imagem { position: relative; margin: 0; min-height: 420px; background: #1a1714; animation: vs-surgir .5s ease both; }
+.pg-via-sacra .vs-imagem img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pg-via-sacra .vs-imagem__vazia { position: absolute; inset: 0; display: grid; place-items: center; font-size: 6rem; color: rgba(201, 168, 76, .4); }
+.pg-via-sacra .vs-imagem figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 22px 20px; font-family: var(--serif); font-size: 1.35rem; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .78)); }
+.pg-via-sacra .vs-imagem figcaption span { display: block; font: 700 .68rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #e9d7a3; }
+
+.pg-via-sacra .vs-texto { padding: 30px 32px; animation: vs-surgir .5s ease both; }
+.pg-via-sacra .vs-texto__rotulo { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--vs-roxo); }
+.pg-via-sacra .vs-texto h2 { margin: 4px 0 18px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.pg-via-sacra .vs-aclamacao { margin: 0 0 18px; padding: 12px 16px; font-family: var(--serif); font-size: 1.08rem; background: rgba(var(--ouro-rgb), .08); border-radius: var(--r-sm); }
+.pg-via-sacra .vs-sigla { font-weight: 700; color: var(--rubrica); }
+.pg-via-sacra .vs-escritura { margin: 0 0 20px; padding: 0 0 0 16px; border-left: 3px solid var(--vs-roxo); }
+.pg-via-sacra .vs-escritura p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.12rem; }
+.pg-via-sacra .vs-escritura cite { display: block; margin-top: 6px; font-size: .82rem; font-style: normal; color: var(--texto-sub); }
+.pg-via-sacra .vs-meditacao p { font-family: var(--serif); font-size: 1.14rem; line-height: 1.75; }
+.pg-via-sacra .vs-oracao { margin: 22px 0; padding: 18px 20px; background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-via-sacra .vs-oracao__rotulo { margin: 0 0 6px; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rubrica); }
+.pg-via-sacra .vs-oracao p:last-child { margin: 0; font-family: var(--serif); font-size: 1.1rem; }
+.pg-via-sacra .vs-instrucao { text-align: center; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ouro); }
+.pg-via-sacra .vs-stabat { margin-top: 18px; padding-top: 16px; text-align: center; font-family: var(--serif); font-size: 1.08rem; border-top: 1px dashed var(--borda); }
+.pg-via-sacra .vs-stabat em { color: var(--texto-sub); }
+
+.pg-via-sacra .vs-navegacao { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+
+.pg-via-sacra .vs-dialogo { width: min(560px, calc(100vw - 24px)); max-height: 86vh; padding: 0; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra-alta); }
+.pg-via-sacra .vs-dialogo::backdrop { background: rgba(10, 8, 6, .6); }
+.pg-via-sacra .vs-dialogo--stabat { width: min(720px, calc(100vw - 24px)); }
+.pg-via-sacra .vs-dialogo__topo { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px; background: var(--superficie); border-bottom: 1px solid var(--borda); }
+.pg-via-sacra .vs-dialogo__topo h2 { margin: 0; font-size: 1.5rem; }
+.pg-via-sacra .vs-dialogo__topo p { margin: 2px 0 0; font-size: .85rem; color: var(--texto-sub); }
+.pg-via-sacra .vs-lista { margin: 0; padding: 8px; list-style: none; }
+.pg-via-sacra .vs-lista button { display: block; width: 100%; padding: 10px 12px; text-align: left; font: inherit; color: var(--texto); background: transparent; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+.pg-via-sacra .vs-lista button span { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--vs-roxo); }
+.pg-via-sacra .vs-lista button:hover, .pg-via-sacra .vs-lista button[aria-current] { background: rgba(var(--ouro-rgb), .1); }
+.pg-via-sacra .vs-estrofes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; padding: 18px 20px 24px; }
+.pg-via-sacra .vs-estrofe { font-family: var(--serif); font-size: 1.02rem; }
+.pg-via-sacra .vs-estrofe strong { display: block; font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; color: var(--rubrica); }
+.pg-via-sacra .vs-estrofe p { margin: 4px 0 0; }
+.pg-via-sacra .vs-estrofe em { color: var(--texto-sub); }
+
+@keyframes vs-surgir { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .pg-via-sacra .vs-imagem, .pg-via-sacra .vs-texto { animation: none; } }
+@media (max-width: 860px) {
+  .pg-via-sacra .vs-barra { grid-template-columns: 1fr auto; }
+  .pg-via-sacra .vs-pontos { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+  .pg-via-sacra .vs-ferramentas { grid-column: 1 / -1; justify-content: center; }
+  .pg-via-sacra .vs-corpo { grid-template-columns: minmax(0, 1fr); }
+  .pg-via-sacra .vs-imagem { min-height: 0; aspect-ratio: 4 / 3; }
+  .pg-via-sacra .vs-texto { padding: 22px 18px; }
+}

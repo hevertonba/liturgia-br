@@ -1,0 +1,86 @@
+/* Bíblia: ferramentas no topo, leitor central com tipografia ajustável, painel de favoritos. */
+.pg-biblia .ed-lead kbd { padding: 1px 6px; font: 600 .78em var(--sans); background: var(--superficie); border: 1px solid var(--borda); border-bottom-width: 2px; border-radius: 4px; }
+.pg-biblia .bb-ferramentas { display: grid; gap: 12px; margin-bottom: 20px; padding: 16px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-biblia .bb-busca__modos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pg-biblia .bb-busca__modos button { padding: 5px 14px; font: 600 .76rem var(--sans); color: var(--texto-sub); background: transparent; border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.pg-biblia .bb-busca__modos button[aria-checked=true] { color: #fff; background: var(--liturgica); border-color: var(--liturgica); }
+.pg-biblia .bb-busca__linha { display: flex; gap: 8px; }
+.pg-biblia .bb-busca__linha input { flex: 1; min-width: 0; }
+.pg-biblia .bb input[type=search], .pg-biblia .bb select { padding: 10px 12px; font: 400 1rem var(--sans); color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-biblia .bb input:focus-visible, .pg-biblia .bb select:focus-visible, .pg-biblia .bb button:focus-visible { outline: 2px solid var(--liturgica); outline-offset: 1px; }
+.pg-biblia .bb-navegacao { display: grid; grid-template-columns: 2fr 1.2fr 1fr auto auto auto; gap: 8px; }
+.pg-biblia .bb-icone { width: 42px; height: 42px; color: var(--texto-sub); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); cursor: pointer; }
+.pg-biblia .bb-icone:hover, .pg-biblia .bb-icone[aria-pressed=true] { color: var(--liturgica); border-color: var(--liturgica); }
+
+.pg-biblia .bb-leitor { scroll-margin-top: 90px; padding: 24px clamp(16px, 4vw, 48px) 30px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-biblia .bb-leitor__barra { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--borda); }
+.pg-biblia .bb-leitor__barra p { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-sub); }
+.pg-biblia .bb-leitor__acoes { display: flex; gap: 4px; }
+.pg-biblia .bb-leitor__acoes button { min-width: 36px; height: 36px; padding: 0 8px; font: 700 .85rem var(--sans); color: var(--texto-sub); background: transparent; border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.pg-biblia .bb-leitor__acoes button:hover, .pg-biblia .bb-leitor__acoes button[aria-pressed=true] { color: var(--liturgica); border-color: var(--liturgica); }
+.pg-biblia .bb-capitulo { margin: 26px 0 18px; text-align: center; }
+.pg-biblia .bb-capitulo__livro { margin: 0; font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--liturgica); }
+.pg-biblia .bb-capitulo h2 { margin: 4px 0; font-size: 2.2rem; }
+.pg-biblia .bb-capitulo__traducao { margin: 0; font-family: var(--serif); font-style: italic; color: var(--ouro); }
+.pg-biblia .bb-versiculos { max-width: var(--leitor-largura, 820px); margin: 0 auto; font-family: var(--serif); font-size: var(--leitor-fonte, 19px); line-height: var(--leitor-linha, 1.9); }
+.pg-biblia .bb-v { position: relative; margin: 0; padding: 2px 100px 2px 6px; border-radius: var(--r-sm); scroll-margin: 120px; transition: background var(--t); }
+.pg-biblia .bb-v__n { margin-right: 2px; font: 700 .58em var(--sans); color: var(--liturgica); }
+.pg-biblia .bb-v.is-destaque { background: rgba(var(--liturgica-rgb), .1); }
+.pg-biblia .bb-v.is-favorito .bb-v__n { color: var(--rubrica); }
+.pg-biblia .bb-v.is-falando { background: rgba(var(--ouro-rgb), .18); }
+.pg-biblia .bb-v__acoes { position: absolute; top: 4px; right: 4px; display: inline-flex; gap: 2px; opacity: 0; transition: opacity var(--t); }
+.pg-biblia .bb-v:hover .bb-v__acoes, .pg-biblia .bb-v:focus-within .bb-v__acoes, .pg-biblia .bb-v.is-destaque .bb-v__acoes { opacity: 1; }
+.pg-biblia .bb-v__acoes button { width: 28px; height: 28px; font-size: .8rem; color: var(--texto-sub); background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+.pg-biblia .bb-v__acoes button:hover { color: var(--liturgica); background: rgba(var(--liturgica-rgb), .08); }
+.pg-biblia .bb-v__acoes button[aria-pressed=true] { color: var(--rubrica); }
+.pg-biblia .bb-paginas { display: flex; justify-content: space-between; gap: 10px; max-width: var(--leitor-largura, 820px); margin: 28px auto 0; }
+
+.pg-biblia .bb-resultados__topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--borda); }
+.pg-biblia .bb-resultados__topo h2 { margin: 0; }
+.pg-biblia .bb-resultados__topo p { margin: 2px 0 0; color: var(--texto-sub); }
+.pg-biblia .bb-resultados__total { font-weight: 700; color: var(--liturgica) !important; }
+.pg-biblia .bb-resultados__aviso { font-size: .86rem; color: var(--texto-sub); }
+.pg-biblia .bb-resultados ol { margin: 12px 0 20px; padding: 0; list-style: none; }
+.pg-biblia .bb-resultados li button { display: block; width: 100%; padding: 12px 10px; text-align: left; font: inherit; font-family: var(--serif); font-size: 1.06rem; color: var(--texto); background: transparent; border: 0; border-bottom: 1px solid var(--borda); cursor: pointer; }
+.pg-biblia .bb-resultados li button:hover { background: rgba(var(--liturgica-rgb), .05); }
+.pg-biblia .bb-resultados__ref { display: block; font: 700 .72rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--liturgica); }
+.pg-biblia .bb-resultados mark { padding: 0 2px; color: inherit; background: rgba(var(--ouro-rgb), .3); border-radius: 3px; }
+
+.pg-biblia .bb-painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
+.pg-biblia .bb-painel section { padding: 18px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-biblia .bb-painel h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.pg-biblia .bb-painel p { margin: 0; font-size: .88rem; color: var(--texto-sub); }
+.pg-biblia .bb-painel ul { margin: 0; padding: 0; list-style: none; max-height: 320px; overflow: auto; }
+.pg-biblia .bb-painel__item { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 8px; text-align: left; font: inherit; color: var(--texto); background: transparent; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+.pg-biblia .bb-painel__item:hover { background: rgba(var(--liturgica-rgb), .06); }
+.pg-biblia .bb-painel__item i { margin-top: 4px; color: var(--rubrica); }
+.pg-biblia .bb-painel__item span { display: flex; flex-direction: column; }
+.pg-biblia .bb-painel__item small { color: var(--texto-sub); font-family: var(--serif); font-size: .95rem; }
+
+.pg-biblia .bb-estado { padding: 40px 10px; text-align: center; color: var(--texto-sub); }
+.pg-biblia .bb-ajustes { width: min(420px, calc(100vw - 24px)); padding: 22px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra-alta); }
+.pg-biblia .bb-ajustes::backdrop { background: rgba(10, 8, 6, .55); }
+.pg-biblia .bb-ajustes h2 { margin: 0 0 14px; font-size: 1.4rem; }
+.pg-biblia .bb-ajustes label { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 14px; font-size: .88rem; font-weight: 600; }
+.pg-biblia .bb-ajustes input { grid-column: 1 / -1; accent-color: var(--liturgica); }
+.pg-biblia .bb-ajustes output { color: var(--liturgica); }
+.pg-biblia .bb-ajustes__acoes { display: flex; justify-content: flex-end; gap: 8px; }
+.pg-biblia .bb-aviso { position: fixed; left: 50%; bottom: 76px; z-index: 50; margin: 0; padding: 10px 18px; font-size: .9rem; color: #fff; background: #1d1b17; border-radius: 999px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: all var(--t); }
+.pg-biblia .bb-aviso[data-visivel] { transform: translate(-50%, 0); opacity: 1; }
+.pg-biblia .bb-celular { display: none; }
+
+/* Modo foco: só o texto. */
+.pg-biblia .bb--foco .bb-painel { display: none; }
+.pg-biblia .bb--foco .bb-busca { display: none; }
+.pg-biblia .bb--foco .bb-leitor { border: 0; box-shadow: none; background: transparent; }
+
+@media (max-width: 760px) {
+  .pg-biblia .bb-navegacao { grid-template-columns: 1fr 1fr 1fr; }
+  .pg-biblia .bb-navegacao select:first-of-type { grid-column: 1 / -1; }
+  .pg-biblia .bb-busca__linha .ed-botao { padding: 10px 14px; }
+  .pg-biblia .bb-busca__rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pg-biblia .bb-v { padding-right: 6px; }
+  .pg-biblia .bb-v__acoes { position: static; opacity: 1; margin-left: 4px; vertical-align: middle; }
+  .pg-biblia .bb-celular { position: sticky; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; margin: 16px -4px 0; background: var(--borda); border: 1px solid var(--borda); border-radius: var(--r-md) var(--r-md) 0 0; overflow: hidden; }
+  .pg-biblia .bb-celular button { padding: 14px 6px; font: 600 .86rem var(--sans); color: var(--texto); background: var(--superficie); border: 0; }
+}

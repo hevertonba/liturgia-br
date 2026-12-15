@@ -124,6 +124,98 @@ const LIVROS_TROCAS = { "https://www.pnslourdes.com.br/download/missal_romano.pd
 const LIVROS_QUEBRADOS = ["https://paroquiadebarcelos.org/conteudos/downloads/ritual_da_celebracao_do_matrimonio.pdf"];
 
 export const PAGINAS = {
+  "musica-sacra_01557338060": {
+    lote: 4,
+    raiz: "div.lm-wrap",
+    // Os 11 painéis do Blogger (mostrados por JS com [hidden]) viram <Painel>, abertos pelo endereço (#afinador…).
+    // Ferramentas (microfone, tons, abcjs, pauta clicável) e desenhos SVG viram componentes de ./MusicaSacra.
+    componentes: [
+      ["section.lm-home", (no, api) => api.filhos().then((f) => `<Inicio>\n${f}\n</Inicio>`)],
+      ["section.lm-panel", (no, api) => api.filhos().then((f) => `<Painel id=${JSON.stringify(no.attribs["data-page"])}>\n${f}\n</Painel>`)],
+      ["div.lm-hero-acts", () => "<AcoesDoHeroi />"],
+      [
+        "div.lm-home-grid",
+        (no, api) => {
+          const itens = no.children
+            .filter((c) => c.type === "tag" && c.name === "button")
+            .map((b) => {
+              const achar = (n, t) => (n.name === t ? n : (n.children || []).filter((c) => c.type === "tag").map((c) => achar(c, t)).find(Boolean));
+              const icone = (b.children || []).find((c) => c.type === "tag" && c.attribs.class === "lm-icon");
+              return { id: b.attribs["data-panel"], icone: api.texto(icone), titulo: api.texto(achar(b, "strong")), resumo: api.texto(achar(b, "small")) };
+            });
+          return `<MenuDeEstudos itens={${JSON.stringify(itens)}} />`;
+        },
+      ],
+      [
+        "div.lm-tool-body",
+        (no) => {
+          let s = no;
+          while (s && !(s.attribs && s.attribs["data-page"])) s = s.parent;
+          const pagina = s?.attribs["data-page"];
+          if (pagina === "afinador") return "<Afinador />";
+          if (pagina === "partitura") return "<LaboratorioDePartitura />";
+          if (pagina === "transcritor") return "<Transcritor />";
+          throw new Error("lm-tool-body inesperado: " + pagina);
+        },
+      ],
+      [
+        "div.lm-exercise",
+        (no, api) => {
+          const achar = (n, t) => (n.name === t ? n : (n.children || []).filter((c) => c.type === "tag").map((c) => achar(c, t)).find(Boolean));
+          const notas = achar(no, "button").attribs["data-notes"];
+          return `<Exercicio titulo=${JSON.stringify(api.texto(achar(no, "b")))} notas={[${notas}]}>${api.texto(achar(no, "small"))}</Exercicio>`;
+        },
+      ],
+      ["div.lm-svg-wrap", (no) => (/gregoriana/.test(no.attribs["aria-label"]) ? "<PautaGregoriana />" : "<MapaDasNotas />")],
+      ["div.lm-range-grid", () => "<ExtensaoVocal />"],
+      ["p#lmVoiceRangeResult", () => ""],
+      ["select#lmVoicePart", () => "<LinhaDeEstudo />"],
+      ["div#lmVoiceTip", () => ""],
+    ].map(([seletor, jsx]) => ({
+      seletor,
+      jsx: (no, api) => {
+        api.importar(
+          'import { AcoesDoHeroi, Afinador, Exercicio, ExtensaoVocal, Inicio, LaboratorioDePartitura, LinhaDeEstudo, MapaDasNotas, MenuDeEstudos, Painel, PautaGregoriana, Transcritor } from "./MusicaSacra";',
+        );
+        return jsx(no, api);
+      },
+    })),
+    ajustar: (s) =>
+      s
+        .replace(/\n *<label htmlFor="lmVoicePart"><strong>Minha linha de estudo<\/strong><\/label>/, "")
+        .replace(/ tabIndex="-1"/g, ""),
+  },
+  rosario: {
+    lote: 4,
+    raiz: "div.rs-shell",
+    // A barra própria (A−/A+/tema) duplicava as ferramentas do cabeçalho do site.
+    remover: ["header.rs-masthead"],
+    componentes: [
+      ...[
+        ["aside.rs-today", "<MisteriosDoDia />"],
+        ["div#rsSchedule", "<CalendarioSemanal />"],
+        ["div.rs-tablist", "<CoroasDeMisterios />"],
+        ["div#rsMysteryDays", ""],
+        ["div#panel-mysteries", ""],
+        ["div.rs-guide-shell", "<GuiaRosario />"],
+      ].map(([seletor, jsx]) => ({
+        seletor,
+        jsx: (no, api) => {
+          if (jsx) api.importar('import { CalendarioSemanal, CoroasDeMisterios, GuiaRosario, MisteriosDoDia } from "./Rosario";');
+          return jsx;
+        },
+      })),
+    ],
+    ajustar: (s) =>
+      s
+        // ids sem acento (os links do índice e do herói apontam para eles)
+        .replace(/mistérios"/g, 'misterios"')
+        .replace(/"#orações"|id="orações"/g, (m) => m.replace("orações", "oracoes"))
+        .replace(/<span className="rs-mark">/g, '<span className="rs-mark" aria-hidden="true">')
+        .replace(/\*Rosarium Virginis Mariae\*/g, "<em>Rosarium Virginis Mariae</em>")
+        .replace(/(<a className="rs-btn secondary" href="#misterios">Conhecer os mistérios<\/a>)/, (m) => m + '\n<Compartilhar titulo="Santo Rosário · Liturgia.br" texto="Roteiro completo para rezar o terço ou o Santo Rosário." className="rs-btn secondary" />')
+        .replace(/^(import [^\n]*\n)/, (m) => m + 'import { Compartilhar } from "@/components/editorial/Compartilhar";\n'),
+  },
   "sobre-nos": { lote: 1, documento: true, removerTitulo: true },
   "politica-de-privacidade": { lote: 1, documento: true, removerTitulo: true },
   "termos-e-condicoes-gerais-de-uso": { lote: 1, documento: true, removerTitulo: true },

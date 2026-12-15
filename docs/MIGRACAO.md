@@ -238,6 +238,46 @@ nenhum HTML é injetado e nenhum script antigo é executado.
   clique, teclado e `#hash`; glossário; guia da Lectio; leitor de PDF com Esc; assistente da Confissão até
   "destruir"; ficha dos Símbolos com setas), tema escuro, `eslint`, `tsc` e `next build` (todas estáticas).
 
+### Lote 4 (concluído)
+
+Sete páginas interativas. Cada script do Blogger virou componente React; nada é injetado com `innerHTML`, e os
+serviços externos são consultados direto pelo navegador, só onde já eram no original.
+
+| Página | Script original | Agora |
+| --- | --- | --- |
+| `/oracoes` | filtro com `innerHTML`, menu lateral, latim recolhido | dados em `oracoes.ts` (gerado por `scripts/migracao/oracoes.mjs`); `ListaOracoes.tsx` com busca sem acentos |
+| `/rosario` | mistérios do dia, abas, guia de contas, tema próprio | `Rosario.tsx` (contexto do dia, abas WAI-ARIA, guia com 10 contas); dados e roteiro em `dados.ts`/`roteiro.ts` |
+| `/via-sacra` | carrossel de 16 etapas, cronômetro, Stabat Mater | `ViaSacra.tsx`: etapa no `#hash`, setas e gesto, cronômetro, `<dialog>` do índice e do Stabat |
+| `/intencoes-da-missa` | formulário que montava a folha com `innerHTML` | `Intencoes.tsx`: timbre e nomes no `localStorage`, prévia A4 e impressão por CSS |
+| `/liturgia-das-horas` | `fetch` + `replace()` + `innerHTML` | `OracaoDasHoras.tsx`: Hora escolhida pelo relógio a cada minuto, texto formatado em elementos React |
+| `/biblia` | ~60 funções, HTML montado em texto | `Biblia.tsx`: busca por referência e palavra, favoritos, leitura em voz alta, ajustes, `?livro=&capitulo=&versiculo=` |
+| `/musica-sacra` | painéis por `[hidden]`, Web Audio, abcjs por CDN, SVG com `createElementNS` | `MusicaSacra.tsx`: painéis no `#hash`, afinador, vocalizes, pauta clicável; `abcjs` do npm, carregado só no laboratório |
+
+- **Liturgia das Horas — fonte fora do ar.** A página lê `hevertonba.github.io/liturgia-api/liturgia_hoje.json`, que
+  responde 404 (já quebrado no Blogger). No repositório `liturgia-api`, o `scraper.js` gera esse arquivo, mas o
+  workflow só faz `git add` de `liturgia_cnbb.json` e `vaticano_dados.json`, e a última execução falhou. A página
+  mostra "O texto de hoje ainda não está disponível" até o arquivo voltar a ser publicado; aceita tanto
+  `hora_media` quanto `terca`/`sexta`/`nona`.
+- **Bíblia — direitos do texto.** O texto (tradução Ave Maria) continua vindo do JSON publicado em
+  `hevertonba.github.io/biblia-scraper`, baixado pelo navegador (6,6 MB, uma vez). Não foi copiado para este
+  repositório nem gerado como páginas estáticas: a tradução tem direitos reservados e isso precisa de autorização.
+  As abreviações (Jo, 1Cor, Eclo...) foram refeitas; as do original usavam algarismos que não casavam com os nomes
+  ("I Samuel") do arquivo. "Jo" agora é João; Jó exige o acento.
+- **Intenções da Missa — segurança.** O original inseria os nomes digitados com `innerHTML` (um nome como
+  `<img onerror=...>` executava código). Agora todo texto é texto. Endereços de brasão só aceitam `http(s)`. O
+  brasão padrão (Flaticon, sem licença clara) foi trocado pelo brasão da Santa Sé do Wikimedia Commons.
+- **Música Sacra.** O transcritor QuickStave (iframe de terceiro) só é carregado quando o leitor clica; o link em
+  nova aba continua. O áudio do microfone é processado só no navegador, como antes. A pauta clicável ganhou uso
+  pelo teclado (↑/↓ e Enter). A extensão vocal mostra nomes das notas (o original mostrava números MIDI).
+- **Rosário.** A barra própria (A−/A+/tema) foi retirada: o cabeçalho do site já tem essas funções.
+- **Orações.** As seções seguem as categorias do menu lateral do original (8 seções, 30 orações e 6 jaculatórias).
+- **Via-Sacra.** As 15 imagens vêm de `porciunculaniteroi` (terceiro): funcionam, mas valem a mesma ressalva das
+  outras imagens externas. Se uma falhar, aparece uma cruz no lugar.
+- Verificado: as 7 rotas a 375 px (sem rolagem horizontal, um `<h1>` cada), busca e atalhos da Bíblia, endereço
+  `?livro=Jo&capitulo=3&versiculo=16`, favoritos e última leitura gravados no navegador; guia do Rosário até as dez
+  contas; Via-Sacra por teclado e `#hash`; Intenções com nomes salvos após recarregar; laboratório de partitura
+  desenhando, tocando e parando; `eslint`, `tsc` e `next build` (todas estáticas).
+
 ### Pendências conhecidas
 
 - O Ordinário publicado no Blogger termina na preparação das oferendas: não há páginas para o Rito da Comunhão nem
@@ -255,4 +295,6 @@ nenhum HTML é injetado e nenhum script antigo é executado.
 - Imagens de terceiros também no lote 3: mitra e anel do Episcopado (`encrypted-tbn0`), báculo e cruz (`tcdn`), a
   roda do Ano Litúrgico (`wixstatic`), a foto do Papa (`pucsp`), a do Missal (`boanovacj`).
 - O texto de Símbolos Litúrgicos teve os acentos restaurados automaticamente e precisa de uma leitura de revisão.
+- A Liturgia das Horas depende do arquivo `liturgia_hoje.json` do repositório `liturgia-api`, que não está sendo
+  publicado (ver Lote 4).
 - O deploy `liturgia-br.vercel.app` responde `DEPLOYMENT_NOT_FOUND`. É preciso verificar o projeto na Vercel.
