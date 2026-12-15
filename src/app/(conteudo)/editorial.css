@@ -259,4 +259,8 @@
 .ed .ed-botao:disabled { opacity: .45; cursor: not-allowed; }
 .ed .ed-botao--secundario { color: var(--liturgica); background: transparent; }
 .ed .ed-botao--secundario:hover:not(:disabled) { color: #fff; background: var(--liturgica); }
+[data-theme=dark] .ed .ed-botao--secundario:not(:hover) { color: #8fd294; border-color: #8fd294; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* O reset global (*{margin:0}) tira a margem automática que centraliza as janelas <dialog> modais. */
+dialog:modal { margin: auto; }

@@ -1,0 +1,25 @@
+/* Santo do Dia: seletor de data e cartões dos santos. */
+.pg-santo .sd-painel { max-width: 860px; margin: 0 auto; padding: clamp(18px, 4vw, 34px); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra); }
+.pg-santo .sd-painel > h2 { margin: 4px 0 16px; }
+.pg-santo .sd-datas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.pg-santo .sd-datas label { display: grid; gap: 4px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--texto-sub); }
+.pg-santo .sd-datas input { padding: 9px 12px; font: 400 1rem var(--sans); color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); color-scheme: light dark; }
+.pg-santo .sd-escolhida { min-height: 1.5em; margin: 12px 0 18px; color: var(--texto-sub); }
+.pg-santo .sd-resultado { display: grid; gap: 18px; }
+.pg-santo .sd-santo { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; align-items: start; padding-top: 18px; border-top: 1px solid var(--borda); }
+.pg-santo .sd-santo:first-child { padding-top: 0; border-top: 0; }
+.pg-santo .sd-santo:not(:has(img:not([hidden]))) { grid-template-columns: 1fr; }
+.pg-santo .sd-santo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); }
+.pg-santo .sd-santo h3 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.2; color: var(--liturgica); }
+.pg-santo .sd-santo p { margin: 0 0 10px; font-family: var(--serif); font-size: 1.12rem; line-height: 1.65; }
+.pg-santo .sd-leia, .pg-santo .sd-fonte a { color: var(--liturgica); text-underline-offset: 3px; }
+.pg-santo .sd-estado { padding: 26px 0; text-align: center; color: var(--texto-sub); }
+.pg-santo .sd-oficial { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 16px; background: rgba(var(--ouro-rgb), .08); border-left: 4px solid var(--ouro); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.pg-santo .sd-oficial p { margin: 0; }
+.pg-santo .sd-fonte { margin: 16px 0 0; font-size: .82rem; color: var(--texto-sub); }
+[data-theme=dark] .pg-santo .sd-santo h3 { color: #8fd294; }
+@media (max-width: 640px) {
+  .pg-santo .sd-santo { grid-template-columns: 1fr; }
+  .pg-santo .sd-datas label { flex: 1 1 100%; }
+  .pg-santo .sd-datas .ed-botao { flex: 1 1 auto; }
+}

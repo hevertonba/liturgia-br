@@ -278,6 +278,52 @@ serviços externos são consultados direto pelo navegador, só onde já eram no 
   contas; Via-Sacra por teclado e `#hash`; Intenções com nomes salvos após recarregar; laboratório de partitura
   desenhando, tocando e parando; `eslint`, `tsc` e `next build` (todas estáticas).
 
+### Lote 5 (três de quatro páginas)
+
+O navegador não carrega mais o SDK do Firebase nessas páginas: o servidor do site fala com o banco pela API REST
+(`src/lib/firebase-rest.ts`, só no servidor). O endereço do banco pode ser trocado por `FIREBASE_DATABASE_URL`; com
+`FIREBASE_DATABASE_AUTH` (segredo ou token, só no servidor), as regras do Firebase podem passar a negar escrita pública.
+
+- **Santo do Dia** (`/santo-do-dia`): a ponte em Google Apps Script (iframe) foi trocada por uma rota do site
+  (`/api/santo-do-dia/MM-DD`) que lê a página oficial do Vatican News, extrai nome, resumo, imagem (750 px) e link, e
+  guarda em cache por um dia. Seletor de data, dia anterior/seguinte, `?data=AAAA-MM-DD`, crédito à fonte.
+- **Vela Virtual** (`/vela-virtual`): mesmo nó do banco (`velas_v4_final`), então as velas antigas continuam.
+  `GET /api/velas` (últimas 100) e `POST /api/velas` com validação: campos obrigatórios, limites do original
+  (60/60/2/500), UF da lista, sem links, sem caracteres de controle, só da própria origem, campo-armadilha para robôs.
+  Atualiza a cada 30 s com a aba visível (o original ouvia o banco em tempo real). Chama animada, busca, janela de
+  detalhes, formulário em `<dialog>`, aviso "Sua prece foi elevada ao altar.", selo do tempo litúrgico.
+  Não foi gravada nenhuma vela de teste no banco de produção: só os caminhos de rejeição foram testados.
+- **Músicas para Missa** (`/musicas-para-missa`): catálogo e agenda lidos no servidor (`src/lib/musicas.ts`, cache de
+  1 minuto), só músicas publicadas e só campos públicos (sem ids nem e-mails de quem editou). Mantidos: abertura com a
+  celebração de hoje, atalhos (partes fixas, tempos, solenidades), agenda com calendário navegável por teclado, cantos
+  e Liturgia da Palavra de cada dia (mesma API pública, `liturgia.up.railway.app`), próximas celebrações, busca sem
+  acento e por voz, filtros, grade/lista, vistos recentemente, favoritos e repertório no aparelho, cópia e impressão do
+  repertório (com ou sem letras), janela da música com letra/cifra/cifra melódica, transposição, tamanho do texto,
+  vídeo do YouTube só ao clicar (nocookie), links `?musica=` e `?data=`. A cor de destaque segue a cor litúrgica do dia.
+  **Não migrado: o painel administrativo** (login Firebase Auth, cadastro de músicas e agendas, backup). Ele continua
+  funcionando na página do Blogger, que grava no mesmo banco; as mudanças aparecem aqui em até 1 minuto.
+- Corrigido para o site todo: o reset global (`*{margin:0}`) descentralizava as janelas `<dialog>` (leitor de
+  documentos, Símbolos, Via-Sacra). `dialog:modal { margin: auto }` em `editorial.css`.
+- **Comunidade (`/chat`): não migrada, por segurança.** No sistema atual a senha de cada perfil fica gravada em texto
+  puro em `lbr_perfis_v5/<id>/senha`, e esse nó tem leitura pública (verificado em 15/12/2026, só pela contagem:
+  1 perfil, de administrador, com senha legível). O papel de administrador é um campo do perfil que o próprio navegador
+  grava, e a "sessão" é o perfil copiado no `localStorage`; qualquer visitante pode se tornar administrador, apagar
+  mensagens ou banir pessoas. Reproduzir isso no site novo seria levar o problema adiante. Ver decisões abaixo.
+- Verificado: as três páginas a 375 px (sem rolagem horizontal, um `<h1>`), tema escuro, janelas centralizadas;
+  `tsc`, `eslint` e `next build` (Músicas para Missa estática com revalidação de 1 minuto); em produção:
+  `/api/santo-do-dia/02-29` devolve os dois santos, `/api/velas` responde 200 e recusa origem externa (403), links
+  (422) e corpo inválido (400).
+
+### Decisões que dependem do dono do projeto
+
+1. **Senha exposta da Comunidade:** trocar essa senha onde quer que ela também seja usada e apagar o campo `senha` de
+   `lbr_perfis_v5` no console do Firebase. Isso vale já, independentemente da migração.
+2. **Regras do Firebase:** negar leitura pública de `lbr_perfis_v5` e escrita pública em geral; se a Vela Virtual
+   passar a gravar só pelo servidor, configurar `FIREBASE_DATABASE_AUTH` na Vercel.
+3. **Futuro da Comunidade:** (a) encerrar; (b) refazer com login de verdade (Firebase Auth) e moderação no servidor;
+   (c) trocar por um canal externo (grupo de WhatsApp/Telegram).
+4. **Painel das Músicas:** manter no Blogger por enquanto ou migrar para uma área protegida do site novo.
+
 ### Pendências conhecidas
 
 - O Ordinário publicado no Blogger termina na preparação das oferendas: não há páginas para o Rito da Comunhão nem

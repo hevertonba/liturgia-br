@@ -1,0 +1,227 @@
+/* Músicas para Missa: catálogo, agenda com calendário e repertório pessoal.
+   A cor de destaque (--mm-cor) acompanha a cor litúrgica do dia escolhido. */
+.pg-musicas .mm { --mm-cor: var(--liturgica); --mm-cor-rgb: var(--liturgica-rgb); }
+.pg-musicas .mm[data-cor=roxo] { --mm-cor: #6a3d8f; --mm-cor-rgb: 106, 61, 143; }
+.pg-musicas .mm[data-cor=vermelho] { --mm-cor: #a52a2a; --mm-cor-rgb: 165, 42, 42; }
+.pg-musicas .mm[data-cor=rosa] { --mm-cor: #b04a7a; --mm-cor-rgb: 176, 74, 122; }
+.pg-musicas .mm[data-cor=branco] { --mm-cor: #9a7434; --mm-cor-rgb: 154, 116, 52; }
+.pg-musicas .mm[data-cor=azul] { --mm-cor: #2f5f9e; --mm-cor-rgb: 47, 95, 158; }
+[data-theme=dark] .pg-musicas .mm { --mm-cor: #8fd294; --mm-cor-rgb: 143, 210, 148; }
+[data-theme=dark] .pg-musicas .mm[data-cor=roxo] { --mm-cor: #c4a3e0; --mm-cor-rgb: 196, 163, 224; }
+[data-theme=dark] .pg-musicas .mm[data-cor=vermelho] { --mm-cor: #f0a0a0; --mm-cor-rgb: 240, 160, 160; }
+[data-theme=dark] .pg-musicas .mm[data-cor=rosa] { --mm-cor: #f0a8c8; --mm-cor-rgb: 240, 168, 200; }
+[data-theme=dark] .pg-musicas .mm[data-cor=branco] { --mm-cor: #e0c27f; --mm-cor-rgb: 224, 194, 127; }
+[data-theme=dark] .pg-musicas .mm[data-cor=azul] { --mm-cor: #9cc0ee; --mm-cor-rgb: 156, 192, 238; }
+
+.pg-musicas :is(.mm-vazio, .mm-carregando) { padding: 26px 16px; text-align: center; color: var(--texto-sub); background: var(--superficie); border: 1px dashed var(--borda); border-radius: var(--r-md); }
+.pg-musicas .mm-vazio strong { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 1.2rem; color: var(--texto); }
+.pg-musicas .mm-vazio .mm-botao { margin-top: 12px; }
+.pg-musicas .mm-sub { margin: 0 0 12px; color: var(--texto-sub); }
+.pg-musicas .mm-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* botões próprios (pequenos) */
+.pg-musicas .mm-botao { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; font: 600 .82rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; transition: border-color var(--t), color var(--t); }
+.pg-musicas .mm-botao:hover, .pg-musicas .mm-botao[data-ativo] { color: var(--mm-cor); border-color: var(--mm-cor); }
+.pg-musicas .mm-botao--perigo:hover { color: var(--rubrica); border-color: var(--rubrica); }
+.pg-musicas .mm-mini { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; font-size: 1rem; color: var(--texto-sub); background: var(--superficie); border: 1px solid var(--borda); border-radius: 50%; cursor: pointer; }
+.pg-musicas .mm-mini:hover { color: var(--mm-cor); border-color: var(--mm-cor); }
+.pg-musicas .mm-mini[data-ativo] { color: #fff; background: var(--mm-cor); border-color: var(--mm-cor); }
+[data-theme=dark] .pg-musicas .mm-mini[data-ativo] { color: #10140f; }
+.pg-musicas :is(.mm-botao, .mm-mini, .mm-grupo button, .mm-abas button, .mm-chips button):focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-musicas .mm-grupo { display: inline-flex; align-items: center; overflow: hidden; background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+.pg-musicas .mm-grupo button { min-width: 38px; min-height: 34px; padding: 4px 12px; font: 600 .82rem var(--sans); color: var(--texto-sub); background: none; border: 0; cursor: pointer; }
+.pg-musicas .mm-grupo button[aria-pressed=true] { color: var(--mm-cor); background: rgba(var(--mm-cor-rgb), .1); }
+.pg-musicas .mm-grupo span { min-width: 48px; font-size: .8rem; text-align: center; color: var(--texto-sub); }
+.pg-musicas .mm-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.pg-musicas .mm-etiqueta { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; font: 600 .68rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mm-cor); background: rgba(var(--mm-cor-rgb), .09); border-radius: 999px; }
+
+/* pontinho de cor litúrgica */
+.pg-musicas [data-cor] > i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #2e7d32; border: 1px solid rgba(0, 0, 0, .15); }
+.pg-musicas [data-cor=roxo] > i { background: #6a3d8f; }
+.pg-musicas [data-cor=vermelho] > i { background: #a52a2a; }
+.pg-musicas [data-cor=rosa] > i { background: #d27aa2; }
+.pg-musicas [data-cor=branco] > i { background: #fff; }
+.pg-musicas [data-cor=azul] > i { background: #2f5f9e; }
+
+/* abertura */
+.pg-musicas .mm-abertura { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-bottom: 22px; }
+.pg-musicas .mm-abertura .ed-lead { margin-top: 0; }
+.pg-musicas .mm-busca-grande { display: flex; gap: 8px; margin-top: 16px; }
+.pg-musicas .mm-busca-grande input { flex: 1; min-width: 0; padding: 12px 18px; font: 400 1rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+.pg-musicas :is(.mm-busca-grande input, .mm-filtros input, .mm-filtros select):focus-visible { outline: 2px solid var(--mm-cor); outline-offset: 1px; }
+.pg-musicas .mm-hoje { padding: 20px 22px; background: var(--superficie); border: 1px solid var(--borda); border-top: 4px solid var(--mm-cor); border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-musicas .mm-hoje__quando { display: flex; align-items: center; gap: 12px; color: var(--texto-sub); }
+.pg-musicas .mm-hoje__quando > span:last-child::first-letter, .pg-musicas .mm-hoje__quando small::first-letter { text-transform: uppercase; }
+.pg-musicas .mm-hoje__quando small { display: block; font-size: .78rem; }
+.pg-musicas .mm-hoje__dia { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--mm-cor); }
+.pg-musicas .mm-hoje h2 { display: block; margin: 12px 0 6px; font-size: 1.3rem; }
+.pg-musicas .mm-hoje h2::after { content: none; }
+.pg-musicas .mm-cor { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; font-size: .85rem; color: var(--texto-sub); }
+
+/* atalhos (menus do original) */
+.pg-musicas .mm-atalhos { position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin-bottom: 18px; border-block: 1px solid var(--borda); }
+.pg-musicas .mm-atalho { position: relative; }
+.pg-musicas .mm-atalho summary, .pg-musicas .mm-atalho-botao { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; font: 600 .84rem var(--sans); color: var(--texto); list-style: none; background: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer; }
+.pg-musicas .mm-atalho summary::-webkit-details-marker { display: none; }
+.pg-musicas .mm-atalho summary::after { content: "▾"; font-size: .75rem; color: var(--texto-sub); }
+.pg-musicas .mm-atalho summary:hover, .pg-musicas .mm-atalho[open] summary, .pg-musicas .mm-atalho-botao:hover { border-color: var(--borda); background: var(--superficie); }
+.pg-musicas .mm-atalho > div { position: absolute; top: calc(100% + 6px); left: 0; display: grid; min-width: 220px; padding: 6px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra-alta); }
+.pg-musicas .mm-atalho > div button { padding: 9px 12px; font: 500 .9rem var(--sans); text-align: left; color: var(--texto); background: none; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+.pg-musicas .mm-atalho > div button:hover, .pg-musicas .mm-atalho > div button:focus-visible { color: var(--mm-cor); background: rgba(var(--mm-cor-rgb), .08); outline: none; }
+
+/* seções */
+.pg-musicas .mm-secao { margin: 34px 0; scroll-margin-top: 16px; }
+.pg-musicas .mm-secao > h2, .pg-musicas .mm-secao__cabeca h2 { margin-bottom: 4px; }
+.pg-musicas .mm-secao__cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.pg-musicas .mm-contagem { font-size: .85rem; color: var(--texto-sub); }
+
+/* agenda */
+.pg-musicas .mm-agenda { display: grid; grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.pg-musicas .mm-calendario, .pg-musicas .mm-dia { padding: 18px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra); }
+.pg-musicas .mm-calendario__cabeca { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.pg-musicas .mm-calendario__cabeca button { width: 34px; height: 34px; font-size: 1.3rem; line-height: 1; color: var(--texto); background: none; border: 1px solid var(--borda); border-radius: 50%; cursor: pointer; }
+.pg-musicas .mm-calendario__semana, .pg-musicas .mm-calendario__dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+.pg-musicas .mm-calendario__semana { margin-bottom: 4px; font-size: .68rem; font-weight: 700; text-transform: uppercase; color: var(--texto-sub); }
+.pg-musicas .mm-calendario__dia { position: relative; aspect-ratio: 1; font: 500 .9rem var(--sans); color: var(--texto); background: none; border: 1px solid transparent; border-radius: var(--r-sm); cursor: pointer; }
+.pg-musicas .mm-calendario__dia:hover { border-color: var(--borda); }
+.pg-musicas .mm-calendario__dia[data-fora] { color: var(--texto-sub); opacity: .5; }
+.pg-musicas .mm-calendario__dia[data-hoje] { font-weight: 800; color: var(--mm-cor); border-color: rgba(var(--mm-cor-rgb), .45); }
+.pg-musicas .mm-calendario__dia[aria-selected=true] { color: #fff; background: var(--mm-cor); border-color: var(--mm-cor); }
+[data-theme=dark] .pg-musicas .mm-calendario__dia[aria-selected=true] { color: #10140f; }
+.pg-musicas .mm-calendario__dia[data-tem]::after, .pg-musicas .mm-calendario__pe i { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--ouro); border-radius: 50%; }
+.pg-musicas .mm-calendario__dia[data-tem]::after { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); }
+.pg-musicas .mm-calendario__dia:focus-visible { outline: 2px solid var(--ouro); outline-offset: 1px; }
+.pg-musicas .mm-calendario__pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; font-size: .78rem; color: var(--texto-sub); }
+.pg-musicas .mm-dia__cabeca { display: flex; gap: 14px; margin-bottom: 12px; }
+.pg-musicas .mm-dia__num { font-family: var(--serif); font-size: 3rem; line-height: 1; color: var(--mm-cor); }
+.pg-musicas .mm-dia__cabeca small { display: block; color: var(--texto-sub); }
+.pg-musicas .mm-dia__cabeca small::first-letter, .pg-musicas .mm-proximas time::first-letter, .pg-musicas .mm-calendario__cabeca strong::first-letter { text-transform: uppercase; }
+.pg-musicas .mm-dia__cabeca h3 { margin: 2px 0 8px; font-size: 1.35rem; }
+.pg-musicas .mm-abas { display: flex; gap: 4px; margin: 14px 0; border-bottom: 1px solid var(--borda); }
+.pg-musicas .mm-abas button { margin-bottom: -1px; padding: 10px 14px; font: 600 .88rem var(--sans); color: var(--texto-sub); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.pg-musicas .mm-abas button[aria-selected=true] { color: var(--mm-cor); border-bottom-color: var(--mm-cor); }
+.pg-musicas .mm-sanfona { margin-bottom: 8px; background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-musicas .mm-sanfona summary { display: flex; align-items: center; gap: 8px; padding: 11px 14px; font: 600 .95rem var(--sans); cursor: pointer; }
+.pg-musicas .mm-sanfona summary small { margin-left: auto; font-weight: 500; color: var(--texto-sub); }
+.pg-musicas .mm-sanfona ul { margin: 0; padding: 0 10px 8px; list-style: none; }
+.pg-musicas .mm-canto-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 4px; border-top: 1px solid var(--borda); }
+.pg-musicas .mm-canto-linha strong { display: block; font-family: var(--serif); font-size: 1.05rem; }
+.pg-musicas .mm-canto-linha small { color: var(--texto-sub); }
+.pg-musicas .mm-canto-linha .mm-linha { flex-shrink: 0; flex-wrap: nowrap; }
+.pg-musicas .mm-texto { padding: 4px 16px 14px; font-family: var(--serif); font-size: calc(1.08rem * var(--mm-escala, 1)); line-height: 1.7; }
+.pg-musicas .mm-texto p { margin: 0 0 .7em; }
+.pg-musicas .mm-refrao { font-style: italic; color: var(--mm-cor); }
+.pg-musicas .mm-dia > [role=tabpanel] > .mm-grupo { margin-bottom: 10px; }
+.pg-musicas .mm-fonte { margin: 10px 0 0; font-size: .75rem; color: var(--texto-sub); }
+
+.pg-musicas .mm-proximas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pg-musicas .mm-proximas button { display: grid; gap: 3px; width: 100%; height: 100%; padding: 14px 16px; text-align: left; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-left: 4px solid #2e7d32; border-radius: var(--r-sm); cursor: pointer; }
+.pg-musicas .mm-proximas button[data-cor=roxo] { border-left-color: #6a3d8f; }
+.pg-musicas .mm-proximas button[data-cor=vermelho] { border-left-color: #a52a2a; }
+.pg-musicas .mm-proximas button[data-cor=branco] { border-left-color: var(--ouro); }
+.pg-musicas .mm-proximas button[data-cor=azul] { border-left-color: #2f5f9e; }
+.pg-musicas .mm-proximas time { font-size: .75rem; color: var(--texto-sub); }
+.pg-musicas .mm-proximas strong { font-family: var(--serif); font-size: 1.1rem; }
+.pg-musicas .mm-proximas small { color: var(--texto-sub); }
+
+/* catálogo */
+.pg-musicas .mm-filtros { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 10px; }
+.pg-musicas .mm-filtros__busca { position: relative; }
+.pg-musicas .mm-filtros input, .pg-musicas .mm-filtros select { width: 100%; min-height: 42px; padding: 8px 14px; font: 400 .92rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-musicas .mm-filtros__busca input { padding-right: 44px; }
+.pg-musicas .mm-voz { position: absolute; top: 50%; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; color: var(--texto-sub); background: none; border: 0; border-radius: 50%; transform: translateY(-50%); cursor: pointer; }
+.pg-musicas .mm-voz[data-ouvindo] { color: #fff; background: var(--rubrica); animation: mm-pulso 1s infinite alternate; }
+@keyframes mm-pulso { to { box-shadow: 0 0 0 6px rgba(178, 34, 34, .18); } }
+.pg-musicas .mm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pg-musicas .mm-chips button { padding: 5px 12px; font: 500 .8rem var(--sans); color: var(--texto-sub); background: none; border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.pg-musicas .mm-chips button[aria-pressed=true], .pg-musicas .mm-chips button:hover { color: var(--mm-cor); border-color: var(--mm-cor); }
+.pg-musicas .mm-ativos, .pg-musicas .mm-vistos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+.pg-musicas .mm-chip-ativo { padding: 5px 12px; font: 600 .8rem var(--sans); color: #fff; background: var(--mm-cor); border: 0; border-radius: 999px; cursor: pointer; }
+[data-theme=dark] .pg-musicas .mm-chip-ativo { color: #10140f; }
+.pg-musicas .mm-vistos { font-size: .82rem; color: var(--texto-sub); }
+.pg-musicas .mm-vistos button { max-width: 240px; overflow: hidden; padding: 4px 10px; font: 500 .8rem var(--sans); text-overflow: ellipsis; white-space: nowrap; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+
+.pg-musicas .mm-grupo-partes { margin-bottom: 10px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-musicas .mm-grupo-partes summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; }
+.pg-musicas .mm-grupo-partes__nome { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+.pg-musicas .mm-grupo-partes__n { margin-left: auto; min-width: 28px; padding: 2px 9px; font-size: .78rem; font-weight: 700; text-align: center; color: var(--mm-cor); background: rgba(var(--mm-cor-rgb), .1); border-radius: 999px; }
+.pg-musicas .mm-cartoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0 14px 14px; list-style: none; }
+.pg-musicas .mm-grupos[data-vista=lista] .mm-cartoes { grid-template-columns: 1fr; }
+.pg-musicas .mm-cartao { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px; background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-musicas .mm-cartao__capa { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; background: rgba(var(--mm-cor-rgb), .1); border: 0; border-radius: 6px; cursor: pointer; }
+.pg-musicas .mm-cartao__capa img { width: 100%; height: 100%; object-fit: cover; }
+.pg-musicas .mm-cartao__nota { font-size: 1.6rem; color: var(--mm-cor); }
+.pg-musicas .mm-cartao__corpo { min-width: 0; }
+.pg-musicas .mm-cartao h3 { margin: 0 0 2px; font-size: 1.02rem; }
+.pg-musicas .mm-cartao h3 button { display: -webkit-box; overflow: hidden; padding: 0; font: 600 1.02rem/1.3 var(--serif); text-align: left; color: var(--texto); background: none; border: 0; cursor: pointer; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pg-musicas .mm-cartao h3 button:hover { color: var(--mm-cor); }
+.pg-musicas .mm-cartao p { margin: 0 0 6px; font-size: .8rem; color: var(--texto-sub); }
+.pg-musicas .mm-cartao__acoes { display: grid; gap: 5px; }
+
+/* janelas */
+.pg-musicas .mm-janela { width: min(760px, calc(100vw - 24px)); max-height: 90vh; padding: 28px 26px 24px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra-alta); }
+.pg-musicas .mm-janela::backdrop { background: rgba(10, 8, 6, .6); }
+.pg-musicas .mm-janela h2 { display: block; margin: 8px 40px 4px 0; font-size: 1.7rem; }
+.pg-musicas .mm-janela h2::after { content: none; }
+.pg-musicas .mm-fechar { position: absolute; top: 10px; right: 12px; width: 38px; height: 38px; font-size: 1.6rem; line-height: 1; color: var(--texto-sub); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.pg-musicas .mm-fechar:hover { color: var(--texto); background: var(--fundo); }
+.pg-musicas .mm-descricao { margin: 10px 0 0; font-size: .9rem; white-space: pre-line; color: var(--texto-sub); }
+.pg-musicas .mm-ferramentas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 6px; }
+.pg-musicas :is(.mm-letra, .mm-cifra) { margin: 12px 0 0; padding: 18px; overflow-x: auto; white-space: pre-wrap; background: var(--fundo); border-radius: var(--r-sm); }
+.pg-musicas .mm-letra { font: 400 calc(1.1rem * var(--mm-escala, 1)) / 1.7 var(--serif); }
+.pg-musicas .mm-cifra { font: 500 calc(.92rem * var(--mm-escala, 1)) / 1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre; }
+.pg-musicas .mm-video-titulo { margin: 22px 0 8px; font-size: 1.1rem; }
+.pg-musicas .mm-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; background: #000; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+.pg-musicas .mm-video img, .pg-musicas .mm-video iframe { width: 100%; height: 100%; border: 0; object-fit: cover; }
+.pg-musicas .mm-video__play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 64px; height: 64px; padding-left: 4px; font-size: 1.5rem; color: #fff; background: rgba(200, 0, 0, .9); border-radius: 50%; transform: translate(-50%, -50%); }
+.pg-musicas .mm-rep-grupo h3 { margin: 18px 0 4px; font-size: 1rem; color: var(--mm-cor); }
+.pg-musicas .mm-rep-grupo ul { margin: 0; padding: 0; list-style: none; }
+.pg-musicas .mm-rep-acoes { margin-top: 20px; }
+
+.pg-musicas .mm-flutuante { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; font: 700 .85rem var(--sans); color: #fff; background: var(--mm-cor); border: 0; border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .22); cursor: pointer; }
+[data-theme=dark] .pg-musicas .mm-flutuante { color: #10140f; }
+.pg-musicas .mm-flutuante__n { min-width: 22px; padding: 1px 7px; font-size: .75rem; text-align: center; color: var(--mm-cor); background: #fff; border-radius: 999px; }
+.pg-musicas .mm-aviso { position: fixed; left: 50%; bottom: 76px; z-index: 50; margin: 0; padding: 10px 18px; font-size: .9rem; color: #fff; background: #1d1b17; border-radius: 999px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: all var(--t); }
+.pg-musicas .mm-aviso[data-visivel] { transform: translate(-50%, 0); opacity: 1; }
+.pg-musicas .mm-impressao { display: none; }
+
+@media (max-width: 900px) {
+  .pg-musicas .mm-abertura, .pg-musicas .mm-agenda { grid-template-columns: minmax(0, 1fr); }
+  .pg-musicas .mm-filtros { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pg-musicas .mm-filtros__busca { grid-column: 1 / -1; }
+  .pg-musicas .mm-cartoes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .pg-musicas .mm-busca-grande .ed-botao { padding-inline: 14px; }
+  .pg-musicas .mm-cartao { grid-template-columns: 72px minmax(0, 1fr); }
+  .pg-musicas .mm-cartao__acoes { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+  .pg-musicas .mm-cartoes { padding-inline: 8px; }
+  .pg-musicas .mm-janela { padding: 24px 16px 18px; max-height: 94vh; }
+  .pg-musicas .mm-canto-linha { flex-wrap: wrap; }
+  .pg-musicas .mm-atalho > div { position: fixed; top: auto; left: 12px; right: 12px; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pg-musicas .mm-voz[data-ouvindo] { animation: none; } }
+
+/* impressão: o dia da agenda ou o repertório, sem o resto da página */
+@media print {
+  html[data-imprimir] body * { visibility: hidden; }
+  html[data-imprimir=dia] .mm-imprimivel-dia, html[data-imprimir=dia] .mm-imprimivel-dia * { visibility: visible; }
+  html[data-imprimir=dia] .mm-imprimivel-dia { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; box-shadow: none; }
+  html[data-imprimir=dia] .mm-imprimivel-dia details:not([open]) > :not(summary) { display: block; }
+  html[data-imprimir] .mm-nao-imprimir { display: none !important; }
+  html[data-imprimir=repertorio] .mm-janela { display: none; }
+  html[data-imprimir=repertorio] .mm-impressao { position: absolute; inset: 0 auto auto 0; display: block; width: 100%; visibility: visible; font: 12pt/1.5 Georgia, serif; color: #111; }
+  html[data-imprimir=repertorio] .mm-impressao * { visibility: visible; }
+  .mm-impressao .mm-impressao__titulo { margin: 0 0 8pt; font-size: 18pt; font-weight: 700; color: #111; border-bottom: 2px solid #333; }
+  .mm-impressao h2 { margin: 16pt 0 4pt; font-size: 13pt; }
+  .mm-impressao h3 { margin: 0; font-size: 12pt; }
+  .mm-impressao p { margin: 0 0 4pt; color: #555; }
+  .mm-impressao__canto { break-inside: avoid; margin-bottom: 10pt; }
+  .mm-impressao pre { margin: 4pt 0 0; font: inherit; white-space: pre-wrap; }
+}
+
+/* os botões do site acompanham a cor litúrgica do dia */
+.pg-musicas .mm .ed-botao { background: var(--mm-cor); border-color: var(--mm-cor); }
+.pg-musicas .mm .ed-botao--secundario, [data-theme=dark] .pg-musicas .mm .ed-botao--secundario:not(:hover) { color: var(--mm-cor); background: transparent; border-color: var(--mm-cor); }
+[data-theme=dark] .pg-musicas .mm .ed-botao:not(.ed-botao--secundario) { color: #10140f; }
+.pg-musicas .mm-calendario__cabeca strong, .pg-musicas .mm-hoje__quando > span:last-child { display: inline-block; }

@@ -1,0 +1,69 @@
+/* Velário Virtual: mural de velas acesas, com a chama animada do original. */
+.pg-vela { --lv-ouro: #b38a45; }
+.pg-vela .lv-abertura { text-align: center; }
+.pg-vela .lv-citacao { max-width: 640px; margin: 14px auto 0; padding: 0; border: 0; font-family: var(--serif); font-size: 1.25rem; font-style: italic; color: var(--texto-sub); }
+.pg-vela .lv-citacao p { margin: 0; }
+.pg-vela .lv-citacao cite { display: block; margin-top: 6px; font: 700 .72rem var(--sans); font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--lv-ouro); }
+.pg-vela .lv-total { margin: 0 auto 30px; width: fit-content; padding: 8px 18px; font-size: .9rem; color: var(--texto-sub); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+.pg-vela .lv-total strong, .pg-vela .lv-total span { color: var(--lv-ouro); }
+
+.pg-vela .lv-cabeca h2 { margin: 0 0 4px; }
+.pg-vela .lv-cabeca p { margin: 0; color: var(--texto-sub); }
+.pg-vela .lv-controles { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 20px; }
+.pg-vela .lv-busca { flex: 1 1 260px; min-width: 0; padding: 11px 14px; font: 400 1rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+.pg-vela .lv-busca:focus-visible { outline: 2px solid var(--liturgica); outline-offset: 1px; }
+
+.pg-vela .lv-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.pg-vela .lv-cartao { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; height: 100%; padding: 20px 18px 16px; text-align: center; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); box-shadow: var(--ed-sombra); cursor: pointer; transition: transform var(--t), border-color var(--t); }
+.pg-vela .lv-cartao:hover { transform: translateY(-3px); border-color: var(--lv-ouro); }
+.pg-vela .lv-cartao:focus-visible { outline: 3px solid rgba(179, 138, 69, .6); outline-offset: 3px; }
+.pg-vela .lv-nome { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 6px; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+.pg-vela .lv-lugar { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--lv-ouro); }
+.pg-vela .lv-intencao { display: -webkit-box; margin: 6px 0 4px; overflow: hidden; font-family: var(--serif); font-size: 1.02rem; font-style: italic; line-height: 1.45; color: var(--texto-sub); -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.pg-vela .lv-quando { margin-top: auto; font-size: .72rem; color: var(--texto-sub); }
+.pg-vela .lv-vazio { padding: 40px 16px; text-align: center; color: var(--texto-sub); background: var(--superficie); border: 1px dashed var(--borda); border-radius: var(--r-md); }
+.pg-vela .lv-vazio strong { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 1.3rem; color: var(--texto); }
+
+/* vela e chama */
+.pg-vela .lv-vela { display: flex; align-items: flex-end; justify-content: center; width: 50px; height: 65px; margin: 4px auto 0; }
+.pg-vela .lv-cera { position: relative; width: 25px; height: 37px; background: linear-gradient(90deg, #e9e5da, #fffdf7 48%, #e8e2d5); border-radius: 4px 4px 3px 3px; box-shadow: inset 0 -3px 5px rgba(23, 37, 59, .08), 0 2px 4px rgba(23, 37, 59, .08); }
+.pg-vela .lv-pavio { position: absolute; top: -6px; left: 50%; width: 2px; height: 7px; background: #47443e; border-radius: 2px; transform: translateX(-50%); }
+.pg-vela .lv-chama { position: absolute; top: -24px; left: 50%; width: 12px; height: 22px; background: radial-gradient(ellipse at 50% 75%, #fff 0 12%, #ffe783 35%, #f4aa36 67%, rgba(244, 170, 54, 0) 100%); border-radius: 55% 45% 45% 45%; transform: translateX(-50%); transform-origin: bottom center; }
+.pg-vela .lv-chama--acesa { animation: lv-tremular 2.3s ease-in-out infinite alternate; }
+@keyframes lv-tremular {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: .92; }
+  50% { transform: translateX(-50%) scale(1.06, .94) rotate(1deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .pg-vela .lv-chama--acesa { animation: none; } .pg-vela .lv-cartao { transition: none; } }
+
+/* janelas */
+.pg-vela .lv-janela { width: min(520px, calc(100vw - 24px)); padding: 28px 24px 24px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: var(--ed-sombra-alta); }
+.pg-vela .lv-janela::backdrop { background: rgba(10, 8, 6, .6); }
+.pg-vela .lv-janela h2 { margin: 0 0 16px; font-size: 1.7rem; }
+.pg-vela .lv-janela--detalhe { text-align: center; }
+.pg-vela .lv-janela--detalhe h2 { display: block; margin: 10px 0 4px; }
+.pg-vela .lv-janela h2::after { content: none; }
+.pg-vela .lv-intencao-inteira { margin: 16px 0; padding: 16px; font-family: var(--serif); font-size: 1.15rem; font-style: italic; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; background: var(--fundo); border-radius: var(--r-sm); }
+.pg-vela .lv-data { margin: 0; font-size: .8rem; color: var(--texto-sub); }
+.pg-vela .lv-fechar { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; font-size: 1.5rem; line-height: 1; color: var(--texto-sub); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.pg-vela .lv-fechar:hover { color: var(--texto); background: var(--fundo); }
+.pg-vela .lv-janela form { display: grid; gap: 6px; }
+.pg-vela .lv-janela label { margin-top: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--texto-sub); }
+.pg-vela .lv-janela :is(input, select, textarea) { width: 100%; padding: 10px 12px; font: 400 1rem var(--sans); color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-vela .lv-janela textarea { resize: vertical; }
+.pg-vela .lv-linha { display: grid; grid-template-columns: 1fr 96px; gap: 10px; }
+.pg-vela .lv-linha > div { display: grid; gap: 6px; }
+.pg-vela .lv-armadilha { position: absolute !important; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
+.pg-vela .lv-privacidade { margin: 8px 0 0; font-size: .8rem; color: var(--texto-sub); }
+.pg-vela .lv-erro { min-height: 1.2em; margin: 0; font-size: .86rem; color: var(--rubrica); }
+.pg-vela .lv-enviar { width: 100%; justify-content: center; }
+.pg-vela .lv-aviso { position: fixed; left: 50%; bottom: 24px; z-index: 50; margin: 0; padding: 10px 18px; font-size: .9rem; color: #fff; background: #1d1b17; border-radius: 999px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: all var(--t); }
+.pg-vela .lv-aviso[data-visivel] { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 560px) {
+  .pg-vela .lv-grade { grid-template-columns: 1fr; }
+  .pg-vela .lv-cartao { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 0 10px; padding: 14px; text-align: left; }
+  .pg-vela .lv-cartao .lv-vela { grid-row: 1 / 5; align-self: center; }
+  .pg-vela .lv-nome { margin-top: 0; font-size: 1.08rem; }
+  .pg-vela .lv-controles .ed-botao { flex: 1 1 100%; justify-content: center; }
+}
