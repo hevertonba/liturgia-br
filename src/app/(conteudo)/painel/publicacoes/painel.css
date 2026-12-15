@@ -97,3 +97,5 @@
   .pg-painel .pn-item { grid-template-columns: 1fr; }
   .pg-painel .pn-item__data { text-align: left; }
 }
+.pg-painel .pn-conta { margin: 14px 0; font: .85rem/1.6 var(--sans); color: var(--texto-sub); word-break: break-all; }
+.pg-painel .pn-conta code { padding: 1px 6px; font-size: .8rem; background: var(--superficie2, rgba(0, 0, 0, .05)); border-radius: 4px; user-select: all; }

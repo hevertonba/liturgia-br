@@ -40,7 +40,7 @@ const minutoAtual = () => Math.floor(Date.now() / 60_000) * 60_000;
 const quando = (ms: number) => new Date(ms).toLocaleString("pt-BR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 export function PainelDePublicacoes() {
-  const { usuario, setUsuario } = useConta();
+  const { usuario, setUsuario, sair } = useConta();
   const janela = useRef<HTMLDialogElement>(null);
   const [lista, setLista] = useState<ItemDaLista[] | null>(null);
   const [erro, setErro] = useState("");
@@ -99,7 +99,18 @@ export function PainelDePublicacoes() {
           <button type="button" className="pn-botao pn-botao--forte" onClick={() => janela.current?.showModal()}>
             Entrar
           </button>
-        ) : null}
+        ) : (
+          <>
+            <p className="pn-conta">
+              Conectado como <strong>{usuario.email || usuario.nome}</strong>
+              <br />
+              Código da conta: <code>{usuario.uid}</code>
+            </p>
+            <button type="button" className="pn-botao" onClick={() => void sair()}>
+              Sair e entrar com outra conta
+            </button>
+          </>
+        )}
         <JanelaDeEntrada janela={janela} titulo="Entrar" aoEntrar={(u) => setUsuario(u)} />
       </section>
     );
