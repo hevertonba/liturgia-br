@@ -1,26 +1,62 @@
 "use client";
 
-import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-// Texto do dia publicado pelo robô do projeto liturgia-api (GitHub Pages), como no Blogger.
-// O original montava o HTML com replace() + innerHTML; aqui o texto vira elementos React.
-const FONTE = "https://hevertonba.github.io/liturgia-api/liturgia_hoje.json";
+// O texto do Ofício (tradução oficial da CNBB) não é copiado para o site: a página escolhe a Hora
+// e leva o leitor a ela no liturgiadashoras.online, que tem um endereço próprio para cada Hora.
+const SITE = "https://liturgiadashoras.online";
 
-type Dados = { titulo?: string; ultima_atualizacao?: string; horas?: Record<string, string | undefined> };
 type Chave = "oficio" | "laudes" | "hora_media" | "vesperas" | "completas";
+type Media = "terce" | "sext" | "ninth_hour";
 
-const HORAS: { chave: Chave; nome: string; quando: string }[] = [
-  { chave: "oficio", nome: "Ofício das Leituras", quando: "a qualquer hora do dia" },
-  { chave: "laudes", nome: "Laudes", quando: "oração da manhã" },
-  { chave: "hora_media", nome: "Hora Média", quando: "Terça, Sexta ou Noa" },
-  { chave: "vesperas", nome: "Vésperas", quando: "oração da tarde" },
-  { chave: "completas", nome: "Completas", quando: "antes do repouso noturno" },
+const HORAS: { chave: Chave; nome: string; quando: string; sobre: string; partes: string[] }[] = [
+  {
+    chave: "oficio",
+    nome: "Ofício das Leituras",
+    quando: "a qualquer hora do dia",
+    sobre: "Uma pausa mais longa com a Palavra de Deus e com os escritos dos Padres e dos santos. Pode ser rezado em qualquer momento do dia.",
+    partes: ["Introdução e hino", "Três salmos com antífonas", "Leitura bíblica e responsório", "Leitura patrística ou dos santos", "Oração conclusiva"],
+  },
+  {
+    chave: "laudes",
+    nome: "Laudes",
+    quando: "oração da manhã",
+    sobre: "A oração da manhã: consagra a Deus o início do dia e recorda a Ressurreição do Senhor.",
+    partes: ["Introdução e hino", "Salmo, cântico do Antigo Testamento e salmo de louvor", "Leitura breve e responsório", "Cântico de Zacarias (Benedictus)", "Preces, Pai-Nosso e oração"],
+  },
+  {
+    chave: "hora_media",
+    nome: "Hora Média",
+    quando: "Terça, Sexta ou Noa",
+    sobre: "Uma breve parada no meio do trabalho. Reza-se uma das três: Terça (manhã), Sexta (meio-dia) ou Noa (tarde).",
+    partes: ["Introdução e hino", "Três salmos com antífonas", "Leitura breve e versículo", "Oração"],
+  },
+  {
+    chave: "vesperas",
+    nome: "Vésperas",
+    quando: "oração da tarde",
+    sobre: "A oração do entardecer: ação de graças pelo dia que passou, com o Cântico de Maria.",
+    partes: ["Introdução e hino", "Dois salmos e um cântico do Novo Testamento", "Leitura breve e responsório", "Cântico de Maria (Magnificat)", "Preces, Pai-Nosso e oração"],
+  },
+  {
+    chave: "completas",
+    nome: "Completas",
+    quando: "antes do repouso noturno",
+    sobre: "A última oração do dia, antes de dormir: exame de consciência, entrega confiante a Deus e saudação a Nossa Senhora.",
+    partes: ["Introdução e exame de consciência", "Hino e salmodia", "Leitura breve e responsório", "Cântico de Simeão (Nunc dimittis)", "Oração e antífona a Nossa Senhora"],
+  },
 ];
-const MEDIAS = [
-  { chave: "terca", nome: "Terça" },
-  { chave: "sexta", nome: "Sexta" },
-  { chave: "nona", nome: "Noa" },
+const MEDIAS: { chave: Media; nome: string; quando: string }[] = [
+  { chave: "terce", nome: "Terça", quando: "meio da manhã" },
+  { chave: "sext", nome: "Sexta", quando: "meio-dia" },
+  { chave: "ninth_hour", nome: "Noa", quando: "meio da tarde" },
 ];
+const NO_SITE: Record<Exclude<Chave, "hora_media">, string> = {
+  oficio: "office_of_readings",
+  laudes: "lauds",
+  vesperas: "vespers",
+  completas: "compline",
+};
 
 /** A Hora que corresponde ao relógio (mesmos horários do original). */
 function horaDoRelogio(h: number): Chave {
@@ -30,45 +66,40 @@ function horaDoRelogio(h: number): Chave {
   if (h >= 21 || h < 3) return "completas";
   return "oficio";
 }
-// Revisa a hora a cada minuto, como o setInterval do original (só enquanto o leitor não escolher outra).
+const mediaDoRelogio = (h: number): Media => (h < 12 ? "terce" : h < 15 ? "sext" : "ninth_hour");
+
+// Revisa a hora a cada minuto (só enquanto o leitor não escolher outra).
 const aCadaMinuto = (avisar: () => void) => {
   const id = setInterval(avisar, 60_000);
   return () => clearInterval(id);
 };
+const agora = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}T${d.getHours()}`;
+};
 
-type Estado = { tipo: "carregando" } | { tipo: "erro" } | { tipo: "pronto"; dados: Dados };
+function formatarData(iso: string) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+}
 
 export function OracaoDasHoras() {
-  // Hora do relógio só no navegador (no servidor não há o horário do leitor).
-  const hora = useSyncExternalStore(aCadaMinuto, () => new Date().getHours(), () => null);
+  // Data e hora do relógio só no navegador (no servidor não há o horário do leitor).
+  const relogio = useSyncExternalStore(aCadaMinuto, agora, () => null);
+  const hoje = relogio?.slice(0, 10) ?? null;
+  const hora = relogio ? Number(relogio.slice(11)) : null;
   const automatica = hora === null ? null : horaDoRelogio(hora);
-  const [escolhida, setEscolhida] = useState<Chave | null>(null);
-  const [media, setMedia] = useState<string | null>(null);
-  const [estado, setEstado] = useState<Estado>({ tipo: "carregando" });
 
-  useEffect(() => {
-    const controle = new AbortController();
-    fetch(`${FONTE}?v=${Date.now()}`, { signal: controle.signal, cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<Dados>) : Promise.reject(new Error(String(r.status)))))
-      .then((dados) => setEstado({ tipo: "pronto", dados }))
-      .catch((e: unknown) => {
-        if (!controle.signal.aborted) setEstado({ tipo: "erro" });
-        return e;
-      });
-    return () => controle.abort();
-  }, []);
+  const [escolhida, setEscolhida] = useState<Chave | null>(null);
+  const [media, setMedia] = useState<Media | null>(null);
+  const [data, setData] = useState<string | null>(null);
 
   const ativa = escolhida ?? automatica;
-  const horas = estado.tipo === "pronto" ? (estado.dados.horas ?? {}) : {};
-  // O robô grava "hora_media" ou as três horas menores separadas (terca, sexta, nona).
-  const mediasDisponiveis = MEDIAS.filter((m) => (horas[m.chave] ?? "").length > 20);
-  const chaveMedia = media ?? ((hora ?? 9) < 12 ? "terca" : (hora ?? 9) < 15 ? "sexta" : "nona");
-  const texto =
-    ativa === "hora_media" && !(horas.hora_media && horas.hora_media.length > 20)
-      ? (horas[mediasDisponiveis.find((m) => m.chave === chaveMedia)?.chave ?? mediasDisponiveis[0]?.chave ?? ""] ?? "")
-      : ativa
-        ? (horas[ativa] ?? "")
-        : "";
+  const info = HORAS.find((h) => h.chave === ativa);
+  const chaveMedia = media ?? (hora === null ? "terce" : mediaDoRelogio(hora));
+  const dia = data ?? hoje;
+  const idNoSite = ativa === "hora_media" ? chaveMedia : ativa ? NO_SITE[ativa] : null;
+  const link = dia && idNoSite ? `${SITE}/oracao/${dia}/${idNoSite}` : null;
+  const nomeDaHora = ativa === "hora_media" ? MEDIAS.find((m) => m.chave === chaveMedia)?.nome : info?.nome;
 
   return (
     <div className="horas">
@@ -96,88 +127,56 @@ export function OracaoDasHoras() {
           </button>
         </p>
       ) : null}
-      {ativa === "hora_media" && mediasDisponiveis.length > 1 ? (
+      {ativa === "hora_media" ? (
         <div className="horas__medias" role="group" aria-label="Hora menor">
-          {mediasDisponiveis.map((m) => (
+          {MEDIAS.map((m) => (
             <button key={m.chave} type="button" aria-pressed={chaveMedia === m.chave} onClick={() => setMedia(m.chave)}>
-              {m.nome}
+              {m.nome} <small>{m.quando}</small>
             </button>
           ))}
         </div>
       ) : null}
 
-      <div id="hora-texto" className="horas__texto" role="tabpanel" aria-labelledby={ativa ? `hora-${ativa}` : undefined} aria-busy={estado.tipo === "carregando"}>
-        {estado.tipo === "carregando" || !ativa ? (
-          <p className="horas__estado">Sintonizando com o calendário litúrgico…</p>
-        ) : estado.tipo === "erro" ? (
-          <div className="horas__estado">
-            <p>
-              <strong>O texto de hoje ainda não está disponível.</strong>
-            </p>
-            <p>A oração do dia é publicada automaticamente todas as madrugadas. Tente novamente mais tarde.</p>
-          </div>
-        ) : texto.length < 20 ? (
-          <p className="horas__estado">Conteúdo não disponível para esta hora no momento.</p>
+      <section id="hora-texto" className="horas__texto" role="tabpanel" aria-labelledby={ativa ? `hora-${ativa}` : undefined} aria-busy={!info}>
+        {!info || !dia ? (
+          <p className="horas__estado">Sintonizando com o relógio…</p>
         ) : (
           <>
-            {estado.dados.titulo ? <p className="horas__titulo">{estado.dados.titulo}</p> : null}
-            <TextoDoOficio texto={texto} />
+            <p className="horas__titulo">{formatarData(dia)}</p>
+            <h2 className="horas__nome">{nomeDaHora}</h2>
+            <p className="horas__sobre">{info.sobre}</p>
+            <ol className="horas__partes" aria-label="Como esta Hora se reza">
+              {info.partes.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ol>
+            {link ? (
+              <a className="horas__rezar" href={link} target="_blank" rel="noopener">
+                Rezar {nomeDaHora === "Laudes" || nomeDaHora === "Vésperas" || nomeDaHora === "Completas" ? "as" : nomeDaHora === "Ofício das Leituras" ? "o" : "a"} {nomeDaHora} agora
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            ) : null}
+            <div className="horas__data">
+              <label>
+                Outro dia
+                <input type="date" value={dia} onChange={(e) => e.target.value && setData(e.target.value)} />
+              </label>
+              {data && data !== hoje ? (
+                <button type="button" onClick={() => setData(null)}>
+                  Voltar para hoje
+                </button>
+              ) : null}
+            </div>
+            <p className="horas__fonte">
+              O texto completo do Ofício, na tradução oficial da CNBB, abre no{" "}
+              <a href={SITE} target="_blank" rel="noopener">
+                liturgiadashoras.online
+              </a>
+              , já no dia e na Hora escolhidos.
+            </p>
           </>
         )}
-      </div>
+      </section>
     </div>
   );
-}
-
-// Marcas do texto bruto: "### Título ###", "[ANTÍFONA]", "V." / "R.", "*" e "†" (pausas).
-function inline(linha: string): ReactNode[] {
-  return linha.split(/(\[ANTÍFONA\]|(?:^|(?<=\s))[VR]\.(?=\s|$)|\*|†)/u).map((p, i) => {
-    if (p === "[ANTÍFONA]")
-      return (
-        <span key={i} className="horas__rubrica">
-          Ant.
-        </span>
-      );
-    if (p === "V." || p === "R.")
-      return (
-        <span key={i} className="horas__rubrica">
-          {p === "V." ? "℣." : "℟."}
-        </span>
-      );
-    if (p === "*" || p === "†")
-      return (
-        <span key={i} className="horas__pausa" aria-hidden="true">
-          {p}
-        </span>
-      );
-    return <Fragment key={i}>{p}</Fragment>;
-  });
-}
-
-function TextoDoOficio({ texto }: { texto: string }) {
-  const blocos = texto.replace(/\r/g, "").split(/\n{2,}/);
-  return blocos.map((bloco, i) => {
-    const titulo = bloco.trim().match(/^###\s*(.*?)\s*###$/);
-    if (titulo)
-      return (
-        <h2 key={i} className="horas__secao">
-          {titulo[1]}
-        </h2>
-      );
-    const linhas = bloco.split("\n");
-    const antifona = linhas[0].startsWith("[ANTÍFONA]");
-    return (
-      <p key={i} className={antifona ? "horas__antifona" : undefined}>
-        {linhas.map((l, j) => {
-          const t = l.match(/^###\s*(.*?)\s*###$/);
-          return (
-            <Fragment key={j}>
-              {j ? <br /> : null}
-              {t ? <strong className="horas__secao-inline">{t[1]}</strong> : inline(l)}
-            </Fragment>
-          );
-        })}
-      </p>
-    );
-  });
 }
