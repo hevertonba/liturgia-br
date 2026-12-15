@@ -18,7 +18,7 @@ jobs:
       - name: Enviar lembretes do horário
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://liturgia-br.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://liturgiabr.vercel.app' }}
         run: |
           if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET não configurado; nada a fazer."; exit 0; fi
           curl -fsS --max-time 120 -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/lembretes/enviar"

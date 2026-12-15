@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/search", "/share-widget"],
       },
     ],
-    sitemap: "https://liturgia-br.vercel.app/sitemap.xml",
+    sitemap: "https://liturgiabr.vercel.app/sitemap.xml",
   };
 }

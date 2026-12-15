@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { caminhosPublicos } from "@/lib/rotas";
 
-const BASE = "https://liturgia-br.vercel.app";
+const BASE = "https://liturgiabr.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return caminhosPublicos().map((caminho) => ({

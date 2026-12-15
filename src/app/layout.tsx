@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "Igreja Católica",
   ],
   authors: [{ name: "Liturgia.br" }],
-  metadataBase: new URL("https://liturgia-br.vercel.app"),
+  metadataBase: new URL("https://liturgiabr.vercel.app"),
   alternates: {
     canonical: "/",
   },

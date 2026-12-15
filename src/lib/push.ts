@@ -32,7 +32,7 @@ export function pushConfigurado() {
 let configurado = false;
 function configurar() {
   if (configurado || !pushConfigurado()) return configurado;
-  const assunto = process.env.VAPID_SUBJECT || "https://liturgia-br.vercel.app";
+  const assunto = process.env.VAPID_SUBJECT || "https://liturgiabr.vercel.app";
   webpush.setVapidDetails(assunto.startsWith("http") || assunto.startsWith("mailto:") ? assunto : `mailto:${assunto}`, process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
   configurado = true;
   return true;

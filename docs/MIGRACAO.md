@@ -413,7 +413,7 @@ poderia gravar direto pela API do Firebase, sem passar pelas checagens do site.
 - O texto de Símbolos Litúrgicos teve os acentos restaurados automaticamente e precisa de uma leitura de revisão.
 - A Liturgia das Horas depende do arquivo `liturgia_hoje.json` do repositório `liturgia-api`, que não está sendo
   publicado (ver Lote 4).
-- O deploy `liturgia-br.vercel.app` responde `DEPLOYMENT_NOT_FOUND`. É preciso verificar o projeto na Vercel.
+- ~~O deploy `liturgia-br.vercel.app` responde `DEPLOYMENT_NOT_FOUND`.~~ Resolvido: o endereço real do projeto na Vercel é `liturgiabr.vercel.app` (sem hífen); `metadataBase`, sitemap, robots e lembretes foram corrigidos.
 
 ## 8. Recursos novos (depois da migração)
 
@@ -435,7 +435,7 @@ poderia gravar direto pela API do Firebase, sem passar pelas checagens do site.
    - `VAPID_SUBJECT` (endereço do site ou `mailto:`)
    - `CRON_SECRET` (secreta)
    Depois de cadastrar, publique de novo (a chave pública entra no código durante o build).
-2. **GitHub → Settings → Secrets and variables → Actions**: segredo `CRON_SECRET` com o mesmo valor. O fluxo `.github/workflows/lembretes.yml` chama `/api/lembretes/enviar` a cada 15 minutos. Se o domínio mudar, crie a variável `SITE_URL`.
+2. **GitHub → Settings → Secrets and variables → Actions**: segredo `CRON_SECRET` com o mesmo valor. O fluxo `.github/workflows/lembretes.yml` chama `/api/lembretes/enviar` a cada 15 minutos. O endereço padrão é `https://liturgiabr.vercel.app`; se o domínio mudar, crie a variável `SITE_URL`.
    - O agendamento do GitHub pode atrasar alguns minutos; o envio aceita até 90 minutos de atraso e nunca manda o mesmo horário duas vezes no dia (`lembretes/enviados/<data>`).
 3. **Regras do Firebase**: o nó `lembretes` deve ficar fechado ao público (só o servidor lê e grava). Com as regras atuais abertas, a gravação funciona sem `FIREBASE_SERVICE_ACCOUNT`; ao fechar o banco, a conta de serviço passa a ser obrigatória.
 
