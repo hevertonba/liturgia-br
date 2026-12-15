@@ -187,6 +187,7 @@ export default function CatalogoMusicas() {
   }, [loading, schedulesLoaded, deepLinkHandled, schedules, music]);
   const setFilter = (k: "part" | "season", value: string) => { if (k === "part") setPart(value); else setSeason(value); document.getElementById("mus-catalog")?.scrollIntoView({ behavior: "smooth" }); };
   const closeAdmin = () => { setAdminOpen(false); setNotice(""); };
+  const openAdministration = () => { setNotice(""); if (user) { setLoginOpen(false); setAdminOpen(true); } else setLoginOpen(true); };
 
   async function signIn(formData: FormData) {
     try { await signInWithEmailAndPassword(musicasAuth, String(formData.get("email")), String(formData.get("password"))); setLoginOpen(false); setAdminOpen(true); setNotice("Acesso autenticado pelo Firebase."); }
@@ -362,7 +363,7 @@ export default function CatalogoMusicas() {
         {user && adminOpen && <AdminPanel user={user} music={music} schedules={schedules} allSongs={allSongs} tab={adminTab} setTab={setAdminTab} notice={notice} setNotice={setNotice} close={closeAdmin} signOut={() => signOut(musicasAuth)} form={songForm} setForm={setSongForm} editingId={editingId} setEditingId={setEditingId} onSaveMusic={saveMusic} onEditMusic={editMusic} onDeleteMusic={deleteMusic} search={adminSearch} setSearch={setAdminSearch} status={adminStatus} setStatus={setAdminStatus} adminSongs={adminSongs} scheduleForm={scheduleForm} setScheduleForm={setScheduleForm} scheduleExpanded={scheduleExpanded} setScheduleExpanded={setScheduleExpanded} onStartSchedule={startSchedule} onDuplicateSchedule={duplicateSchedule} onSaveSchedule={saveSchedule} onDeleteSchedule={removeSchedule} exportBackup={exportBackup} importBackup={importBackup} />}
       </div>
 
-      <div className="mus-page-tools"><button aria-label="Alternar tema claro ou escuro" title="Alternar tema" onClick={() => { const next = theme === "dark" ? "light" : "dark"; setTheme(next); localStorage.setItem("liturgiaTheme", next); }}>◐</button><button onClick={() => { setLoginOpen(true); setNotice(""); }} title="Administração" aria-label="Acesso administrativo">♙</button><button onClick={() => setRepertoireOpen(true)} aria-label="Abrir meu repertório">☷{repertoire.length > 0 && <span>{repertoire.length}</span>}</button></div>
+      <div className="mus-page-tools"><button aria-label="Alternar tema claro ou escuro" title="Alternar tema" onClick={() => { const next = theme === "dark" ? "light" : "dark"; setTheme(next); localStorage.setItem("liturgiaTheme", next); }}>◐</button><button onClick={openAdministration} title="Administração" aria-label="Acesso administrativo">♙</button><button onClick={() => setRepertoireOpen(true)} aria-label="Abrir meu repertório">☷{repertoire.length > 0 && <span>{repertoire.length}</span>}</button></div>
 
       {selected && <div className="mus-modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><article className="mus-modal" role="dialog" aria-modal="true" aria-labelledby="mus-detail-title"><button className="mus-modal-close" aria-label="Fechar" onClick={() => setSelected(null)}>×</button><span className="mus-pill">{selected.part}</span><h2 id="mus-detail-title">{selected.title}</h2><p className="mus-modal-meta">{selected.author}{selected.subauthor ? ` · ${selected.subauthor}` : ""}{selected.season ? ` · ${selected.season}` : ""}</p>{selected.description && <p className="mus-song-description">{selected.description}</p>}
         <div className="mus-detail-tools"><button onClick={() => setFontSize((x) => Math.max(80, x - 10))}>A−</button><span>{fontSize}%</span><button onClick={() => setFontSize((x) => Math.min(150, x + 10))}>A+</button><button onClick={() => window.print()}>Imprimir</button><button onClick={async () => { const url = `${location.origin}${location.pathname}?musica=${encodeURIComponent(selected.id)}`; if (navigator.share) await navigator.share({ title: selected.title, url }).catch(() => undefined); else await navigator.clipboard.writeText(url); }}>Compartilhar</button><button aria-pressed={favorites.includes(selected.id)} onClick={() => toggleFavorite(selected.id)}>{favorites.includes(selected.id) ? "★ Favorita" : "☆ Favoritar"}</button><button onClick={() => toggleRepertoire(selected.id)}>{repertoire.includes(selected.id) ? "✓ No repertório" : "+ Repertório"}</button></div>
@@ -375,7 +376,7 @@ export default function CatalogoMusicas() {
 
       {loginOpen && <div className="mus-modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setLoginOpen(false); }}><article className="mus-modal mus-login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title"><button className="mus-modal-close" onClick={() => setLoginOpen(false)} aria-label="Fechar">×</button><h2 id="login-title">Acesso administrativo</h2><p className="mus-modal-meta">Entre com a conta autorizada no Firebase Authentication.</p><form action={async (data) => { await signIn(data); }} className="mus-admin-form"><label>E-mail<input type="email" name="email" autoComplete="username" required /></label><label>Senha<input type="password" name="password" autoComplete="current-password" required /></label><button className="mus-button mus-primary">Entrar</button></form>{notice && <p className="mus-alert" role="alert">{notice}</p>}{user && <button className="mus-button" onClick={() => { setLoginOpen(false); setAdminOpen(true); }}>Abrir painel</button>}</article></div>}
       {notice && !adminOpen && !loginOpen && <div className="mus-toast" role="status">{notice}<button onClick={() => setNotice("")}>×</button></div>}
-      <nav className="mus-bottom-nav" aria-label="Atalhos móveis"><button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>⌂<span>Início</span></button><button onClick={() => document.getElementById("mus-agenda")?.scrollIntoView({ behavior: "smooth" })}>▦<span>Agenda</span></button><button onClick={() => document.getElementById("mus-catalog")?.scrollIntoView({ behavior: "smooth" })}>♫<span>Cantos</span></button><button onClick={() => setRepertoireOpen(true)}>☷<span>Repertório</span></button></nav>
+      <nav className="mus-bottom-nav" aria-label="Atalhos móveis"><button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>⌂<span>Início</span></button><button onClick={() => document.getElementById("mus-agenda")?.scrollIntoView({ behavior: "smooth" })}>▦<span>Agenda</span></button><button onClick={() => document.getElementById("mus-catalog")?.scrollIntoView({ behavior: "smooth" })}>♫<span>Cantos</span></button><button onClick={() => setRepertoireOpen(true)}>☷<span>Repertório</span></button><button onClick={openAdministration}>♙<span>Admin</span></button></nav>
       <footer className="mus-footer">Liturgia.br — Música a serviço da oração.</footer>
     </div>
   );
@@ -383,7 +384,21 @@ export default function CatalogoMusicas() {
 
 function ReadingList({ readings }: { readings: Record<string, unknown> }) {
   const entries: [string, string][] = [["primeiraLeitura", "1ª leitura"], ["salmo", "Salmo responsorial"], ["segundaLeitura", "2ª leitura"], ["evangelho", "Evangelho"]];
-  return <div className="mus-reading-list">{entries.flatMap(([key, label]) => array(readings[key]).length ? array(readings[key]).map((r, i) => <article key={`${key}-${i}`}><h4>{label}</h4><p>{r}</p></article>) : typeof readings[key] === "object" && readings[key] ? [(readings[key] as Record<string, unknown>)].map((r, i) => <article key={`${key}-${i}`}><h4>{label}</h4>{typeof r.referencia === "string" && <b>{r.referencia}</b>}{typeof r.refrao === "string" && <p><strong>Refrão:</strong> {r.refrao}</p>}{typeof r.texto === "string" && <p>{r.texto}</p>}</article>) : [])}</div>;
+  return <div className="mus-reading-list">{entries.flatMap(([key, label]) => {
+    const value = readings[key];
+    const items = Array.isArray(value) ? value : value == null ? [] : [value];
+    return items.map((item, index) => {
+      if (typeof item === "string") return <article key={`${key}-${index}`}><h4>{label}</h4><p>{item}</p></article>;
+      if (!item || typeof item !== "object") return null;
+      const reading = item as Record<string, unknown>;
+      const title = typeof reading.titulo === "string" ? reading.titulo : "";
+      const reference = typeof reading.referencia === "string" ? reading.referencia : "";
+      const refrain = typeof reading.refrao === "string" ? reading.refrao : "";
+      const text = typeof reading.texto === "string" ? reading.texto : "";
+      if (!title && !reference && !refrain && !text) return null;
+      return <article key={`${key}-${index}`}><h4>{label}</h4>{title && <p><strong>{title}</strong></p>}{reference && <b>{reference}</b>}{refrain && <p><strong>Refrão:</strong> {refrain}</p>}{text && <p>{text}</p>}</article>;
+    });
+  })}</div>;
 }
 
 function transposeChords(text: string, steps: number) {
