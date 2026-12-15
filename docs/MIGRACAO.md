@@ -43,7 +43,7 @@ Legenda de complexidade: **E** = editorial estático · **E+** = editorial com i
 | chat | Comunidade | `/comunidade` (avaliar) | X | Firebase `lbr_canais_v5`, `lbr_perfis_v5`, `lbr_denuncias_v5`; moderação feita no cliente (34 `remove()`), canvas, áudio |
 | musica-sacra_01557338060 | Música Sacra | `/musica-sacra` | I | 18k de texto, iframe quickstave.app, script jsDelivr |
 | biblia | Bíblia | `/biblia` | I | Carrega `hevertonba.github.io/biblia-scraper/bibliaAveMaria.json`, localStorage |
-| liturgia-das-horas | Liturgia das Horas | `/liturgia-das-horas` | I | Indica a Hora pelo relógio e abre o texto no liturgiadashoras.online |
+| liturgia-das-horas | Liturgia das Horas | `/liturgia-das-horas` | I | Texto do Ofício por `/api/liturgia-das-horas` (cache de 6 h) |
 | rosario | Santo Rosário | `/rosario` | I | 13k de texto, contador/estado em localStorage |
 | viasacra | Via-Sacra | `/via-sacra` | I | 14 estações, localStorage, imagens *hotlinkadas* de porciunculaniteroi.com.br |
 | intencoes-da-missa | Intenções da Missa | `/intencoes-da-missa` | I | Gerador local, localStorage, imagens de flaticon/wikimedia |
@@ -493,10 +493,10 @@ Dados gravados: `lembretes/inscricoes/<hash>` (endereço de push do navegador, c
 
 ### Liturgia das Horas
 
-O `liturgia-api` não é alterado (é a fonte da Liturgia Diária). A página `/liturgia-das-horas` deixou de ler o
-`liturgia_hoje.json` (fora do ar) e passou a indicar a Hora pelo relógio (com Terça, Sexta e Noa na Hora Média),
-explicar como cada Hora se reza e levar o leitor ao texto completo no liturgiadashoras.online, já no dia e na Hora
-escolhidos (`/oracao/<data>/<hora>`, com `office_of_readings`, `lauds`, `terce`, `sext`, `ninth_hour`,
-`vespers` e `compline`). O texto não é copiado: é a tradução oficial da CNBB, e aquele site tem uma API interna
-(`/api/v1/office`) sem termos de uso, em versão de testes. Se o responsável pelo site autorizar o uso, dá para
-trazer o texto para dentro da página consultando essa API pelo servidor, com cache e citação da fonte.
+O `liturgia-api` não é alterado (é a fonte da Liturgia Diária). A página `/liturgia-das-horas` mostra o texto
+completo de cada Hora (tradução oficial da CNBB), lido pela rota `/api/liturgia-das-horas?data=AAAA-MM-DD&hora=…`
+(`oficio`, `laudes`, `terca`, `sexta`, `noa`, `vesperas`, `completas`). A rota consulta pelo servidor a API do
+liturgiadashoras.online (`/api/v1/office`), reduz a resposta a partes simples (título, referência, antífonas e
+texto) e guarda em cache por 6 horas (`src/lib/liturgia-das-horas.ts`). Datas que a origem ainda não cobre
+voltam com `ok: false` e a página avisa. Se o formato da origem mudar, o ajuste é só em `secao()` e
+`oficioDoDia()`.

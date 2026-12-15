@@ -23,17 +23,28 @@
 .pg-horas .horas__texto .horas__nome::after { display: none; }
 .pg-horas .horas__texto .horas__nome { display: block; margin: 0 0 10px; text-align: center; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--liturgica); }
 .pg-horas .horas__sobre { max-width: 560px; margin: 0 auto 22px; text-align: center; color: var(--texto-sub); }
-.pg-horas .horas__partes { display: grid; gap: 6px; max-width: 520px; margin: 0 auto 26px; padding: 18px 22px 18px 42px; font-size: 1.02rem; background: rgba(var(--liturgica-rgb), .04); border-left: 3px solid var(--ouro); border-radius: var(--r-sm); }
-.pg-horas .horas__partes li::marker { font-family: var(--sans); font-weight: 700; color: var(--ouro); }
-.pg-horas .horas__rezar { display: flex; justify-content: center; width: fit-content; margin: 0 auto; padding: 14px 28px; font: 700 .95rem var(--sans); letter-spacing: .03em; color: #fff; text-decoration: none; background: var(--liturgica); border-radius: 999px; box-shadow: 0 6px 18px rgba(var(--liturgica-rgb), .28); transition: transform .2s; }
-.pg-horas .horas__rezar:hover { transform: translateY(-2px); }
-.pg-horas .horas__rezar:focus-visible, .pg-horas .horas__data button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
-.pg-horas .horas__data { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; font: .88rem var(--sans); color: var(--texto-sub); }
+.pg-horas .horas__data button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+.pg-horas .horas__data { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--borda); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font: .88rem var(--sans); color: var(--texto-sub); }
 .pg-horas .horas__data label { display: flex; align-items: center; gap: 8px; }
 .pg-horas .horas__data input { padding: 6px 8px; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 6px; }
 .pg-horas .horas__data button { padding: 0; font: inherit; color: var(--liturgica); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .pg-horas .horas__fonte { margin: 22px 0 0; text-align: center; font: .78rem var(--sans); color: var(--texto-sub); }
 .pg-horas .horas__fonte a { color: var(--liturgica); }
+.pg-horas .horas__dia { margin: -10px 0 28px; text-align: center; font: 600 .82rem var(--sans); letter-spacing: .04em; color: var(--texto-sub); }
+.pg-horas .horas__parte { margin: 0 0 26px; }
+.pg-horas .horas__parte p { margin: 0 0 12px; }
+.pg-horas .horas__secao { margin: 0 0 10px; font: 700 .78rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rubrica); }
+.pg-horas .horas__ref { letter-spacing: .04em; text-transform: none; color: var(--texto-sub); }
+.pg-horas .horas__salmo-titulo { font-weight: 600; font-size: 1.05rem; }
+.pg-horas .horas__subtitulo { font-size: .95rem; font-style: italic; color: var(--texto-sub); }
+.pg-horas .horas__antifona { font-style: italic; }
+.pg-horas .horas__rubrica { font-style: normal; font-weight: 700; color: var(--rubrica); }
+.pg-horas .horas__pausa { color: var(--rubrica); }
+.pg-horas .horas__vers { margin-right: 3px; font: 600 .62em var(--sans); color: var(--rubrica); }
+.pg-horas .horas__nota { font-size: .92rem; font-style: italic; color: var(--rubrica); }
+.pg-horas .horas__opcoes { display: grid; gap: 8px; }
+.pg-horas .horas__opcoes summary { font: 600 .85rem var(--sans); color: var(--liturgica); cursor: pointer; }
+.pg-horas .horas__opcoes details p { margin-top: 8px; }
 .pg-horas .horas__estado { padding: 30px 0; text-align: center; font-family: var(--sans); font-size: 1rem; color: var(--texto-sub); }
 @media (max-width: 760px) {
   .pg-horas .horas__menu { grid-template-columns: repeat(6, minmax(0, 1fr)); }
