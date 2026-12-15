@@ -60,3 +60,5 @@
   .pg-horas .horas__menu button:nth-child(n + 4) { grid-column: span 3; }
   .pg-horas .horas__menu b { font-size: 1rem; }
 }
+.pg-horas .horas__guia { margin: -4px 0 14px; text-align: center; font: 600 .88rem var(--sans); }
+.pg-horas .horas__guia a { color: var(--liturgica); }

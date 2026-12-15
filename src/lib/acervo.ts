@@ -36,6 +36,7 @@ export const ACERVO: GrupoAcervo[] = [
       ["Plano de Leitura", "/plano-de-leitura"],
       ["Liturgia Diária", "/liturgia"],
       ["Liturgia das Horas", "/liturgia-das-horas"],
+      ["Ordinário das Horas", "/liturgia-das-horas/ordinario"],
       ["Guia de Confissão", "/confissao"],
       ["Lectio Divina", "/lectio-divina"],
       ["Orações", "/oracoes"],

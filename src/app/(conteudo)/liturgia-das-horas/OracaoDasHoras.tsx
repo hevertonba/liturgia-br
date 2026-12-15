@@ -1,7 +1,8 @@
 "use client";
 
-import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
 import type { OficioDoDia, SecaoDoOficio } from "@/lib/liturgia-das-horas";
+import { Linhas } from "./marcas";
 
 const SALMOS_INVITATORIO = [
   { salmo: "94", nome: "Salmo 94(95)" },
@@ -27,6 +28,8 @@ function lerUrl(busca: string): { chave: Chave | null; media: Media | null; data
 
 type Chave = "oficio" | "laudes" | "hora_media" | "vesperas" | "completas";
 type Media = "terca" | "sexta" | "noa";
+// Âncora de cada Hora na página do Ordinário.
+const NO_ORDINARIO: Record<Chave, string> = { oficio: "oficio-das-leituras", laudes: "laudes", hora_media: "hora-media", vesperas: "vesperas", completas: "completas" };
 
 const HORAS: { chave: Chave; nome: string; quando: string; sobre: string; }[] = [
   {
@@ -182,6 +185,9 @@ export function OracaoDasHoras() {
             <p className="horas__titulo">{formatarData(dia)}</p>
             <h2 className="horas__nome">{nomeDaHora}</h2>
             <p className="horas__sobre">{info.sobre}</p>
+            <p className="horas__guia">
+              <a href={`/liturgia-das-horas/ordinario#${NO_ORDINARIO[info.chave]}`}>Como se reza esta Hora? Veja o Ordinário →</a>
+            </p>
             {podeInvitatorio ? (
               <div className="horas__invitatorio">
                 <p>Se esta for a primeira Hora rezada no dia, você pode começar pelo Invitatório.</p>
@@ -242,47 +248,6 @@ export function OracaoDasHoras() {
 function DiaDoOficio({ dia }: { dia: Extract<OficioDoDia, { ok: true }>["dia"] }) {
   const partes = [dia.celebracao, dia.tempo && dia.semana && !dia.celebracao ? `${dia.semana} ${dia.tempo.startsWith("Tempo d") ? dia.tempo.replace(/^Tempo /, "") : `do ${dia.tempo}`}` : dia.tempo, dia.salterio].filter(Boolean);
   return partes.length ? <p className="horas__dia">{partes.join(" · ")}</p> : null;
-}
-
-// Marcas do breviário: V. e R. (versículo e resposta), * e † (pausas), números de versículo ("–2", "=12").
-function marcar(linha: string): ReactNode[] {
-  const nos: ReactNode[] = [];
-  let resto = linha;
-  const inicio = /^([–=-])(\d+(?:,\d+)?)\s+/.exec(resto);
-  if (inicio) {
-    nos.push(<sup key="n" className="horas__vers">{inicio[2]}</sup>);
-    resto = resto.slice(inicio[0].length);
-  } else if (/^– /.test(resto)) {
-    nos.push(<span key="t" className="horas__pausa">– </span>);
-    resto = resto.slice(2);
-  }
-  const papel = /^(V\.|R\.)\s*/.exec(resto);
-  if (papel) {
-    nos.push(<b key="p" className="horas__rubrica">{papel[1]} </b>);
-    resto = resto.slice(papel[0].length);
-  }
-  resto.split(/([*†]|\(R\.\)|\bR\.$)/).forEach((pedaco, i) => {
-    if (!pedaco) return;
-    nos.push(/^([*†]|\(R\.\)|R\.)$/.test(pedaco) ? <span key={i} className="horas__pausa">{pedaco}</span> : <Fragment key={i}>{pedaco}</Fragment>);
-  });
-  return nos;
-}
-
-function Linhas({ texto }: { texto: string }) {
-  return (
-    <>
-      {texto.split(/\n\s*\n/).map((bloco, b) => (
-        <p key={b} className={/^\(.*\)$/.test(bloco.trim()) ? "horas__nota" : undefined}>
-          {bloco.split("\n").map((linha, i) => (
-            <Fragment key={i}>
-              {i ? <br /> : null}
-              {marcar(linha)}
-            </Fragment>
-          ))}
-        </p>
-      ))}
-    </>
-  );
 }
 
 function Antifona({ texto }: { texto: string }) {

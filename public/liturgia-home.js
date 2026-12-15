@@ -62,7 +62,7 @@ const ACERVO=[
     ['Livros Litúrgicos','/livros-liturgicos'],['Objetos Sagrados','/objetos-liturgicos'],['Vestes Litúrgicas','/vestes'],
     ['Posições e Gestos','/posicoes-liturgicas'],['Símbolos','/simbolos-liturgicos']]},
   {titulo:'Espiritualidade',links:[
-    ['Bíblia','/biblia'],['Plano de Leitura','/plano-de-leitura'],['Liturgia Diária','/liturgia'],['Liturgia das Horas','/liturgia-das-horas'],['Guia de Confissão','/confissao'],
+    ['Bíblia','/biblia'],['Plano de Leitura','/plano-de-leitura'],['Liturgia Diária','/liturgia'],['Liturgia das Horas','/liturgia-das-horas'],['Ordinário das Horas','/liturgia-das-horas/ordinario'],['Guia de Confissão','/confissao'],
     ['Lectio Divina','/lectio-divina'],['Orações','/oracoes'],['O Santo Rosário','/rosario'],['Novenas','/novenas'],['Coroa do Advento','/coroa-do-advento'],['Indulgências','/indulgencias'],['Via Sacra','/via-sacra'],['Lembretes de Oração','/lembretes']]},
   {titulo:'Música',links:[['Músicas para Missa','/musicas-para-missa'],['Música Sacra','/musica-sacra']]},
   {titulo:'Comunidade',links:[['Comunidade','/comunidade'],['Vela Virtual','/vela-virtual'],['Intenções da Missa','/intencoes-da-missa']]},

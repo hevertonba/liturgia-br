@@ -1,0 +1,22 @@
+/* Ordinário da Liturgia das Horas */
+.pg-ordinario .ord-indice { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; max-width: 900px; margin: 0 auto 18px; scroll-margin-top: 90px; }
+.pg-ordinario .ord-indice a { display: block; padding: 14px 16px; color: inherit; text-decoration: none; background: var(--superficie); border: 1px solid var(--borda); border-left: 4px solid var(--liturgica); border-radius: var(--r-md); transition: transform .2s, box-shadow .2s; }
+.pg-ordinario .ord-indice a:hover, .pg-ordinario .ord-indice a:focus-visible { transform: translateY(-2px); box-shadow: var(--ed-sombra); }
+.pg-ordinario .ord-indice strong { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--liturgica); }
+.pg-ordinario .ord-indice span { display: block; margin-top: 2px; font-size: .86rem; color: var(--texto-sub); }
+.pg-ordinario .ord-legenda { max-width: 760px; margin: 0 auto 22px; font-size: .88rem; text-align: center; color: var(--texto-sub); }
+
+.pg-ordinario .ord-parte { margin-bottom: 26px; scroll-margin-top: 90px; }
+.pg-ordinario .ord-secao { margin: 28px 0 8px; font: 700 .8rem var(--sans); letter-spacing: .12em; color: var(--rubrica); }
+.pg-ordinario .ord-secao::after { display: none; }
+.pg-ordinario .ord-salmo { margin: 26px 0 2px; font-size: 1.25rem; text-align: center; color: var(--liturgica); }
+.pg-ordinario .ord-titulo { margin: 0 0 2px; font-weight: 600; text-align: center; }
+.pg-ordinario .ord-epigrafe { margin: 0 0 12px; font-size: .95rem; font-style: italic; text-align: center; color: var(--texto-sub); }
+.pg-ordinario .ord-rotulo { margin: 16px 0 4px; font: 700 .78rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--rubrica); }
+.pg-ordinario .ord-rubrica { margin: 8px 0; font-family: var(--sans); font-size: .9rem; line-height: 1.55; color: var(--rubrica); }
+.pg-ordinario .ord-texto p { margin: 0 0 12px; }
+.pg-ordinario .ord-latim { margin: 8px 0 16px; padding: 8px 14px; font-size: 1rem; background: color-mix(in srgb, var(--ouro) 8%, transparent); border-radius: 8px; }
+.pg-ordinario .ord-latim summary { font: 700 .8rem var(--sans); color: var(--rubrica); cursor: pointer; }
+.pg-ordinario .ord-latim[open] summary { margin-bottom: 8px; }
+.pg-ordinario .ord-voltar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 26px 0 0; padding-top: 14px; font: 600 .85rem var(--sans); border-top: 1px solid var(--borda); }
+.pg-ordinario .ord-voltar a { color: var(--liturgica); }

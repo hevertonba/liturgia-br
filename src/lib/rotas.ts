@@ -78,6 +78,7 @@ export const ROTAS: Rota[] = [
   { blogger: "", caminho: "/plano-de-leitura", titulo: "Plano de Leitura da Bíblia", migrada: true },
   { blogger: "", caminho: "/lembretes", titulo: "Lembretes de Oração", migrada: true },
   { blogger: "", caminho: "/novenas", titulo: "Novenas", migrada: true },
+  { blogger: "", caminho: "/liturgia-das-horas/ordinario", titulo: "Ordinário da Liturgia das Horas", migrada: true },
   { blogger: "", caminho: "/coroa-do-advento", titulo: "Coroa do Advento", migrada: true },
   { blogger: "", caminho: "/indulgencias", titulo: "Guia das Indulgências", migrada: true },
   // Uma por novena (mesmos ids de src/lib/novenas.ts).
