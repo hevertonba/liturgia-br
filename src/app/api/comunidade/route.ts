@@ -2,8 +2,11 @@ import { dentroDoLimite, mesmaOrigem, mudarNome, resposta, sessaoAtual } from "@
 import {
   EMOJIS, LIMITE_TEXTO, apagarMensagem, caminhoDoLocal, canais, conversas, criarCanal, denunciar, editar, enviar, fixada, fixar,
   garantirPerfil, mensagem, mensagens, perfil, podeModerar, privadasDisponiveis, reagir, registrarConversa, salvarPerfil,
-  atividade, avisos, marcarAvisosLidos, registrarAviso, idDaConversa,
+  atividade, avisos, marcarAvisosLidos, registrarAviso, idDaConversa, pode, podeVer, normalizarConfig, editarCanal, moverCanal,
+  fotos, definirImagemDoPerfil, type Canal,
 } from "@/lib/comunidade";
+import { apagarImagem, infoImagem } from "@/lib/comunidade-imagens";
+import { gravar, ler } from "@/lib/firebase-rest";
 import { ErroDoBanco, acrescentar } from "@/lib/firebase-rest";
 import { validarVela } from "@/lib/velas";
 import { notificar } from "@/lib/push";
@@ -33,12 +36,14 @@ export async function GET(pedido: Request) {
   const q = new URL(pedido.url).searchParams;
   try {
     if (q.has("inicio")) {
-      const [lista, conv, ativ, av] = await Promise.all([
+      const [todos, conv, ativ, av, fts] = await Promise.all([
         canais(),
         privadasDisponiveis() ? conversas(s.uid) : Promise.resolve([]),
         atividade().catch(() => ({})),
         avisos(s.uid).catch(() => ({ avisos: [], lidos: 0 })),
+        fotos().catch(() => ({})),
       ]);
+      const lista = todos.filter((c) => podeVer(eu.papel, c));
       // Atividade por local, no formato que a página usa ("c:canal" e "p:outroUid").
       const porLocal: Record<string, number> = {};
       for (const [k, ts] of Object.entries(ativ as Record<string, number>)) {
@@ -48,7 +53,7 @@ export async function GET(pedido: Request) {
           if (x === s.uid || y === s.uid) porLocal[`p:${x === s.uid ? y : x}`] = ts;
         }
       }
-      return resposta({ eu: { ...eu, email: s.email }, canais: lista, conversas: conv, privadas: privadasDisponiveis(), emojis: EMOJIS, atividade: porLocal, ...av });
+      return resposta({ eu: { ...eu, email: s.email }, canais: lista, conversas: conv, privadas: privadasDisponiveis(), emojis: EMOJIS, atividade: porLocal, fotos: fts, ...av });
     }
     if (q.has("perfil")) {
       const p = await perfil(String(q.get("perfil")));
@@ -57,7 +62,11 @@ export async function GET(pedido: Request) {
     const local = caminhoDoLocal(String(q.get("local") ?? ""), s.uid);
     if (!local) return resposta({ erro: "Local inválido." }, 400);
     if (local.tipo === "privada" && !privadasDisponiveis()) return resposta({ erro: "Mensagens privadas indisponíveis." }, 403);
-    if (local.tipo === "canal" && !(await canais()).some((c) => c.id === local.id)) return resposta({ erro: "Canal não encontrado." }, 404);
+    if (local.tipo === "canal") {
+      const cn = (await canais()).find((c) => c.id === local.id);
+      if (!cn || !podeVer(eu.papel, cn)) return resposta({ erro: "Canal não encontrado." }, 404);
+      if (cn.tipo === "voz") return resposta({ mensagens: [], fixada: null });
+    }
     return resposta({ mensagens: await mensagens(local.caminho), fixada: local.tipo === "canal" ? await fixada(local.id) : null });
   } catch {
     return resposta({ erro: "Não foi possível carregar." }, 502);
@@ -91,12 +100,36 @@ export async function POST(pedido: Request) {
       await mudarNome(s.token, nome).catch(() => {});
       return resposta({ ok: true });
     }
-    if (c.acao === "criarCanal") {
-      if (eu.papel !== "admin") return resposta({ erro: "Só a administração cria canais." }, 403);
-      const nome = texto(c.nome, 40);
-      if (nome.length < 2) return resposta({ erro: "Dê um nome ao canal." }, 422);
-      const emoji = [...texto(c.emoji, 8)].slice(0, 2).join("") || "💬";
-      const id = await criarCanal({ nome, descricao: texto(c.descricao, 120), emoji, soAdmins: c.soAdmins === true }, s.uid, s.token);
+    if (c.acao === "imagemDoPerfil") {
+      const campo = c.campo === "banner" ? "banner" : c.campo === "foto" ? "foto" : null;
+      if (!campo) return resposta({ erro: "Campo inválido." }, 400);
+      const novo = c.imagem === null ? null : String(c.imagem ?? "");
+      if (novo) {
+        const info = await infoImagem(novo);
+        if (!info || info.dono !== s.uid || info.uso !== campo) return resposta({ erro: "Imagem inválida." }, 422);
+      }
+      const anterior = campo === "foto" ? eu.foto : eu.banner;
+      await definirImagemDoPerfil(s.uid, campo, novo, s.token);
+      if (anterior && anterior !== novo) await apagarImagem(anterior, s.token).catch(() => {});
+      return resposta({ ok: true });
+    }
+    if (c.acao === "criarCanal" || c.acao === "editarCanal" || c.acao === "moverCanal") {
+      if (eu.papel !== "admin") return resposta({ erro: "Só a administração configura canais." }, 403);
+      if (c.acao === "moverCanal") {
+        await moverCanal(String(c.canal ?? ""), c.direcao === -1 ? -1 : 1, s.token);
+        return resposta({ ok: true });
+      }
+      if (c.acao === "editarCanal") {
+        const atual = (await canais()).find((x) => x.id === String(c.canal ?? ""));
+        if (!atual) return resposta({ erro: "Canal não encontrado." }, 404);
+        const cfg = normalizarConfig(c, atual);
+        if (cfg.nome.length < 2) return resposta({ erro: "Dê um nome ao canal." }, 422);
+        await editarCanal(atual, cfg, s.token);
+        return resposta({ ok: true });
+      }
+      const cfg = normalizarConfig(c);
+      if (cfg.nome.length < 2) return resposta({ erro: "Dê um nome ao canal." }, 422);
+      const id = await criarCanal(cfg, s.uid, s.token);
       return resposta({ ok: true, id }, 201);
     }
     if (c.acao === "denunciarUsuario") {
@@ -111,18 +144,33 @@ export async function POST(pedido: Request) {
     const local = caminhoDoLocal(String(c.local ?? ""), s.uid);
     if (!local) return resposta({ erro: "Local inválido." }, 400);
     if (local.tipo === "privada" && !privadasDisponiveis()) return resposta({ erro: "Mensagens privadas indisponíveis." }, 403);
-    const canal = local.tipo === "canal" ? (await canais()).find((x) => x.id === local.id) : null;
-    if (local.tipo === "canal" && !canal) return resposta({ erro: "Canal não encontrado." }, 404);
+    const canal: Canal | null | undefined = local.tipo === "canal" ? (await canais()).find((x) => x.id === local.id) : null;
+    if (local.tipo === "canal" && (!canal || !podeVer(eu.papel, canal))) return resposta({ erro: "Canal não encontrado." }, 404);
+    if (canal?.tipo === "voz") return resposta({ erro: "Este é um canal de voz." }, 422);
     const id = String(c.id ?? "");
     const alvo = id ? await mensagem(local.caminho, id) : null;
     if (id && !alvo) return resposta({ erro: "Mensagem não encontrada." }, 404);
 
     switch (c.acao) {
       case "enviar": {
-        if (canal?.soAdmins && eu.papel !== "admin") return resposta({ erro: "Só a administração publica neste canal." }, 403);
+        if (canal && !pode(eu.papel, canal.quemEscreve))
+          return resposta({ erro: canal.quemEscreve === "admins" ? "Só a administração publica neste canal." : "Só a equipe de moderação publica neste canal." }, 403);
         const t = texto(c.texto, LIMITE_TEXTO);
-        if (!t) return resposta({ erro: "Escreva uma mensagem." }, 422);
+        let imagem: { id: string; w: number; h: number } | null = null;
+        if (c.imagem) {
+          if (canal && !canal.imagens) return resposta({ erro: "Este canal não aceita imagens." }, 422);
+          const info = await infoImagem(String(c.imagem));
+          if (!info || info.dono !== s.uid || info.uso !== "mensagem") return resposta({ erro: "Imagem inválida. Envie de novo." }, 422);
+          imagem = { id: String(c.imagem), w: info.w, h: info.h };
+        }
+        if (!t && !imagem) return resposta({ erro: "Escreva uma mensagem." }, 422);
         if (!dentroDoLimite(`msg:${s.uid}`, 8, 30_000)) return resposta({ erro: "Calma: muitas mensagens seguidas. Aguarde alguns segundos." }, 429);
+        // Modo lento (a equipe não tem espera).
+        if (canal && canal.intervalo > 0 && eu.papel === "membro") {
+          const ultimo = Number(await ler<number>(`comunidade/ultimoEnvio/${canal.id}/${s.uid}`)) || 0;
+          const falta = Math.ceil((ultimo + canal.intervalo * 1000 - Date.now()) / 1000);
+          if (falta > 0) return resposta({ erro: `Modo lento: aguarde ${falta} s para enviar outra mensagem neste canal.` }, 429);
+        }
         // Intenção que também vira vela no Velário (só no canal de intenções).
         let vela: Record<string, string | number> | null = null;
         if (c.vela === true) {
@@ -136,7 +184,7 @@ export async function POST(pedido: Request) {
         if (c.resposta) {
           const original = await mensagem(local.caminho, String(c.resposta));
           if (original) {
-            resp = { id: original.id, nome: original.nome, trecho: original.texto.slice(0, 120), uid: original.uid };
+            resp = { id: original.id, nome: original.nome, trecho: (original.texto || (original.imagem ? "📷 Imagem" : "")).slice(0, 120), uid: original.uid };
             if (!original.sistema && original.uid !== s.uid) autorOriginal = original.uid;
           }
         }
@@ -148,10 +196,11 @@ export async function POST(pedido: Request) {
           destinatario = outro.uid;
         }
         const chave = local.tipo === "canal" ? local.id : `p_${idDaConversa(s.uid, local.id)}`;
-        const novo = await enviar(local.caminho, { uid: s.uid, nome: eu.nome, texto: t, resposta: resp }, s.token, chave);
+        const novo = await enviar(local.caminho, { uid: s.uid, nome: eu.nome, texto: t, resposta: resp, imagem }, s.token, chave);
+        if (canal && canal.intervalo > 0) await gravar(`comunidade/ultimoEnvio/${canal.id}/${s.uid}`, Date.now(), s.token).catch(() => {});
 
         // Avisos: quem foi respondido e quem recebeu mensagem privada (no site e, se ativou, no celular).
-        const trecho = t.slice(0, 140);
+        const trecho = (t || "📷 Imagem").slice(0, 140);
         const alvos: { uid: string; tipo: "resposta" | "privada"; localDoAlvo: string }[] = [];
         if (destinatario) alvos.push({ uid: destinatario, tipo: "privada", localDoAlvo: `p:${s.uid}` });
         if (autorOriginal && autorOriginal !== destinatario) alvos.push({ uid: autorOriginal, tipo: "resposta", localDoAlvo: String(c.local) });
@@ -174,13 +223,14 @@ export async function POST(pedido: Request) {
       case "editar": {
         if (!alvo || alvo.uid !== s.uid) return resposta({ erro: "Só quem escreveu pode editar." }, 403);
         const t = texto(c.texto, LIMITE_TEXTO);
-        if (!t) return resposta({ erro: "A mensagem não pode ficar vazia." }, 422);
+        if (!t && !alvo.imagem) return resposta({ erro: "A mensagem não pode ficar vazia." }, 422);
         await editar(local.caminho, alvo.id, t, s.token);
         return resposta({ ok: true });
       }
       case "apagar": {
         if (!alvo || (alvo.uid !== s.uid && !(moderador && local.tipo === "canal"))) return resposta({ erro: "Sem permissão para apagar." }, 403);
         await apagarMensagem(local.caminho, alvo.id, s.token);
+        if (alvo.imagem) await apagarImagem(alvo.imagem.id, s.token).catch(() => {});
         return resposta({ ok: true });
       }
       case "reagir": {

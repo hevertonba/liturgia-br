@@ -1,9 +1,12 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { createContext, Fragment, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from "react";
 import { JanelaDeEntrada, useConta } from "@/components/conta/Conta";
 import { semAcento } from "@/lib/texto";
-import type { Aviso, Canal, Denuncia, Mensagem, Papel, Perfil } from "@/lib/comunidade";
+import type { Aviso, Canal, Denuncia, Mensagem, Papel, Perfil, Permissao } from "@/lib/comunidade";
+import { enviarImagem, prepararImagem, urlDaImagem } from "./imagens";
+import { SalaDeVoz } from "./SalaDeVoz";
+import { ConfigCanais } from "./ConfigCanais";
 import { UFS } from "@/lib/velas";
 import { EvangelhoNoCanal } from "./EvangelhoNoCanal";
 
@@ -24,8 +27,12 @@ type Inicio = {
   atividade: Record<string, number>;
   avisos: Aviso[];
   lidos: number;
+  fotos: Record<string, string>;
 };
-type EnvioExtra = { vela?: { cidade: string; uf: string } };
+const pode = (papel: Papel, perm: Permissao) => perm === "todos" || (perm === "moderacao" ? papel !== "membro" : papel === "admin");
+/** Foto de perfil de cada membro (uid → id da imagem). */
+const FotosContexto = createContext<Record<string, string>>({});
+type EnvioExtra = { vela?: { cidade: string; uf: string }; imagem?: string };
 const CHAVE_VISTOS = "liturgia:comunidade:vistos";
 function lerVistos(): Record<string, number> {
   try {
@@ -90,13 +97,22 @@ function ComLinks({ texto }: { texto: string }) {
   );
 }
 
-function Avatar({ uid, nome }: { uid: string; nome: string }) {
+function Avatar({ uid, nome, grande = false }: { uid: string; nome: string; grande?: boolean }) {
+  const foto = useContext(FotosContexto)[uid];
   return (
-    <span className="cm-avatar" style={{ background: uid === "sistema" ? "var(--ouro)" : corDe(uid) }} aria-hidden="true">
-      {uid === "sistema" ? "✦" : iniciais(nome)}
+    <span className={`cm-avatar${grande ? " cm-avatar--grande" : ""}`} style={{ background: uid === "sistema" ? "var(--ouro)" : corDe(uid) }} aria-hidden="true">
+      {foto ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={urlDaImagem(foto)} alt="" loading="lazy" decoding="async" />
+      ) : uid === "sistema" ? (
+        "✦"
+      ) : (
+        iniciais(nome)
+      )}
     </span>
   );
 }
+const avatarDe = (p: { uid: string; nome: string }) => <Avatar uid={p.uid} nome={p.nome} />;
 
 export function Comunidade() {
   const { usuario, setUsuario, sair } = useConta();
@@ -159,6 +175,18 @@ function Sala({ aoSair }: { aoSair: () => void }) {
   const [aviso, setAviso] = useState<string | null>(null);
   const [versao, setVersao] = useState(0); // força recarregar as mensagens após uma ação
   const [versaoInicio, setVersaoInicio] = useState(0);
+  const [chamada, setChamada] = useState<string | null>(null);
+  const [salas, setSalas] = useState<Record<string, { uid: string; nome: string }[]>>({});
+  const [ampliada, setAmpliada] = useState<string | null>(null);
+  const janelaImagem = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const aoAmpliar = (e: Event) => {
+      setAmpliada((e as CustomEvent<string>).detail);
+      janelaImagem.current?.showModal();
+    };
+    window.addEventListener("cm:ampliar", aoAmpliar);
+    return () => window.removeEventListener("cm:ampliar", aoAmpliar);
+  }, []);
 
   useEffect(() => {
     if (!aviso) return;
@@ -196,6 +224,24 @@ function Sala({ aoSair }: { aoSair: () => void }) {
     };
   }, [aoSair, versaoInicio]);
 
+  /* quem está em cada sala de voz */
+  const temVoz = !!inicio?.canais.some((c) => c.tipo === "voz");
+  useEffect(() => {
+    if (!temVoz) return;
+    let vivo = true;
+    const carregar = () =>
+      pedir<{ salas: Record<string, { uid: string; nome: string }[]> }>("/api/comunidade/voz")
+        .then((j) => vivo && setSalas(j.salas))
+        .catch(() => {});
+    void carregar();
+    const t = setInterval(() => document.visibilityState === "visible" && carregar(), 8000);
+    return () => {
+      vivo = false;
+      clearInterval(t);
+    };
+  }, [temVoz, chamada]);
+  const sairDaChamada = useCallback(() => setChamada(null), []);
+
   /* mensagens do local aberto */
   useEffect(() => {
     let vivo = true;
@@ -224,6 +270,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
   }, [local, versao]);
 
   const atual = dados?.local === local ? dados : null;
+  const chamadaCanal = chamada ? inicio?.canais.find((c) => c.id === chamada) ?? null : null;
   useEffect(() => {
     if (!focoMsg || !atual) return;
     const t = setTimeout(() => {
@@ -307,6 +354,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
   if (!inicio || !eu) return <p className="cm-carregando">Abrindo a comunidade…</p>;
 
   return (
+    <FotosContexto.Provider value={inicio.fotos ?? {}}>
     <div className="cm-app" data-menu={menuAberto || undefined}>
       <div className="cm-veu" onClick={() => setMenuAberto(false)} aria-hidden="true" />
       <aside className="cm-lado" aria-label="Canais e conversas">
@@ -319,13 +367,33 @@ function Sala({ aoSair }: { aoSair: () => void }) {
         <nav className="cm-lado__lista">
           <p className="cm-lado__titulo">Canais</p>
           {canaisVisiveis.map((c) => (
-            <button key={c.id} type="button" className="cm-item" aria-current={local === `c:${c.id}` || undefined} onClick={() => abrir(`c:${c.id}`)}>
+            <Fragment key={c.id}>
+            <button type="button" className="cm-item" aria-current={local === `c:${c.id}` || undefined} onClick={() => abrir(`c:${c.id}`)}>
               <span className="cm-item__emoji" aria-hidden="true">
                 {c.emoji}
               </span>
               <span className="cm-item__nome">{c.nome}</span>
-              {naoLido(`c:${c.id}`) ? <span className="cm-novo" aria-label="mensagens novas" /> : c.soAdmins ? <span className="cm-etiqueta">avisos</span> : null}
+              {c.tipo === "voz" ? (
+                salas[c.id]?.length ? <span className="cm-etiqueta cm-etiqueta--voz">{salas[c.id].length}</span> : null
+              ) : naoLido(`c:${c.id}`) ? (
+                <span className="cm-novo" aria-label="mensagens novas" />
+              ) : c.soAdmins ? (
+                <span className="cm-etiqueta">avisos</span>
+              ) : c.quemVe === "moderacao" ? (
+                <span className="cm-etiqueta">equipe</span>
+              ) : null}
             </button>
+            {c.tipo === "voz" && salas[c.id]?.length ? (
+              <ul className="cm-voz-lista">
+                {salas[c.id].map((p) => (
+                  <li key={p.uid}>
+                    <Avatar uid={p.uid} nome={p.nome} />
+                    {p.nome}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            </Fragment>
           ))}
           <p className="cm-lado__titulo">Mensagens privadas</p>
           {!inicio.privadas ? (
@@ -343,7 +411,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
           )}
         </nav>
         <div className="cm-eu">
-          <button type="button" className="cm-eu__perfil" onClick={() => { setPerfilAberto({ ...eu }); janelaPerfil.current?.showModal(); }} aria-label="Meu perfil">
+          <button type="button" className="cm-eu__perfil" onClick={() => void verPerfil(eu.uid)} aria-label="Meu perfil">
             <Avatar uid={eu.uid} nome={eu.nome} />
             <span>
               <strong>{eu.nome}</strong>
@@ -380,6 +448,48 @@ function Sala({ aoSair }: { aoSair: () => void }) {
             🔔{avisosNovos ? <span className="cm-contagem">{avisosNovos > 9 ? "9+" : avisosNovos}</span> : null}
           </button>
         </header>
+        {chamadaCanal ? (
+          <SalaDeVoz
+            key={chamadaCanal.id}
+            canal={chamadaCanal}
+            eu={eu}
+            visivel={local === `c:${chamadaCanal.id}`}
+            Avatar={avatarDe}
+            aoVoltar={() => abrir(`c:${chamadaCanal.id}`)}
+            aoSair={sairDaChamada}
+            avisar={setAviso}
+          />
+        ) : null}
+        {canal?.tipo === "voz" ? (
+          chamada === canal.id ? null : (
+            <div className="cm-voz-portao">
+              <span className="cm-voz-portao__icone" aria-hidden="true">
+                {canal.emoji}
+              </span>
+              <h3>{canal.nome}</h3>
+              <p>{canal.descricao || "Sala de voz"}</p>
+              {salas[canal.id]?.length ? (
+                <ul className="cm-voz-lista cm-voz-lista--portao">
+                  {salas[canal.id].map((p) => (
+                    <li key={p.uid}>
+                      <Avatar uid={p.uid} nome={p.nome} />
+                      {p.nome}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="cm-lado__nota">Ninguém na sala agora.</p>
+              )}
+              <button type="button" className="ed-botao" disabled={(salas[canal.id]?.length ?? 0) >= canal.limite} onClick={() => setChamada(canal.id)}>
+                {chamada ? "Trocar para esta sala" : "Entrar na sala"}
+              </button>
+              <small className="cm-lado__nota">
+                Até {canal.limite} pessoas. {pode(eu.papel, canal.quemEscreve) ? "O navegador vai pedir acesso ao microfone." : "Você entra como ouvinte."}
+              </small>
+            </div>
+          )
+        ) : (
+        <>
         {local === "c:liturgia" ? <EvangelhoNoCanal /> : null}
         {buscaNaConversa !== null ? (
           <div className="cm-busca">
@@ -409,12 +519,39 @@ function Sala({ aoSair }: { aoSair: () => void }) {
 
         <Composicao
           key={local}
-          bloqueio={eu.suspenso ? "Sua conta está suspensa pela moderação." : canal?.soAdmins && eu.papel !== "admin" ? "Somente a administração publica neste canal." : null}
+          bloqueio={
+            eu.suspenso
+              ? "Sua conta está suspensa pela moderação."
+              : canal && !pode(eu.papel, canal.quemEscreve)
+                ? canal.quemEscreve === "admins"
+                  ? "Somente a administração publica neste canal."
+                  : "Somente a equipe de moderação publica neste canal."
+                : null
+          }
+          imagens={canal ? canal.imagens : true}
+          avisar={setAviso}
           intencoes={local === "c:oracoes"}
-          enviar={(texto, resposta, extra) => agir({ acao: "enviar", texto, resposta, ...(extra?.vela ? { vela: true, ...extra.vela } : {}) })}
+          enviar={(texto, resposta, extra) => agir({ acao: "enviar", texto, resposta, ...(extra?.imagem ? { imagem: extra.imagem } : {}), ...(extra?.vela ? { vela: true, ...extra.vela } : {}) })}
           editar={(id, texto) => agir({ acao: "editar", id, texto }, "Mensagem editada.")}
         />
+        </>
+        )}
       </section>
+
+      <dialog ref={janelaImagem} className="cm-janela cm-janela--imagem" aria-label="Imagem ampliada" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()} onClose={() => setAmpliada(null)}>
+        <button type="button" className="cm-fechar" onClick={() => janelaImagem.current?.close()} aria-label="Fechar">
+          ×
+        </button>
+        {ampliada ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={urlDaImagem(ampliada)} alt="Imagem ampliada" />
+            <a href={urlDaImagem(ampliada)} target="_blank" rel="noopener" className="cm-botao">
+              Abrir em nova aba
+            </a>
+          </>
+        ) : null}
+      </dialog>
 
       <dialog ref={janelaPerfil} className="cm-janela" aria-labelledby={`${ids}-p`} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
         <button type="button" className="cm-fechar" onClick={() => janelaPerfil.current?.close()} aria-label="Fechar">
@@ -422,7 +559,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
         </button>
         {perfilAberto ? (
           <JanelaPerfil
-            key={perfilAberto.uid + perfilAberto.nome}
+            key={perfilAberto.uid + perfilAberto.nome + perfilAberto.foto + perfilAberto.banner}
             idTitulo={`${ids}-p`}
             perfil={perfilAberto}
             proprio={perfilAberto.uid === eu.uid}
@@ -433,6 +570,19 @@ function Sala({ aoSair }: { aoSair: () => void }) {
                 setAviso("Perfil atualizado.");
                 setVersaoInicio((v) => v + 1);
                 janelaPerfil.current?.close();
+              } catch (e) {
+                setAviso((e as Error).message);
+              }
+            }}
+            aoMudarImagem={async (campo, arquivo) => {
+              try {
+                let id: string | null = null;
+                if (arquivo) id = (await enviarImagem(await prepararImagem(arquivo, campo), campo)).id;
+                await pedir("/api/comunidade", { acao: "imagemDoPerfil", campo, imagem: id });
+                const p = await pedir<{ perfil: Perfil }>(`/api/comunidade?perfil=${encodeURIComponent(eu.uid)}`);
+                setPerfilAberto(p.perfil);
+                setAviso(campo === "foto" ? (id ? "Foto de perfil atualizada." : "Foto removida.") : id ? "Banner atualizado." : "Banner removido.");
+                setVersaoInicio((v) => v + 1);
               } catch (e) {
                 setAviso((e as Error).message);
               }
@@ -520,6 +670,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
         {aviso}
       </p>
     </div>
+    </FotosContexto.Provider>
   );
 }
 
@@ -612,9 +763,17 @@ function Mensagens({
                         <strong>{m.resposta.nome}</strong> {m.resposta.trecho}
                       </button>
                     ) : null}
-                    <p className="cm-msg__texto">
-                      <ComLinks texto={m.texto} />
-                    </p>
+                    {m.texto ? (
+                      <p className="cm-msg__texto">
+                        <ComLinks texto={m.texto} />
+                      </p>
+                    ) : null}
+                    {m.imagem ? (
+                      <button type="button" className="cm-msg__imagem" onClick={() => window.dispatchEvent(new CustomEvent("cm:ampliar", { detail: m.imagem!.id }))} aria-label="Ampliar imagem">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={urlDaImagem(m.imagem.id)} alt={`Imagem enviada por ${m.nome}`} width={m.imagem.w || undefined} height={m.imagem.h || undefined} loading="lazy" decoding="async" />
+                      </button>
+                    ) : null}
                     {Object.keys(m.reacoes).length ? (
                       <div className="cm-reacoes">
                         {Object.entries(m.reacoes).map(([e, quem]) => (
@@ -682,13 +841,36 @@ function Mensagens({
 
 /* ---------- caixa de escrever ---------- */
 function Composicao({
-  bloqueio, enviar, editar, intencoes = false,
+  bloqueio, enviar, editar, intencoes = false, imagens = true, avisar,
 }: {
   bloqueio: string | null;
   enviar: (texto: string, resposta?: string, extra?: EnvioExtra) => Promise<boolean>;
   editar: (id: string, texto: string) => Promise<boolean>;
   intencoes?: boolean;
+  imagens?: boolean;
+  avisar: (m: string) => void;
 }) {
+  const [anexo, setAnexo] = useState<{ previa: string; estado: "enviando" | "pronta"; id?: string } | null>(null);
+  const seletor = useRef<HTMLInputElement>(null);
+  async function anexar(arquivo: File | null | undefined) {
+    if (!arquivo || !imagens) return;
+    try {
+      const prep = await prepararImagem(arquivo, "mensagem");
+      setAnexo({ previa: prep.previa, estado: "enviando" });
+      const { id } = await enviarImagem(prep, "mensagem");
+      setAnexo((a) => (a?.previa === prep.previa ? { ...a, estado: "pronta", id } : a));
+    } catch (e) {
+      setAnexo(null);
+      avisar((e as Error).message);
+    }
+  }
+  function colar(e: ClipboardEvent<HTMLTextAreaElement>) {
+    const arquivo = [...e.clipboardData.files].find((f) => f.type.startsWith("image/"));
+    if (arquivo && imagens) {
+      e.preventDefault();
+      void anexar(arquivo);
+    }
+  }
   const [comVela, setComVela] = useState(false);
   const [cidade, setCidade] = useState("");
   const [uf, setUf] = useState("");
@@ -729,16 +911,19 @@ function Composicao({
   async function mandar(e?: FormEvent) {
     e?.preventDefault();
     const t = texto.trim();
-    if (!t || enviando) return;
+    if (anexo?.estado === "enviando") return;
+    const imagem = !edicao && anexo?.estado === "pronta" ? anexo.id : undefined;
+    if ((!t && !imagem) || enviando) return;
     setEnviando(true);
-    const vela = !edicao && intencoes && comVela ? { cidade: cidade.trim(), uf } : undefined;
-    const ok = edicao ? await editar(edicao.id, t) : await enviar(t, resposta?.id, { vela });
+    const vela = !edicao && intencoes && comVela && t ? { cidade: cidade.trim(), uf } : undefined;
+    const ok = edicao ? await editar(edicao.id, t) : await enviar(t, resposta?.id, { vela, imagem });
     setEnviando(false);
     if (ok) {
       setTexto("");
       setResposta(null);
       setEdicao(null);
       setComVela(false);
+      if (imagem) setAnexo(null);
     }
   }
   function tecla(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -768,7 +953,34 @@ function Composicao({
           </button>
         </div>
       ) : null}
+      {anexo ? (
+        <div className="cm-anexo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={anexo.previa} alt="Imagem anexada" />
+          <span>{anexo.estado === "enviando" ? "Enviando imagem…" : "Imagem pronta para enviar"}</span>
+          <button type="button" onClick={() => setAnexo(null)} aria-label="Remover imagem">
+            ×
+          </button>
+        </div>
+      ) : null}
       <div className="cm-escrever__linha">
+        {imagens && !edicao ? (
+          <>
+            <button type="button" className="cm-anexar" onClick={() => seletor.current?.click()} aria-label="Anexar imagem" title="Anexar imagem">
+              🖼
+            </button>
+            <input
+              ref={seletor}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={(e) => {
+                void anexar(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+          </>
+        ) : null}
         <label htmlFor="cm-texto" className="sr-only">
           Mensagem
         </label>
@@ -781,8 +993,9 @@ function Composicao({
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           onKeyDown={tecla}
+          onPaste={colar}
         />
-        <button type="submit" className="cm-enviar" disabled={!texto.trim() || enviando} aria-label={edicao ? "Salvar edição" : "Enviar"}>
+        <button type="submit" className="cm-enviar" disabled={(!texto.trim() && anexo?.estado !== "pronta") || anexo?.estado === "enviando" || enviando} aria-label={edicao ? "Salvar edição" : "Enviar"}>
           {edicao ? "✓" : "➤"}
         </button>
       </div>
@@ -819,7 +1032,7 @@ function Composicao({
 
 /* ---------- perfil ---------- */
 function JanelaPerfil({
-  idTitulo, perfil, proprio, privadas, aoSalvar, aoConversar, aoDenunciar,
+  idTitulo, perfil, proprio, privadas, aoSalvar, aoConversar, aoDenunciar, aoMudarImagem,
 }: {
   idTitulo: string;
   perfil: Perfil;
@@ -828,14 +1041,51 @@ function JanelaPerfil({
   aoSalvar: (nome: string, bio: string) => void;
   aoConversar: () => void;
   aoDenunciar: (motivo: string) => void;
+  aoMudarImagem: (campo: "foto" | "banner", arquivo: File | null) => Promise<void>;
 }) {
   const [nome, setNome] = useState(perfil.nome);
   const [bio, setBio] = useState(perfil.bio);
+  const [enviando, setEnviando] = useState<"foto" | "banner" | null>(null);
+  const seletorFoto = useRef<HTMLInputElement>(null);
+  const seletorBanner = useRef<HTMLInputElement>(null);
+  async function trocar(campo: "foto" | "banner", arquivo: File | null) {
+    setEnviando(campo);
+    await aoMudarImagem(campo, arquivo);
+    setEnviando(null);
+  }
   return (
     <div className="cm-perfil">
-      <span className="cm-perfil__avatar" style={{ background: corDe(perfil.uid) }} aria-hidden="true">
-        {iniciais(perfil.nome)}
-      </span>
+      <div className="cm-perfil__banner" style={perfil.banner ? { backgroundImage: `url(${urlDaImagem(perfil.banner)})` } : { background: `linear-gradient(135deg, ${corDe(perfil.uid)}, var(--ouro))` }}>
+        {proprio ? (
+          <div className="cm-perfil__trocar">
+            <button type="button" onClick={() => seletorBanner.current?.click()} disabled={!!enviando}>
+              {enviando === "banner" ? "Enviando…" : perfil.banner ? "Trocar banner" : "Adicionar banner"}
+            </button>
+            {perfil.banner ? (
+              <button type="button" onClick={() => void trocar("banner", null)} disabled={!!enviando}>
+                Remover
+              </button>
+            ) : null}
+            <input ref={seletorBanner} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void trocar("banner", f); }} />
+          </div>
+        ) : null}
+      </div>
+      <div className="cm-perfil__foto">
+        <Avatar uid={perfil.uid} nome={perfil.nome} grande />
+        {proprio ? (
+          <>
+            <button type="button" className="cm-perfil__camera" onClick={() => seletorFoto.current?.click()} disabled={!!enviando} aria-label={perfil.foto ? "Trocar foto de perfil" : "Adicionar foto de perfil"} title="Foto de perfil">
+              {enviando === "foto" ? "…" : "📷"}
+            </button>
+            <input ref={seletorFoto} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void trocar("foto", f); }} />
+          </>
+        ) : null}
+      </div>
+      {proprio && perfil.foto ? (
+        <button type="button" className="cm-perfil__remover" onClick={() => void trocar("foto", null)} disabled={!!enviando}>
+          Remover foto
+        </button>
+      ) : null}
       <h2 id={idTitulo}>{proprio ? "Meu perfil" : perfil.nome}</h2>
       <p className="cm-sub">
         {NOME_DO_PAPEL[perfil.papel]}
@@ -924,20 +1174,6 @@ function Moderacao({
       avisar((e as Error).message);
     }
   }
-  async function novoCanal(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = e.currentTarget;
-    const d = new FormData(f);
-    try {
-      await pedir("/api/comunidade", { acao: "criarCanal", nome: d.get("nome"), descricao: d.get("descricao"), emoji: d.get("emoji"), soAdmins: d.get("soAdmins") === "on" });
-      avisar("Canal criado.");
-      f.reset();
-      aoMudar();
-    } catch (err) {
-      avisar((err as Error).message);
-    }
-  }
-
   const termo = semAcento(busca.trim());
   return (
     <>
@@ -1035,42 +1271,7 @@ function Moderacao({
           </ul>
         </>
       ) : (
-        <>
-          <form className="cm-form" onSubmit={novoCanal}>
-            <label>
-              Nome do canal
-              <input name="nome" required minLength={2} maxLength={40} placeholder="Ex.: Pastoral da Juventude" />
-            </label>
-            <label>
-              Descrição
-              <input name="descricao" maxLength={120} placeholder="Sobre o que é este canal?" />
-            </label>
-            <label>
-              Emoji
-              <input name="emoji" maxLength={4} placeholder="💬" />
-            </label>
-            <label className="cm-marca">
-              <input type="checkbox" name="soAdmins" /> Só a administração publica
-            </label>
-            <button type="submit" className="ed-botao">
-              Criar canal
-            </button>
-          </form>
-          <ul className="cm-mod-lista">
-            {canais
-              .filter((c) => !c.fixo)
-              .map((c) => (
-                <li key={c.id}>
-                  <span>
-                    {c.emoji} <strong>{c.nome}</strong>
-                  </span>
-                  <button type="button" className="cm-botao cm-botao--perigo" onClick={() => confirm(`Apagar o canal “${c.nome}” e todas as mensagens dele?`) && mod({ acao: "apagarCanal", canal: c.id }, "Canal apagado.")}>
-                    Apagar
-                  </button>
-                </li>
-              ))}
-          </ul>
-        </>
+        <ConfigCanais canais={canais} pedir={pedir} avisar={avisar} aoMudar={aoMudar} />
       )}
     </>
   );

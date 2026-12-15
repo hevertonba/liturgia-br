@@ -440,3 +440,30 @@ poderia gravar direto pela API do Firebase, sem passar pelas checagens do site.
 3. **Regras do Firebase**: o nó `lembretes` deve ficar fechado ao público (só o servidor lê e grava). Com as regras atuais abertas, a gravação funciona sem `FIREBASE_SERVICE_ACCOUNT`; ao fechar o banco, a conta de serviço passa a ser obrigatória.
 
 Dados gravados: `lembretes/inscricoes/<hash>` (endereço de push do navegador, chaves e horários; `uid` só se a pessoa ativou os avisos da Comunidade), `comunidade/atividade` (horário da última mensagem por canal/conversa), `comunidade/avisos/<uid>` (últimos 40 avisos) e `comunidade/avisosLidos/<uid>`.
+
+### Comunidade: imagens, perfis, canais configuráveis e voz
+
+- **Imagens (só imagens; vídeo e arquivos ficaram de fora por decisão do dono):** o navegador reduz e
+  converte a imagem (WebP, ou JPEG de reserva) antes de enviar. O servidor confere o tipo real pelos
+  primeiros bytes (só JPG, PNG e WebP; SVG e HTML são recusados) e o tamanho máximo, e grava em
+  `comunidade/imagens/<id>` (base64, com `dono` e `uso`). A imagem é servida por
+  `/api/comunidade/imagem/<id>`, com cache longo, `nosniff` e CSP `sandbox`.
+  Limites: mensagem 450 KB (lado maior 1600 px), foto de perfil 80 KB (400×400), banner 260 KB (1500×500).
+  Colar uma imagem na caixa de texto também anexa. Quem tiver o endereço de uma imagem consegue abri-la,
+  inclusive de conversas privadas (o endereço é aleatório e não aparece em lugar público).
+- **Perfil:** foto e banner (`comunidade/perfis/<uid>/foto|banner`), trocados ou removidos na janela do próprio
+  perfil; a imagem antiga é apagada.
+- **Canais configuráveis (administração → Moderação → Canais):** nome, emoji, descrição, tipo (texto ou voz,
+  só na criação), quem vê (todos ou só a equipe), quem escreve/fala, imagens permitidas, modo lento
+  (`comunidade/ultimoEnvio`, só para membros), limite de pessoas e quem transmite a tela nas salas de voz,
+  e ordem. Os canais padrão também podem ser configurados (gravado em `comunidade/canais/<id>`), mas não apagados.
+- **Salas de voz** (canal padrão "Capela" e os que a administração criar): conexão direta entre os aparelhos
+  (WebRTC em malha), com o servidor do site guardando quem está na sala (`comunidade/voz/<canal>/presentes`,
+  expira em 20 s) e repassando as ofertas de conexão (`.../sinais/<uid>`). Microfone, silenciar, indicação de
+  quem está falando, transmissão de tela (só em computador; celulares não permitem) e moderação podendo tirar
+  alguém da sala. A chamada continua quando a pessoa abre outro canal.
+  - Funciona bem até umas 6 pessoas. Em algumas redes (4G de certas operadoras, redes corporativas) a conexão
+    direta falha; para isso existe a opção de um servidor TURN, nas variáveis `TURN_URLS` (separadas por vírgula),
+    `TURN_USUARIO` e `TURN_SENHA` na Vercel. Sem elas, usa só o STUN público do Google.
+  - Testado com duas abas e microfone/tela simulados: áudio nos dois sentidos, tela recebida pelo outro lado,
+    chamada minimizada e saída da sala. Ainda não testado com dois aparelhos reais pela internet.
