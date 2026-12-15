@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PaginaEditorial, metadadosDaPagina } from "@/components/editorial/PaginaEditorial";
 import { Biblia } from "./Biblia";
 import "./pagina.css";
@@ -17,6 +18,11 @@ export default function Pagina() {
         <p className="ed-lead">
           Leia por livro e capítulo ou pesquise por referência (“Jo 3,16”, “1Cor 13”) e por palavra. Atalhos: <kbd>Ctrl</kbd>+<kbd>K</kbd> para pesquisar, <kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> para mudar
           de capítulo.
+        </p>
+        <p className="bb-plano-link">
+          <Link href="/plano-de-leitura">
+            <i className="fas fa-calendar-check" aria-hidden="true" /> Siga um plano de leitura: a Bíblia em um ano, os Evangelhos em 90 dias ou os Salmos em 30 dias →
+          </Link>
         </p>
       </header>
       <Biblia />

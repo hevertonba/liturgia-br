@@ -136,3 +136,37 @@
   .pg-comunidade .cm-msg { padding-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .pg-comunidade .cm-lado, .pg-comunidade .cm-aviso { transition: none; } }
+
+/* ---------- não lidas, avisos, Evangelho e vela ---------- */
+.pg-comunidade .cm-novo { flex: 0 0 auto; width: 9px; height: 9px; background: var(--ouro); border-radius: 50%; box-shadow: 0 0 0 3px rgba(212, 178, 92, .22); }
+.pg-comunidade .cm-com-ponto { position: relative; }
+.pg-comunidade .cm-ponto { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: var(--ouro); border-radius: 50%; }
+.pg-comunidade .cm-contagem { position: absolute; top: 0; right: -2px; min-width: 18px; padding: 1px 4px; font: 700 .62rem/1.4 var(--sans); color: #fff; background: #b3261e; border-radius: 999px; }
+.pg-comunidade .cm-destacada { background: rgba(212, 178, 92, .2) !important; transition: background .6s; border-radius: var(--r-sm); }
+.pg-comunidade .cm-avisos { display: grid; gap: 4px; max-height: 55vh; margin: 12px 0; padding: 0; overflow-y: auto; list-style: none; }
+.pg-comunidade .cm-avisos button { display: flex; gap: 10px; width: 100%; padding: 10px; text-align: left; color: inherit; background: none; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+.pg-comunidade .cm-avisos button:hover { background: rgba(var(--liturgica-rgb), .06); }
+.pg-comunidade .cm-avisos span { display: grid; gap: 2px; min-width: 0; }
+.pg-comunidade .cm-avisos small { overflow: hidden; color: var(--texto-sub); text-overflow: ellipsis; white-space: nowrap; }
+.pg-comunidade .cm-avisos time { font-size: .7rem; color: var(--texto-sub); }
+.pg-comunidade .cm-avisos__ativar { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--borda); }
+.pg-comunidade .cm-botao--link { text-align: center; text-decoration: none; }
+.pg-comunidade .cm-evangelho { margin: 10px 14px 0; padding: 12px 14px; background: rgba(var(--liturgica-rgb), .06); border: 1px solid rgba(var(--liturgica-rgb), .2); border-left: 3px solid var(--ouro); border-radius: var(--r-sm); }
+.pg-comunidade .cm-evangelho--carregando { font-size: .85rem; color: var(--texto-sub); }
+.pg-comunidade .cm-evangelho__cabeca { display: flex; align-items: center; gap: 10px; }
+.pg-comunidade .cm-evangelho__cabeca > span { font-size: 1.3rem; color: var(--ouro); }
+.pg-comunidade .cm-evangelho__cabeca div { display: grid; flex: 1; min-width: 0; }
+.pg-comunidade .cm-evangelho__cabeca small { font-size: .72rem; color: var(--texto-sub); }
+.pg-comunidade .cm-evangelho__cabeca strong { font-family: var(--serif); font-size: 1.02rem; color: var(--liturgica); }
+.pg-comunidade .cm-evangelho__previa { margin: 6px 0 0; font-size: .85rem; color: var(--texto-sub); }
+.pg-comunidade .cm-evangelho__texto { max-height: 40vh; margin-top: 8px; overflow-y: auto; font-family: var(--serif); font-size: 1rem; line-height: 1.65; }
+.pg-comunidade .cm-evangelho__titulo { font-style: italic; color: var(--texto-sub); }
+.pg-comunidade .cm-evangelho__fim { font-weight: 700; }
+.pg-comunidade .cm-evangelho__texto a { font-family: var(--sans); font-size: .85rem; font-weight: 600; color: var(--liturgica); }
+.pg-comunidade .cm-vela { display: grid; gap: 6px; margin-top: 6px; font-size: .82rem; }
+.pg-comunidade .cm-vela__marca { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--texto-sub); }
+.pg-comunidade .cm-vela__marca input { accent-color: var(--ouro); }
+.pg-comunidade .cm-vela__campos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pg-comunidade .cm-vela__campos input, .pg-comunidade .cm-vela__campos select { padding: 6px 10px; font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-comunidade .cm-vela__campos input { flex: 1 1 160px; }
+.pg-comunidade .cm-vela__campos small { flex-basis: 100%; color: var(--texto-sub); }

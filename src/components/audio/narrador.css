@@ -1,0 +1,9 @@
+/* Controles de narração (voz do aparelho) */
+.narrador { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.narrador__principal { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; font: 700 .8rem var(--sans); letter-spacing: .04em; color: #fff; background: var(--liturgica); border: 0; border-radius: 999px; cursor: pointer; }
+.narrador__principal:hover { filter: brightness(1.08); }
+.narrador__principal[aria-pressed=true] i { animation: narrador-pulso 1.4s ease-in-out infinite; }
+@keyframes narrador-pulso { 50% { opacity: .45; } }
+.narrador__icone { display: grid; place-items: center; width: 40px; height: 40px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 50%; cursor: pointer; }
+.narrador__velocidade select { min-height: 40px; padding: 6px 8px; font: 600 .8rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .narrador__principal[aria-pressed=true] i { animation: none; } }

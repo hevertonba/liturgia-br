@@ -84,3 +84,7 @@
   .pg-biblia .bb-celular { position: sticky; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; margin: 16px -4px 0; background: var(--borda); border: 1px solid var(--borda); border-radius: var(--r-md) var(--r-md) 0 0; overflow: hidden; }
   .pg-biblia .bb-celular button { padding: 14px 6px; font: 600 .86rem var(--sans); color: var(--texto); background: var(--superficie); border: 0; }
 }
+
+.pg-biblia .bb-plano-link { margin-top: 10px; font-size: .9rem; }
+.pg-biblia .bb-plano-link a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; color: var(--liturgica); background: rgba(var(--liturgica-rgb), .07); border-radius: 999px; text-decoration: none; }
+.pg-biblia .bb-plano-link a:hover { background: rgba(var(--liturgica-rgb), .13); }

@@ -22,7 +22,7 @@ const homepageMarkup = `
     <div class="logo-area"><h1>Liturgia<span>.br</span></h1><div class="logo-subtitle" id="lat-greet">Pax Vobiscum</div></div>
     <div class="navbar-controls">
       <button class="btn-acervo js-acervo" id="btnAcervoMenu" onclick="toggleAcervo()" aria-controls="acervoDrawer" aria-expanded="false"><span>Menu Acervo</span> <i class="fas fa-chevron-down"></i></button>
-      <div class="search-box"><i class="fas fa-search"></i><input autocomplete="off" id="searchBox" oninput="filtrarAcervo()" placeholder="Pesquisar no acervo e no site..." type="text" aria-label="Pesquisar"/></div>
+      <div class="search-box"><i class="fas fa-search"></i><input autocomplete="off" id="searchBox" oninput="filtrarAcervo()" placeholder="Pesquisar orações, cantos, santos, Bíblia..." type="text" aria-label="Pesquisar"/></div>
       <div class="action-icons">
         <button aria-label="Diminuir letra" class="icon-btn font-ctrl" id="fontDown" onclick="adjustFont(-1)" title="Diminuir letra"><i class="fas fa-minus"></i></button>
         <button aria-label="Aumentar letra" class="icon-btn font-ctrl" id="fontUp" onclick="adjustFont(1)" title="Aumentar letra"><i class="fas fa-plus"></i></button>
@@ -57,7 +57,7 @@ const homepageMarkup = `
       <div class="reading-row"><strong>Primeira leitura</strong><p id="todayFirstReading">Carregando...</p></div>
       <div class="reading-row"><strong>Salmo Responsorial</strong><p id="todayPsalm">Carregando...</p></div>
       <div class="reading-row" id="rowSecond" data-optional="1" hidden><strong>Segunda leitura</strong><p id="todaySecondReading"></p></div>
-      <div class="reading-row"><strong>Evangelho</strong><p id="todayGospel">Carregando...</p><div class="gospel-actions"><button type="button" class="gospel-toggle" id="gospelToggle" aria-expanded="false" aria-controls="gospelPanel" onclick="toggleGospel(event)" disabled>Ler o Evangelho</button><button type="button" class="share-image-btn" onclick="shareLiturgiaImage(event)"><i class="fas fa-image"></i> Compartilhar como imagem</button></div><div class="gospel-panel" id="gospelPanel" hidden></div></div>
+      <div class="reading-row"><strong>Evangelho</strong><p id="todayGospel">Carregando...</p><div class="gospel-actions"><button type="button" class="gospel-toggle" id="gospelToggle" aria-expanded="false" aria-controls="gospelPanel" onclick="toggleGospel(event)" disabled>Ler o Evangelho</button><button type="button" class="gospel-listen" id="gospelListen" onclick="ouvirEvangelho(event)" aria-pressed="false" disabled hidden><i class="fas fa-headphones"></i> <span>Ouvir</span></button><button type="button" class="share-image-btn" onclick="shareLiturgiaImage(event)"><i class="fas fa-image"></i> Compartilhar como imagem</button><a class="share-image-btn gospel-remind" href="/lembretes" onclick="event.stopPropagation()"><i class="fas fa-bell"></i> Receber todo dia</a></div><div class="gospel-panel" id="gospelPanel" hidden></div></div>
       <div class="readings-foot"><small id="todayLiturgicalSource">Fonte: CNBB · Liturgia.br</small><span class="foot-actions"><button type="button" class="icon-btn" id="shareLiturgia" aria-label="Compartilhar a liturgia de hoje" title="Compartilhar" onclick="shareLiturgia()"><i class="fas fa-share-nodes"></i></button><a class="today-link" id="todayLiturgiaLink" href="/liturgia">Liturgia Completa <i class="fas fa-arrow-right"></i></a></span></div>
     </div>
   </section>
@@ -75,6 +75,19 @@ const homepageMarkup = `
       <a class="today-card" href="/santo-do-dia"><img id="homeSantoImg" alt="" loading="lazy" hidden/><div><small>Santo do Dia</small><b id="homeSantoNome">Buscando…</b><span id="homeSantoHistoria"></span><span>Ler a história →</span></div></a>
       <a class="today-card" href="/rosario"><i class="fas fa-circle-dot"></i><div><small>Santo Rosário</small><b id="homeRosarioNome">Mistérios de hoje</b><span id="homeRosarioDesc"></span></div></a>
     </div>
+  </section>
+
+  <section class="hp" aria-labelledby="comunidadeTitulo">
+    <a class="community-card" href="/comunidade">
+      <span class="community-icon" aria-hidden="true"><i class="fas fa-people-group"></i></span>
+      <span class="community-body">
+        <small>Comunidade Liturgia.br</small>
+        <b id="comunidadeTitulo">Reze junto com outros fiéis</b>
+        <span class="community-text">Partilhe intenções de oração, converse sobre o Evangelho do dia e acompanhe os avisos, num espaço com moderação e conta protegida.</span>
+        <span class="community-tags"><span>🙏 Intenções e Orações</span><span>📖 Liturgia do Dia</span><span>🏛️ Praça Global</span></span>
+      </span>
+      <span class="community-cta">Entrar na comunidade <i class="fas fa-arrow-right"></i></span>
+    </a>
   </section>
 
   <section class="hp">
@@ -117,7 +130,7 @@ const homepageMarkup = `
     <div class="motto">Ad Maiorem Dei Gloriam</div>
     <div class="footer-columns">
       <div class="footer-column"><h4>Liturgia</h4><a href="/liturgia">Liturgia Diária</a><a href="/ano-liturgico">Ano Litúrgico</a><a href="/santa-missa">Estrutura da Missa</a></div>
-          <div class="footer-column"><h4>Espiritualidade</h4><a href="/santo-do-dia">Santo do Dia</a><a href="/oracoes">Orações</a><a href="/vela-virtual">Vela Virtual</a></div>
+          <div class="footer-column"><h4>Espiritualidade</h4><a href="/santo-do-dia">Santo do Dia</a><a href="/oracoes">Orações</a><a href="/vela-virtual">Vela Virtual</a><a href="/comunidade">Comunidade</a></div>
           <div class="footer-column"><h4>Música</h4><a href="/musicas-para-missa">Músicas para Missa</a><a href="/musica-sacra">Música Sacra</a><a href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">Fonte oficial CNBB</a></div>
     </div>
     <nav class="footer-nav"><a href="/sobre-nos">Sobre Nós</a><a href="/politica-de-privacidade">Política de Privacidade</a><a href="/termos-e-condicoes-gerais-de-uso">Termos de Uso</a></nav>

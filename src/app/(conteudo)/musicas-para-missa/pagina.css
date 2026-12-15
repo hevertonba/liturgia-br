@@ -245,7 +245,7 @@
 .pg-musicas .mm-painel__barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
 .pg-musicas .mm-painel__barra input { flex: 1 1 220px; min-width: 0; }
 .pg-musicas .mm-painel__barra .ed-botao { margin-left: auto; }
-.pg-musicas .mm-painel :is(input:not([type=checkbox], [type=file]), select, textarea) { width: 100%; min-height: 42px; padding: 9px 12px; font: 400 .95rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-musicas .mm-painel :is(input:not([type=checkbox], [type=radio], [type=file]), select, textarea) { width: 100%; min-height: 42px; padding: 9px 12px; font: 400 .95rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); }
 .pg-musicas .mm-painel__barra :is(input, select) { width: auto; }
 .pg-musicas .mm-painel :is(input, select, textarea):focus-visible { outline: 2px solid var(--mm-cor); outline-offset: 1px; }
 .pg-musicas .mm-painel textarea { resize: vertical; line-height: 1.5; }
@@ -289,4 +289,24 @@
   .pg-musicas .mm-painel__barra .ed-botao { width: 100%; margin-left: 0; }
   .pg-musicas .mm-painel__barra :is(input, select) { width: 100%; flex-basis: 100%; }
   .pg-musicas .mm-admin-botao { margin-left: 0; }
+}
+
+/* painel: player da página inicial */
+.pg-musicas .mm-abas { overflow-x: auto; scrollbar-width: none; }
+.pg-musicas .mm-abas button { white-space: nowrap; }
+.pg-musicas .mm-faixas { display: grid; gap: 8px; margin: 8px 0 12px; padding: 0; list-style: none; counter-reset: faixa; }
+.pg-musicas .mm-faixas li { display: grid; grid-template-columns: auto 96px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); counter-increment: faixa; }
+.pg-musicas .mm-faixas li::before { content: counter(faixa); min-width: 1.4em; font-weight: 700; text-align: right; color: var(--texto-sub); }
+.pg-musicas .mm-faixas img { width: 96px; height: 54px; object-fit: cover; border-radius: 4px; background: var(--borda); }
+.pg-musicas .mm-faixas__acoes { display: flex; gap: 4px; }
+.pg-musicas .mm-faixas__previa { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; max-height: 240px; border: 0; border-radius: 4px; }
+.pg-musicas .mm-faixas__nova { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) auto; gap: 8px; }
+.pg-musicas .mm-ajuda--erro { color: var(--rubrica); }
+.pg-musicas .mm-player-admin__aleatorio { align-self: end; padding-bottom: 10px; }
+@media (max-width: 700px) {
+  .pg-musicas .mm-faixas li { grid-template-columns: 72px minmax(0, 1fr); }
+  .pg-musicas .mm-faixas li::before { display: none; }
+  .pg-musicas .mm-faixas img { width: 72px; height: 40px; }
+  .pg-musicas .mm-faixas__acoes { grid-column: 1 / -1; justify-content: flex-end; }
+  .pg-musicas .mm-faixas__nova { grid-template-columns: minmax(0, 1fr); }
 }

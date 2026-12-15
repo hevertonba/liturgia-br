@@ -109,7 +109,7 @@ export function SiteHeader() {
               <input
                 type="search"
                 autoComplete="off"
-                placeholder="Pesquisar no acervo..."
+                placeholder="Pesquisar no site..."
                 aria-label="Pesquisar no acervo"
                 value={busca}
                 onChange={(e) => {
@@ -118,9 +118,8 @@ export function SiteHeader() {
                 }}
                 onFocus={() => busca && setAberto(true)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && total === 1) {
-                    window.location.assign(grupos[0].links[0][1]);
-                  }
+                  if (e.key !== "Enter" || !busca.trim()) return;
+                  window.location.assign(total === 1 ? grupos[0].links[0][1] : `/busca?q=${encodeURIComponent(busca.trim())}`);
                 }}
               />
             </div>
@@ -183,8 +182,9 @@ export function SiteHeader() {
           {termo ? (
             <p className="search-status" role="status">
               {total
-                ? <>Resultados do acervo para <strong>“{busca.trim()}”</strong></>
-                : <>Nenhuma página do acervo corresponde a “{busca.trim()}”.</>}
+                ? <>Resultados do acervo para <strong>“{busca.trim()}”</strong> · </>
+                : <>Nenhuma página do acervo corresponde a “{busca.trim()}”. </>}
+              <a href={`/busca?q=${encodeURIComponent(busca.trim())}`}>Buscar em orações, cantos, santos e na Bíblia →</a>
             </p>
           ) : null}
           {grupos.map((g) => (

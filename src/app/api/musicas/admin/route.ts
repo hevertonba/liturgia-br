@@ -4,6 +4,7 @@ import { ErroDoBanco, novaChave } from "@/lib/firebase-rest";
 import {
   TAG, carregarParaPainel, excluirAgenda, excluirMusica, restaurar, salvarAgenda, salvarMusica, validarAgenda, validarMusica,
 } from "@/lib/musicas";
+import { TAG_PLAYER, lerPlayerParaPainel, salvarPlayer, validarPlayer } from "@/lib/player";
 
 // Painel administrativo de Músicas para Missa. Só administradores (lista ADMIN_UIDS, conferida aqui
 // no servidor a partir da sessão). As gravações usam o token da própria pessoa, então as regras do
@@ -18,8 +19,8 @@ export async function GET() {
   const s = await administrador();
   if (!s) return resposta({ erro: "Acesso restrito à administração." }, 403);
   try {
-    const { musicas, agenda, brutos } = await carregarParaPainel(s.token);
-    return resposta({ musicas, agenda, backup: { version: 3, exportedAt: new Date().toISOString(), ...brutos } });
+    const [{ musicas, agenda, brutos }, player] = await Promise.all([carregarParaPainel(s.token), lerPlayerParaPainel(s.token)]);
+    return resposta({ musicas, agenda, player, backup: { version: 3, exportedAt: new Date().toISOString(), ...brutos } });
   } catch {
     return resposta({ erro: "Não foi possível ler o banco." }, 502);
   }
@@ -36,6 +37,13 @@ export async function POST(pedido: Request) {
     return resposta({ erro: "Pedido inválido." }, 400);
   }
   try {
+    if (c.acao === "salvarPlayer") {
+      const v = validarPlayer((c.player ?? {}) as Record<string, unknown>);
+      if (!v.ok) return resposta({ erro: "Corrija o player:", erros: v.erros }, 422);
+      await salvarPlayer(v.p, s.uid, s.token);
+      revalidateTag(TAG_PLAYER, { expire: 0 });
+      return resposta({ ok: true, player: v.p });
+    }
     const { musicas, agenda, brutos } = await carregarParaPainel(s.token);
     const idsExistentes = new Set(musicas.map((m) => m.id));
     let retorno: Record<string, unknown> = { ok: true };

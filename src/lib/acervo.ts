@@ -33,12 +33,14 @@ export const ACERVO: GrupoAcervo[] = [
     titulo: "Espiritualidade",
     links: [
       ["Bíblia", "/biblia"],
+      ["Plano de Leitura", "/plano-de-leitura"],
       ["Liturgia Diária", "/liturgia"],
       ["Guia de Confissão", "/confissao"],
       ["Lectio Divina", "/lectio-divina"],
       ["Orações", "/oracoes"],
       ["O Santo Rosário", "/rosario"],
       ["Via Sacra", "/via-sacra"],
+      ["Lembretes de Oração", "/lembretes"],
     ],
   },
   {
@@ -46,6 +48,14 @@ export const ACERVO: GrupoAcervo[] = [
     links: [
       ["Músicas para Missa", "/musicas-para-missa"],
       ["Música Sacra", "/musica-sacra"],
+    ],
+  },
+  {
+    titulo: "Comunidade",
+    links: [
+      ["Comunidade", "/comunidade"],
+      ["Vela Virtual", "/vela-virtual"],
+      ["Intenções da Missa", "/intencoes-da-missa"],
     ],
   },
   {

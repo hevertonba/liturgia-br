@@ -23,9 +23,10 @@ export type Mensagem = {
   ts: number;
   editado: boolean;
   sistema: boolean;
-  resposta: { id: string; nome: string; trecho: string } | null;
+  resposta: { id: string; nome: string; trecho: string; uid?: string } | null;
   reacoes: Record<string, string[]>;
 };
+export type Aviso = { id: string; tipo: "resposta" | "privada"; local: string; msg: string; de: string; deNome: string; trecho: string; ts: number };
 export type Denuncia = { id: string; tipo: "mensagem" | "usuario"; local: string; msg: string; alvo: string; alvoNome: string; trecho: string; por: string; porNome: string; motivo: string; ts: number };
 
 export const CANAIS_FIXOS: Canal[] = [
@@ -155,7 +156,7 @@ function lerMensagem(id: string, m: Bruto): Mensagem {
     ts: Number(m.ts) || 0,
     editado: m.editado === true,
     sistema: m.uid === "sistema",
-    resposta: r && typeof r.id === "string" ? { id: txt(r.id, 40), nome: txt(r.nome, 40), trecho: txt(r.trecho, 120) } : null,
+    resposta: r && typeof r.id === "string" ? { id: txt(r.id, 40), nome: txt(r.nome, 40), trecho: txt(r.trecho, 120), uid: txt(r.uid, 128) || undefined } : null,
     reacoes,
   };
 }
@@ -170,9 +171,45 @@ export async function mensagem(caminho: string, id: string): Promise<Mensagem | 
   const m = await ler<Bruto>(`${caminho}/${id}`);
   return m ? lerMensagem(id, m) : null;
 }
-export async function enviar(caminho: string, m: { uid: string; nome: string; texto: string; resposta: Mensagem["resposta"] }, token: string) {
-  return acrescentar(caminho, { uid: m.uid, nome: m.nome, texto: m.texto, ts: Date.now(), ...(m.resposta ? { resposta: m.resposta } : {}) }, token);
+export async function enviar(caminho: string, m: { uid: string; nome: string; texto: string; resposta: Mensagem["resposta"] }, token: string, chaveDeAtividade?: string) {
+  const ts = Date.now();
+  const id = await acrescentar(caminho, { uid: m.uid, nome: m.nome, texto: m.texto, ts, ...(m.resposta ? { resposta: m.resposta } : {}) }, token);
+  if (chaveDeAtividade) await gravar(`${RAIZ}/atividade/${chaveDeAtividade}`, ts, token).catch(() => {});
+  return id;
 }
+
+/* ---------- atividade e avisos ---------- */
+/** Horário da última mensagem de cada canal (para marcar o que ainda não foi visto). */
+export async function atividade(): Promise<Record<string, number>> {
+  const a = await ler<Record<string, unknown>>(`${RAIZ}/atividade`);
+  return Object.fromEntries(Object.entries(a ?? {}).map(([k, v]) => [k, Number(v) || 0]));
+}
+const MAX_AVISOS = 40;
+export async function registrarAviso(para: string, a: Omit<Aviso, "id" | "ts">, token: string) {
+  await acrescentar(`${RAIZ}/avisos/${para}`, { ...a, ts: Date.now() }, token);
+  // Mantém só os mais recentes.
+  const todos = await ler<Record<string, unknown>>(`${RAIZ}/avisos/${para}`, { shallow: "true" }, token).catch(() => null);
+  const chaves = Object.keys(todos ?? {}).sort();
+  if (chaves.length > MAX_AVISOS)
+    await atualizar(`${RAIZ}/avisos/${para}`, Object.fromEntries(chaves.slice(0, chaves.length - MAX_AVISOS).map((k) => [k, null])), token).catch(() => {});
+}
+export async function avisos(uid: string): Promise<{ avisos: Aviso[]; lidos: number }> {
+  const [brutos, lidos] = await Promise.all([lerUltimos<Bruto>(`${RAIZ}/avisos/${uid}`, 30), ler<number>(`${RAIZ}/avisosLidos/${uid}`)]);
+  const lista = Object.entries(brutos)
+    .map(([id, a]) => ({
+      id,
+      tipo: a.tipo === "privada" ? ("privada" as const) : ("resposta" as const),
+      local: txt(a.local, 80),
+      msg: txt(a.msg, 40),
+      de: txt(a.de, 128),
+      deNome: txt(a.deNome, 40) || "Membro",
+      trecho: txt(a.trecho, 140),
+      ts: Number(a.ts) || 0,
+    }))
+    .sort((a, b) => b.ts - a.ts);
+  return { avisos: lista, lidos: Number(lidos) || 0 };
+}
+export const marcarAvisosLidos = (uid: string, token: string) => gravar(`${RAIZ}/avisosLidos/${uid}`, Date.now(), token);
 export const editar = (caminho: string, id: string, texto: string, token: string) => atualizar(`${caminho}/${id}`, { texto, editado: true }, token);
 export const apagarMensagem = (caminho: string, id: string, token: string) => apagar(`${caminho}/${id}`, token);
 export async function reagir(caminho: string, id: string, emoji: string, uid: string, token: string) {

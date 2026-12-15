@@ -2,8 +2,11 @@ import { dentroDoLimite, mesmaOrigem, mudarNome, resposta, sessaoAtual } from "@
 import {
   EMOJIS, LIMITE_TEXTO, apagarMensagem, caminhoDoLocal, canais, conversas, criarCanal, denunciar, editar, enviar, fixada, fixar,
   garantirPerfil, mensagem, mensagens, perfil, podeModerar, privadasDisponiveis, reagir, registrarConversa, salvarPerfil,
+  atividade, avisos, marcarAvisosLidos, registrarAviso, idDaConversa,
 } from "@/lib/comunidade";
-import { ErroDoBanco } from "@/lib/firebase-rest";
+import { ErroDoBanco, acrescentar } from "@/lib/firebase-rest";
+import { validarVela } from "@/lib/velas";
+import { notificar } from "@/lib/push";
 
 // Comunidade: leitura (GET) e ações (POST). Toda permissão é decidida aqui, a partir da sessão.
 
@@ -29,8 +32,24 @@ export async function GET(pedido: Request) {
   const { s, eu } = ctx;
   const q = new URL(pedido.url).searchParams;
   try {
-    if (q.has("inicio"))
-      return resposta({ eu: { ...eu, email: s.email }, canais: await canais(), conversas: privadasDisponiveis() ? await conversas(s.uid) : [], privadas: privadasDisponiveis(), emojis: EMOJIS });
+    if (q.has("inicio")) {
+      const [lista, conv, ativ, av] = await Promise.all([
+        canais(),
+        privadasDisponiveis() ? conversas(s.uid) : Promise.resolve([]),
+        atividade().catch(() => ({})),
+        avisos(s.uid).catch(() => ({ avisos: [], lidos: 0 })),
+      ]);
+      // Atividade por local, no formato que a página usa ("c:canal" e "p:outroUid").
+      const porLocal: Record<string, number> = {};
+      for (const [k, ts] of Object.entries(ativ as Record<string, number>)) {
+        if (!k.startsWith("p_")) porLocal[`c:${k}`] = ts;
+        else {
+          const [x, y] = k.slice(2).split("__");
+          if (x === s.uid || y === s.uid) porLocal[`p:${x === s.uid ? y : x}`] = ts;
+        }
+      }
+      return resposta({ eu: { ...eu, email: s.email }, canais: lista, conversas: conv, privadas: privadasDisponiveis(), emojis: EMOJIS, atividade: porLocal, ...av });
+    }
     if (q.has("perfil")) {
       const p = await perfil(String(q.get("perfil")));
       return p ? resposta({ perfil: p }) : resposta({ erro: "Perfil não encontrado." }, 404);
@@ -61,6 +80,10 @@ export async function POST(pedido: Request) {
   const moderador = podeModerar(eu.papel);
 
   try {
+    if (c.acao === "lerAvisos") {
+      await marcarAvisosLidos(s.uid, s.token);
+      return resposta({ ok: true });
+    }
     if (c.acao === "perfil") {
       const nome = texto(c.nome, 40).replace(/\s+/g, " ");
       if (nome.length < 2) return resposta({ erro: "O nome precisa ter pelo menos 2 letras." }, 422);
@@ -100,18 +123,53 @@ export async function POST(pedido: Request) {
         const t = texto(c.texto, LIMITE_TEXTO);
         if (!t) return resposta({ erro: "Escreva uma mensagem." }, 422);
         if (!dentroDoLimite(`msg:${s.uid}`, 8, 30_000)) return resposta({ erro: "Calma: muitas mensagens seguidas. Aguarde alguns segundos." }, 429);
-        let resp = null;
+        // Intenção que também vira vela no Velário (só no canal de intenções).
+        let vela: Record<string, string | number> | null = null;
+        if (c.vela === true) {
+          if (local.id !== "oracoes" || local.tipo !== "canal") return resposta({ erro: "Velas só a partir do canal Intenções e Orações." }, 422);
+          const v = validarVela({ nome: eu.nome, cidade: c.cidade, uf: c.uf, intencao: t });
+          if (!v.ok) return resposta({ erro: v.erro }, 422);
+          vela = v.registro;
+        }
+        let resp: { id: string; nome: string; trecho: string; uid?: string } | null = null;
+        let autorOriginal: string | null = null;
         if (c.resposta) {
           const original = await mensagem(local.caminho, String(c.resposta));
-          if (original) resp = { id: original.id, nome: original.nome, trecho: original.texto.slice(0, 120) };
+          if (original) {
+            resp = { id: original.id, nome: original.nome, trecho: original.texto.slice(0, 120), uid: original.uid };
+            if (!original.sistema && original.uid !== s.uid) autorOriginal = original.uid;
+          }
         }
+        let destinatario: string | null = null;
         if (local.tipo === "privada") {
           const outro = await perfil(local.id);
           if (!outro) return resposta({ erro: "Perfil não encontrado." }, 404);
           await registrarConversa({ uid: s.uid, nome: eu.nome }, { uid: outro.uid, nome: outro.nome }, s.token);
+          destinatario = outro.uid;
         }
-        const novo = await enviar(local.caminho, { uid: s.uid, nome: eu.nome, texto: t, resposta: resp }, s.token);
-        return resposta({ ok: true, id: novo }, 201);
+        const chave = local.tipo === "canal" ? local.id : `p_${idDaConversa(s.uid, local.id)}`;
+        const novo = await enviar(local.caminho, { uid: s.uid, nome: eu.nome, texto: t, resposta: resp }, s.token, chave);
+
+        // Avisos: quem foi respondido e quem recebeu mensagem privada (no site e, se ativou, no celular).
+        const trecho = t.slice(0, 140);
+        const alvos: { uid: string; tipo: "resposta" | "privada"; localDoAlvo: string }[] = [];
+        if (destinatario) alvos.push({ uid: destinatario, tipo: "privada", localDoAlvo: `p:${s.uid}` });
+        if (autorOriginal && autorOriginal !== destinatario) alvos.push({ uid: autorOriginal, tipo: "resposta", localDoAlvo: String(c.local) });
+        await Promise.all(
+          alvos.map(async (a) => {
+            await registrarAviso(a.uid, { tipo: a.tipo, local: a.localDoAlvo, msg: novo, de: s.uid, deNome: eu.nome, trecho }, s.token).catch(() => {});
+            await notificar(a.uid, "comunidade", {
+              titulo: a.tipo === "privada" ? `Mensagem de ${eu.nome}` : `${eu.nome} respondeu você`,
+              corpo: trecho,
+              url: `/comunidade?local=${encodeURIComponent(a.localDoAlvo)}&msg=${novo}`,
+              tag: `comunidade-${a.localDoAlvo}`,
+            }).catch(() => {});
+          }),
+        );
+
+        let velaAcesa = false;
+        if (vela) velaAcesa = await acrescentar("velas_v4_final", vela).then(() => true).catch(() => false);
+        return resposta({ ok: true, id: novo, vela: velaAcesa }, 201);
       }
       case "editar": {
         if (!alvo || alvo.uid !== s.uid) return resposta({ erro: "Só quem escreveu pode editar." }, 403);

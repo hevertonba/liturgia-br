@@ -2,13 +2,31 @@
 const $=id=>document.getElementById(id);
 function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
 
-/* ===== PLAYER (YouTube) ===== */
-const videoPadrao='j0DWl2D4fOc', playlistID='PLjn8M2LjejNSNzb4-9wHXJnvDLikiTT_z';
-let ytPlayer;
+/* ===== PLAYER (YouTube) =====
+   O que tocar vem de /api/player, configurado pela administração (aba "Página inicial" do painel
+   de Músicas para Missa). Se a configuração não chegar, toca a playlist de sempre. */
+const PLAYER_PADRAO={modo:'playlist',playlist:'PLjn8M2LjejNSNzb4-9wHXJnvDLikiTT_z',faixas:[{video:'j0DWl2D4fOc',titulo:'Canto Gregoriano'}],aleatorio:false,rotulo:'Canto Gregoriano'};
+let ytPlayer,playerConfig=null,titulosDasFaixas={};
+const configDoPlayer=fetch('/api/player').then(r=>r.ok?r.json():PLAYER_PADRAO).catch(()=>PLAYER_PADRAO);
+function embaralhar(l){const a=[...l];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function onYouTubeIframeAPIReady(){
-  ytPlayer=new YT.Player('youtube-audio-engine',{height:'1',width:'1',videoId:videoPadrao,
-    playerVars:{listType:'playlist',list:playlistID,autoplay:0,loop:1,rel:0,playsinline:1},
-    events:{onStateChange:onPlayerStateChange}});
+  configDoPlayer.then(cfg=>{
+    playerConfig=cfg||PLAYER_PADRAO;
+    const rotulo=playerConfig.rotulo||PLAYER_PADRAO.rotulo;
+    if($('playerTitle'))$('playerTitle').textContent=rotulo;
+    let videoId,playerVars={autoplay:0,loop:1,rel:0,playsinline:1};
+    if(playerConfig.modo==='faixas'&&playerConfig.faixas&&playerConfig.faixas.length){
+      const faixas=playerConfig.aleatorio?embaralhar(playerConfig.faixas):playerConfig.faixas;
+      titulosDasFaixas=Object.fromEntries(faixas.filter(f=>f.titulo).map(f=>[f.video,f.titulo]));
+      videoId=faixas[0].video;
+      playerVars.playlist=faixas.map(f=>f.video).join(',');
+    }else{
+      videoId=(playerConfig.faixas&&playerConfig.faixas[0]&&playerConfig.faixas[0].video)||PLAYER_PADRAO.faixas[0].video;
+      playerVars.listType='playlist';playerVars.list=playerConfig.playlist||PLAYER_PADRAO.playlist;
+    }
+    ytPlayer=new YT.Player('youtube-audio-engine',{height:'1',width:'1',videoId,playerVars,
+      events:{onReady:()=>{if(playerConfig.aleatorio&&playerConfig.modo!=='faixas'&&ytPlayer.setShuffle)ytPlayer.setShuffle(true)},onStateChange:onPlayerStateChange}});
+  });
 }
 function togglePlayPause(){if(!ytPlayer||!ytPlayer.getPlayerState)return;ytPlayer.getPlayerState()===YT.PlayerState.PLAYING?ytPlayer.pauseVideo():ytPlayer.playVideo()}
 function nextVideo(){ytPlayer&&ytPlayer.nextVideo&&ytPlayer.nextVideo()}
@@ -18,7 +36,7 @@ function onPlayerStateChange(e){
   document.querySelectorAll('.js-play-icon').forEach(i=>{i.className=(playing?'fas fa-pause':'fas fa-play')+' js-play-icon'});
   $('liturgia-player').classList.toggle('playing',playing);
   document.body.classList.toggle('audio-on',playing||e.data===YT.PlayerState.PAUSED);
-  if(playing){const v=ytPlayer.getVideoData();if(v&&v.title){$('playerTitle').textContent=v.title;$('nowTitle').textContent=v.title}}
+  if(playing){const v=ytPlayer.getVideoData();const t=v&&(titulosDasFaixas[v.video_id]||v.title);if(t){$('playerTitle').textContent=t;$('nowTitle').textContent=t}}
 }
 (function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
 
@@ -34,7 +52,6 @@ function toggleDark(){applyTheme(document.documentElement.getAttribute('data-the
 /* ===== ACERVO ===== */
 /* Para adicionar ou remover uma página, edite apenas esta lista: ['Nome', '/p/pagina.html'].
    Grupos sem links são ignorados automaticamente. */
-const SITE='https://liturgia-br.blogspot.com';
 const ACERVO=[
   {titulo:'Fundamentos',links:[
     ['Início','/'],['A Igreja Católica','/igreja-catolica'],['Os Sacramentos','/sacramentos'],
@@ -45,9 +62,10 @@ const ACERVO=[
     ['Livros Litúrgicos','/livros-liturgicos'],['Objetos Sagrados','/objetos-liturgicos'],['Vestes Litúrgicas','/vestes'],
     ['Posições e Gestos','/posicoes-liturgicas'],['Símbolos','/simbolos-liturgicos']]},
   {titulo:'Espiritualidade',links:[
-    ['Bíblia','/biblia'],['Liturgia Diária','/liturgia'],['Guia de Confissão','/confissao'],
-    ['Lectio Divina','/lectio-divina'],['Orações','/oracoes'],['O Santo Rosário','/rosario'],['Via Sacra','/via-sacra']]},
+    ['Bíblia','/biblia'],['Plano de Leitura','/plano-de-leitura'],['Liturgia Diária','/liturgia'],['Guia de Confissão','/confissao'],
+    ['Lectio Divina','/lectio-divina'],['Orações','/oracoes'],['O Santo Rosário','/rosario'],['Via Sacra','/via-sacra'],['Lembretes de Oração','/lembretes']]},
   {titulo:'Música',links:[['Músicas para Missa','/musicas-para-missa'],['Música Sacra','/musica-sacra']]},
+  {titulo:'Comunidade',links:[['Comunidade','/comunidade'],['Vela Virtual','/vela-virtual'],['Intenções da Missa','/intencoes-da-missa']]},
   {titulo:'Governo da Igreja',links:[
     ['Ministério Petrino','/ministerio-petrino'],['O Conclave','/conclave'],['O Episcopado','/episcopado'],
     ['A Igreja Local','/igreja-local'],['Papa Leão XIV','/papa-leao-xiv']]}
@@ -85,19 +103,19 @@ function filtrarAcervo(){
     g.querySelectorAll('li').forEach(li=>{const m=!f||norm(li.textContent).includes(f);li.style.display=m?'':'none';if(m){hit=true;total++}});
     g.style.display=hit?'':'none';
   });
-  const siteUrl=`${SITE}/search?q=${encodeURIComponent(term)}`;
-  $('searchStatus').innerHTML=term&&total?`Resultados do acervo para <strong>“${escapeHtml(term)}”</strong> · <a href="${siteUrl}">buscar também nos artigos →</a>`:'';
+  const siteUrl=`/busca?q=${encodeURIComponent(term)}`;
+  $('searchStatus').innerHTML=term&&total?`Resultados do acervo para <strong>“${escapeHtml(term)}”</strong> · <a href="${siteUrl}">buscar em todo o site (orações, cantos, santos, Bíblia) →</a>`:'';
   const vz=$('acervoVazio');vz.hidden=!(term&&total===0);
-  vz.innerHTML=term&&total===0?`Nenhuma página do acervo corresponde a “${escapeHtml(term)}”. <a href="${siteUrl}">Buscar nos artigos do site →</a>`:'';
+  vz.innerHTML=term&&total===0?`Nenhuma página do acervo corresponde a “${escapeHtml(term)}”. <a href="${siteUrl}">Buscar em orações, cantos, santos e na Bíblia →</a>`:'';
 }
-/* Enter: abre a única página encontrada ou, sem resultados, busca nos artigos do site */
+/* Enter: abre a única página do acervo encontrada; senão, a busca em todo o site */
 function setupBusca(){
   $('searchBox').addEventListener('keydown',e=>{
     if(e.key!=='Enter')return;
     const t=e.target.value.trim();if(!t)return;
     const vis=[...document.querySelectorAll('.cat-group li')].filter(li=>li.style.display!=='none');
     if(vis.length===1)location.href=vis[0].querySelector('a').href;
-    else if(!vis.length)location.href=`${SITE}/search?q=${encodeURIComponent(t)}`;
+    else location.href=`/busca?q=${encodeURIComponent(t)}`;
   });
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleAcervo(false);fecharModalOracao(true)}});
@@ -284,6 +302,7 @@ function renderHomeLiturgy(data,at,stale){
   setReading('todayGospel',data,'evangelho',false);
   const gospel=readingItems(data,'evangelho')[0],toggle=$('gospelToggle'),panel=$('gospelPanel');
   toggle.disabled=!gospel||!cleanText(gospel.texto);
+  const ouvir=$('gospelListen');if(ouvir){ouvir.hidden=!('speechSynthesis' in window);ouvir.disabled=toggle.disabled}
   panel.textContent=gospel?`${cleanText(gospel.titulo)}\n\n${cleanText(gospel.texto)}`:'';
   panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='Ler o Evangelho';
   const dayUrl=liturgyDayUrl(new Date());$('todayLiturgiaLink').href=dayUrl;
@@ -309,6 +328,27 @@ function shareLiturgia(){
   if(navigator.share){navigator.share({title:'Liturgia.br',text:txt,url}).catch(()=>{});return}
   window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url),'_blank','noopener');
 }
+/* Evangelho em voz alta, com a voz do próprio aparelho (nada é enviado a servidores). */
+let falandoEvangelho=0;
+function estadoOuvir(on){const b=$('gospelListen');if(!b)return;b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on);b.querySelector('span').textContent=on?'Parar':'Ouvir';b.querySelector('i').className=on?'fas fa-stop':'fas fa-headphones'}
+function frasesParaFala(t){const out=[];String(t).replace(/\s+/g,' ').split(/(?<=[.!?;:])\s+/).forEach(f=>{while(f.length>220){const i=Math.max(f.lastIndexOf(', ',220),f.lastIndexOf(' ',200))+1||220;out.push(f.slice(0,i));f=f.slice(i)}if(f.trim())out.push(f.trim())});return out}
+function ouvirEvangelho(e){
+  if(e)e.stopPropagation();
+  if(!('speechSynthesis' in window))return;
+  if(falandoEvangelho){falandoEvangelho=0;speechSynthesis.cancel();estadoOuvir(false);return}
+  const ev=readingItems(litNow,'evangelho')[0];if(!ev||!cleanText(ev.texto))return;
+  if(ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getPlayerState()===YT.PlayerState.PLAYING)ytPlayer.pauseVideo();
+  const vozes=speechSynthesis.getVoices().filter(v=>/^pt[-_]BR/i.test(v.lang));
+  const voz=vozes.find(v=>/google|francisca|luciana|thalita|natural|online/i.test(v.name))||vozes[0]||null;
+  const id=++falandoEvangelho;
+  const frases=frasesParaFala(`${cleanText(ev.titulo)||'Evangelho'}. ${cleanText(ev.referencia)}. ${cleanText(ev.texto)} Palavra da Salvação.`);
+  let i=0;
+  const prox=()=>{if(id!==falandoEvangelho)return;if(i>=frases.length){falandoEvangelho=0;estadoOuvir(false);return}
+    const u=new SpeechSynthesisUtterance(frases[i++]);u.lang='pt-BR';if(voz)u.voice=voz;u.rate=Number(localStorage.getItem('liturgia:voz:velocidade'))||1;
+    u.onend=prox;u.onerror=ev2=>{if(ev2.error!=='interrupted'&&ev2.error!=='canceled')prox()};speechSynthesis.speak(u)};
+  speechSynthesis.cancel();estadoOuvir(true);prox();
+}
+if('speechSynthesis' in window){speechSynthesis.getVoices();window.addEventListener('pagehide',()=>speechSynthesis.cancel())}
 function toggleGospel(e){if(e)e.stopPropagation();const p=$('gospelPanel'),b=$('gospelToggle');if(!p.textContent)return;p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));b.textContent=p.hidden?'Ler o Evangelho':'Fechar Evangelho'}
 $('todayLiturgia').addEventListener('click',e=>{if(e.target.closest('button,a'))return;location.href=$('todayLiturgia').dataset.dayLink||liturgyDayUrl(new Date())});
 $('todayLiturgia').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button,a')){e.preventDefault();location.href=$('todayLiturgia').dataset.dayLink||liturgyDayUrl(new Date())}});

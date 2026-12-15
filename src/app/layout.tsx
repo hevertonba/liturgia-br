@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   description:
     "Acompanhe a Liturgia Diária da Igreja Católica: leituras, salmos, Evangelho, calendário litúrgico e conteúdos para aprofundar sua vivência da fé.",
   applicationName: "Liturgia.br",
+  icons: { apple: "/icones/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Liturgia.br", statusBarStyle: "default" },
   keywords: [
     "Músicas para Missa",
     "Liturgia Diária",

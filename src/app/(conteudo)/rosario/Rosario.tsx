@@ -3,6 +3,7 @@
 import { createContext, use, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { COROA_DO_DIA, COROAS, DIAS_DA_SEMANA, ORDEM_DAS_COROAS, type Coroa } from "./dados";
 import { montarRoteiro, type Etapa, type OpcoesDoRoteiro } from "./roteiro";
+import { ControlesDeNarracao, useNarrador, type Bloco } from "@/components/audio/Narrador";
 
 // O script do Blogger mexia no DOM (innerHTML, classList) para mostrar os mistérios do dia,
 // trocar as abas e conduzir o guia. Aqui o estado vive num contexto e cada parte da página
@@ -179,6 +180,7 @@ export function GuiaRosario() {
   const [contas, setContas] = useState(0);
   const palco = useRef<HTMLDivElement>(null);
   const ids = useId();
+  const narrador = useNarrador();
   // null até o navegador saber o dia (no servidor não há "hoje")
   const coroaDeHoje = dia === null ? null : COROA_DO_DIA[dia];
 
@@ -193,11 +195,13 @@ export function GuiaRosario() {
     rolarAoGuia();
   }
   function sair() {
+    narrador.parar();
     setEtapas(null);
     setModoOracao(false);
     rolarAoGuia();
   }
   function ir(n: number) {
+    narrador.parar();
     setIndice(n);
     setContas(0);
     requestAnimationFrame(() => palco.current?.focus());
@@ -259,6 +263,28 @@ export function GuiaRosario() {
     );
   }
 
+  /** Terço guiado em voz alta: da etapa atual até o fim, avançando sozinho e contando as Ave-Marias. */
+  function ouvirGuiado() {
+    if (!etapas) return;
+    const lista = etapas;
+    const blocos: Bloco[] = [];
+    const mostrar = (k: number) => () => {
+      setIndice(k);
+      setContas(0);
+    };
+    for (let k = indice; k < lista.length; k++) {
+      const et = lista[k];
+      if (et.tipo === "contas") {
+        blocos.push({ texto: "Dez Ave-Marias.", aoComecar: mostrar(k), pausa: 400 });
+        for (let c = 1; c <= 10; c++) blocos.push({ texto: et.texto, pausa: 700, aoTerminar: () => setContas(c) });
+      } else {
+        const comTitulo = et.tipo === "misterio" || et.tipo === "capitulo" || et.tipo === "fim" || et.tipo === "ladainha";
+        blocos.push({ texto: comTitulo ? `${et.titulo}. ${et.texto}` : et.texto, aoComecar: mostrar(k), pausa: et.tipo === "misterio" ? 2500 : 900 });
+      }
+    }
+    narrador.falar(blocos);
+  }
+
   const etapa = etapas[indice];
   const ultima = indice === etapas.length - 1;
   const pct = Math.round((indice / Math.max(1, etapas.length - 1)) * 100);
@@ -273,6 +299,7 @@ export function GuiaRosario() {
         </span>
         <span>{pct}%</span>
       </div>
+      <ControlesDeNarracao narrador={narrador} aoOuvir={ouvirGuiado} rotulo={indice === 0 ? "Ouvir o terço guiado" : "Ouvir a partir daqui"} className="rs-guia__voz" />
       <div ref={palco} className={`rs-guia__palco rs-guia__palco--${etapa.tipo}`} tabIndex={-1} aria-live="polite">
         <span className="rs-guia__rubrica">{etapa.rubrica}</span>
         <h3>{etapa.titulo}</h3>

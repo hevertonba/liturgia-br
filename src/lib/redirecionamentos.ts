@@ -10,6 +10,7 @@ type Redirecionamento = { source: string; destination: string; permanent: true }
 export function redirecionamentos(): Redirecionamento[] {
   const lista: Redirecionamento[] = [];
   for (const r of ROTAS) {
+    if (!r.blogger) continue;
     lista.push({ source: `/p/${r.blogger}.html`, destination: r.caminho, permanent: true });
     if (`/${r.blogger}` !== r.caminho) {
       lista.push({ source: `/${r.blogger}`, destination: r.caminho, permanent: true });

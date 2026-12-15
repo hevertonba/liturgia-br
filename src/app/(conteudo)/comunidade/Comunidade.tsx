@@ -3,7 +3,9 @@
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { JanelaDeEntrada, useConta } from "@/components/conta/Conta";
 import { semAcento } from "@/lib/texto";
-import type { Canal, Denuncia, Mensagem, Papel, Perfil } from "@/lib/comunidade";
+import type { Aviso, Canal, Denuncia, Mensagem, Papel, Perfil } from "@/lib/comunidade";
+import { UFS } from "@/lib/velas";
+import { EvangelhoNoCanal } from "./EvangelhoNoCanal";
 
 // Comunidade do Liturgia.br. O navegador só conversa com /api/comunidade: quem é a pessoa, o que
 // ela pode fazer e o que vai para o banco é decidido no servidor. Atualiza a cada poucos segundos
@@ -13,7 +15,31 @@ const ATUALIZAR_A_CADA = 4000;
 const LIMITE = 1000;
 const NOME_DO_PAPEL: Record<Papel, string> = { membro: "Membro", moderador: "Moderação", admin: "Administração" };
 
-type Inicio = { eu: Perfil & { email: string }; canais: Canal[]; conversas: { uid: string; nome: string; ts: number }[]; privadas: boolean; emojis: string[] };
+type Inicio = {
+  eu: Perfil & { email: string };
+  canais: Canal[];
+  conversas: { uid: string; nome: string; ts: number }[];
+  privadas: boolean;
+  emojis: string[];
+  atividade: Record<string, number>;
+  avisos: Aviso[];
+  lidos: number;
+};
+type EnvioExtra = { vela?: { cidade: string; uf: string } };
+const CHAVE_VISTOS = "liturgia:comunidade:vistos";
+function lerVistos(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(CHAVE_VISTOS) ?? "{}") as Record<string, number>;
+  } catch {
+    return {};
+  }
+}
+/** Local inicial: o link de um aviso (?local=…&msg=…) abre direto a conversa. */
+function localDaUrl() {
+  if (typeof window === "undefined") return "c:global";
+  const l = new URLSearchParams(location.search).get("local") ?? "";
+  return /^(c:[\w-]{1,40}|p:[\w-]{1,128})$/.test(l) ? l : "c:global";
+}
 type Fixada = { id: string; nome: string; texto: string } | null;
 
 async function pedir<T = Record<string, unknown>>(url: string, corpo?: Record<string, unknown>): Promise<T> {
@@ -122,7 +148,9 @@ function Sala({ aoSair }: { aoSair: () => void }) {
   const ids = useId();
   const [inicio, setInicio] = useState<Inicio | null>(null);
   const [erroInicio, setErroInicio] = useState("");
-  const [local, setLocal] = useState("c:global");
+  const [local, setLocal] = useState(localDaUrl);
+  const [vistos, setVistos] = useState<Record<string, number>>(lerVistos);
+  const [focoMsg, setFocoMsg] = useState<string | null>(() => (typeof window === "undefined" ? null : new URLSearchParams(location.search).get("msg")));
   const [nomeDaConversa, setNomeDaConversa] = useState<Record<string, string>>({});
   const [dados, setDados] = useState<{ local: string; mensagens: Mensagem[]; fixada: Fixada } | null>(null);
   const [menuAberto, setMenuAberto] = useState(false);
@@ -138,12 +166,23 @@ function Sala({ aoSair }: { aoSair: () => void }) {
     return () => clearTimeout(t);
   }, [aviso]);
 
-  /* início: perfil, canais e conversas */
+  /* início: perfil, canais, conversas, atividade e avisos */
+  const ultimoAviso = useRef<number | null>(null);
   useEffect(() => {
     let vivo = true;
     const carregar = () =>
       pedir<Inicio>("/api/comunidade?inicio=1")
-        .then((j) => vivo && (setInicio(j), setErroInicio("")))
+        .then((j) => {
+          if (!vivo) return;
+          setInicio(j);
+          setErroInicio("");
+          // Com a aba em segundo plano, avisa pelo próprio navegador (se a pessoa permitiu).
+          const novo = j.avisos[0];
+          if (ultimoAviso.current !== null && novo && novo.ts > ultimoAviso.current && novo.ts > j.lidos && document.visibilityState !== "visible")
+            if ("Notification" in window && Notification.permission === "granted")
+              new Notification(novo.tipo === "privada" ? `Mensagem de ${novo.deNome}` : `${novo.deNome} respondeu você`, { body: novo.trecho, tag: `cm-${novo.id}`, icon: "/icones/icone-192.png" });
+          ultimoAviso.current = Math.max(ultimoAviso.current ?? 0, novo?.ts ?? 0);
+        })
         .catch((e: Error & { status?: number }) => {
           if (!vivo) return;
           if (e.status === 401) aoSair();
@@ -162,7 +201,19 @@ function Sala({ aoSair }: { aoSair: () => void }) {
     let vivo = true;
     const carregar = () =>
       pedir<{ mensagens: Mensagem[]; fixada: Fixada }>(`/api/comunidade?local=${encodeURIComponent(local)}`)
-        .then((j) => vivo && setDados({ local, ...j }))
+        .then((j) => {
+          if (!vivo) return;
+          setDados({ local, ...j });
+          const ultima = j.mensagens.reduce((m, x) => Math.max(m, x.ts), 0);
+          setVistos((v) => {
+            if ((v[local] ?? 0) >= ultima && v[local]) return v;
+            const novo = { ...v, [local]: Math.max(ultima, Date.now()) };
+            try {
+              localStorage.setItem(CHAVE_VISTOS, JSON.stringify(novo));
+            } catch {}
+            return novo;
+          });
+        })
         .catch(() => {});
     void carregar();
     const t = setInterval(() => document.visibilityState === "visible" && carregar(), ATUALIZAR_A_CADA);
@@ -173,6 +224,30 @@ function Sala({ aoSair }: { aoSair: () => void }) {
   }, [local, versao]);
 
   const atual = dados?.local === local ? dados : null;
+  useEffect(() => {
+    if (!focoMsg || !atual) return;
+    const t = setTimeout(() => {
+      const el = document.getElementById(`m-${focoMsg}`);
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        el.classList.add("cm-destacada");
+        setTimeout(() => el.classList.remove("cm-destacada"), 2500);
+      }
+      setFocoMsg(null);
+    }, 150);
+    return () => clearTimeout(t);
+  }, [focoMsg, atual]);
+  const naoLido = (l: string) => l !== local && (inicio?.atividade[l] ?? 0) > (vistos[l] ?? 0);
+  const avisosNovos = (inicio?.avisos ?? []).filter((a) => a.ts > (inicio?.lidos ?? 0)).length;
+  const janelaAvisos = useRef<HTMLDialogElement>(null);
+  async function abrirAvisos() {
+    janelaAvisos.current?.showModal();
+    if (avisosNovos) {
+      setInicio((i) => (i ? { ...i, lidos: Date.now() } : i));
+      await pedir("/api/comunidade", { acao: "lerAvisos" }).catch(() => {});
+    }
+  }
+  const [permissao, setPermissao] = useState(() => (typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported"));
   const canal = inicio?.canais.find((c) => `c:${c.id}` === local);
   const outroUid = local.startsWith("p:") ? local.slice(2) : null;
   const tituloDoLocal = canal ? canal.nome : outroUid ? (inicio?.conversas.find((c) => c.uid === outroUid)?.nome ?? nomeDaConversa[outroUid] ?? "Conversa") : "";
@@ -181,8 +256,9 @@ function Sala({ aoSair }: { aoSair: () => void }) {
 
   async function agir(corpo: Record<string, unknown>, sucesso?: string) {
     try {
-      await pedir("/api/comunidade", { local, ...corpo });
-      if (sucesso) setAviso(sucesso);
+      const r = await pedir<{ vela?: boolean }>("/api/comunidade", { local, ...corpo });
+      if (corpo.vela) setAviso(r.vela ? "Intenção enviada e vela acesa no Velário. 🕯️" : "Intenção enviada, mas não foi possível acender a vela agora.");
+      else if (sucesso) setAviso(sucesso);
       setVersao((v) => v + 1);
       return true;
     } catch (e) {
@@ -191,8 +267,9 @@ function Sala({ aoSair }: { aoSair: () => void }) {
     }
   }
 
-  function abrir(novo: string, nome?: string) {
+  function abrir(novo: string, nome?: string, msg?: string) {
     setLocal(novo);
+    setFocoMsg(msg ?? null);
     setMenuAberto(false);
     setBuscaNaConversa(null);
     if (nome && novo.startsWith("p:")) setNomeDaConversa((n) => ({ ...n, [novo.slice(2)]: nome }));
@@ -247,7 +324,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
                 {c.emoji}
               </span>
               <span className="cm-item__nome">{c.nome}</span>
-              {c.soAdmins ? <span className="cm-etiqueta">avisos</span> : null}
+              {naoLido(`c:${c.id}`) ? <span className="cm-novo" aria-label="mensagens novas" /> : c.soAdmins ? <span className="cm-etiqueta">avisos</span> : null}
             </button>
           ))}
           <p className="cm-lado__titulo">Mensagens privadas</p>
@@ -258,6 +335,7 @@ function Sala({ aoSair }: { aoSair: () => void }) {
               <button key={c.uid} type="button" className="cm-item" aria-current={local === `p:${c.uid}` || undefined} onClick={() => abrir(`p:${c.uid}`)}>
                 <Avatar uid={c.uid} nome={c.nome} />
                 <span className="cm-item__nome">{c.nome}</span>
+                {naoLido(`p:${c.uid}`) ? <span className="cm-novo" aria-label="mensagens novas" /> : null}
               </button>
             ))
           ) : (
@@ -285,8 +363,8 @@ function Sala({ aoSair }: { aoSair: () => void }) {
 
       <section className="cm-conversa" aria-label={tituloDoLocal}>
         <header className="cm-topo">
-          <button type="button" className="cm-icone cm-so-celular" onClick={() => setMenuAberto(true)} aria-label="Abrir canais">
-            ☰
+          <button type="button" className="cm-icone cm-so-celular cm-com-ponto" onClick={() => setMenuAberto(true)} aria-label="Abrir canais">
+            ☰{Object.keys(inicio.atividade).some(naoLido) ? <span className="cm-ponto" aria-hidden="true" /> : null}
           </button>
           <div className="cm-topo__titulo">
             <h2>
@@ -298,7 +376,11 @@ function Sala({ aoSair }: { aoSair: () => void }) {
           <button type="button" className="cm-icone" onClick={() => setBuscaNaConversa((b) => (b === null ? "" : null))} aria-label="Buscar nesta conversa" aria-pressed={buscaNaConversa !== null}>
             ⌕
           </button>
+          <button type="button" className="cm-icone cm-com-ponto" onClick={abrirAvisos} aria-label={avisosNovos ? `Avisos: ${avisosNovos} novo(s)` : "Avisos"} title="Respostas e mensagens para você">
+            🔔{avisosNovos ? <span className="cm-contagem">{avisosNovos > 9 ? "9+" : avisosNovos}</span> : null}
+          </button>
         </header>
+        {local === "c:liturgia" ? <EvangelhoNoCanal /> : null}
         {buscaNaConversa !== null ? (
           <div className="cm-busca">
             <input autoFocus type="search" aria-label="Buscar nesta conversa" placeholder="Buscar nas mensagens…" value={buscaNaConversa} onChange={(e) => setBuscaNaConversa(e.target.value)} />
@@ -328,7 +410,8 @@ function Sala({ aoSair }: { aoSair: () => void }) {
         <Composicao
           key={local}
           bloqueio={eu.suspenso ? "Sua conta está suspensa pela moderação." : canal?.soAdmins && eu.papel !== "admin" ? "Somente a administração publica neste canal." : null}
-          enviar={(texto, resposta) => agir({ acao: "enviar", texto, resposta })}
+          intencoes={local === "c:oracoes"}
+          enviar={(texto, resposta, extra) => agir({ acao: "enviar", texto, resposta, ...(extra?.vela ? { vela: true, ...extra.vela } : {}) })}
           editar={(id, texto) => agir({ acao: "editar", id, texto }, "Mensagem editada.")}
         />
       </section>
@@ -369,6 +452,49 @@ function Sala({ aoSair }: { aoSair: () => void }) {
             }}
           />
         ) : null}
+      </dialog>
+
+      <dialog ref={janelaAvisos} className="cm-janela" aria-labelledby={`${ids}-a`} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
+        <button type="button" className="cm-fechar" onClick={() => janelaAvisos.current?.close()} aria-label="Fechar">
+          ×
+        </button>
+        <h2 id={`${ids}-a`}>Para você</h2>
+        {inicio.avisos.length ? (
+          <ul className="cm-avisos">
+            {inicio.avisos.map((a) => (
+              <li key={a.id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    janelaAvisos.current?.close();
+                    abrir(a.local, a.deNome, a.msg);
+                  }}
+                >
+                  <Avatar uid={a.de} nome={a.deNome} />
+                  <span>
+                    <strong>{a.tipo === "privada" ? `Mensagem de ${a.deNome}` : `${a.deNome} respondeu você`}</strong>
+                    <small>{a.trecho}</small>
+                    <time dateTime={new Date(a.ts).toISOString()}>{new Date(a.ts).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</time>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="cm-lado__nota">Quando alguém responder a uma mensagem sua ou escrever para você em particular, o aviso aparece aqui.</p>
+        )}
+        <div className="cm-avisos__ativar">
+          {permissao === "default" ? (
+            <button type="button" className="cm-botao" onClick={() => void Notification.requestPermission().then(setPermissao)}>
+              Avisar neste navegador enquanto o site estiver aberto
+            </button>
+          ) : permissao === "granted" ? (
+            <p className="cm-lado__nota">✓ Avisos deste navegador ativados enquanto a comunidade estiver aberta.</p>
+          ) : null}
+          <a className="cm-botao cm-botao--link" href="/lembretes#comunidade">
+            Receber no celular mesmo com o site fechado →
+          </a>
+        </div>
       </dialog>
 
       {moderador ? (
@@ -556,12 +682,16 @@ function Mensagens({
 
 /* ---------- caixa de escrever ---------- */
 function Composicao({
-  bloqueio, enviar, editar,
+  bloqueio, enviar, editar, intencoes = false,
 }: {
   bloqueio: string | null;
-  enviar: (texto: string, resposta?: string) => Promise<boolean>;
+  enviar: (texto: string, resposta?: string, extra?: EnvioExtra) => Promise<boolean>;
   editar: (id: string, texto: string) => Promise<boolean>;
+  intencoes?: boolean;
 }) {
+  const [comVela, setComVela] = useState(false);
+  const [cidade, setCidade] = useState("");
+  const [uf, setUf] = useState("");
   const [texto, setTexto] = useState("");
   const [resposta, setResposta] = useState<Mensagem | null>(null);
   const [edicao, setEdicao] = useState<Mensagem | null>(null);
@@ -601,12 +731,14 @@ function Composicao({
     const t = texto.trim();
     if (!t || enviando) return;
     setEnviando(true);
-    const ok = edicao ? await editar(edicao.id, t) : await enviar(t, resposta?.id);
+    const vela = !edicao && intencoes && comVela ? { cidade: cidade.trim(), uf } : undefined;
+    const ok = edicao ? await editar(edicao.id, t) : await enviar(t, resposta?.id, { vela });
     setEnviando(false);
     if (ok) {
       setTexto("");
       setResposta(null);
       setEdicao(null);
+      setComVela(false);
     }
   }
   function tecla(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -655,6 +787,32 @@ function Composicao({
         </button>
       </div>
       {texto.length > LIMITE - 150 ? <small className="cm-contador">{LIMITE - texto.length} caracteres restantes</small> : null}
+      {intencoes && !edicao ? (
+        <div className="cm-vela">
+          <label className="cm-vela__marca">
+            <input type="checkbox" checked={comVela} onChange={(e) => setComVela(e.target.checked)} />
+            <span>🕯️ Acender também uma vela no Velário com esta intenção</span>
+          </label>
+          {comVela ? (
+            <div className="cm-vela__campos">
+              <label>
+                <span className="sr-only">Cidade</span>
+                <input required maxLength={60} placeholder="Sua cidade" value={cidade} onChange={(e) => setCidade(e.target.value)} />
+              </label>
+              <label>
+                <span className="sr-only">UF</span>
+                <select required value={uf} onChange={(e) => setUf(e.target.value)}>
+                  <option value="">UF</option>
+                  {UFS.map((u) => (
+                    <option key={u}>{u}</option>
+                  ))}
+                </select>
+              </label>
+              <small>A vela aparece no Velário Virtual com seu nome, cidade e a intenção (até 500 caracteres).</small>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </form>
   );
 }

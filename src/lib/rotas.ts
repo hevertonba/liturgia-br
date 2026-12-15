@@ -4,7 +4,7 @@
 // consiga carregar este arquivo diretamente.
 
 export type Rota = {
-  /** Slug da página no Blogger (/p/<slug>.html). */
+  /** Slug da página no Blogger (/p/<slug>.html); vazio nas páginas criadas no site novo. */
   blogger: string;
   /** Endereço na nova aplicação. */
   caminho: string;
@@ -74,6 +74,9 @@ export const ROTAS: Rota[] = [
   { blogger: "vela-virtual", caminho: "/vela-virtual", titulo: "Vela Virtual", migrada: true },
   { blogger: "musicas-para-missa", caminho: "/musicas-para-missa", titulo: "Músicas para Missa", migrada: true },
   { blogger: "chat", caminho: "/comunidade", titulo: "Comunidade", migrada: true },
+  // Páginas novas, sem equivalente no Blogger.
+  { blogger: "", caminho: "/plano-de-leitura", titulo: "Plano de Leitura da Bíblia", migrada: true },
+  { blogger: "", caminho: "/lembretes", titulo: "Lembretes de Oração", migrada: true },
 ];
 
 const PORTAL = /^https?:\/\/liturgia-br\.blogspot\.com/i;

@@ -414,3 +414,29 @@ poderia gravar direto pela API do Firebase, sem passar pelas checagens do site.
 - A Liturgia das Horas depende do arquivo `liturgia_hoje.json` do repositório `liturgia-api`, que não está sendo
   publicado (ver Lote 4).
 - O deploy `liturgia-br.vercel.app` responde `DEPLOYMENT_NOT_FOUND`. É preciso verificar o projeto na Vercel.
+
+## 8. Recursos novos (depois da migração)
+
+| Recurso | Onde | Observações |
+|---|---|---|
+| Atalho para a Comunidade | Página inicial (cartão antes das Próximas Festas), rodapé e menu Acervo | — |
+| Player da página inicial editável | Músicas para Missa → Administração → aba "Página inicial" | Playlist do YouTube ou lista de faixas; grava em `playerInicial`; a página inicial lê `/api/player` (atualiza em até 1 min). |
+| Busca única | `/busca`, campo do cabeçalho e da página inicial | Páginas, orações, estações da Via-Sacra, mistérios, santos (`src/data/santos-do-ano.json`, gerado por `scripts/santos-do-ano.mjs`), cantos e versículos. Sem acento e por voz. |
+| Áudio | Evangelho (página inicial), Terço guiado (`/rosario`), Via-Sacra narrada | Voz do próprio aparelho (Web Speech); nada é gravado nem enviado. |
+| Plano de leitura | `/plano-de-leitura` | Bíblia em 1 ano, Evangelhos em 90 dias, Salmos em 30 dias. Progresso só no aparelho (`localStorage`). |
+| Comunidade | `/comunidade` | Ponto em canais/conversas com mensagens novas; sino com respostas e mensagens privadas; Evangelho do dia no topo do canal Liturgia do Dia; no canal Intenções, opção de acender a vela no Velário (mesma validação de `/api/velas`). |
+| Lembretes no celular | `/lembretes` | Evangelho pela manhã (5h–9h), Ângelus (6h, 12h, 18h; Regina Caeli no Tempo Pascal), horas da Liturgia das Horas e avisos da Comunidade. Web Push com service worker (`public/sw.js`) e manifesto (`/manifest.webmanifest`). No iPhone, só com o site instalado na tela de início (iOS 16.4+). |
+
+### Configuração necessária para os lembretes
+
+1. **Vercel → Settings → Environment Variables** (os valores estão no `.env.local` deste computador, que não vai para o GitHub):
+   - `NEXT_PUBLIC_VAPID_PUBLIC_KEY`
+   - `VAPID_PRIVATE_KEY` (secreta)
+   - `VAPID_SUBJECT` (endereço do site ou `mailto:`)
+   - `CRON_SECRET` (secreta)
+   Depois de cadastrar, publique de novo (a chave pública entra no código durante o build).
+2. **GitHub → Settings → Secrets and variables → Actions**: segredo `CRON_SECRET` com o mesmo valor. O fluxo `.github/workflows/lembretes.yml` chama `/api/lembretes/enviar` a cada 15 minutos. Se o domínio mudar, crie a variável `SITE_URL`.
+   - O agendamento do GitHub pode atrasar alguns minutos; o envio aceita até 90 minutos de atraso e nunca manda o mesmo horário duas vezes no dia (`lembretes/enviados/<data>`).
+3. **Regras do Firebase**: o nó `lembretes` deve ficar fechado ao público (só o servidor lê e grava). Com as regras atuais abertas, a gravação funciona sem `FIREBASE_SERVICE_ACCOUNT`; ao fechar o banco, a conta de serviço passa a ser obrigatória.
+
+Dados gravados: `lembretes/inscricoes/<hash>` (endereço de push do navegador, chaves e horários; `uid` só se a pessoa ativou os avisos da Comunidade), `comunidade/atividade` (horário da última mensagem por canal/conversa), `comunidade/avisos/<uid>` (últimos 40 avisos) e `comunidade/avisosLidos/<uid>`.

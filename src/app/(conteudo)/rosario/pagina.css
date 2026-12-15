@@ -119,3 +119,6 @@
   .pg-rosario .rs-guia--ativo .rs-guia__acoes .ed-botao:last-child { grid-column: 1 / -1; grid-row: 1; }
 }
 @media print { .pg-rosario .rs-nav, .pg-rosario #guia, .pg-rosario .rs-hero-actions { display: none; } .pg-rosario details.rs-prayer > :not(summary) { display: block; } }
+
+/* terço guiado em voz alta */
+.pg-rosario .rs-guia__voz { display: flex; justify-content: center; margin: 4px 0 14px; }

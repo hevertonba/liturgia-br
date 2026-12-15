@@ -14,9 +14,15 @@ const extenso = (d: Date) => new Intl.DateTimeFormat("pt-BR", { weekday: "long",
 const oficial = (d: Date) =>
   `https://www.vaticannews.va/pt/santo-do-dia/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}.html`;
 
-// Data inicial: ?data=AAAA-MM-DD ou hoje (só no navegador; no servidor não há o dia do leitor).
+// Data inicial: ?data=AAAA-MM-DD, ?dia=MM-DD (no ano corrente; usado pela busca do site) ou hoje
+// (só no navegador; no servidor não há o dia do leitor).
 const nada = () => () => {};
-const dataInicial = () => iso(lerData(new URLSearchParams(location.search).get("data")) ?? new Date());
+function dataInicial() {
+  const q = new URLSearchParams(location.search);
+  const dia = /^(\d{2})-(\d{2})$/.exec(q.get("dia") ?? "");
+  const doDia = dia ? lerData(`${new Date().getFullYear()}-${dia[1]}-${dia[2]}`) : null;
+  return iso(lerData(q.get("data")) ?? doDia ?? new Date());
+}
 
 type Estado = { chave: string; tipo: "pronto"; dados: SantosDoDia } | { chave: string; tipo: "erro" };
 

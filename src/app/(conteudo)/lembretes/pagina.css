@@ -1,0 +1,25 @@
+/* Lembretes de Oração */
+.pg-lembretes .lb-painel, .pg-lembretes .lb-sobre, .pg-lembretes .lb-aviso, .pg-lembretes > .lb-nota { max-width: 720px; margin: 0 auto 32px; }
+.pg-lembretes .lb-grupo { margin: 0 0 14px; padding: 18px 20px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.pg-lembretes .lb-grupo legend { padding: 0 6px; font: 600 1.3rem var(--serif); color: var(--liturgica); }
+.pg-lembretes .lb-grupo legend span { color: var(--ouro); }
+.pg-lembretes .lb-grupo > p { margin: 0 0 12px; font-size: .9rem; color: var(--texto-sub); }
+.pg-lembretes .lb-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; cursor: pointer; }
+.pg-lembretes input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--liturgica); }
+.pg-lembretes select { padding: 6px 10px; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-lembretes .lb-opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pg-lembretes .lb-opcoes--horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.pg-lembretes .lb-chip { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--borda); border-radius: var(--r-sm); cursor: pointer; transition: border-color .2s, background .2s; }
+.pg-lembretes .lb-chip:has(input:checked) { background: rgba(var(--liturgica-rgb), .07); border-color: var(--liturgica); }
+.pg-lembretes .lb-chip span { display: grid; }
+.pg-lembretes .lb-chip small { font-size: .75rem; color: var(--texto-sub); }
+.pg-lembretes .lb-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.pg-lembretes .lb-estado { padding: 10px 14px; font-weight: 600; color: var(--liturgica); background: rgba(var(--liturgica-rgb), .08); border-radius: var(--r-sm); }
+.pg-lembretes .lb-mensagem { min-height: 1.4em; margin-top: 10px; font-size: .9rem; color: var(--liturgica); }
+.pg-lembretes .lb-mensagem--erro { color: #b3261e; }
+.pg-lembretes .lb-nota { font-size: .9rem; color: var(--texto-sub); }
+.pg-lembretes .lb-aviso { padding: 20px 22px; background: rgba(212, 178, 92, .1); border: 1px solid rgba(212, 178, 92, .45); border-radius: var(--r-md); }
+.pg-lembretes .lb-aviso h2 { display: block; margin: 0 0 8px; font-size: 1.3rem; }
+.pg-lembretes .lb-aviso h2::after { content: none; }
+.pg-lembretes .lb-aviso ol { margin: 8px 0 0; padding-left: 22px; line-height: 1.8; }
+.pg-lembretes .lb-sobre ul { padding-left: 20px; line-height: 1.7; color: var(--texto-sub); }

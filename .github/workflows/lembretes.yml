@@ -1,0 +1,24 @@
+# Dispara os lembretes de oração (Web Push) a cada 15 minutos.
+# Precisa do segredo CRON_SECRET no repositório (Settings → Secrets and variables → Actions),
+# com o mesmo valor da variável CRON_SECRET na Vercel. Opcional: a variável SITE_URL.
+name: Lembretes de oração
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Enviar lembretes do horário
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://liturgia-br.vercel.app' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET não configurado; nada a fazer."; exit 0; fi
+          curl -fsS --max-time 120 -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/lembretes/enviar"

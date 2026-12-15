@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type TouchEvent } from "react";
 import { TextoRico } from "@/components/editorial/TextoRico";
 import { ESTACOES, STABAT_MATER } from "./estacoes";
+import { ControlesDeNarracao, useNarrador, type Bloco } from "@/components/audio/Narrador";
 
 // O script do Blogger trocava textos e imagem com innerHTML e escondia blocos com style.display.
 // Aqui a etapa atual vem do endereço (#abertura, #estacao-1 … #estacao-15): o link de cada
@@ -23,6 +24,20 @@ const MINUTOS = 3;
 const formatar = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const REFRAO = ["Pela Virgem dolorosa,", "Vossa Mãe tão piedosa,", "Perdoai-me, bom Jesus."];
 
+/** O que a voz lê em cada etapa, na ordem da página. */
+function falaDaEstacao(i: number): Bloco[] {
+  const e = ESTACOES[i];
+  const estacao = e.rotulo.includes("Estação");
+  const b: Bloco[] = [{ texto: `${e.rotulo}. ${e.titulo}.`, pausa: 700 }];
+  if (estacao) b.push({ texto: "Nós Vos adoramos, ó Cristo, e Vos bendizemos. Porque pela vossa santa cruz remistes o mundo.", pausa: 700 });
+  b.push({ texto: `${e.escritura} ${e.referencia.replace(/,\s*/, ", versículos ")}.`, pausa: 900 });
+  e.meditacao.forEach((m) => b.push({ texto: m, pausa: 600 }));
+  if (e.oracao) b.push({ texto: e.oracao, pausa: 900 });
+  if (estacao) b.push({ texto: "Rezemos um Pai-Nosso, uma Ave-Maria e um Glória.", pausa: 6000 });
+  if (e.stabat.length) b.push({ texto: `${e.stabat.join(" ")} ${REFRAO.join(" ")}`, pausa: 1500 });
+  return b;
+}
+
 export function ViaSacra() {
   const atual = useSyncExternalStore(aoMudarEndereco, doEndereco, () => 0);
   const [visitadas, setVisitadas] = useState(() => new Set([0]));
@@ -32,6 +47,30 @@ export function ViaSacra() {
   const stabat = useRef<HTMLDialogElement>(null);
   const texto = useRef<HTMLDivElement>(null);
   const toque = useRef<{ x: number; y: number } | null>(null);
+  const narrador = useNarrador();
+  const [continua, setContinua] = useState(false);
+
+  /** Lê a etapa atual; no modo contínuo, segue sozinha até o fim da Via-Sacra. */
+  function ouvir(todas: boolean) {
+    setContinua(todas);
+    const blocos: Bloco[] = [];
+    const ate = todas ? TOTAL : atual + 1;
+    for (let i = atual; i < ate; i++) {
+      const fala = falaDaEstacao(i);
+      if (i !== atual) {
+        fala[0] = {
+          ...fala[0],
+          aoComecar: () => {
+            setVisitadas((v) => new Set(v).add(i));
+            location.hash = ancora(i);
+            document.getElementById("via-sacra")?.scrollIntoView({ block: "start", behavior: "smooth" });
+          },
+        };
+      }
+      blocos.push(...fala);
+    }
+    narrador.falar(blocos, () => setContinua(false));
+  }
 
   const e = ESTACOES[atual];
   const ehEstacao = e.rotulo.includes("Estação");
@@ -40,6 +79,7 @@ export function ViaSacra() {
 
   function ir(i: number) {
     if (i < 0 || i >= TOTAL || i === atual) return;
+    narrador.parar();
     setVisitadas((v) => new Set(v).add(i));
     location.hash = ancora(i);
     texto.current?.scrollTo({ top: 0 });
@@ -126,6 +166,18 @@ export function ViaSacra() {
           </button>
         </div>
       </div>
+      {narrador.disponivel ? (
+        <div className="vs-voz">
+          <ControlesDeNarracao narrador={narrador} aoOuvir={() => ouvir(false)} rotulo="Ouvir esta estação" />
+          {narrador.estado === "parado" ? (
+            <button type="button" className="vs-voz__tudo" onClick={() => ouvir(true)}>
+              <i className="fas fa-person-walking" aria-hidden="true" /> {atual === 0 ? "Ouvir a Via-Sacra inteira" : "Ouvir daqui até o fim"}
+            </button>
+          ) : continua ? (
+            <span className="vs-voz__nota">Narração contínua: avança sozinha entre as estações.</span>
+          ) : null}
+        </div>
+      ) : null}
       <div className="vs-progresso" aria-hidden="true">
         <span style={{ width: `${((atual + 1) / TOTAL) * 100}%` }} />
       </div>

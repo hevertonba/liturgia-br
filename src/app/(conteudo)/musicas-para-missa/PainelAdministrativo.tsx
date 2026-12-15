@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { semAcento } from "@/lib/texto";
+import { PainelPlayer, type ConfigPlayer } from "./PainelPlayer";
 import {
   LIMITES_MUSICA, ORDEM_PADRAO, PARTES, PARTES_DA_AGENDA, SITUACOES, TEMPOS, chaveDaParte,
   type AgendaCompleta, type MusicaCompleta, type Situacao,
@@ -11,8 +12,8 @@ import {
 // backup e verificação). Toda gravação passa por /api/musicas/admin, que confere no servidor se a
 // conta conectada é de administração.
 
-type Dados = { musicas: MusicaCompleta[]; agenda: AgendaCompleta[]; backup: unknown };
-type Aba = "musicas" | "agenda" | "ferramentas";
+type Dados = { musicas: MusicaCompleta[]; agenda: AgendaCompleta[]; player: ConfigPlayer; backup: unknown };
+type Aba = "musicas" | "agenda" | "inicial" | "ferramentas";
 export type PedidoDoPainel = { aba: Aba; data?: string } | null;
 
 const MUSICA_VAZIA: Omit<MusicaCompleta, "id" | "atualizada"> = {
@@ -205,6 +206,7 @@ export function PainelAdministrativo({
             [
               ["musicas", "Músicas"],
               ["agenda", "Agenda"],
+              ["inicial", "Página inicial"],
               ["ferramentas", "Ferramentas"],
             ] as [Aba, string][]
           ).map(([k, t]) => (
@@ -544,6 +546,19 @@ export function PainelAdministrativo({
               </ul>
             </>
           )
+        ) : null}
+
+        {/* ---------- página inicial ---------- */}
+        {dados && aba === "inicial" ? (
+          <PainelPlayer
+            key={JSON.stringify(dados.player)}
+            inicial={dados.player}
+            salvar={async (player) => {
+              let ok = false;
+              await executar(() => enviar({ acao: "salvarPlayer", player }), "Player da página inicial salvo.", () => (ok = true));
+              return ok;
+            }}
+          />
         ) : null}
 
         {/* ---------- ferramentas ---------- */}

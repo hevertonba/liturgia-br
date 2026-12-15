@@ -1,0 +1,41 @@
+/* Plano de leitura da Bíblia */
+.pg-plano .pl-estado { text-align: center; color: var(--texto-sub); }
+.pg-plano .pl-escolha, .pg-plano .pl-andamento { max-width: 860px; margin: 0 auto 48px; }
+.pg-plano .pl-planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.pg-plano .pl-planos li { display: flex; flex-direction: column; gap: 8px; padding: 22px; background: var(--superficie); border: 1px solid var(--borda); border-top: 3px solid var(--ouro); border-radius: var(--r-md); }
+.pg-plano .pl-planos h2 { display: block; margin: 0; font-size: 1.35rem; }
+.pg-plano .pl-planos h2::after { content: none; }
+.pg-plano .pl-planos p { margin: 0; font-size: .9rem; color: var(--texto-sub); }
+.pg-plano .pl-planos .ed-botao { margin-top: auto; align-self: flex-start; }
+.pg-plano .pl-planos__andamento { color: var(--liturgica) !important; font-weight: 600; }
+.pg-plano .pl-nota { margin: 12px 0; font-size: .85rem; color: var(--texto-sub); }
+.pg-plano .pl-nota--adiantado { color: var(--liturgica); }
+.pg-plano .pl-voltar, .pg-plano .pl-alternar { padding: 0; font: 600 .9rem var(--sans); color: var(--liturgica); background: none; border: 0; cursor: pointer; }
+.pg-plano .pl-voltar { margin-bottom: 14px; }
+.pg-plano .pl-cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.pg-plano .pl-cabeca small { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--liturgica); }
+.pg-plano .pl-cabeca h2 { display: block; margin: 2px 0; }
+.pg-plano .pl-cabeca h2::after { content: none; }
+.pg-plano .pl-cabeca p { margin: 0; font-size: .88rem; color: var(--texto-sub); }
+.pg-plano .pl-cabeca__acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pg-plano .pl-progresso { position: relative; height: 14px; margin: 16px 0 24px; overflow: hidden; background: var(--borda); border-radius: 999px; }
+.pg-plano .pl-progresso span { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--liturgica), var(--ouro)); border-radius: 999px; transition: width .4s; }
+.pg-plano .pl-progresso b { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: .62rem; color: var(--texto); }
+.pg-plano .pl-andamento h3 { display: flex; align-items: center; gap: 8px; margin: 22px 0 10px; font-size: 1.2rem; }
+.pg-plano .pl-contador { padding: 1px 9px; font: 700 .75rem var(--sans); color: #fff; background: var(--ouro); border-radius: 999px; }
+.pg-plano .pl-dias { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pg-plano .pl-dia { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 16px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-plano .pl-dia--hoje { border-color: var(--liturgica); box-shadow: 0 0 0 3px rgba(var(--liturgica-rgb), .1); }
+.pg-plano .pl-dia.is-lido { opacity: .65; }
+.pg-plano .pl-dia.is-lido .pl-dia__trechos a { text-decoration: line-through; }
+.pg-plano .pl-dia__marca { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.pg-plano .pl-dia__marca input { width: 20px; height: 20px; accent-color: var(--liturgica); }
+.pg-plano .pl-dia__marca span { display: grid; font-weight: 700; }
+.pg-plano .pl-dia__marca small { font-weight: 400; font-size: .75rem; color: var(--texto-sub); }
+.pg-plano .pl-dia__trechos { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+.pg-plano .pl-dia__trechos a { font: 600 1.05rem var(--serif); color: var(--liturgica); }
+.pg-plano .pl-dias--todos { max-height: 70vh; overflow-y: auto; padding-right: 4px; }
+.pg-plano .pl-parabens { padding: 18px; text-align: center; font: 600 1.15rem var(--serif); color: var(--liturgica); background: rgba(var(--liturgica-rgb), .07); border-radius: var(--r-md); }
+@media (max-width: 560px) {
+  .pg-plano .pl-dia { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
