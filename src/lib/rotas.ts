@@ -71,7 +71,7 @@ export const ROTAS: Rota[] = [
   { blogger: "intencoes-da-missa", caminho: "/intencoes-da-missa", titulo: "Intenções da Missa", migrada: false },
   { blogger: "musica-sacra_01557338060", caminho: "/musica-sacra", titulo: "Música Sacra", migrada: false },
   { blogger: "santo-do-dia", caminho: "/santo-do-dia", titulo: "Santo do Dia", migrada: true },
-  { blogger: "vela-virtual", caminho: "/vela-virtual", titulo: "Vela Virtual", migrada: false },
+  { blogger: "vela-virtual", caminho: "/vela-virtual", titulo: "Vela Virtual", migrada: true },
   { blogger: "musicas-para-missa", caminho: "/musicas-para-missa", titulo: "Músicas para Missa", migrada: true },
   { blogger: "chat", caminho: "/chat", titulo: "Comunidade", migrada: false },
 ];
