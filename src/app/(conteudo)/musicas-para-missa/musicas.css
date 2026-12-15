@@ -1,5 +1,5 @@
-.pg-musicas { --mus-bg: var(--fundo); --mus-surface: var(--superficie); --mus-surface-2: var(--superficie2); --mus-text: var(--texto); --mus-muted: var(--texto-sub); --mus-border: var(--borda); --mus-accent: var(--liturgica); --mus-gold: var(--ouro); }
-.mus-page { color: var(--mus-text); font-family: var(--sans); line-height: 1.55; }
+.pg-musicas { --mus-bg: var(--fundo); --mus-surface: var(--superficie); --mus-surface-2: var(--superficie2); --mus-text: var(--texto); --mus-muted: var(--texto-sub); --mus-border: var(--borda); --mus-gold: var(--ouro); }
+.mus-page { --mus-accent: var(--mus-liturgical, var(--liturgica)); color: var(--mus-text); font-family: var(--sans); line-height: 1.55; }
 .mus-page * { box-sizing: border-box; }
 .mus-page button, .mus-page input, .mus-page select, .mus-page textarea { font: inherit; }
 .mus-page button { color: inherit; cursor: pointer; }
@@ -210,7 +210,7 @@
 .mus-toast button { margin-left: 12px; border: 0; color: inherit; background: transparent; }
 .mus-bottom-nav { display: none; }
 .mus-footer { padding: 20px 10px 4px; border-top: 1px solid var(--mus-border); color: var(--mus-muted); text-align: center; font-size: .78rem; }
-.mus-page[data-theme=dark] { --mus-bg: #101411; --mus-surface: #181d19; --mus-surface-2: #1f2521; --mus-text: #eef2ee; --mus-muted: #a5b0a8; --mus-border: #303932; --mus-accent: #86bf93; --mus-gold: #e0c070; color: var(--mus-text); }
+.mus-page[data-theme=dark] { --mus-bg: #101411; --mus-surface: #181d19; --mus-surface-2: #1f2521; --mus-text: #eef2ee; --mus-muted: #a5b0a8; --mus-border: #303932; --mus-accent: var(--mus-liturgical-dark, #86bf93); --mus-gold: #e0c070; color: var(--mus-text); }
 @media (max-width: 980px) { .mus-hero { grid-template-columns: 1fr; gap: 22px; } .mus-today { max-width: none; } .mus-planner { grid-template-columns: 1fr; } .mus-filters { grid-template-columns: repeat(2,minmax(0,1fr)); } .mus-song-grid { grid-template-columns: 1fr; } }
 @media (max-width: 680px) {
   .mus-hero { padding: 25px 0 27px; }

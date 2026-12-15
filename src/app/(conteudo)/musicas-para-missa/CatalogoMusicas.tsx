@@ -35,6 +35,21 @@ const PARTS = ["Entrada", "Ato Penitencial", "Senhor, tende piedade", "Glória",
 const SCHEDULE_PARTS = ["Antífona de Entrada", "Entrada", "Ato Penitencial", "Glória", "Salmo Responsorial", "Aclamação ao Evangelho", "Ofertório", "Santo", "Aclamação Memorial", "Pai Nosso", "Cordeiro de Deus", "Comunhão", "Antífona da Comunhão", "Final / Envio", "Outras Antífonas"];
 const SEASONS = ["Comum", "Advento", "Natal", "Quaresma", "Tríduo Pascal", "Páscoa", "Pentecostes", "Tempo Pascal", "Nossa Senhora", "Santos", "Finados", "Outra ocasião"];
 const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
+const liturgicalPalettes: Record<string, { light: string; dark: string }> = {
+  verde: { light: "#2e7d32", dark: "#84c48c" },
+  roxo: { light: "#684595", dark: "#b79be0" },
+  violeta: { light: "#684595", dark: "#b79be0" },
+  branco: { light: "#806216", dark: "#d4b25c" },
+  vermelho: { light: "#a53030", dark: "#ef7777" },
+  rosa: { light: "#a64668", dark: "#e995b2" },
+  preto: { light: "#4b4a48", dark: "#bcb8b1" },
+  dourado: { light: "#806216", dark: "#d4b25c" },
+};
+const paletteForLiturgicalColor = (color?: string) => {
+  const normalized = normalize(color || "");
+  const name = Object.keys(liturgicalPalettes).find((candidate) => normalized.includes(candidate));
+  return name ? liturgicalPalettes[name] : null;
+};
 const youtubeId = (url = "") => url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1] ?? "";
 const keyFor = (part: string) => part.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -267,6 +282,7 @@ export default function CatalogoMusicas() {
     if (!order.includes("_especial") && !order.includes("especial")) ids.push(...extra);
     return ids.map((id) => music[id] ? ({ id, ...music[id] }) : null).filter((x): x is Song => !!x && isPublic(x));
   })();
+  const liturgicalPalette = paletteForLiturgicalColor(dayInfo?.cor);
   const recentSongs = recentIds.map((id) => music[id] ? ({ id, ...music[id] }) : null).filter((x): x is Song => !!x && isPublic(x));
   const repertoireParts = PARTS.map((part) => ({ part, songs: repertoire.map((id) => music[id] ? ({ id, ...music[id] }) : null).filter((song): song is Song => !!song && isPublic(song) && song.part === part) })).filter((group) => group.songs.length > 0);
   async function copyRepertoire() {
@@ -281,7 +297,7 @@ export default function CatalogoMusicas() {
   const calendarScheduleKeys = new Set(Object.keys(schedules));
 
   return (
-    <div className="mus-page" data-theme={theme}>
+    <div className="mus-page" data-theme={theme} style={liturgicalPalette ? { "--mus-liturgical": liturgicalPalette.light, "--mus-liturgical-dark": liturgicalPalette.dark } as React.CSSProperties : undefined}>
       <a className="mus-skip" href="#mus-main">Pular para o conteúdo</a>
       <section className="mus-hero" aria-labelledby="mus-title">
         <div className="mus-hero-copy">
