@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PaginaEditorial } from "@/components/editorial/PaginaEditorial";
 import { publicacaoPorSlug, publicacoesVisiveis } from "@/lib/publicacoes";
-import { capaOtimizada } from "../ListaDePublicacoes";
+import { capaOtimizada } from "../capa";
 import { AcoesDoArtigo } from "./AcoesDoArtigo";
 import "../pagina.css";
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = await publicacaoPorSlug((await params).slug).catch(() => null);
   if (!p) return {};
   const url = `/publicacoes/${p.slug}`;
-  const imagem = p.capa ? capaOtimizada(p.capa).replace("w800-h500-c", "w1200-h630-c") : undefined;
+  const imagem = p.capa ? capaOtimizada(p.capa, "w1200-h630-c") : undefined;
   return {
     title: p.titulo,
     description: p.resumo.slice(0, 160),

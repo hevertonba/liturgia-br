@@ -1,5 +1,6 @@
 "use client";
 
+import { capaOtimizada } from "./capa";
 import { useState, useSyncExternalStore } from "react";
 
 export type Cartao = { slug: string; titulo: string; resumo: string; capa: string; marcadores: string[]; data: number };
@@ -9,10 +10,6 @@ const busca = () => location.search;
 const semAcento = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const dataCurta = (ms: number) => new Date(ms).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
 
-export function capaOtimizada(u: string) {
-  if (!u) return "";
-  return /blogspot|blogger|ggpht|googleusercontent/.test(u) ? u.replace(/\/s\d+(-c)?\//, "/w800-h500-c/").replace(/=[swh]\d+[^/]*$/, "=w800-h500-c") : u;
-}
 
 export function ListaDePublicacoes({ publicacoes }: { publicacoes: Cartao[] }) {
   const procura = useSyncExternalStore(nada, busca, () => "");
