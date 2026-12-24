@@ -7,6 +7,9 @@ import { JanelaDeEntrada, useConta } from "@/components/conta/Conta";
 import { PainelAdministrativo, type PedidoDoPainel } from "./PainelAdministrativo";
 import { useArmazenado } from "@/lib/armazenamento";
 import { semAcento } from "@/lib/texto";
+import { buscarCelebracoes, celebracaoPadrao, type Celebracao } from "@/lib/liturgia-diaria";
+import { useCorDoDia } from "@/lib/cor-do-dia";
+import { useDepoisDasVesperas, useHoje } from "@/lib/relogio";
 import {
   ATALHOS, COR_DO_TEMPO, NOME_DA_MARCA, PARTES, SEM_FILTROS, TEMPOS, idDoYoutube, posicao, transpor,
   type Agenda, type Filtros, type Musica,
@@ -16,7 +19,6 @@ import {
 // ouviam o Firebase no navegador) virou estado React. O catálogo e a agenda chegam prontos do
 // servidor; a liturgia do dia vem da mesma API pública que o original usava.
 
-const API_DO_DIA = "https://liturgia.up.railway.app/v2/";
 const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 /* ---------- datas (sempre como texto AAAA-MM-DD, para não ler o relógio durante a renderização) ---------- */
@@ -34,7 +36,6 @@ const valida = (k: string | null) => (k && /^\d{4}-\d{2}-\d{2}$/.test(k) && chav
 const porExtenso = (k: string) => dataDe(k).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
 const nada = () => () => {};
-const lerHoje = () => chaveDe(new Date());
 const lerBusca = () => location.search;
 const temVoz = () => "SpeechRecognition" in window || "webkitSpeechRecognition" in window;
 
@@ -42,21 +43,14 @@ const temVoz = () => "SpeechRecognition" in window || "webkitSpeechRecognition" 
 type Leitura = { rotulo: string; referencia: string; refrao: string; texto: string };
 type Diario = { liturgia: string; cor: string; leituras: Leitura[] };
 
-function normalizarDiario(j: Record<string, unknown>): Diario {
-  const L = (j.leituras ?? {}) as Record<string, unknown>;
-  const A = (j.antifonas ?? {}) as Record<string, unknown>;
-  const arr = (v: unknown) => (Array.isArray(v) ? v : v == null || v === "" ? [] : [v]);
+/** Celebração escolhida pela regra do site (24 de dezembro é Advento até as 18h) em lista para a tela. */
+function paraDiario(c: Celebracao): Diario {
   const leituras: Leitura[] = [];
-  if (typeof A.entrada === "string" && A.entrada) leituras.push({ rotulo: "Antífona de entrada", referencia: "", refrao: "", texto: A.entrada });
-  for (const [k, rotulo] of [["primeiraLeitura", "1ª leitura"], ["salmo", "Salmo responsorial"], ["segundaLeitura", "2ª leitura"], ["evangelho", "Evangelho"]]) {
-    for (const it of arr(L[k])) {
-      const o = (typeof it === "string" ? { texto: it } : it) as Record<string, unknown> | null;
-      if (!o || !(o.texto || o.referencia)) continue;
-      leituras.push({ rotulo, referencia: String(o.referencia ?? ""), refrao: String(o.refrao ?? ""), texto: String(o.texto ?? "") });
-    }
-  }
-  if (typeof A.comunhao === "string" && A.comunhao) leituras.push({ rotulo: "Antífona da comunhão", referencia: "", refrao: "", texto: A.comunhao });
-  return { liturgia: String(j.liturgia ?? ""), cor: String(j.cor ?? ""), leituras };
+  if (c.antifonas.entrada) leituras.push({ rotulo: "Antífona de entrada", referencia: "", refrao: "", texto: c.antifonas.entrada });
+  for (const l of c.leituras)
+    for (const o of l.opcoes) if (o.texto || o.referencia) leituras.push({ rotulo: l.rotulo, referencia: o.referencia ?? "", refrao: o.refrao ?? "", texto: o.texto ?? "" });
+  if (c.antifonas.comunhao) leituras.push({ rotulo: "Antífona da comunhão", referencia: "", refrao: "", texto: c.antifonas.comunhao });
+  return { liturgia: c.liturgia, cor: c.cor, leituras };
 }
 function corDoTexto(c: string) {
   const n = semAcento(c);
@@ -83,7 +77,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
   const porId = useMemo(() => new Map(musicas.map((m) => [m.id, m])), [musicas]);
   const agendaPorData = useMemo(() => new Map(agenda.map((a) => [a.data, a])), [agenda]);
 
-  const hoje = useSyncExternalStore(nada, lerHoje, () => null);
+  const hoje = useHoje();
   const busca = useSyncExternalStore(nada, lerBusca, () => "");
   const parametros = useMemo(() => new URLSearchParams(busca), [busca]);
 
@@ -151,16 +145,16 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
   const [aba, setAba] = useState<"cantos" | "leitura">("cantos");
 
   /* liturgia do dia: hoje e o dia escolhido */
-  const [diarios, setDiarios] = useState<Record<string, Diario | "erro">>({});
+  const [diarios, setDiarios] = useState<Record<string, Celebracao[] | "erro">>({});
+  const depoisDas18 = useDepoisDasVesperas();
+  const [missa, setMissa] = useState<{ data: string; id: string } | null>(null);
   const pedidos = useRef(new Set<string>());
   useEffect(() => {
     for (const k of [hoje, dataSel]) {
       if (!k || diarios[k] || pedidos.current.has(k)) continue;
       pedidos.current.add(k);
-      const d = dataDe(k);
-      fetch(`${API_DO_DIA}?dia=${d.getDate()}&mes=${d.getMonth() + 1}&ano=${d.getFullYear()}`)
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((j: Record<string, unknown>) => setDiarios((x) => ({ ...x, [k]: normalizarDiario(j) })))
+      buscarCelebracoes(k)
+        .then((lista) => setDiarios((x) => ({ ...x, [k]: lista })))
         .catch(() => setDiarios((x) => ({ ...x, [k]: "erro" })))
         .finally(() => pedidos.current.delete(k));
     }
@@ -323,10 +317,23 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
   }
 
   /* ---------- renderização ---------- */
-  const diarioHoje = hoje ? diarios[hoje] : undefined;
+  const celebracaoDe = (k: string | null, id?: string) => {
+    const lista = k ? diarios[k] : undefined;
+    if (!k || !hoje || !Array.isArray(lista)) return null;
+    return lista.find((c) => c.id === id) ?? celebracaoPadrao(lista, k, hoje, depoisDas18);
+  };
+  const diarioDe = (k: string | null, id?: string) => {
+    if (k && diarios[k] === "erro") return "erro" as const;
+    const c = celebracaoDe(k, id);
+    return c ? paraDiario(c) : undefined;
+  };
+  const diarioHoje = diarioDe(hoje);
+  useCorDoDia(diarioHoje && diarioHoje !== "erro" ? diarioHoje.cor : null);
   const agendaHoje = hoje ? agendaPorData.get(hoje) : undefined;
   const agendaSel = dataSel ? agendaPorData.get(dataSel) : undefined;
-  const diarioSel = dataSel ? diarios[dataSel] : undefined;
+  const celebracaoSel = celebracaoDe(dataSel, missa?.data === dataSel ? missa?.id : undefined);
+  const diarioSel = diarioDe(dataSel, celebracaoSel?.id);
+  const celebracoesSel = dataSel && Array.isArray(diarios[dataSel]) ? diarios[dataSel] : [];
   const corSel =
     (diarioSel && diarioSel !== "erro" && corDoTexto(diarioSel.cor)) || (agendaSel && COR_DO_TEMPO[agendaSel.tempo]) || "verde";
 
@@ -472,6 +479,18 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                     Imprimir
                   </button>
                 </div>
+                {celebracoesSel.length > 1 && celebracaoSel ? (
+                  <label className="mm-missas mm-nao-imprimir">
+                    Celebração
+                    <select value={celebracaoSel.id} onChange={(e) => setMissa({ data: dataSel, id: e.target.value })}>
+                      {celebracoesSel.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.liturgia}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : null}
                 <div className="mm-abas mm-nao-imprimir" role="tablist" aria-label="Conteúdo do dia">
                   {(["cantos", "leitura"] as const).map((a) => (
                     <button key={a} type="button" role="tab" id={`${ids}-aba-${a}`} aria-selected={aba === a} aria-controls={`${ids}-painel`} onClick={() => setAba(a)}>

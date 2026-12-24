@@ -11,7 +11,7 @@ Levantamento feito em 14/12/2026 a partir do repositório (`main` @ 1c2bd07) e d
 | Build local | `next build` passa (68 rotas geradas) |
 | Deploy | `liturgia-br.vercel.app` responde **404 `DEPLOYMENT_NOT_FOUND`** em todas as rotas, inclusive `/` |
 | `/` (início) | Client component que injeta um template HTML via `innerHTML` e carrega `public/liturgia-home.js` (516 linhas, funções globais chamadas por `onclick="..."`) |
-| `/liturgia` | Client component que baixa `public/liturgia-conteudo.html`, injeta via `innerHTML` e carrega Firebase 8 + YouTube + `public/liturgia.js` (1.784 linhas) |
+| `/liturgia` | **Convertida em 24/12/2026**: `src/app/(conteudo)/liturgia/` (React, sem HTML injetado nem Firebase no navegador; regras em `src/lib/liturgia-diaria.ts`). Antes: client component que baixa `public/liturgia-conteudo.html`, injeta via `innerHTML` e carrega Firebase 8 + YouTube + `public/liturgia.js` (1.784 linhas) |
 | `/[...slug]` | Rota genérica: baixa o feed **inteiro** do Blogger (2,4 MB, `no-store`) a cada requisição, sanitiza e injeta com `dangerouslySetInnerHTML`. Scripts e `onclick` são removidos → páginas interativas quebram |
 | `/p/[...slug]` | Redireciona `/p/x.html` → `/x` (só tem efeito se um domínio próprio apontar para a Vercel) |
 | `sitemap.ts` | Gera URLs a partir de `FRIENDLY_SLUGS`, inclui páginas obsoletas (`home`, `chat`, `liturgiadiaria`) e `/papas`, que não existe |

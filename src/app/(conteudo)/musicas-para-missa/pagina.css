@@ -310,3 +310,8 @@
   .pg-musicas .mm-faixas__acoes { grid-column: 1 / -1; justify-content: flex-end; }
   .pg-musicas .mm-faixas__nova { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Dias com mais de uma Missa (ex.: 24 e 25 de dezembro) */
+.pg-musicas .mm-missas { display: grid; gap: 5px; margin: 14px 0; font-size: .86rem; color: var(--texto-sub); }
+.pg-musicas .mm-missas select { width: 100%; min-height: 42px; padding: 8px 12px; font: 500 .95rem var(--sans); color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+[data-theme=dark] .pg-musicas .ed-sobretitulo { color: color-mix(in srgb, var(--liturgica) 52%, #fff); }
