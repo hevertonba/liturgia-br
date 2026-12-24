@@ -1,9 +1,9 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { apagar, atualizar, gravar, lerUltimos } from "@/lib/firebase-rest";
+import { apagar, atualizar, gravar, lerUltimos, novaChave } from "@/lib/firebase-rest";
 import {
   LIMITES_MUSICA, ORDEM_PADRAO, PARTES, PARTES_DA_AGENDA, SITUACOES, TEMPOS, chaveDaParte, idDoYoutube,
-  type Agenda, type AgendaCompleta, type GrupoDaAgenda, type Musica, type MusicaCompleta, type Situacao,
+  type Agenda, type AgendaCompleta, type GrupoDaAgenda, type Musica, type MusicaCompleta, type ResumoDaImportacao, type Situacao,
 } from "@/app/(conteudo)/musicas-para-missa/dados";
 
 // Catálogo de Músicas para Missa e agenda de celebrações, no mesmo banco e com os mesmos campos do
@@ -21,6 +21,12 @@ const lista = (v: unknown): string[] =>
     (x): x is string => typeof x === "string" && x !== "",
   );
 
+/** Só endereços https comuns: o link aparece para os leitores. */
+function fonteValida(v: unknown) {
+  const s = txt(v).slice(0, 300);
+  return /^https:\/\/[\w.-]+\.[a-z]{2,}(\/[^\s"<>]*)?$/i.test(s) ? s : "";
+}
+
 /* ---------- leitura: formato do banco → formato do site ---------- */
 function completa(id: string, m: Bruto): MusicaCompleta {
   return {
@@ -36,6 +42,7 @@ function completa(id: string, m: Bruto): MusicaCompleta {
     cifraMelodica: typeof m.melodicChords === "string" ? m.melodicChords : "",
     mostrarCifra: m.showChords === true,
     youtube: txt(m.youtube),
+    fonte: fonteValida(m.source),
     parteFixa: m.fixed === true,
     solenidade: m.solemnity === true,
     memoria: m.memory === true,
@@ -47,7 +54,7 @@ function completa(id: string, m: Bruto): MusicaCompleta {
 function publica(m: MusicaCompleta): Musica {
   return {
     id: m.id, titulo: m.titulo, autor: m.autor, subautor: m.subautor, parte: m.parte, tempo: m.tempo, descricao: m.descricao, letra: m.letra,
-    cifra: m.mostrarCifra ? m.cifra : "", cifraMelodica: m.mostrarCifra ? m.cifraMelodica : "", youtube: m.youtube,
+    cifra: m.mostrarCifra ? m.cifra : "", cifraMelodica: m.mostrarCifra ? m.cifraMelodica : "", youtube: m.youtube, fonte: m.fonte,
     parteFixa: m.parteFixa, solenidade: m.solenidade, memoria: m.memoria, antifona: m.antifona,
   };
 }
@@ -134,6 +141,7 @@ export function validarMusica(c: Bruto): { ok: true; m: Omit<MusicaCompleta, "id
     cifraMelodica: campo(c.cifraMelodica, LIMITES_MUSICA.cifra),
     mostrarCifra: marca(c.mostrarCifra),
     youtube: campo(c.youtube, 300),
+    fonte: fonteValida(c.fonte),
     parteFixa: marca(c.parteFixa),
     solenidade: marca(c.solenidade),
     memoria: marca(c.memoria),
@@ -144,26 +152,24 @@ export function validarMusica(c: Bruto): { ok: true; m: Omit<MusicaCompleta, "id
   if (!m.titulo) erros.push("Nome da música");
   if (!PARTES.includes(m.parte)) erros.push("Parte da Missa");
   if (!m.autor) erros.push("Autor");
-  if (!m.letra) erros.push("Letra");
+  if (!m.letra && !m.youtube) erros.push("Letra ou link do YouTube");
   if (m.tempo && !TEMPOS.includes(m.tempo)) erros.push("Tempo litúrgico");
   if (m.youtube && !idDoYoutube(m.youtube)) erros.push("Link válido do YouTube");
   if (m.mostrarCifra && !m.cifra && !m.cifraMelodica) erros.push("Cifra ou cifra melódica para exibição");
   return erros.length ? { ok: false, erros } : { ok: true, m };
 }
 
-export async function salvarMusica(id: string, m: Omit<MusicaCompleta, "id" | "atualizada">, anterior: Bruto | undefined, uid: string, token: string) {
+function musicaParaOBanco(m: Omit<MusicaCompleta, "id" | "atualizada">, anterior: Bruto | undefined, uid: string) {
   const agora = Date.now();
-  await gravar(
-    `${MUSICAS}/${id}`,
-    {
-      title: m.titulo, part: m.parte, author: m.autor, subauthor: m.subautor, season: m.tempo, youtube: m.youtube, status: m.situacao,
-      fixed: m.parteFixa, solemnity: m.solenidade, memory: m.memoria, antiphon: m.antifona, description: m.descricao,
-      chords: m.cifra, melodicChords: m.cifraMelodica, showChords: m.mostrarCifra, lyrics: m.letra,
-      createdAt: Number(anterior?.createdAt) || agora, updatedAt: agora, createdBy: txt(anterior?.createdBy) || uid, updatedBy: uid,
-    },
-    token,
-  );
+  return {
+    title: m.titulo, part: m.parte, author: m.autor, subauthor: m.subautor, season: m.tempo, youtube: m.youtube, source: m.fonte, status: m.situacao,
+    fixed: m.parteFixa, solemnity: m.solenidade, memory: m.memoria, antiphon: m.antifona, description: m.descricao,
+    chords: m.cifra, melodicChords: m.cifraMelodica, showChords: m.mostrarCifra, lyrics: m.letra,
+    createdAt: Number(anterior?.createdAt) || agora, updatedAt: agora, createdBy: txt(anterior?.createdBy) || uid, updatedBy: uid,
+  };
 }
+export const salvarMusica = (id: string, m: Omit<MusicaCompleta, "id" | "atualizada">, anterior: Bruto | undefined, uid: string, token: string) =>
+  gravar(`${MUSICAS}/${id}`, musicaParaOBanco(m, anterior, uid), token);
 
 /** Exclui a música e a tira de todas as agendas (como o original). */
 export async function excluirMusica(id: string, agenda: AgendaCompleta[], brutos: Record<string, Bruto>, token: string) {
@@ -216,23 +222,93 @@ export function validarAgenda(c: Bruto, existentes: Set<string>): { ok: true; a:
   return erros.length ? { ok: false, erros } : { ok: true, a };
 }
 
-export async function salvarAgenda(a: AgendaCompleta, anterior: string | null, brutoAnterior: Bruto | undefined, uid: string, email: string, token: string) {
+function agendaParaOBanco(a: AgendaCompleta, anterior: Bruto | undefined, uid: string, email: string) {
   const agora = Date.now();
-  if (anterior && anterior !== a.data) await apagar(`${AGENDA}/${anterior}`, token);
-  await gravar(
-    `${AGENDA}/${a.data}`,
-    {
-      title: a.titulo, season: a.tempo, cycle: a.ciclo, description: a.descricao, readings: a.leituras,
-      songs: Object.keys(a.cantos).length ? a.cantos : { _vazio: "" },
-      order: a.ordem,
-      specialCategory: a.especial ? { name: a.especial.nome, songs: a.especial.cantos } : null,
-      createdAt: Number(brutoAnterior?.createdAt) || agora, updatedAt: agora,
-      createdBy: txt(brutoAnterior?.createdBy) || uid, updatedBy: uid,
-      createdByEmail: txt(brutoAnterior?.createdByEmail) || email, updatedByEmail: email,
-    },
-    token,
-  );
+  return {
+    title: a.titulo, season: a.tempo, cycle: a.ciclo, description: a.descricao, readings: a.leituras,
+    songs: Object.keys(a.cantos).length ? a.cantos : { _vazio: "" },
+    order: a.ordem,
+    specialCategory: a.especial ? { name: a.especial.nome, songs: a.especial.cantos } : null,
+    createdAt: Number(anterior?.createdAt) || agora, updatedAt: agora,
+    createdBy: txt(anterior?.createdBy) || uid, updatedBy: uid,
+    createdByEmail: txt(anterior?.createdByEmail) || email, updatedByEmail: email,
+  };
 }
+export async function salvarAgenda(a: AgendaCompleta, anterior: string | null, brutoAnterior: Bruto | undefined, uid: string, email: string, token: string) {
+  if (anterior && anterior !== a.data) await apagar(`${AGENDA}/${anterior}`, token);
+  await gravar(`${AGENDA}/${a.data}`, agendaParaOBanco(a, brutoAnterior, uid, email), token);
+}
+
+/* ---------- importação (só acrescenta) ---------- */
+export const LIMITE_DA_IMPORTACAO = { musicas: 1000, agendas: 400 } as const;
+const comparavel = (v: string) => chaveDaParte(v);
+
+/**
+ * Prepara a importação de um arquivo { musicas: [{ ref, titulo… }], agendas: [{ data, cantos: { parte: [ref] } }] }.
+ * Nunca altera o que já existe: música repetida é reaproveitada na agenda, e data já preenchida fica como está.
+ */
+export function prepararImportacao(
+  arquivo: { musicas: unknown[]; agendas: unknown[] },
+  atuais: { musicas: MusicaCompleta[]; agenda: AgendaCompleta[] },
+  { rascunho, uid, email }: { rascunho: boolean; uid: string; email: string },
+): { resumo: ResumoDaImportacao; mudancas: Record<string, unknown> } {
+  const resumo: ResumoDaImportacao = { novas: 0, existentes: [], problemas: [], agendasNovas: [], agendasMantidas: [] };
+  const mudancas: Record<string, unknown> = {};
+  type Conhecida = Pick<MusicaCompleta, "id" | "titulo" | "autor" | "parte" | "youtube" | "fonte">;
+  const conhecidas: Conhecida[] = [...atuais.musicas];
+  const igual = (m: Omit<Conhecida, "id">) =>
+    conhecidas.find((x) => {
+      if (m.fonte && x.fonte === m.fonte) return true;
+      const a = idDoYoutube(m.youtube), b = idDoYoutube(x.youtube);
+      if (a && b) return a === b;
+      return [x.titulo, x.autor, x.parte].map(comparavel).join("|") === [m.titulo, m.autor, m.parte].map(comparavel).join("|");
+    });
+
+  const idDaRef = new Map<string, string>();
+  arquivo.musicas.forEach((bruta, i) => {
+    const c = (bruta && typeof bruta === "object" ? bruta : {}) as Bruto;
+    const v = validarMusica({ ...c, autor: txt(c.autor) || "Autor não informado", situacao: rascunho ? "draft" : "active" });
+    if (!v.ok) {
+      resumo.problemas.push(`${txt(c.titulo) || `Música ${i + 1}`}: ${v.erros.join(", ")}`);
+      return;
+    }
+    const repetida = igual(v.m);
+    const id = repetida?.id ?? novaChave();
+    if (txt(c.ref)) idDaRef.set(txt(c.ref), id);
+    if (repetida) {
+      resumo.existentes.push(v.m.titulo);
+      return;
+    }
+    conhecidas.push({ ...v.m, id });
+    mudancas[`${MUSICAS}/${id}`] = musicaParaOBanco(v.m, undefined, uid);
+    resumo.novas++;
+  });
+
+  const existentes = new Set(conhecidas.map((m) => m.id));
+  const datas = new Set(atuais.agenda.map((a) => a.data));
+  const trocar = (v: unknown) => lista(v).map((ref) => idDaRef.get(ref) ?? ref);
+  arquivo.agendas.forEach((bruta, i) => {
+    const c = (bruta && typeof bruta === "object" ? bruta : {}) as Bruto;
+    const e = c.especial as Bruto | null | undefined;
+    const cantos = Object.fromEntries(Object.entries((c.cantos ?? {}) as Bruto).map(([k, v]) => [k, trocar(v)]));
+    const v = validarAgenda({ ...c, cantos, especial: e ? { nome: e.nome, cantos: trocar(e.cantos) } : null }, existentes);
+    if (!v.ok) {
+      resumo.problemas.push(`Agenda ${txt(c.data) || i + 1}: ${v.erros.join(", ")}`);
+      return;
+    }
+    if (datas.has(v.a.data)) {
+      resumo.agendasMantidas.push(v.a.data);
+      return;
+    }
+    datas.add(v.a.data);
+    mudancas[`${AGENDA}/${v.a.data}`] = agendaParaOBanco(v.a, undefined, uid, email);
+    resumo.agendasNovas.push(v.a.data);
+  });
+  return { resumo, mudancas };
+}
+
+/** Grava tudo numa única operação: ou entra a importação inteira, ou nada. */
+export const gravarImportacao = (mudancas: Record<string, unknown>, token: string) => atualizar("", mudancas, token);
 
 export const excluirAgenda = (data: string, token: string) => apagar(`${AGENDA}/${data}`, token);
 

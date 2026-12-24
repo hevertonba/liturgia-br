@@ -5,7 +5,7 @@ import { semAcento } from "@/lib/texto";
 import { PainelPlayer, type ConfigPlayer } from "./PainelPlayer";
 import {
   LIMITES_MUSICA, ORDEM_PADRAO, PARTES, PARTES_DA_AGENDA, SITUACOES, TEMPOS, chaveDaParte,
-  type AgendaCompleta, type MusicaCompleta, type Situacao,
+  type AgendaCompleta, type MusicaCompleta, type ResumoDaImportacao, type Situacao,
 } from "./dados";
 
 // Painel administrativo de Músicas para Missa (o mesmo do Blogger: músicas, agenda das Missas,
@@ -18,7 +18,7 @@ export type PedidoDoPainel = { aba: Aba; data?: string } | null;
 
 const MUSICA_VAZIA: Omit<MusicaCompleta, "id" | "atualizada"> = {
   titulo: "", autor: "", subautor: "", parte: "", tempo: "", descricao: "", letra: "", cifra: "", cifraMelodica: "", mostrarCifra: false,
-  youtube: "", parteFixa: false, solenidade: false, memoria: false, antifona: false, situacao: "active",
+  youtube: "", fonte: "", parteFixa: false, solenidade: false, memoria: false, antifona: false, situacao: "active",
 };
 const agendaVazia = (data = ""): AgendaCompleta => ({ data, titulo: "", tempo: "", ciclo: "", descricao: "", leituras: "", cantos: {}, especial: null, ordem: [] });
 const dataBR = (k: string) => {
@@ -29,7 +29,7 @@ const totalDeCantos = (a: AgendaCompleta) => Object.values(a.cantos).reduce((n, 
 
 async function enviar(corpo: Record<string, unknown>) {
   const r = await fetch("/api/musicas/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
-  const j = (await r.json().catch(() => ({}))) as { erro?: string; erros?: string[]; id?: string };
+  const j = (await r.json().catch(() => ({}))) as { erro?: string; erros?: string[]; id?: string; resumo?: ResumoDaImportacao };
   if (!r.ok) throw Object.assign(new Error(j.erro ?? "Não foi possível salvar."), { erros: j.erros ?? [] });
   return j;
 }
@@ -55,6 +55,8 @@ export function PainelAdministrativo({
   const [busca, setBusca] = useState("");
   const [situacao, setSituacao] = useState<"" | Situacao>("");
   const [verificacao, setVerificacao] = useState<string[] | null>(null);
+  const [importacao, setImportacao] = useState<{ nome: string; arquivo: unknown; resumo: ResumoDaImportacao } | null>(null);
+  const [comoRascunho, setComoRascunho] = useState(false);
   const corpo = useRef<HTMLDivElement>(null);
 
   const carregar = () =>
@@ -165,11 +167,41 @@ export function PainelAdministrativo({
     if (!confirm("Restaurar este backup substituirá TODAS as músicas e agendas atuais. Continuar?")) return;
     void executar(() => enviar({ acao: "restaurar", backup }), "Backup restaurado.");
   }
+  async function preverImportacao(f: File | undefined) {
+    if (!f) return;
+    setImportacao(null);
+    let arquivo: unknown;
+    try {
+      arquivo = JSON.parse(await f.text());
+    } catch {
+      avisar("O arquivo não é um JSON válido.");
+      return;
+    }
+    setSalvando(true);
+    setErros(null);
+    try {
+      const { resumo } = await enviar({ acao: "importar", arquivo });
+      if (resumo) setImportacao({ nome: f.name, arquivo, resumo });
+    } catch (e) {
+      setErros({ titulo: (e as Error).message, itens: [] });
+      rolarParaOTopo();
+    } finally {
+      setSalvando(false);
+    }
+  }
+  function confirmarImportacao() {
+    if (!importacao) return;
+    void executar(
+      () => enviar({ acao: "importar", arquivo: importacao.arquivo, confirmar: true, rascunho: comoRascunho }),
+      "Importação concluída.",
+      () => setImportacao(null),
+    );
+  }
   function verificar() {
     setVerificacao(
       musicas
         .map((m) => {
-          const faltando = [!m.titulo && "nome", !m.autor && "autor", !m.parte && "parte", !m.letra && "letra"].filter(Boolean);
+          const faltando = [!m.titulo && "nome", !m.autor && "autor", !m.parte && "parte", !m.letra && !m.youtube && "letra ou vídeo"].filter(Boolean);
           return faltando.length ? `${m.titulo || m.id}: ${faltando.join(", ")}` : "";
         })
         .filter(Boolean),
@@ -307,8 +339,8 @@ export function PainelAdministrativo({
               <label className="mm-form__inteiro mm-marca">
                 <input type="checkbox" checked={m.mostrarCifra} onChange={(e) => mudarM({ mostrarCifra: e.target.checked })} /> Exibir cifra no catálogo público
               </label>
-              <Campo rotulo="Letra da música *" inteiro>
-                <textarea required rows={12} maxLength={LIMITES_MUSICA.letra} placeholder="Digite ou envie a letra completa…" value={m.letra} onChange={(e) => mudarM({ letra: e.target.value })} />
+              <Campo rotulo="Letra da música (opcional se houver vídeo)" inteiro>
+                <textarea required={!m.youtube} rows={12} maxLength={LIMITES_MUSICA.letra} placeholder="Digite ou envie a letra completa…" value={m.letra} onChange={(e) => mudarM({ letra: e.target.value })} />
                 <span className="mm-ajuda">
                   Também é possível enviar um arquivo de texto:{" "}
                   <input
@@ -565,6 +597,51 @@ export function PainelAdministrativo({
         {dados && aba === "ferramentas" ? (
           <div className="mm-ferramentas-admin">
             <article>
+              <h3>Importar músicas</h3>
+              <p>Acrescenta músicas e agendas de um arquivo. Nada do que já existe é alterado, e você vê um resumo antes de confirmar.</p>
+              <label className="mm-botao mm-botao--arquivo">
+                Escolher arquivo…
+                <input type="file" accept="application/json,.json" disabled={salvando} onChange={(e) => { void preverImportacao(e.target.files?.[0]); e.target.value = ""; }} />
+              </label>
+              {importacao ? (
+                <div role="status">
+                  <p>
+                    <strong>{importacao.nome}</strong>
+                  </p>
+                  <ul>
+                    <li>{importacao.resumo.novas} música(s) nova(s)</li>
+                    <li>{importacao.resumo.existentes.length} já existe(m) no acervo e será(ão) reaproveitada(s)</li>
+                    <li>
+                      {importacao.resumo.agendasNovas.length} agenda(s) nova(s)
+                      {importacao.resumo.agendasNovas.length ? `: ${importacao.resumo.agendasNovas.map(dataBR).join(", ")}` : ""}
+                    </li>
+                    {importacao.resumo.agendasMantidas.length ? (
+                      <li>Datas que já têm agenda e ficam como estão: {importacao.resumo.agendasMantidas.map(dataBR).join(", ")}</li>
+                    ) : null}
+                    {importacao.resumo.problemas.slice(0, 15).map((x, i) => (
+                      <li key={i}>Não entra: {x}</li>
+                    ))}
+                    {importacao.resumo.problemas.length > 15 ? <li>E mais {importacao.resumo.problemas.length - 15} com problema.</li> : null}
+                  </ul>
+                  {importacao.resumo.novas + importacao.resumo.agendasNovas.length ? (
+                    <>
+                      <p>
+                        <label>
+                          <input type="checkbox" checked={comoRascunho} onChange={(e) => setComoRascunho(e.target.checked)} /> Importar as músicas como
+                          rascunho (só aparecem no site depois de ativadas)
+                        </label>
+                      </p>
+                      <button type="button" className="mm-botao" disabled={salvando} onClick={confirmarImportacao}>
+                        {salvando ? "Importando…" : "Confirmar importação"}
+                      </button>
+                    </>
+                  ) : (
+                    <p>Não há nada novo para importar.</p>
+                  )}
+                </div>
+              ) : null}
+            </article>
+            <article>
               <h3>Backup do conteúdo</h3>
               <p>Exporte músicas e agendas em um arquivo JSON (o mesmo formato do painel do Blogger).</p>
               <button type="button" className="mm-botao" onClick={exportar}>
@@ -581,7 +658,7 @@ export function PainelAdministrativo({
             </article>
             <article>
               <h3>Conteúdo incompleto</h3>
-              <p>{verificacao === null ? "Verifique se há músicas sem letra, autor ou parte." : verificacao.length ? `${verificacao.length} música(s) precisam de revisão.` : "Nenhuma pendência encontrada."}</p>
+              <p>{verificacao === null ? "Verifique se há músicas sem autor, sem parte ou sem letra e vídeo." : verificacao.length ? `${verificacao.length} música(s) precisam de revisão.` : "Nenhuma pendência encontrada."}</p>
               <button type="button" className="mm-botao" onClick={verificar}>
                 Verificar agora
               </button>

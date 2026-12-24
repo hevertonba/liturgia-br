@@ -838,7 +838,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
               <div key={m.id} className="mm-impressao__canto">
                 <h3>{m.titulo}</h3>
                 <p>{m.autor}</p>
-                {comLetras ? <pre>{m.letra}</pre> : null}
+                {comLetras && m.letra ? <pre>{m.letra}</pre> : null}
               </div>
             ))}
           </section>
@@ -1053,7 +1053,7 @@ function JanelaMusica({
   const abas = [["letra", "Letra"], ...(m.cifra ? [["cifra", "Cifra"]] : []), ...(m.cifraMelodica ? [["melodica", "Cifra melódica"]] : [])] as [Detalhe["aba"], string][];
   const aba = abas.some(([k]) => k === d.aba) ? d.aba : "letra";
   const ehCifra = aba !== "letra";
-  const texto = aba === "letra" ? m.letra || "Letra não cadastrada." : transpor(aba === "cifra" ? m.cifra : m.cifraMelodica, d.tom);
+  const texto = aba === "letra" ? m.letra : transpor(aba === "cifra" ? m.cifra : m.cifraMelodica, d.tom);
   return (
     <>
       <span className="mm-etiqueta">{m.parte || "Música litúrgica"}</span>
@@ -1098,9 +1098,24 @@ function JanelaMusica({
           ))}
         </div>
       ) : null}
-      <pre className={ehCifra ? "mm-cifra" : "mm-letra"} tabIndex={0}>
-        {texto}
-      </pre>
+      {aba === "letra" && !m.letra ? (
+        <p className="mm-sub">
+          {m.fonte ? (
+            <>
+              A letra não está neste acervo.{" "}
+              <a href={m.fonte} target="_blank" rel="noopener noreferrer">
+                Ver em {new URL(m.fonte).hostname.replace(/^www\./, "")} ↗
+              </a>
+            </>
+          ) : (
+            "Letra não cadastrada."
+          )}
+        </p>
+      ) : (
+        <pre className={ehCifra ? "mm-cifra" : "mm-letra"} tabIndex={0}>
+          {texto}
+        </pre>
+      )}
       {yt ? (
         <>
           <h3 className="mm-video-titulo">Ouça no YouTube</h3>

@@ -1,0 +1,2157 @@
+{
+ "formato": "liturgia-importacao-1",
+ "musicas": [
+  {
+   "ref": "senhor-que-viestes-ao-mundo-para-nos-salvar",
+   "titulo": "Senhor, que viestes ao mundo para nos salvar",
+   "autor": "Leandro Evaristo / Gustavo Furtado",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "3ª fórmula do Missal Romano — 1ª opção para o Tempo do Advento.",
+   "youtube": "https://www.youtube.com/watch?v=-Z-_Fw2i4Ro",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-que-viestes-ao-mundo-para-nos-salvar/",
+   "parteFixa": true
+  },
+  {
+   "ref": "confessemos",
+   "titulo": "Confessemos",
+   "autor": "Frei Luiz Turra",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=6gqwoNiVAxM",
+   "fonte": "https://musicasparamissa.com.br/musica/confessemos/",
+   "parteFixa": true
+  },
+  {
+   "ref": "coracao-contrito",
+   "titulo": "Coração contrito",
+   "autor": "Flavinho",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "3ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=DbzbWxYDU_Q",
+   "fonte": "https://musicasparamissa.com.br/musica/coracao-contrito/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-88-89-o-senhor-esther-bimbato",
+   "titulo": "Salmo 88 (89) — Ó Senhor, eu cantarei eternamente o vosso amor!",
+   "autor": "Esther Bimbato",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=ncUo_hW-iGE",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-88-89-o-senhor-esther-bimbato/",
+   "parteFixa": false
+  },
+  {
+   "ref": "salmo-88-89-o-senhor-frutos-da-cruz",
+   "titulo": "Salmo 88 (89) — Ó Senhor, eu cantarei eternamente o vosso amor!",
+   "autor": "Frutos da Cruz",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=sjz2Jw1AtsU",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-88-89-o-senhor-frutos-da-cruz/",
+   "parteFixa": false
+  },
+  {
+   "ref": "aleluia-o-sol-da-manha-salmos-e-aclamacoes",
+   "titulo": "Aleluia — Ó sol da manhã, ó sol da justiça",
+   "autor": "Salmos e Aclamações",
+   "subautor": "",
+   "parte": "Aclamação ao Evangelho",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=Xln_QyZB2P0",
+   "fonte": "https://musicasparamissa.com.br/musica/aleluia-o-sol-da-manha-salmos-e-aclamacoes/",
+   "parteFixa": false
+  },
+  {
+   "ref": "nossa-oferta-apresentamos",
+   "titulo": "A nossa oferta apresentamos",
+   "autor": "Frei Joel Postma",
+   "subautor": "Letra: Maria de Fátima de Oliveira",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=iTc7lodG44s",
+   "fonte": "https://musicasparamissa.com.br/musica/nossa-oferta-apresentamos/",
+   "parteFixa": false
+  },
+  {
+   "ref": "pao-e-vinho-apresentamos",
+   "titulo": "Pão e vinho apresentamos",
+   "autor": "Pe. José Weber",
+   "subautor": "",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=R6IyU73F9ag",
+   "fonte": "https://musicasparamissa.com.br/musica/pao-e-vinho-apresentamos/",
+   "parteFixa": false
+  },
+  {
+   "ref": "abencoa",
+   "titulo": "Abençoa",
+   "autor": "Gen Rosso",
+   "subautor": "",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=sy29woRjiN0",
+   "fonte": "https://musicasparamissa.com.br/musica/abencoa/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-santo-santo-senhor-deus-do-universo",
+   "titulo": "Santo, Santo, Santo, Senhor Deus do universo",
+   "autor": "",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=lBitPA0sE2o",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-santo-santo-senhor-deus-do-universo/",
+   "parteFixa": true
+  },
+  {
+   "ref": "pai-nosso-marcelo-oliveira",
+   "titulo": "Pai-Nosso",
+   "autor": "Marcelo Oliveira",
+   "subautor": "",
+   "parte": "Pai Nosso",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=4t5Dvvrd6UY",
+   "fonte": "https://musicasparamissa.com.br/musica/pai-nosso-marcelo-oliveira/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-de-deus-ii",
+   "titulo": "Cordeiro de Deus II",
+   "autor": "Lindenberg Pires",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=B7t1IDEOi5Q",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-de-deus-ii/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-de-deus-leandro-dim",
+   "titulo": "Cordeiro de Deus",
+   "autor": "Leandro Dim",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=jCT94vtzdB8",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-de-deus-leandro-dim/",
+   "parteFixa": true
+  },
+  {
+   "ref": "codeiro-de-deus-daniel-de-angeles",
+   "titulo": "Cordeiro de Deus",
+   "autor": "Daniel de Angeles",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=Gqcl2YtvtNw",
+   "fonte": "https://musicasparamissa.com.br/musica/codeiro-de-deus-daniel-de-angeles/",
+   "parteFixa": true
+  },
+  {
+   "ref": "vem-o-senhor-com-o-teu-povo-caminhar",
+   "titulo": "Vem ó Senhor com o teu povo caminhar",
+   "autor": "Pe. José Weber",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=wX5COtx5bOE",
+   "fonte": "https://musicasparamissa.com.br/musica/vem-o-senhor-com-o-teu-povo-caminhar/",
+   "parteFixa": false
+  },
+  {
+   "ref": "es-o-santo-de-deus-marcus-lima",
+   "titulo": "És o Santo de Deus",
+   "autor": "Marcus Vinícius Lima",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=7PxAmWz-RgY",
+   "fonte": "https://musicasparamissa.com.br/musica/es-o-santo-de-deus-marcus-lima/",
+   "parteFixa": false
+  },
+  {
+   "ref": "visitai-senhor-a-nossa-vinha",
+   "titulo": "Visitai Senhor a nossa vinha",
+   "autor": "Frei Fabretti",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=gnwWiXQfhnU",
+   "fonte": "https://musicasparamissa.com.br/musica/visitai-senhor-a-nossa-vinha/",
+   "parteFixa": false
+  },
+  {
+   "ref": "vigia-esperando-a-aurora-eliana-ribeiro-maikel",
+   "titulo": "Vigia esperando a aurora",
+   "autor": "Santini",
+   "subautor": "Eliana Ribeiro / Maikel",
+   "parte": "Final / Envio",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=EDq8MPn4LAs",
+   "fonte": "https://musicasparamissa.com.br/musica/vigia-esperando-a-aurora-eliana-ribeiro-maikel/",
+   "parteFixa": false
+  },
+  {
+   "ref": "espera-o-povo-um-menino-grupo-opa",
+   "titulo": "Espera o povo um Menino",
+   "autor": "Pe. Irala · Luisinho Vieira",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=jDmO6-G5dZI",
+   "fonte": "https://musicasparamissa.com.br/musica/espera-o-povo-um-menino-grupo-opa/",
+   "parteFixa": false
+  },
+  {
+   "ref": "vem-senhor-jesus-o-mundo-precisa-de-ti",
+   "titulo": "Vem, Senhor Jesus, o mundo precisa de ti!",
+   "autor": "Frei Ari Tognon",
+   "subautor": "Arquidiocese de Passo Fundo",
+   "parte": "Final / Envio",
+   "tempo": "Advento",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=454-WnuefWU",
+   "fonte": "https://musicasparamissa.com.br/musica/vem-senhor-jesus-o-mundo-precisa-de-ti/",
+   "parteFixa": false
+  },
+  {
+   "ref": "um-menino-nasceu-para-nos-comunidade-recado",
+   "titulo": "Um Menino nasceu para nós",
+   "autor": "Marcelo Oliveira (Comunidade Recado)",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=VGV5kCcfhCg",
+   "fonte": "https://musicasparamissa.com.br/musica/um-menino-nasceu-para-nos-comunidade-recado/",
+   "parteFixa": false
+  },
+  {
+   "ref": "hoje-a-luz-visita-coro-paulus",
+   "titulo": "Hoje a luz visita o mundo",
+   "autor": "Daniel de Angeles",
+   "subautor": "Letra: Frei Telles Ramon, O. de M",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=bTBFNt1drf4",
+   "fonte": "https://musicasparamissa.com.br/musica/hoje-a-luz-visita-coro-paulus/",
+   "parteFixa": false
+  },
+  {
+   "ref": "nasceu-hoje-em-belem",
+   "titulo": "Nasceu hoje em Belém",
+   "autor": "Daniel de Angeles",
+   "subautor": "Letra: Frei Telles Ramon",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=hZOWETYr2Ug",
+   "fonte": "https://musicasparamissa.com.br/musica/nasceu-hoje-em-belem/",
+   "parteFixa": false
+  },
+  {
+   "ref": "tende-compaixao",
+   "titulo": "Tende compaixão",
+   "autor": "Leandro Evaristo",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "2ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=4CDFi7n-7tM",
+   "fonte": "https://musicasparamissa.com.br/musica/tende-compaixao/",
+   "parteFixa": true
+  },
+  {
+   "ref": "confesso-a-deus-todo-flavio-luiz",
+   "titulo": "Confesso a Deus",
+   "autor": "Flávio Luiz J. Ferreira",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=YlusTaIcfFk",
+   "fonte": "https://musicasparamissa.com.br/musica/confesso-a-deus-todo-flavio-luiz/",
+   "parteFixa": true
+  },
+  {
+   "ref": "confesso-a-deus-marcelo-oliveira-2",
+   "titulo": "Confesso a Deus todo poderoso",
+   "autor": "Marcelo Oliveira",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=Nht8KqO8i8Y",
+   "fonte": "https://musicasparamissa.com.br/musica/confesso-a-deus-marcelo-oliveira-2/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-coral-de-nossa-senhora-das-dores",
+   "titulo": "Glória a Deus nas alturas",
+   "autor": "Coral de Nossa Senhora das Dores",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=-lz9Wuv9lPc",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-coral-de-nossa-senhora-das-dores/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-gloria-ricardo-sabino",
+   "titulo": "Glória",
+   "autor": "Ricardo Sabino",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=XgdxutGCrwE",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-gloria-ricardo-sabino/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-2",
+   "titulo": "Glória a Deus",
+   "autor": "Toca de Assis",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=F4DOFVFwOpU",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-2/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-95-96-hoje-nasceu-para-nos-paulo-neto",
+   "titulo": "Salmo 95 (96) — Hoje nasceu para nós o Salvador, que é Cristo o Senhor!",
+   "autor": "Paulo Neto",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=5p3XkeoB_MA",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-95-96-hoje-nasceu-para-nos-paulo-neto/",
+   "parteFixa": false
+  },
+  {
+   "ref": "salmo-95-96-hoje-nasceu-para-nos-entoai-louvores",
+   "titulo": "Salmo 95 (96) — Hoje nasceu para nós o Salvador, que é Cristo o Senhor!",
+   "autor": "Entoai Louvores",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=KxAS81JjBo8",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-95-96-hoje-nasceu-para-nos-entoai-louvores/",
+   "parteFixa": false
+  },
+  {
+   "ref": "aleluia-eu-vos-trago-versao-2",
+   "titulo": "Aleluia — Eu vos trago (versão 2)",
+   "autor": "",
+   "subautor": "",
+   "parte": "Aclamação ao Evangelho",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=NwVOPic1XeQ",
+   "fonte": "https://musicasparamissa.com.br/musica/aleluia-eu-vos-trago-versao-2/",
+   "parteFixa": false
+  },
+  {
+   "ref": "aleluia-despontou-o-santo-dia",
+   "titulo": "Aleluia — Despontou o santo dia (missa do dia)",
+   "autor": "Jan Michael Joncas",
+   "subautor": "",
+   "parte": "Aclamação ao Evangelho",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=95V1Kgf0-W4",
+   "fonte": "https://musicasparamissa.com.br/musica/aleluia-despontou-o-santo-dia/",
+   "parteFixa": false
+  },
+  {
+   "ref": "sobe-a-jerusalem",
+   "titulo": "Sobe a Jerusalém",
+   "autor": "",
+   "subautor": "",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=zqM7i7Bv_MU",
+   "fonte": "https://musicasparamissa.com.br/musica/sobe-a-jerusalem/",
+   "parteFixa": false
+  },
+  {
+   "ref": "vou-levar-ronaldo-pelaquim",
+   "titulo": "Vou levar",
+   "autor": "",
+   "subautor": "",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=pVmyL0_N4sU",
+   "fonte": "https://musicasparamissa.com.br/musica/vou-levar-ronaldo-pelaquim/",
+   "parteFixa": false
+  },
+  {
+   "ref": "longe-distante-de-casa",
+   "titulo": "Longe distante de casa",
+   "autor": "Frei Fabretti",
+   "subautor": "Letra: J. Thomaz Filho",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=X-7TPzG70Rs",
+   "fonte": "https://musicasparamissa.com.br/musica/longe-distante-de-casa/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-oficina-da-musica-liturgica",
+   "titulo": "Santo",
+   "autor": "Pe. Sílvio Milanez",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=qmFkpCJO5cE",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-oficina-da-musica-liturgica/",
+   "parteFixa": true
+  },
+  {
+   "ref": "santo-pedro-ivan",
+   "titulo": "Santo",
+   "autor": "Pedro Ivan",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=yUO-JcIx-aE",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-pedro-ivan/",
+   "parteFixa": true
+  },
+  {
+   "ref": "senhor-deus-do-universo-marcelo-oliveira",
+   "titulo": "Senhor, Deus do universo",
+   "autor": "Marcelo Oliveira",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=B6diw0z8qaU",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-deus-do-universo-marcelo-oliveira/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-de-deus-vii",
+   "titulo": "Cordeiro de Deus VII",
+   "autor": "José Acácio Santana",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=7UZJiSnoqN8",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-de-deus-vii/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-ministerio-amor-e-adoracao",
+   "titulo": "Cordeiro",
+   "autor": "Ministério Amor e Adoração",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=janev45m3K4",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-ministerio-amor-e-adoracao/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-irma-miria",
+   "titulo": "Cordeiro",
+   "autor": "Irmã Miria Kolling",
+   "subautor": "Coro Paulus",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=7InLlrbK6Ds",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-irma-miria/",
+   "parteFixa": true
+  },
+  {
+   "ref": "tanta-coisa-acontecia-missa-natal-com-recado",
+   "titulo": "Tanta coisa acontecia",
+   "autor": "",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=5xG5WLDB-P0",
+   "fonte": "https://musicasparamissa.com.br/musica/tanta-coisa-acontecia-missa-natal-com-recado/",
+   "parteFixa": false
+  },
+  {
+   "ref": "cristaos-vinde",
+   "titulo": "Cristãos vinde todos",
+   "autor": "",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=8ors88TH6Hw",
+   "fonte": "https://musicasparamissa.com.br/musica/cristaos-vinde/",
+   "parteFixa": false
+  },
+  {
+   "ref": "o-verbo-se-fez-carne-comunidade-recado",
+   "titulo": "O Verbo se fez carne e nós vimos sua glória",
+   "autor": "André Zamur",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=lhNDCqC-Erg",
+   "fonte": "https://musicasparamissa.com.br/musica/o-verbo-se-fez-carne-comunidade-recado/",
+   "parteFixa": false
+  },
+  {
+   "ref": "noite-feliz",
+   "titulo": "Noite feliz",
+   "autor": "",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=ykcFcUccRmQ",
+   "fonte": "https://musicasparamissa.com.br/musica/noite-feliz/",
+   "parteFixa": false
+  },
+  {
+   "ref": "sinos-de-belem",
+   "titulo": "Sinos de Belém",
+   "autor": "",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=MyKJmm_jdrk",
+   "fonte": "https://musicasparamissa.com.br/musica/sinos-de-belem/",
+   "parteFixa": false
+  },
+  {
+   "ref": "senhor-filho-de-deus-que-nascendo",
+   "titulo": "Senhor, Filho de Deus",
+   "autor": "Leandro Evaristo",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano para o Tempo do Natal.",
+   "youtube": "https://www.youtube.com/watch?v=yVifV4FwIr8",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-filho-de-deus-que-nascendo/",
+   "parteFixa": true
+  },
+  {
+   "ref": "senhor-que-vieste-salvar-comunidade-recado",
+   "titulo": "Senhor que vieste salvar",
+   "autor": "Fabíola Russiano",
+   "subautor": "Comunidade Recado",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "3ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=os1AvCiyyds",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-que-vieste-salvar-comunidade-recado/",
+   "parteFixa": true
+  },
+  {
+   "ref": "senhor-rei-da-paz-zilmar",
+   "titulo": "Senhor Rei da paz",
+   "autor": "Frei Zilmar Augusto",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "2ª fórmula do Missal Romano para o Tempo do Natal.",
+   "youtube": "https://www.youtube.com/watch?v=bkT__ZcZ2OM",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-rei-da-paz-zilmar/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-capella",
+   "titulo": "Glória",
+   "autor": "Siro Pontes",
+   "subautor": "Capella",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=X2M5R-_Ychg",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-capella/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-marcelo-oliveira",
+   "titulo": "Glória",
+   "autor": "Comunidade Recado",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=-cvvIC8kmns",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-marcelo-oliveira/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-nas-alturas-2",
+   "titulo": "Glória a Deus nas alturas",
+   "autor": "Exaltemos ao Senhor",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=EEMsG_4Me4w",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-nas-alturas-2/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-97-98-os-confins-do-universo-arq-goiania",
+   "titulo": "Salmo 97 (98) — Os confins do universo contemplaram a salvação do nosso Deus!",
+   "autor": "João Araújo e André Zamur",
+   "subautor": "Arquidiocese de Goiânia",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=3159zeNJN5k",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-97-98-os-confins-do-universo-arq-goiania/",
+   "parteFixa": false
+  },
+  {
+   "ref": "salmo-97-98-os-confins-do-universo-frutos-da-cruz",
+   "titulo": "Salmo 97 (98) — Os confins do universo contemplaram a salvação do nosso Deus",
+   "autor": "Frutos da Cruz",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=KAYzydiUOzM",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-97-98-os-confins-do-universo-frutos-da-cruz/",
+   "parteFixa": false
+  },
+  {
+   "ref": "aleluia-eu-vos-trago-versao-1",
+   "titulo": "Aleluia — Eu vos trago (versão 1)",
+   "autor": "",
+   "subautor": "",
+   "parte": "Aclamação ao Evangelho",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=ueRbylsyh6Y",
+   "fonte": "https://musicasparamissa.com.br/musica/aleluia-eu-vos-trago-versao-1/",
+   "parteFixa": false
+  },
+  {
+   "ref": "a-festa-dos-dons",
+   "titulo": "A festa dos dons",
+   "autor": "",
+   "subautor": "",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=0jxAxwne6II",
+   "fonte": "https://musicasparamissa.com.br/musica/a-festa-dos-dons/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-fatima-souza",
+   "titulo": "Santo",
+   "autor": "Fátima Souza",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=oNU9KgJH4Zs",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-fatima-souza/",
+   "parteFixa": true
+  },
+  {
+   "ref": "santo-edson-lopes",
+   "titulo": "Santo",
+   "autor": "Edson Lopes",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=sliTjmAKUhY",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-edson-lopes/",
+   "parteFixa": true
+  },
+  {
+   "ref": "pai-nosso-1",
+   "titulo": "Pai-Nosso 1",
+   "autor": "",
+   "subautor": "",
+   "parte": "Pai Nosso",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=8kNfnNU45gw",
+   "fonte": "https://musicasparamissa.com.br/musica/pai-nosso-1/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-de-deus-gilson-celerino",
+   "titulo": "Cordeiro de Deus",
+   "autor": "Gilson Celerino",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=PgIToGr7fdo",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-de-deus-gilson-celerino/",
+   "parteFixa": true
+  },
+  {
+   "ref": "hino-ao-verbo-de-deus-luz-resplandeceu",
+   "titulo": "Hino ao Verbo de Deus (a luz resplandeceu)",
+   "autor": "Reginaldo Veloso",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=0grGmGKwId4",
+   "fonte": "https://musicasparamissa.com.br/musica/hino-ao-verbo-de-deus-luz-resplandeceu/",
+   "parteFixa": false
+  },
+  {
+   "ref": "chegou-o-natal",
+   "titulo": "Chegou o Natal",
+   "autor": "Marcio Todeschini",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=Ps6OWT5VKy4",
+   "fonte": "https://musicasparamissa.com.br/musica/chegou-o-natal/",
+   "parteFixa": false
+  },
+  {
+   "ref": "noite-excelsa-comunidade-recado",
+   "titulo": "Noite excelsa",
+   "autor": "Marcelo Oliveira (Comunidade Recado)",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=lgWsCSqmA9g",
+   "fonte": "https://musicasparamissa.com.br/musica/noite-excelsa-comunidade-recado/",
+   "parteFixa": false
+  },
+  {
+   "ref": "vinde-cristaos-vinde-porfia",
+   "titulo": "Vinde cristãos, vinde à porfia",
+   "autor": "",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=mwhhb96QEQ4",
+   "fonte": "https://musicasparamissa.com.br/musica/vinde-cristaos-vinde-porfia/",
+   "parteFixa": false
+  },
+  {
+   "ref": "natal-e-vida-que-nasce",
+   "titulo": "Natal é vida que nasce",
+   "autor": "",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=qam1lStL384",
+   "fonte": "https://musicasparamissa.com.br/musica/natal-e-vida-que-nasce/",
+   "parteFixa": false
+  },
+  {
+   "ref": "kyrie-eleison",
+   "titulo": "Kyrie Eleison",
+   "autor": "CD Morada da Jornada",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "3ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=-s3Szq3e49c",
+   "fonte": "https://musicasparamissa.com.br/musica/kyrie-eleison/",
+   "parteFixa": true
+  },
+  {
+   "ref": "senhor-que-vieste-salvar",
+   "titulo": "Senhor que vieste salvar",
+   "autor": "Pe. José Cândido da Silva",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "3ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=0uZhnLt5wO4",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-que-vieste-salvar/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-marcus-lima",
+   "titulo": "Glória",
+   "autor": "Marcus Vinícius Lima",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=a7aEyRhCy4M",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-marcus-lima/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-gloria-a-deus",
+   "titulo": "Glória glória a Deus",
+   "autor": "Léo Mantovani",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=trQ1EbyjUDI",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-gloria-a-deus/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-2",
+   "titulo": "Glória a Deus nos altos céus",
+   "autor": "Irmã Miria Kolling (Coro Paulus)",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=gqxTd5bO0Y4",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-2/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-30-31-em-vossas-maos-senhor-arq-goiania",
+   "titulo": "Salmo 30 (31) — Em vossas mãos, Senhor, entrego o meu espírito!",
+   "autor": "André Zamur",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=1g6A_Fhaksc",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-30-31-em-vossas-maos-senhor-arq-goiania/",
+   "parteFixa": false
+  },
+  {
+   "ref": "salmo-30-31-em-vossas-maos-senhor-pocket-terco",
+   "titulo": "Salmo 30 (31) — Em vossas mãos, Senhor, entrego o meu espírito!",
+   "autor": "Marcela Buback",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=VP5QQSuPuXI",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-30-31-em-vossas-maos-senhor-pocket-terco/",
+   "parteFixa": false
+  },
+  {
+   "ref": "bendito-sejais-senhor-comunidade-recado",
+   "titulo": "Bendito sejais Senhor",
+   "autor": "Comunidade Recado",
+   "subautor": "",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=hjfFBm2SGzA",
+   "fonte": "https://musicasparamissa.com.br/musica/bendito-sejais-senhor-comunidade-recado/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-frei-luiz-turra",
+   "titulo": "Santo",
+   "autor": "Frei Luiz Turra",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=-qrUTVah2mE",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-frei-luiz-turra/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-com-shalom",
+   "titulo": "Cordeiro de Deus",
+   "autor": "Comunidade Shalom",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=BL7kQgJLf1U",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-com-shalom/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-de-deus-vi",
+   "titulo": "Cordeiro de Deus VI",
+   "autor": "Geraldo Leite Bastos",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=FtDNNsfvPFA",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-de-deus-vi/",
+   "parteFixa": true
+  },
+  {
+   "ref": "o-verbo-se-fez-carne-cde",
+   "titulo": "O Verbo se fez carne",
+   "autor": "Pe. José Weber, SVD",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=QW1CMRIH0To",
+   "fonte": "https://musicasparamissa.com.br/musica/o-verbo-se-fez-carne-cde/",
+   "parteFixa": false
+  },
+  {
+   "ref": "no-presepio-pequenino",
+   "titulo": "No presépio pequenino",
+   "autor": "Pe. José Weber",
+   "subautor": "Letra: Maria de Fátima de Oliveira",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=mkUPjsbsf_c",
+   "fonte": "https://musicasparamissa.com.br/musica/no-presepio-pequenino/",
+   "parteFixa": false
+  },
+  {
+   "ref": "aleluia-ao-deus-santo",
+   "titulo": "Aleluia ao Deus Santo",
+   "autor": "",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=xElP7Jqu2kA",
+   "fonte": "https://musicasparamissa.com.br/musica/aleluia-ao-deus-santo/",
+   "parteFixa": false
+  },
+  {
+   "ref": "e-natal-de-jesus",
+   "titulo": "É Natal de Jesus",
+   "autor": "",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=9XIZ3dYS_OA",
+   "fonte": "https://musicasparamissa.com.br/musica/e-natal-de-jesus/",
+   "parteFixa": false
+  },
+  {
+   "ref": "olhando-a-sagrada-familia",
+   "titulo": "Olhando a Sagrada Família",
+   "autor": "",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=b69jCVsjixY",
+   "fonte": "https://musicasparamissa.com.br/musica/olhando-a-sagrada-familia/",
+   "parteFixa": false
+  },
+  {
+   "ref": "vieram-apressados-oficina-da-musica-liturgica",
+   "titulo": "Vieram apressados os pastores",
+   "autor": "Pe. Sílvio Milanez",
+   "subautor": "Frei Wanderson",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=ExIJfUWUZQE",
+   "fonte": "https://musicasparamissa.com.br/musica/vieram-apressados-oficina-da-musica-liturgica/",
+   "parteFixa": false
+  },
+  {
+   "ref": "senhor-rei-da-paz-comunidade-recado",
+   "titulo": "Senhor Rei da paz",
+   "autor": "Comunidade Recado",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "2ª fórmula do Missal Romano para o Tempo do Natal.",
+   "youtube": "https://www.youtube.com/watch?v=Hwl6oF1MhMw",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-rei-da-paz-comunidade-recado/",
+   "parteFixa": true
+  },
+  {
+   "ref": "confesso-a-deus-capella-oficial",
+   "titulo": "Confesso a Deus",
+   "autor": "Capella Oficial",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=d_P1OccmVSI",
+   "fonte": "https://musicasparamissa.com.br/musica/confesso-a-deus-capella-oficial/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-3",
+   "titulo": "Glória a Deus",
+   "autor": "Maria da Conceição e Wendel da Silva Oliveira",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=9x6-csk-Egc",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-3/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-nas-alturas-orar-e-cantar",
+   "titulo": "Glória a Deus nas alturas",
+   "autor": "Alexandre Pereira",
+   "subautor": "Orar e Cantar",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=UXOsjSMVMOc",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-nas-alturas-orar-e-cantar/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-127-128-felizes-os-que-temem-o-senhor-esther-bimbato",
+   "titulo": "Salmo 127 (128) — Felizes os que temem o Senhor e trilham seus caminhos!",
+   "autor": "Esther Bimbato",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=PfD0FCc4c0w",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-127-128-felizes-os-que-temem-o-senhor-esther-bimbato/",
+   "parteFixa": false
+  },
+  {
+   "ref": "salmo-127-128-felizes-os-que-temem-o-senhor-mpm",
+   "titulo": "Salmo 127 (128) — Felizes os que temem o Senhor e trilham seus caminhos!",
+   "autor": "Músicas para Missa",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=rVlIV-6WYXc",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-127-128-felizes-os-que-temem-o-senhor-mpm/",
+   "parteFixa": false
+  },
+  {
+   "ref": "oferta-ao-divino-amor",
+   "titulo": "Oferta ao divino amor",
+   "autor": "Ir. Neide - CMES",
+   "subautor": "",
+   "parte": "Ofertório",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=AtaDFmELDhk",
+   "fonte": "https://musicasparamissa.com.br/musica/oferta-ao-divino-amor/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-ministerio-amor-e-adoracao",
+   "titulo": "Santo",
+   "autor": "Ministério Amor e Adoração",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=Wikzlo74Jds",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-ministerio-amor-e-adoracao/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-de-deus-douglas-freire",
+   "titulo": "Cordeiro",
+   "autor": "Douglas Freire",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=kU5KDM_sVSU",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-de-deus-douglas-freire/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-amor-e-adoracao",
+   "titulo": "Cordeiro",
+   "autor": "Ministério Amor e Adoração",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=Gn25Nl7WIFU",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-amor-e-adoracao/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-de-deus-i",
+   "titulo": "Cordeiro de Deus I",
+   "autor": "Joel Postma",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=hmBW49XO2iU",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-de-deus-i/",
+   "parteFixa": true
+  },
+  {
+   "ref": "o-nosso-deus-foi-visto-oficina-da-musica-liturgica",
+   "titulo": "O nosso Deus foi visto nesta terra",
+   "autor": "Frei Wanderson Luiz Freitas, O.Carm.",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=IkCdoum5K-A",
+   "fonte": "https://musicasparamissa.com.br/musica/o-nosso-deus-foi-visto-oficina-da-musica-liturgica/",
+   "parteFixa": false
+  },
+  {
+   "ref": "o-menino-crescia",
+   "titulo": "O Menino crescia",
+   "autor": "Pe. José Weber, SVD",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=J1PlweA4U4Q",
+   "fonte": "https://musicasparamissa.com.br/musica/o-menino-crescia/",
+   "parteFixa": false
+  },
+  {
+   "ref": "familia-em-comunhao-marcelo-oliveira",
+   "titulo": "Família em comunhão",
+   "autor": "",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=1xbGOw9JF0I",
+   "fonte": "https://musicasparamissa.com.br/musica/familia-em-comunhao-marcelo-oliveira/",
+   "parteFixa": false
+  },
+  {
+   "ref": "sagrada-familia",
+   "titulo": "Sagrada Família",
+   "autor": "",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=zmzSaTmWuiA",
+   "fonte": "https://musicasparamissa.com.br/musica/sagrada-familia/",
+   "parteFixa": false
+  },
+  {
+   "ref": "oracao-pela-familia",
+   "titulo": "Oração pela família",
+   "autor": "Pe. Zezinho SCJ",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=XVsvmDoNUZU",
+   "fonte": "https://musicasparamissa.com.br/musica/oracao-pela-familia/",
+   "parteFixa": false
+  },
+  {
+   "ref": "nosso-deus-viu-que-o-tempo-chegou",
+   "titulo": "Nosso Deus viu que o tempo chegou",
+   "autor": "Coro Paulus",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=DH2V8g1Zi1c",
+   "fonte": "https://musicasparamissa.com.br/musica/nosso-deus-viu-que-o-tempo-chegou/",
+   "parteFixa": false
+  },
+  {
+   "ref": "confesso-a-deus",
+   "titulo": "Confesso a Deus",
+   "autor": "Pe. Lindomar Lopes",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=97gQ-9MnZ6s",
+   "fonte": "https://musicasparamissa.com.br/musica/confesso-a-deus/",
+   "parteFixa": true
+  },
+  {
+   "ref": "senhor-que-viestes-salvar-oficina-da-musica-liturgica",
+   "titulo": "Senhor, que viestes salvar",
+   "autor": "Frei Wanderson Luiz Freitas, O.Carm.",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "3ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=WperGHnx9U8",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-que-viestes-salvar-oficina-da-musica-liturgica/",
+   "parteFixa": true
+  },
+  {
+   "ref": "confesso-a-deus-todo",
+   "titulo": "Confesso a Deus",
+   "autor": "Daiana Máximo",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=ph8IY-YRDTo",
+   "fonte": "https://musicasparamissa.com.br/musica/confesso-a-deus-todo/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-gloria-anjos-no-ceu-arq-goiania",
+   "titulo": "Glória glória anjos no céu",
+   "autor": "André Zamur",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=3UX4gHYAi_4",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-gloria-anjos-no-ceu-arq-goiania/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-nas-alturas-irma-miria",
+   "titulo": "Glória a Deus nas alturas",
+   "autor": "Irmã Miria T. Kolling",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=u7LlcbNGnPk",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-nas-alturas-irma-miria/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-123-124-nossa-alma-como-um-passaro-pocket-terco",
+   "titulo": "Salmo 123 (124) — Nossa alma como um pássaro escapou do laço que lhe armara o caçador",
+   "autor": "Marcela Buback",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=I33nD29emaQ",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-123-124-nossa-alma-como-um-passaro-pocket-terco/",
+   "parteFixa": false
+  },
+  {
+   "ref": "salmo-123-124-nossa-alma-como-um-passaro-arq-goiania",
+   "titulo": "Salmo 123 (124) — Nossa alma como um pássaro escapou do laço que lhe armara o caçador",
+   "autor": "Ir. Miria T. Kolling",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=l1QtRFhGgB4",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-123-124-nossa-alma-como-um-passaro-arq-goiania/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-rodolfo-mota-bernardes",
+   "titulo": "Santo",
+   "autor": "Rodolfo Bernardes",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=W23QQK0sUsE",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-rodolfo-mota-bernardes/",
+   "parteFixa": true
+  },
+  {
+   "ref": "santo-2",
+   "titulo": "Santo",
+   "autor": "",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=wyphzyLrKg0",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-2/",
+   "parteFixa": true
+  },
+  {
+   "ref": "cordeiro-de-deus-ricardo-sabino",
+   "titulo": "Cordeiro de Deus",
+   "autor": "Ricardo Sabino",
+   "subautor": "",
+   "parte": "Cordeiro de Deus",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=jW6aVI87bt4",
+   "fonte": "https://musicasparamissa.com.br/musica/cordeiro-de-deus-ricardo-sabino/",
+   "parteFixa": true
+  },
+  {
+   "ref": "nasceu-hoje-para-nos-o-salvador",
+   "titulo": "Nasceu hoje para nós o Salvador",
+   "autor": "Pe. José Weber, SVD",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=-hLWm7VgJyw",
+   "fonte": "https://musicasparamissa.com.br/musica/nasceu-hoje-para-nos-o-salvador/",
+   "parteFixa": false
+  },
+  {
+   "ref": "gloria-a-deus-grupo-mensagem",
+   "titulo": "Glória a Deus",
+   "autor": "Fernando Nunes",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=6b36zBSOmLY",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-grupo-mensagem/",
+   "parteFixa": false
+  },
+  {
+   "ref": "nasceu-nos-hoje",
+   "titulo": "Nasceu-nos hoje",
+   "autor": "Coral Palestrina",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=ICZ4zkwoneg",
+   "fonte": "https://musicasparamissa.com.br/musica/nasceu-nos-hoje/",
+   "parteFixa": false
+  },
+  {
+   "ref": "confesso-a-deus-cd-na-santa-eucaristia",
+   "titulo": "Confesso a Deus",
+   "autor": "Fábio Roniel, CN",
+   "subautor": "Canção Nova",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano.",
+   "youtube": "https://www.youtube.com/watch?v=2b7JZhzUITo",
+   "fonte": "https://musicasparamissa.com.br/musica/confesso-a-deus-cd-na-santa-eucaristia/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-nas-alturas-comunidade-recado",
+   "titulo": "Glória a Deus nas alturas!",
+   "autor": "Comunidade Recado",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=qCN8IvaN_DU",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-nas-alturas-comunidade-recado/",
+   "parteFixa": true
+  },
+  {
+   "ref": "paz-na-terra",
+   "titulo": "Paz na terra",
+   "autor": "Comunidade Católica Shalom",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=N176tCXDs2o",
+   "fonte": "https://musicasparamissa.com.br/musica/paz-na-terra/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-95-96-o-ceu-se-rejubile-salmos-para-rezar",
+   "titulo": "Salmo 95 (96) — O céu se rejubile e exulte a terra!",
+   "autor": "Salmos para Rezar",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=4tuT1h_YRa4",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-95-96-o-ceu-se-rejubile-salmos-para-rezar/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-leandro-dim",
+   "titulo": "Santo",
+   "autor": "Leandro Dim",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=cNvInldEDog",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-leandro-dim/",
+   "parteFixa": true
+  },
+  {
+   "ref": "santo-leo-mantovani",
+   "titulo": "Santo",
+   "autor": "Léo Mantovani",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=AnWsMWv10c8",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-leo-mantovani/",
+   "parteFixa": true
+  },
+  {
+   "ref": "deus-nos-espera-em-belem",
+   "titulo": "Deus nos espera em Belém",
+   "autor": "Frei Fabretti",
+   "subautor": "Letra: J. Thomaz Filho",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=of2XmRXGPUo",
+   "fonte": "https://musicasparamissa.com.br/musica/deus-nos-espera-em-belem/",
+   "parteFixa": false
+  },
+  {
+   "ref": "noite-linda",
+   "titulo": "Noite linda",
+   "autor": "",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=CWAMUHNh7og",
+   "fonte": "https://musicasparamissa.com.br/musica/noite-linda/",
+   "parteFixa": false
+  },
+  {
+   "ref": "chegou-a-hora-de-sonhar-de-novo",
+   "titulo": "Chegou a hora de sonhar de novo",
+   "autor": "",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=ULgFtHHGnW4",
+   "fonte": "https://musicasparamissa.com.br/musica/chegou-a-hora-de-sonhar-de-novo/",
+   "parteFixa": false
+  },
+  {
+   "ref": "no-meu-coracao-hoje-e-natal",
+   "titulo": "No meu coração já é Natal",
+   "autor": "Eliana Ribeiro",
+   "subautor": "",
+   "parte": "Entrada",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=CGLHfupWgKQ",
+   "fonte": "https://musicasparamissa.com.br/musica/no-meu-coracao-hoje-e-natal/",
+   "parteFixa": false
+  },
+  {
+   "ref": "senhor-rei-da-paz-padre-valdecir-ferreira",
+   "titulo": "Senhor, Rei da paz",
+   "autor": "Pe. Valdecir Ferreira",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "2ª fórmula do Missal Romano para o Tempo do Natal.",
+   "youtube": "https://www.youtube.com/watch?v=K2xjuNXvItA",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-rei-da-paz-padre-valdecir-ferreira/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-nas-alturas",
+   "titulo": "Glória a Deus nas alturas",
+   "autor": "Eliana Ribeiro",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=XtrBoeXXpu8",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-nas-alturas/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-a-deus-ls",
+   "titulo": "Glória a Deus",
+   "autor": "Louvores ao Santíssimo",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=TziBzbbBRhA",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-a-deus-ls/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-95-96-o-ceu-se-arq-goiania",
+   "titulo": "Salmo 95 (96) — O céu se rejubile e exulte a terra!",
+   "autor": "",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=KT5lKz74u08",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-95-96-o-ceu-se-arq-goiania/",
+   "parteFixa": false
+  },
+  {
+   "ref": "aleluia-um-dia-sagrado-brilhou-salmos-e-aclamacoes",
+   "titulo": "Aleluia — Um dia sagrado brilhou para nós",
+   "autor": "Salmos e Aclamações",
+   "subautor": "",
+   "parte": "Aclamação ao Evangelho",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=TfPQOuQ2nSs",
+   "fonte": "https://musicasparamissa.com.br/musica/aleluia-um-dia-sagrado-brilhou-salmos-e-aclamacoes/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-padre-pedro-brito-guimaraes",
+   "titulo": "Santo",
+   "autor": "Pe. Pedro Brito",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=uNszTHzEfN4",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-padre-pedro-brito-guimaraes/",
+   "parteFixa": true
+  },
+  {
+   "ref": "santo-hosana",
+   "titulo": "Santo",
+   "autor": "Coral Palestrina de Apucarana",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=Rg9NBgin5wg",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-hosana/",
+   "parteFixa": true
+  },
+  {
+   "ref": "senhor-filho-de-deus-comunidade-recado",
+   "titulo": "Senhor, Filho de Deus",
+   "autor": "Marcelo Oliveira (Comunidade Recado)",
+   "subautor": "",
+   "parte": "Ato Penitencial",
+   "tempo": "",
+   "descricao": "1ª fórmula do Missal Romano para o Tempo do Natal.",
+   "youtube": "https://www.youtube.com/watch?v=CSYa9kda8F4",
+   "fonte": "https://musicasparamissa.com.br/musica/senhor-filho-de-deus-comunidade-recado/",
+   "parteFixa": true
+  },
+  {
+   "ref": "gloria-paulo-neto",
+   "titulo": "Glória a Deus nas alturas",
+   "autor": "Paulo Neto",
+   "subautor": "",
+   "parte": "Glória",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=gGd0QL44Yy0",
+   "fonte": "https://musicasparamissa.com.br/musica/gloria-paulo-neto/",
+   "parteFixa": true
+  },
+  {
+   "ref": "salmo-95-96-o-ceu-se-rejubile-entoai-louvores",
+   "titulo": "Salmo 95 (96) — O céu se rejubile e exulte a terra!",
+   "autor": "Entoai Louvores",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=TrPTJgbQOaM",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-95-96-o-ceu-se-rejubile-entoai-louvores/",
+   "parteFixa": false
+  },
+  {
+   "ref": "salmo-95-96-o-ceu-se-rejubile-entoai-louvores-2",
+   "titulo": "Salmo 95 (96) — O céu se rejubile e exulte a terra!",
+   "autor": "Entoai Louvores",
+   "subautor": "",
+   "parte": "Salmo Responsorial",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=pCfHk_y08GY",
+   "fonte": "https://musicasparamissa.com.br/musica/salmo-95-96-o-ceu-se-rejubile-entoai-louvores-2/",
+   "parteFixa": false
+  },
+  {
+   "ref": "santo-marcelo-oliveira-cr",
+   "titulo": "Santo",
+   "autor": "Marcelo Oliveira",
+   "subautor": "",
+   "parte": "Santo",
+   "tempo": "",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=j4YBQyO3hd8",
+   "fonte": "https://musicasparamissa.com.br/musica/santo-marcelo-oliveira-cr/",
+   "parteFixa": true
+  },
+  {
+   "ref": "deus-enviou-ao-mundo-cantando-antifonas",
+   "titulo": "Deus enviou ao mundo",
+   "autor": "Ruzye (Cantando Antífonas)",
+   "subautor": "",
+   "parte": "Comunhão",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=ojLJqx6tX20",
+   "fonte": "https://musicasparamissa.com.br/musica/deus-enviou-ao-mundo-cantando-antifonas/",
+   "parteFixa": false
+  },
+  {
+   "ref": "gente-passa-o-ano-inteiro-assim",
+   "titulo": "A gente passa o ano inteiro assim",
+   "autor": "",
+   "subautor": "",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=E48le80glcM",
+   "fonte": "https://musicasparamissa.com.br/musica/gente-passa-o-ano-inteiro-assim/",
+   "parteFixa": false
+  },
+  {
+   "ref": "aleluia-quem-diria-frei-fabreti",
+   "titulo": "Aleluia! Quem diria!",
+   "autor": "Frei Fabretti",
+   "subautor": "Letra: J. Thomaz Filho",
+   "parte": "Final / Envio",
+   "tempo": "Natal",
+   "descricao": "",
+   "youtube": "https://www.youtube.com/watch?v=NI6u79kbzL8",
+   "fonte": "https://musicasparamissa.com.br/musica/aleluia-quem-diria-frei-fabreti/",
+   "parteFixa": false
+  }
+ ],
+ "agendas": [
+  {
+   "data": "2026-12-24",
+   "titulo": "24 de dezembro — Missa da manhã e Noite de Natal",
+   "tempo": "",
+   "ciclo": "Ano B",
+   "descricao": "Cantos da Missa da Noite por partes; os da Missa da manhã (Advento) estão no fim, em grupo próprio. Sugestões escolhidas a partir do site Músicas para Missa (musicasparamissa.com.br).",
+   "leituras": "Noite: Is 9,1-6; Sl 95(96); Tt 2,11-14; Lc 2,1-14. Manhã: 2Sm 7,1-5.8b-12.14a.16; Sl 88(89); Lc 1,67-79",
+   "cantos": {
+    "entrada": [
+     "um-menino-nasceu-para-nos-comunidade-recado",
+     "hoje-a-luz-visita-coro-paulus",
+     "nasceu-hoje-em-belem"
+    ],
+    "ato_penitencial": [
+     "tende-compaixao",
+     "confesso-a-deus-todo-flavio-luiz",
+     "confesso-a-deus-marcelo-oliveira-2"
+    ],
+    "gloria": [
+     "gloria-a-deus-coral-de-nossa-senhora-das-dores",
+     "gloria-gloria-ricardo-sabino",
+     "gloria-a-deus-2"
+    ],
+    "salmo_responsorial": [
+     "salmo-95-96-hoje-nasceu-para-nos-paulo-neto",
+     "salmo-95-96-hoje-nasceu-para-nos-entoai-louvores"
+    ],
+    "aclamacao_ao_evangelho": [
+     "aleluia-eu-vos-trago-versao-2",
+     "aleluia-eu-vos-trago-versao-1"
+    ],
+    "ofertorio": [
+     "sobe-a-jerusalem",
+     "vou-levar-ronaldo-pelaquim",
+     "longe-distante-de-casa"
+    ],
+    "santo": [
+     "santo-oficina-da-musica-liturgica",
+     "santo-pedro-ivan",
+     "senhor-deus-do-universo-marcelo-oliveira"
+    ],
+    "pai_nosso": [
+     "pai-nosso-marcelo-oliveira"
+    ],
+    "cordeiro_de_deus": [
+     "cordeiro-de-deus-vii",
+     "cordeiro-ministerio-amor-e-adoracao",
+     "cordeiro-irma-miria"
+    ],
+    "comunhao": [
+     "tanta-coisa-acontecia-missa-natal-com-recado",
+     "cristaos-vinde",
+     "o-verbo-se-fez-carne-comunidade-recado"
+    ],
+    "final_envio": [
+     "noite-feliz"
+    ]
+   },
+   "especial": {
+    "nome": "Missa da manhã (Advento)",
+    "cantos": [
+     "senhor-que-viestes-ao-mundo-para-nos-salvar",
+     "confessemos",
+     "coracao-contrito",
+     "salmo-88-89-o-senhor-esther-bimbato",
+     "salmo-88-89-o-senhor-frutos-da-cruz",
+     "aleluia-o-sol-da-manha-salmos-e-aclamacoes",
+     "nossa-oferta-apresentamos",
+     "pao-e-vinho-apresentamos",
+     "abencoa",
+     "vem-o-senhor-com-o-teu-povo-caminhar",
+     "es-o-santo-de-deus-marcus-lima",
+     "visitai-senhor-a-nossa-vinha",
+     "vigia-esperando-a-aurora-eliana-ribeiro-maikel",
+     "espera-o-povo-um-menino-grupo-opa",
+     "vem-senhor-jesus-o-mundo-precisa-de-ti"
+    ]
+   },
+   "ordem": []
+  },
+  {
+   "data": "2026-12-25",
+   "titulo": "Natal do Senhor — Missa do Dia",
+   "tempo": "Natal",
+   "ciclo": "Ano B",
+   "descricao": "Sugestões escolhidas a partir do site Músicas para Missa (musicasparamissa.com.br).",
+   "leituras": "Is 52,7-10; Sl 97(98); Hb 1,1-6; Jo 1,1-18",
+   "cantos": {
+    "entrada": [
+     "sinos-de-belem",
+     "nasceu-hoje-em-belem",
+     "hoje-a-luz-visita-coro-paulus"
+    ],
+    "ato_penitencial": [
+     "senhor-filho-de-deus-que-nascendo",
+     "senhor-que-vieste-salvar-comunidade-recado",
+     "senhor-rei-da-paz-zilmar"
+    ],
+    "gloria": [
+     "gloria-capella",
+     "gloria-marcelo-oliveira",
+     "gloria-a-deus-nas-alturas-2"
+    ],
+    "salmo_responsorial": [
+     "salmo-97-98-os-confins-do-universo-arq-goiania",
+     "salmo-97-98-os-confins-do-universo-frutos-da-cruz"
+    ],
+    "aclamacao_ao_evangelho": [
+     "aleluia-despontou-o-santo-dia"
+    ],
+    "ofertorio": [
+     "a-festa-dos-dons",
+     "vou-levar-ronaldo-pelaquim",
+     "longe-distante-de-casa"
+    ],
+    "santo": [
+     "santo-fatima-souza",
+     "santo-edson-lopes",
+     "santo-santo-santo-senhor-deus-do-universo"
+    ],
+    "pai_nosso": [
+     "pai-nosso-1"
+    ],
+    "cordeiro_de_deus": [
+     "codeiro-de-deus-daniel-de-angeles",
+     "cordeiro-irma-miria",
+     "cordeiro-de-deus-gilson-celerino"
+    ],
+    "comunhao": [
+     "hino-ao-verbo-de-deus-luz-resplandeceu",
+     "chegou-o-natal",
+     "o-verbo-se-fez-carne-comunidade-recado"
+    ],
+    "final_envio": [
+     "noite-feliz"
+    ]
+   },
+   "especial": null,
+   "ordem": []
+  },
+  {
+   "data": "2026-12-26",
+   "titulo": "Santo Estêvão, protomártir — Festa",
+   "tempo": "Natal",
+   "ciclo": "Ano B",
+   "descricao": "Sugestões escolhidas a partir do site Músicas para Missa (musicasparamissa.com.br).",
+   "leituras": "At 6,8-10; 7,54-59; Sl 30(31); Mt 10,17-22",
+   "cantos": {
+    "entrada": [
+     "noite-excelsa-comunidade-recado",
+     "vinde-cristaos-vinde-porfia",
+     "natal-e-vida-que-nasce"
+    ],
+    "ato_penitencial": [
+     "kyrie-eleison",
+     "senhor-que-vieste-salvar",
+     "senhor-que-vieste-salvar-comunidade-recado"
+    ],
+    "gloria": [
+     "gloria-marcus-lima",
+     "gloria-gloria-a-deus",
+     "gloria-2"
+    ],
+    "salmo_responsorial": [
+     "salmo-30-31-em-vossas-maos-senhor-arq-goiania",
+     "salmo-30-31-em-vossas-maos-senhor-pocket-terco"
+    ],
+    "ofertorio": [
+     "vou-levar-ronaldo-pelaquim",
+     "sobe-a-jerusalem",
+     "bendito-sejais-senhor-comunidade-recado"
+    ],
+    "santo": [
+     "santo-frei-luiz-turra",
+     "santo-pedro-ivan",
+     "santo-santo-santo-senhor-deus-do-universo"
+    ],
+    "pai_nosso": [
+     "pai-nosso-marcelo-oliveira"
+    ],
+    "cordeiro_de_deus": [
+     "cordeiro-com-shalom",
+     "cordeiro-de-deus-gilson-celerino",
+     "cordeiro-de-deus-vi"
+    ],
+    "comunhao": [
+     "o-verbo-se-fez-carne-comunidade-recado",
+     "o-verbo-se-fez-carne-cde",
+     "no-presepio-pequenino"
+    ],
+    "final_envio": [
+     "vinde-cristaos-vinde-porfia",
+     "aleluia-ao-deus-santo",
+     "e-natal-de-jesus"
+    ]
+   },
+   "especial": null,
+   "ordem": []
+  },
+  {
+   "data": "2026-12-27",
+   "titulo": "Sagrada Família de Jesus, Maria e José — Festa",
+   "tempo": "Natal",
+   "ciclo": "Ano B",
+   "descricao": "Sugestões escolhidas a partir do site Músicas para Missa (musicasparamissa.com.br).",
+   "leituras": "Eclo 3,3-7.14-17a; Sl 127(128); Cl 3,12-21; Lc 2,22-40",
+   "cantos": {
+    "entrada": [
+     "olhando-a-sagrada-familia",
+     "vieram-apressados-oficina-da-musica-liturgica"
+    ],
+    "ato_penitencial": [
+     "senhor-rei-da-paz-comunidade-recado",
+     "confesso-a-deus-capella-oficial",
+     "confesso-a-deus-marcelo-oliveira-2"
+    ],
+    "gloria": [
+     "gloria-a-deus-3",
+     "gloria-a-deus-nas-alturas-orar-e-cantar",
+     "gloria-gloria-a-deus"
+    ],
+    "salmo_responsorial": [
+     "salmo-127-128-felizes-os-que-temem-o-senhor-esther-bimbato",
+     "salmo-127-128-felizes-os-que-temem-o-senhor-mpm"
+    ],
+    "ofertorio": [
+     "a-festa-dos-dons",
+     "oferta-ao-divino-amor",
+     "sobe-a-jerusalem"
+    ],
+    "santo": [
+     "santo-ministerio-amor-e-adoracao",
+     "santo-oficina-da-musica-liturgica",
+     "santo-fatima-souza"
+    ],
+    "pai_nosso": [
+     "pai-nosso-marcelo-oliveira"
+    ],
+    "cordeiro_de_deus": [
+     "cordeiro-de-deus-douglas-freire",
+     "cordeiro-amor-e-adoracao",
+     "cordeiro-de-deus-i"
+    ],
+    "comunhao": [
+     "o-nosso-deus-foi-visto-oficina-da-musica-liturgica",
+     "o-menino-crescia",
+     "familia-em-comunhao-marcelo-oliveira"
+    ],
+    "final_envio": [
+     "sagrada-familia",
+     "oracao-pela-familia"
+    ]
+   },
+   "especial": null,
+   "ordem": []
+  },
+  {
+   "data": "2026-12-28",
+   "titulo": "Santos Inocentes, mártires — Festa",
+   "tempo": "Natal",
+   "ciclo": "Ano B",
+   "descricao": "Sugestões escolhidas a partir do site Músicas para Missa (musicasparamissa.com.br).",
+   "leituras": "1Jo 1,5–2,2; Sl 123(124); Mt 2,13-18",
+   "cantos": {
+    "entrada": [
+     "e-natal-de-jesus",
+     "nosso-deus-viu-que-o-tempo-chegou",
+     "vinde-cristaos-vinde-porfia"
+    ],
+    "ato_penitencial": [
+     "confesso-a-deus",
+     "senhor-que-viestes-salvar-oficina-da-musica-liturgica",
+     "confesso-a-deus-todo"
+    ],
+    "gloria": [
+     "gloria-gloria-ricardo-sabino",
+     "gloria-gloria-anjos-no-ceu-arq-goiania",
+     "gloria-a-deus-nas-alturas-irma-miria"
+    ],
+    "salmo_responsorial": [
+     "salmo-123-124-nossa-alma-como-um-passaro-pocket-terco",
+     "salmo-123-124-nossa-alma-como-um-passaro-arq-goiania"
+    ],
+    "ofertorio": [
+     "sobe-a-jerusalem",
+     "vou-levar-ronaldo-pelaquim",
+     "longe-distante-de-casa"
+    ],
+    "santo": [
+     "santo-rodolfo-mota-bernardes",
+     "santo-oficina-da-musica-liturgica",
+     "santo-2"
+    ],
+    "pai_nosso": [
+     "pai-nosso-1"
+    ],
+    "cordeiro_de_deus": [
+     "cordeiro-de-deus-ricardo-sabino",
+     "cordeiro-de-deus-i",
+     "cordeiro-irma-miria"
+    ],
+    "comunhao": [
+     "nasceu-hoje-para-nos-o-salvador",
+     "hino-ao-verbo-de-deus-luz-resplandeceu",
+     "no-presepio-pequenino"
+    ],
+    "final_envio": [
+     "oracao-pela-familia"
+    ]
+   },
+   "especial": null,
+   "ordem": []
+  },
+  {
+   "data": "2026-12-29",
+   "titulo": "5º dia na Oitava do Natal",
+   "tempo": "Natal",
+   "ciclo": "Ano B",
+   "descricao": "Sugestões escolhidas a partir do site Músicas para Missa (musicasparamissa.com.br).",
+   "leituras": "1Jo 2,3-11; Sl 95(96); Lc 2,22-35",
+   "cantos": {
+    "entrada": [
+     "gloria-a-deus-grupo-mensagem",
+     "nasceu-nos-hoje",
+     "vinde-cristaos-vinde-porfia"
+    ],
+    "ato_penitencial": [
+     "confesso-a-deus-cd-na-santa-eucaristia",
+     "coracao-contrito",
+     "kyrie-eleison"
+    ],
+    "gloria": [
+     "gloria-marcelo-oliveira",
+     "gloria-a-deus-nas-alturas-comunidade-recado",
+     "paz-na-terra"
+    ],
+    "salmo_responsorial": [
+     "salmo-95-96-o-ceu-se-rejubile-salmos-para-rezar"
+    ],
+    "ofertorio": [
+     "longe-distante-de-casa",
+     "oferta-ao-divino-amor",
+     "vou-levar-ronaldo-pelaquim"
+    ],
+    "santo": [
+     "santo-leandro-dim",
+     "santo-leo-mantovani",
+     "senhor-deus-do-universo-marcelo-oliveira"
+    ],
+    "pai_nosso": [
+     "pai-nosso-1"
+    ],
+    "cordeiro_de_deus": [
+     "cordeiro-ministerio-amor-e-adoracao",
+     "cordeiro-de-deus-i",
+     "cordeiro-de-deus-vi"
+    ],
+    "comunhao": [
+     "deus-nos-espera-em-belem",
+     "tanta-coisa-acontecia-missa-natal-com-recado",
+     "hino-ao-verbo-de-deus-luz-resplandeceu"
+    ],
+    "final_envio": [
+     "noite-linda",
+     "chegou-a-hora-de-sonhar-de-novo",
+     "aleluia-ao-deus-santo"
+    ]
+   },
+   "especial": null,
+   "ordem": []
+  },
+  {
+   "data": "2026-12-30",
+   "titulo": "6º dia na Oitava do Natal",
+   "tempo": "Natal",
+   "ciclo": "Ano B",
+   "descricao": "Sugestões escolhidas a partir do site Músicas para Missa (musicasparamissa.com.br).",
+   "leituras": "1Jo 2,12-17; Sl 95(96); Lc 2,36-40",
+   "cantos": {
+    "entrada": [
+     "vinde-cristaos-vinde-porfia",
+     "e-natal-de-jesus",
+     "no-meu-coracao-hoje-e-natal"
+    ],
+    "ato_penitencial": [
+     "senhor-rei-da-paz-padre-valdecir-ferreira",
+     "tende-compaixao",
+     "confesso-a-deus-todo"
+    ],
+    "gloria": [
+     "gloria-a-deus-2",
+     "gloria-a-deus-nas-alturas",
+     "gloria-a-deus-ls"
+    ],
+    "salmo_responsorial": [
+     "salmo-95-96-o-ceu-se-arq-goiania"
+    ],
+    "aclamacao_ao_evangelho": [
+     "aleluia-um-dia-sagrado-brilhou-salmos-e-aclamacoes"
+    ],
+    "ofertorio": [
+     "bendito-sejais-senhor-comunidade-recado",
+     "sobe-a-jerusalem",
+     "longe-distante-de-casa"
+    ],
+    "santo": [
+     "santo-santo-santo-senhor-deus-do-universo",
+     "santo-padre-pedro-brito-guimaraes",
+     "santo-hosana"
+    ],
+    "pai_nosso": [
+     "pai-nosso-marcelo-oliveira"
+    ],
+    "cordeiro_de_deus": [
+     "cordeiro-de-deus-ii",
+     "cordeiro-de-deus-vii",
+     "cordeiro-de-deus-leandro-dim"
+    ],
+    "comunhao": [
+     "no-presepio-pequenino",
+     "deus-nos-espera-em-belem",
+     "o-verbo-se-fez-carne-comunidade-recado"
+    ],
+    "final_envio": [
+     "vinde-cristaos-vinde-porfia",
+     "chegou-a-hora-de-sonhar-de-novo",
+     "noite-linda"
+    ]
+   },
+   "especial": null,
+   "ordem": []
+  },
+  {
+   "data": "2026-12-31",
+   "titulo": "7º dia na Oitava do Natal",
+   "tempo": "Natal",
+   "ciclo": "Ano B",
+   "descricao": "Sugestões escolhidas a partir do site Músicas para Missa (musicasparamissa.com.br).",
+   "leituras": "1Jo 2,18-21; Sl 95(96); Jo 1,1-18",
+   "cantos": {
+    "entrada": [
+     "vinde-cristaos-vinde-porfia",
+     "natal-e-vida-que-nasce",
+     "um-menino-nasceu-para-nos-comunidade-recado"
+    ],
+    "ato_penitencial": [
+     "senhor-filho-de-deus-que-nascendo",
+     "senhor-filho-de-deus-comunidade-recado",
+     "senhor-rei-da-paz-padre-valdecir-ferreira"
+    ],
+    "gloria": [
+     "paz-na-terra",
+     "gloria-capella",
+     "gloria-paulo-neto"
+    ],
+    "salmo_responsorial": [
+     "salmo-95-96-o-ceu-se-rejubile-entoai-louvores",
+     "salmo-95-96-o-ceu-se-rejubile-entoai-louvores-2"
+    ],
+    "aclamacao_ao_evangelho": [
+     "aleluia-um-dia-sagrado-brilhou-salmos-e-aclamacoes"
+    ],
+    "ofertorio": [
+     "sobe-a-jerusalem",
+     "vou-levar-ronaldo-pelaquim",
+     "a-festa-dos-dons"
+    ],
+    "santo": [
+     "santo-leo-mantovani",
+     "senhor-deus-do-universo-marcelo-oliveira",
+     "santo-marcelo-oliveira-cr"
+    ],
+    "pai_nosso": [
+     "pai-nosso-marcelo-oliveira"
+    ],
+    "cordeiro_de_deus": [
+     "cordeiro-de-deus-douglas-freire",
+     "cordeiro-de-deus-ricardo-sabino",
+     "cordeiro-ministerio-amor-e-adoracao"
+    ],
+    "comunhao": [
+     "tanta-coisa-acontecia-missa-natal-com-recado",
+     "deus-enviou-ao-mundo-cantando-antifonas",
+     "o-verbo-se-fez-carne-comunidade-recado"
+    ],
+    "final_envio": [
+     "gente-passa-o-ano-inteiro-assim",
+     "chegou-a-hora-de-sonhar-de-novo",
+     "aleluia-quem-diria-frei-fabreti"
+    ]
+   },
+   "especial": null,
+   "ordem": []
+  }
+ ]
+}

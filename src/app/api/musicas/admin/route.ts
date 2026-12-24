@@ -2,7 +2,7 @@ import { revalidateTag } from "next/cache";
 import { ADMINS, mesmaOrigem, resposta, sessaoAtual } from "@/lib/conta";
 import { ErroDoBanco, novaChave } from "@/lib/firebase-rest";
 import {
-  TAG, carregarParaPainel, excluirAgenda, excluirMusica, restaurar, salvarAgenda, salvarMusica, validarAgenda, validarMusica,
+  LIMITE_DA_IMPORTACAO, TAG, carregarParaPainel, excluirAgenda, excluirMusica, gravarImportacao, prepararImportacao, restaurar, salvarAgenda, salvarMusica, validarAgenda, validarMusica,
 } from "@/lib/musicas";
 import { TAG_PLAYER, lerPlayerParaPainel, salvarPlayer, validarPlayer } from "@/lib/player";
 
@@ -76,6 +76,21 @@ export async function POST(pedido: Request) {
         const data = String(c.data ?? "");
         if (!agenda.some((a) => a.data === data)) return resposta({ erro: "Agenda não encontrada." }, 404);
         await excluirAgenda(data, s.token);
+        break;
+      }
+      case "importar": {
+        const b = (c.arquivo ?? {}) as Record<string, unknown>;
+        const ms = b.musicas ?? [], as = b.agendas ?? [];
+        if (!Array.isArray(ms) || !Array.isArray(as) || !(ms.length + as.length))
+          return resposta({ erro: "Este arquivo não é de importação de músicas." }, 422);
+        if (ms.length > LIMITE_DA_IMPORTACAO.musicas || as.length > LIMITE_DA_IMPORTACAO.agendas)
+          return resposta({ erro: `Importe no máximo ${LIMITE_DA_IMPORTACAO.musicas} músicas por vez.` }, 422);
+        const { resumo, mudancas } = prepararImportacao(
+          { musicas: ms, agendas: as }, { musicas, agenda }, { rascunho: c.rascunho === true, uid: s.uid, email: s.email },
+        );
+        if (c.confirmar !== true) return resposta({ ok: true, resumo });
+        if (Object.keys(mudancas).length) await gravarImportacao(mudancas, s.token);
+        retorno = { ok: true, resumo };
         break;
       }
       case "restaurar": {

@@ -16,6 +16,8 @@ export type Musica = {
   solenidade: boolean;
   memoria: boolean;
   antifona: boolean;
+  /** Página de onde a música foi indicada, quando a letra não está aqui. */
+  fonte: string;
 };
 
 export type GrupoDaAgenda = { chave: string; nome: string; ids: string[]; especial?: boolean };
@@ -134,6 +136,15 @@ export type AgendaCompleta = {
   cantos: Record<string, string[]>;
   especial: { nome: string; cantos: string[] } | null;
   ordem: string[];
+};
+
+/** Resumo devolvido pela importação (na prévia e depois de gravar). */
+export type ResumoDaImportacao = {
+  novas: number;
+  existentes: string[];
+  problemas: string[];
+  agendasNovas: string[];
+  agendasMantidas: string[];
 };
 
 export const LIMITES_MUSICA = { titulo: 200, autor: 120, subautor: 120, descricao: 2000, letra: 20000, cifra: 20000 } as const;
