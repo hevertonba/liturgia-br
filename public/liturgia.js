@@ -1173,7 +1173,7 @@ function aplicarRespostaV3(dataISO, resposta) {
     if (!itens.length) throw new Error(resposta?.erro || 'Nenhuma celebração disponível para esta data.');
     if (dataISO.endsWith('-12-24')) {
         const missaManha = itens.find(c => c.id === 'missa-da-manha-natal-do-senhor');
-        if (missaManha) missaManha.liturgia = 'Missa da manhã (Advento &#8212; 24 de dezembro)';
+        if (missaManha) missaManha.liturgia = 'Missa da manhã (Advento — 24 de dezembro)';
         if (!itens.some(c => c.id === 'missa-vespertina-vigilia-natal')) {
             const vigilia = criarFormularioNatalSuplementar('vigilia');
             const indiceNoite = itens.findIndex(c => /missa da noite/i.test(c.liturgia || ''));

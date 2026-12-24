@@ -208,7 +208,7 @@ function renderFeasts(){
   });
   if(up.length){
     const n=up[0],diff=Math.round((n.date-now)/864e5);
-    $('countdownMain').innerHTML=diff===0?`✦ Hoje: <strong>${n.name}</strong>`:`<strong>${diff}</strong> dias para <strong>${n.name}</strong>`;
+    $('countdownMain').innerHTML=diff===0?`✦ Hoje: <strong>${n.name}</strong>`:`<strong>${diff}</strong> ${diff===1?"dia":"dias"} para <strong>${n.name}</strong>`;
   }
 }
 
@@ -266,22 +266,34 @@ function apiColor(name){
   if(n.includes('preto'))return['#343434','52,52,52'];
   return['#2e7d32','46,125,50'];
 }
+/* 24 de dezembro: até as Vésperas (18h) ainda é Advento (roxo). A v2 só devolve a Missa da Noite,
+   por isso a Missa da manhã vem da v3, convertida para o mesmo formato da v2. */
+const MISSA_MANHA_24='missa-da-manha-natal-do-senhor';
+const ehManhaDe24=d=>d.getMonth()===11&&d.getDate()===24&&d.getHours()<18;
+const litKey=d=>dayKey(d)+(ehManhaDe24(d)?'-manha':'');
+function missaDaManhaDe24(resposta){
+  const c=((resposta&&resposta.celebracoes)||[]).find(x=>x.id===MISSA_MANHA_24);
+  if(!c)throw new Error('Missa da manhã indisponível');
+  const de=tipo=>(c.leituras||[]).filter(l=>l.tipo===tipo).flatMap(l=>l.opcoes||[]);
+  return{liturgia:'Missa da manhã (Advento — 24 de dezembro)',cor:c.cor||'Roxo',celebracao:c.id,
+    leituras:{primeiraLeitura:de('leitura'),salmo:de('salmo'),segundaLeitura:[],evangelho:de('evangelho')}};
+}
 /* Uma única consulta por dia, compartilhada entre a home e o widget */
 function getLiturgy(){
-  const now=new Date(),key=dayKey(now);
+  const now=new Date(),key=litKey(now),manha=ehManhaDe24(now);
   if(litPromise&&litPromise.key===key)return litPromise.p;
   const p=(async()=>{
     let c=null;try{c=JSON.parse(localStorage.getItem(LIT_CK)||'null')}catch(e){}
     if(c&&c.key===key&&c.data)return{data:c.data,at:c.at,stale:false};
     try{
       const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
-      const r=await fetch(litUrl(now),{signal:ctl.signal});clearTimeout(to);
+      const r=await fetch(manha?litUrl(now).replace('/v2/','/v3/'):litUrl(now),{signal:ctl.signal});clearTimeout(to);
       if(!r.ok)throw new Error('API');
-      const data=await r.json();
+      const bruto=await r.json(),data=manha?missaDaManhaDe24(bruto):bruto;
       try{localStorage.setItem(LIT_CK,JSON.stringify({key,data,at:Date.now()}))}catch(e){}
       return{data,at:Date.now(),stale:false};
     }catch(e){
-      if(c&&c.data)return{data:c.data,at:c.at,stale:true};
+      if(c&&c.data&&!(manha&&c.key===dayKey(now)))return{data:c.data,at:c.at,stale:true};
       throw e;
     }
   })();
@@ -305,7 +317,7 @@ function renderHomeLiturgy(data,at,stale){
   const ouvir=$('gospelListen');if(ouvir){ouvir.hidden=!('speechSynthesis' in window);ouvir.disabled=toggle.disabled}
   panel.textContent=gospel?`${cleanText(gospel.titulo)}\n\n${cleanText(gospel.texto)}`:'';
   panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='Ler o Evangelho';
-  const dayUrl=liturgyDayUrl(new Date());$('todayLiturgiaLink').href=dayUrl;
+  const dayUrl=liturgyDayUrl(new Date())+(data.celebracao?'&celebracao='+encodeURIComponent(data.celebracao):'');$('todayLiturgiaLink').href=dayUrl;
   $('todayLiturgia').dataset.dayLink=dayUrl;
   const dt=new Date(at||Date.now());
   $('todayLiturgicalSource').textContent=stale?`Sem conexão — último dado salvo em ${dt.toLocaleDateString('pt-BR')}.`:`Fonte: CNBB · atualizado em ${dt.toLocaleDateString('pt-BR')} às ${dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
@@ -411,6 +423,7 @@ function carregarWidgetLiturgia(){
     $('widget-loading').style.display='none';$('widget-data').style.display='block';
     const cel=cleanText(data.liturgia);if(cel)$('widget-dia').textContent=cel;
     const ev=readingItems(data,'evangelho')[0],ref=ev&&cleanText(ev.referencia);
+    document.querySelector('#widget-data .widget-btn').href=data.celebracao?liturgyDayUrl(new Date())+'&celebracao='+encodeURIComponent(data.celebracao):'/liturgia';
     $('widget-ref').textContent=ref?'Evangelho: '+ref:'Textos oficiais disponíveis';
   }).catch(()=>{$('widget-loading').style.display='block';$('widget-loading').textContent='Erro ao conectar.'});
 }
@@ -548,7 +561,7 @@ function setupReveal(){
   if(q){$('searchBox').value=q;filtrarAcervo()}
   try{if(localStorage.getItem('liturgia_prayer_mode')==='1')togglePrayerMode()}catch(e){}
   updateClock();
-  setInterval(()=>{updateClock();paintGreet();if(new Date().getDate()!==diaAtual)atualizarDia()},30000);
+  setInterval(()=>{updateClock();paintGreet();if(new Date().getDate()!==diaAtual)atualizarDia();else if(litPromise&&litPromise.key!==litKey(new Date())){loadHomeLiturgy();carregarWidgetLiturgia()}},30000);
   renderFeasts();renderRosario();initFont();loadLatestPosts();carregarWidgetLiturgia();carregarWidgetSanto();setupReveal();
   window.addEventListener('online',()=>{litPromise=null;loadHomeLiturgy();carregarWidgetLiturgia();loadLatestPosts()});
   gerenciarLembreteOracao();setInterval(gerenciarLembreteOracao,300000);
