@@ -21,7 +21,17 @@ export type Musica = {
 };
 
 export type GrupoDaAgenda = { chave: string; nome: string; ids: string[]; especial?: boolean };
-export type Agenda = { data: string; titulo: string; tempo: string; ciclo: string; descricao: string; leituras: string; grupos: GrupoDaAgenda[] };
+/**
+ * Uma celebração da agenda. O mesmo dia pode ter mais de uma (ex.: memória de manhã e vigília à noite):
+ * o id é a data, com "_2", "_3"… a partir da segunda.
+ */
+export type Agenda = {
+  id: string;
+  /** Quando é celebrada, se o dia tem mais de uma: "Manhã", "Tarde ou noite". */
+  momento: string;
+  /** Dia cuja liturgia é usada, quando não é o próprio (vigílias e missas vespertinas). */
+  liturgiaDe: string;
+  data: string; titulo: string; tempo: string; ciclo: string; descricao: string; leituras: string; grupos: GrupoDaAgenda[] };
 
 export const PARTES = [
   "Entrada", "Ato Penitencial", "Senhor, tende piedade", "Glória", "Salmo Responsorial", "Aclamação ao Evangelho", "Ofertório", "Santo",
@@ -34,7 +44,7 @@ export const TEMPOS = [
 /** Partes que a agenda de cada Missa pode preencher, na ordem da celebração. */
 export const PARTES_DA_AGENDA = [
   "Antífona de Entrada", "Entrada", "Ato Penitencial", "Glória", "Salmo Responsorial", "Aclamação ao Evangelho", "Ofertório", "Santo",
-  "Aclamação Memorial", "Pai Nosso", "Cordeiro de Deus", "Comunhão", "Antífona da Comunhão", "Final / Envio", "Outras Antífonas",
+  "Aclamação Memorial", "Amém", "Pai Nosso", "Cordeiro de Deus", "Comunhão", "Antífona da Comunhão", "Pós-Comunhão", "Final / Envio", "Outras Antífonas",
 ];
 /** Ordem das partes ao agrupar o catálogo e o repertório. */
 export const ORDEM = [
@@ -150,6 +160,9 @@ export type MusicaCompleta = Omit<Musica, "cifra" | "cifraMelodica"> & {
   atualizada: number;
 };
 export type AgendaCompleta = {
+  id: string;
+  momento: string;
+  liturgiaDe: string;
   data: string;
   titulo: string;
   tempo: string;
@@ -171,4 +184,6 @@ export type ResumoDaImportacao = {
 };
 
 export const LIMITES_MUSICA = { titulo: 200, autor: 120, subautor: 120, descricao: 2000, letra: 20000, cifra: 20000 } as const;
+/** Chave de uma celebração no banco: a data, ou a data com "_2" a "_9". */
+export const CHAVE_DA_AGENDA = /^\d{4}-\d{2}-\d{2}(_[2-9])?$/;
 export const ORDEM_PADRAO = [...PARTES_DA_AGENDA.map(chaveDaParte), "_especial"];

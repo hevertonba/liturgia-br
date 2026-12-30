@@ -20,7 +20,7 @@ const MUSICA_VAZIA: Omit<MusicaCompleta, "id" | "atualizada"> = {
   titulo: "", autor: "", subautor: "", parte: "", tempo: "", descricao: "", letra: "", cifra: "", cifraMelodica: "", mostrarCifra: false,
   youtube: "", fonte: "", parteFixa: false, solenidade: false, memoria: false, antifona: false, situacao: "active",
 };
-const agendaVazia = (data = ""): AgendaCompleta => ({ data, titulo: "", tempo: "", ciclo: "", descricao: "", leituras: "", cantos: {}, especial: null, ordem: [] });
+const agendaVazia = (data = ""): AgendaCompleta => ({ id: "", momento: "", liturgiaDe: "", data, titulo: "", tempo: "", ciclo: "", descricao: "", leituras: "", cantos: {}, especial: null, ordem: [] });
 const dataBR = (k: string) => {
   const [a, m, d] = k.split("-").map(Number);
   return new Date(a, m - 1, d).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -131,7 +131,7 @@ export function PainelAdministrativo({
     e.preventDefault();
     if (!agenda) return;
     const { anterior, ...a } = agenda;
-    if (!anterior && dados?.agenda.some((x) => x.data === a.data) && !confirm("Já existe uma agenda nessa data. Substituir?")) return;
+    if (!anterior && dados?.agenda.some((x) => x.data === a.data) && !confirm("Já existe uma celebração nessa data. Acrescentar esta como outra celebração do mesmo dia?")) return;
     void executar(() => enviar({ acao: "salvarAgenda", anterior, agenda: a }), "Agenda publicada com sucesso.", () => setAgenda(null));
   }
   function duplicarAgenda(a: AgendaCompleta) {
@@ -140,12 +140,12 @@ export function PainelAdministrativo({
     const sugestao = `${prox.getFullYear()}-${String(prox.getMonth() + 1).padStart(2, "0")}-${String(prox.getDate()).padStart(2, "0")}`;
     const alvo = prompt("Data da nova agenda (AAAA-MM-DD):", sugestao);
     if (!alvo || !/^\d{4}-\d{2}-\d{2}$/.test(alvo)) return;
-    if (dados?.agenda.some((x) => x.data === alvo) && !confirm("Já existe uma agenda nessa data. Substituir?")) return;
+    if (dados?.agenda.some((x) => x.data === alvo) && !confirm("Já existe uma celebração nessa data. Acrescentar esta como outra celebração do mesmo dia?")) return;
     void executar(() => enviar({ acao: "salvarAgenda", agenda: { ...a, data: alvo } }), "Agenda duplicada.");
   }
   function excluirAgenda(a: AgendaCompleta) {
-    if (!confirm(`Excluir a agenda de ${dataBR(a.data)}?`)) return;
-    void executar(() => enviar({ acao: "excluirAgenda", data: a.data }), "Agenda excluída.");
+    if (!confirm(`Excluir “${a.titulo}” (${dataBR(a.data)}${a.momento ? `, ${a.momento.toLowerCase()}` : ""})?`)) return;
+    void executar(() => enviar({ acao: "excluirAgenda", id: a.id }), "Agenda excluída.");
   }
 
   function exportar() {
@@ -421,6 +421,16 @@ export function PainelAdministrativo({
               <Campo rotulo="Título da celebração *">
                 <input required maxLength={200} placeholder="Ex.: 3º Domingo do Advento" value={a.titulo} onChange={(e) => mudarA({ titulo: e.target.value })} />
               </Campo>
+              <Campo rotulo="Momento (se o dia tem mais de uma celebração)">
+                <input maxLength={40} list="mm-momentos" placeholder="Ex.: Manhã" value={a.momento} onChange={(e) => mudarA({ momento: e.target.value })} />
+                <datalist id="mm-momentos">
+                  <option value="Manhã" />
+                  <option value="Tarde ou noite" />
+                </datalist>
+              </Campo>
+              <Campo rotulo="Usa a liturgia de outro dia (vigília ou véspera)">
+                <input type="date" value={a.liturgiaDe} onChange={(e) => mudarA({ liturgiaDe: e.target.value })} />
+              </Campo>
               <Campo rotulo="Tempo litúrgico">
                 <select value={a.tempo} onChange={(e) => mudarA({ tempo: e.target.value })}>
                   <option value="">Selecione o tempo</option>
@@ -555,15 +565,16 @@ export function PainelAdministrativo({
               <ul className="mm-painel__lista">
                 {dados.agenda.length ? (
                   [...dados.agenda].reverse().map((x) => (
-                    <li key={x.data}>
+                    <li key={x.id}>
                       <div>
                         <strong>{x.titulo || "Celebração litúrgica"}</strong>
                         <small>
-                          {dataBR(x.data)} · {totalDeCantos(x)} cantos selecionados
+                          {dataBR(x.data)}
+                          {x.momento ? ` · ${x.momento}` : ""} · {totalDeCantos(x)} cantos selecionados
                         </small>
                       </div>
                       <div className="mm-linha">
-                        <button type="button" className="mm-botao" onClick={() => { setAgenda({ ...x, anterior: x.data }); setErros(null); rolarParaOTopo(); }}>
+                        <button type="button" className="mm-botao" onClick={() => { setAgenda({ ...x, anterior: x.id }); setErros(null); rolarParaOTopo(); }}>
                           Editar
                         </button>
                         <button type="button" className="mm-botao" onClick={() => duplicarAgenda(x)}>

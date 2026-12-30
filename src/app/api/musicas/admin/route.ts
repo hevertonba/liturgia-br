@@ -1,8 +1,9 @@
 import { revalidateTag } from "next/cache";
 import { ADMINS, mesmaOrigem, resposta, sessaoAtual } from "@/lib/conta";
 import { ErroDoBanco, novaChave } from "@/lib/firebase-rest";
+import { CHAVE_DA_AGENDA } from "@/app/(conteudo)/musicas-para-missa/dados";
 import {
-  LIMITE_DA_IMPORTACAO, TAG, carregarParaPainel, excluirAgenda, excluirMusica, gravarImportacao, prepararImportacao, restaurar, salvarAgenda, salvarMusica, validarAgenda, validarMusica,
+  LIMITE_DA_IMPORTACAO, TAG, carregarParaPainel, chaveLivre, excluirAgenda, excluirMusica, gravarImportacao, prepararImportacao, restaurar, salvarAgenda, salvarMusica, validarAgenda, validarMusica,
 } from "@/lib/musicas";
 import { TAG_PLAYER, lerPlayerParaPainel, salvarPlayer, validarPlayer } from "@/lib/player";
 
@@ -67,15 +68,18 @@ export async function POST(pedido: Request) {
       case "salvarAgenda": {
         const v = validarAgenda((c.agenda ?? {}) as Record<string, unknown>, idsExistentes);
         if (!v.ok) return resposta({ erro: "Preencha ou corrija:", erros: v.erros }, 422);
-        const anterior = /^\d{4}-\d{2}-\d{2}$/.test(String(c.anterior ?? "")) ? String(c.anterior) : null;
-        const bruto = (brutos.agendaMissa[v.a.data] ?? (anterior ? brutos.agendaMissa[anterior] : undefined)) as Record<string, unknown> | undefined;
-        await salvarAgenda(v.a, anterior, bruto, s.uid, s.email, s.token);
+        const anterior = agenda.find((a) => a.id === c.anterior)?.id ?? null;
+        if (c.anterior && !anterior) return resposta({ erro: "Esta agenda não existe mais. Recarregue o painel." }, 404);
+        const id = anterior?.startsWith(v.a.data) ? anterior : chaveLivre(v.a.data, new Set(agenda.map((a) => a.id)));
+        if (!id) return resposta({ erro: "Este dia já tem o máximo de celebrações." }, 422);
+        const bruto = (anterior ? brutos.agendaMissa[anterior] : undefined) as Record<string, unknown> | undefined;
+        await salvarAgenda(id, v.a, anterior, bruto, s.uid, s.email, s.token);
         break;
       }
       case "excluirAgenda": {
-        const data = String(c.data ?? "");
-        if (!agenda.some((a) => a.data === data)) return resposta({ erro: "Agenda não encontrada." }, 404);
-        await excluirAgenda(data, s.token);
+        const id = String(c.id ?? "");
+        if (!agenda.some((a) => a.id === id)) return resposta({ erro: "Agenda não encontrada." }, 404);
+        await excluirAgenda(id, s.token);
         break;
       }
       case "importar": {
@@ -99,7 +103,7 @@ export async function POST(pedido: Request) {
         const objeto = (x: unknown) => !!x && typeof x === "object" && !Array.isArray(x);
         if (!objeto(m) || !objeto(a)) return resposta({ erro: "Arquivo de backup em formato inválido." }, 422);
         const chaveValida = (k: string) => /^[\w-]{1,64}$/.test(k);
-        if (!Object.keys(m as object).every(chaveValida) || !Object.keys(a as object).every((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)))
+        if (!Object.keys(m as object).every(chaveValida) || !Object.keys(a as object).every((k) => CHAVE_DA_AGENDA.test(k)))
           return resposta({ erro: "Arquivo de backup com chaves inválidas." }, 422);
         await restaurar(m as Record<string, unknown>, a as Record<string, unknown>, s.token);
         break;

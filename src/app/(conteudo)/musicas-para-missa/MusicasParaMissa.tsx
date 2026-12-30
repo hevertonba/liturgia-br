@@ -75,7 +75,11 @@ type Detalhe = { id: string; aba: "letra" | "cifra" | "melodica"; tom: number };
 export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agenda: Agenda[] }) {
   const ids = useId();
   const porId = useMemo(() => new Map(musicas.map((m) => [m.id, m])), [musicas]);
-  const agendaPorData = useMemo(() => new Map(agenda.map((a) => [a.data, a])), [agenda]);
+  const agendaPorData = useMemo(() => {
+    const m = new Map<string, Agenda[]>();
+    for (const a of agenda) m.set(a.data, [...(m.get(a.data) ?? []), a]);
+    return m;
+  }, [agenda]);
 
   const hoje = useHoje();
   const busca = useSyncExternalStore(nada, lerBusca, () => "");
@@ -148,9 +152,22 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
   const [diarios, setDiarios] = useState<Record<string, Celebracao[] | "erro">>({});
   const depoisDas18 = useDepoisDasVesperas();
   const [missa, setMissa] = useState<{ data: string; id: string } | null>(null);
+  /* o dia pode ter mais de uma celebração: hoje, depois das 18h, a da noite já vem escolhida */
+  const [agendaEscolhida, setAgendaEscolhida] = useState<string | null>(null);
+  const agendaPadrao = (k: string | null) => {
+    const lista = (k && agendaPorData.get(k)) || [];
+    return k === hoje && depoisDas18 ? lista.at(-1) : lista[0];
+  };
+  const agendasSel = (dataSel && agendaPorData.get(dataSel)) || [];
+  const idPedido = agendaEscolhida ?? parametros.get("missa");
+  const agendaSel = agendasSel.find((a) => a.id === idPedido) ?? agendaPadrao(dataSel);
+  const agendaHoje = agendaPadrao(hoje);
+  /** Dia cuja liturgia vale para a celebração escolhida (a vigília usa a do dia seguinte). */
+  const dataLiturgia = agendaSel?.liturgiaDe || dataSel;
+  const dataLiturgiaHoje = agendaHoje?.liturgiaDe || hoje;
   const pedidos = useRef(new Set<string>());
   useEffect(() => {
-    for (const k of [hoje, dataSel]) {
+    for (const k of [dataLiturgiaHoje, dataLiturgia]) {
       if (!k || diarios[k] || pedidos.current.has(k)) continue;
       pedidos.current.add(k);
       buscarCelebracoes(k)
@@ -158,7 +175,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
         .catch(() => setDiarios((x) => ({ ...x, [k]: "erro" })))
         .finally(() => pedidos.current.delete(k));
     }
-  }, [hoje, dataSel, diarios]);
+  }, [dataLiturgiaHoje, dataLiturgia, diarios]);
   const tentarDeNovo = (k: string) =>
     setDiarios((x) => {
       const y = { ...x };
@@ -168,13 +185,14 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
 
   function escolherData(k: string, foco = false) {
     setEscolhida(k);
+    setAgendaEscolhida(null);
     setMesEscolhido(null);
     if (foco) requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-dia="${k}"]`)?.focus());
   }
   const rolarAte = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 
-  const proximas = useMemo(() => (hoje ? agenda.filter((a) => a.data >= hoje).slice(0, 6) : []), [agenda, hoje]);
+  const proximas = useMemo(() => (hoje ? agenda.filter((a) => a.data >= hoje).slice(0, 8) : []), [agenda, hoje]);
 
   /* ---------- catálogo ---------- */
   const [filtros, setFiltros] = useState<Filtros>(SEM_FILTROS);
@@ -317,13 +335,12 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
     const c = celebracaoDe(k, id);
     return c ? paraDiario(c) : undefined;
   };
-  const diarioHoje = diarioDe(hoje);
+  const diarioHoje = diarioDe(dataLiturgiaHoje);
   useCorDoDia(diarioHoje && diarioHoje !== "erro" ? diarioHoje.cor : null);
-  const agendaHoje = hoje ? agendaPorData.get(hoje) : undefined;
-  const agendaSel = dataSel ? agendaPorData.get(dataSel) : undefined;
-  const celebracaoSel = celebracaoDe(dataSel, missa?.data === dataSel ? missa?.id : undefined);
-  const diarioSel = diarioDe(dataSel, celebracaoSel?.id);
-  const celebracoesSel = dataSel && Array.isArray(diarios[dataSel]) ? diarios[dataSel] : [];
+  const celebracaoSel = celebracaoDe(dataLiturgia, missa?.data === dataLiturgia ? missa?.id : undefined);
+  const diarioSel = diarioDe(dataLiturgia, celebracaoSel?.id);
+  const celebracoesDoDia = dataLiturgia ? diarios[dataLiturgia] : undefined;
+  const celebracoesSel = Array.isArray(celebracoesDoDia) ? celebracoesDoDia : [];
   const corSel =
     (diarioSel && diarioSel !== "erro" && corDoTexto(diarioSel.cor)) || (agendaSel && COR_DO_TEMPO[agendaSel.tempo]) || "verde";
 
@@ -447,9 +464,23 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                     </div>
                   </div>
                 </div>
+                {agendasSel.length > 1 ? (
+                  <fieldset className="mm-celebracoes">
+                    <legend>Este dia tem {agendasSel.length} celebrações. Confirme com o celebrante qual será usada.</legend>
+                    {agendasSel.map((x) => (
+                      <label key={x.id}>
+                        <input type="radio" name={`${ids}-celebracao`} checked={x.id === agendaSel?.id} onChange={() => setAgendaEscolhida(x.id)} />
+                        <span>
+                          {x.momento ? <small>{x.momento}</small> : null}
+                          <strong>{x.titulo}</strong>
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                ) : null}
                 <div className="mm-linha">
                   {agendaSel ? (
-                    <button type="button" className="mm-botao" onClick={() => compartilhar(`${enderecoBase()}?data=${dataSel}`, agendaSel.titulo || "Celebração", `Sugestões de canto para ${agendaSel.titulo || "a celebração"}`)}>
+                    <button type="button" className="mm-botao" onClick={() => compartilhar(`${enderecoBase()}?data=${dataSel}${agendasSel.length > 1 ? `&missa=${agendaSel.id}` : ""}`, agendaSel.titulo || "Celebração", `Sugestões de canto para ${agendaSel.titulo || "a celebração"}`)}>
                       Compartilhar
                     </button>
                   ) : null}
@@ -472,7 +503,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                       onClick={() =>
                         setImpressao({
                           titulo: agendaSel.titulo || "Cantos da Missa",
-                          sub: porExtenso(dataSel),
+                          sub: [porExtenso(dataSel), agendaSel.momento.toLowerCase()].filter(Boolean).join(" · "),
                           grupos: agendaSel.grupos.map((g) => ({ nome: g.nome, musicas: g.ids.flatMap((id) => porId.get(id) ?? []) })),
                         })
                       }
@@ -484,7 +515,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                 {celebracoesSel.length > 1 && celebracaoSel ? (
                   <label className="mm-missas">
                     Celebração
-                    <select value={celebracaoSel.id} onChange={(e) => setMissa({ data: dataSel, id: e.target.value })}>
+                    <select value={celebracaoSel.id} onChange={(e) => setMissa({ data: dataLiturgia ?? dataSel, id: e.target.value })}>
                       {celebracoesSel.map((c) => (
                         <option key={c.id} value={c.id}>
                           {c.liturgia}
@@ -563,7 +594,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                     <div className="mm-vazio">
                       <strong>Não foi possível carregar a liturgia</strong>Verifique sua conexão e tente de novo.
                       <div>
-                        <button type="button" className="mm-botao" onClick={() => tentarDeNovo(dataSel)}>
+                        <button type="button" className="mm-botao" onClick={() => tentarDeNovo(dataLiturgia ?? dataSel)}>
                           Tentar novamente
                         </button>
                       </div>
@@ -608,9 +639,12 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
         {proximas.length ? (
           <ul className="mm-proximas">
             {proximas.map((a) => (
-              <li key={a.data}>
-                <button type="button" data-cor={COR_DO_TEMPO[a.tempo] ?? "verde"} onClick={() => { setAba("cantos"); escolherData(a.data); rolarAte(`${ids}-agenda`); }}>
-                  <time dateTime={a.data}>{porExtenso(a.data)}</time>
+              <li key={a.id}>
+                <button type="button" data-cor={COR_DO_TEMPO[a.tempo] ?? "verde"} onClick={() => { setAba("cantos"); escolherData(a.data); setAgendaEscolhida(a.id); rolarAte(`${ids}-agenda`); }}>
+                  <time dateTime={a.data}>
+                    {porExtenso(a.data)}
+                    {a.momento ? ` · ${a.momento.toLowerCase()}` : ""}
+                  </time>
                   <strong>{a.titulo || "Celebração litúrgica"}</strong>
                   <small>
                     {a.tempo || "Sugestões de canto"}
@@ -918,7 +952,7 @@ function TamanhoDoTexto({ escala, mudar }: { escala: number; mudar: (d: number) 
 function Calendario({
   mes, hoje, selecionada, comAgenda, aoMudarMes, aoEscolher,
 }: {
-  mes: string | null; hoje: string | null; selecionada: string | null; comAgenda: Map<string, Agenda>;
+  mes: string | null; hoje: string | null; selecionada: string | null; comAgenda: Map<string, Agenda[]>;
   aoMudarMes: (m: string) => void; aoEscolher: (k: string, foco?: boolean) => void;
 }) {
   if (!mes) return <div className="mm-calendario"><p className="mm-carregando">Carregando calendário…</p></div>;

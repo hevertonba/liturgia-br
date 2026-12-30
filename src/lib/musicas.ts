@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { apagar, atualizar, gravar, lerUltimos, novaChave } from "@/lib/firebase-rest";
 import {
-  LIMITES_MUSICA, ORDEM_PADRAO, PARTES, PARTES_DA_AGENDA, SITUACOES, TEMPOS, chaveDaParte, idDoYoutube,
+  CHAVE_DA_AGENDA, LIMITES_MUSICA, ORDEM_PADRAO, PARTES, PARTES_DA_AGENDA, SITUACOES, TEMPOS, chaveDaParte, idDoYoutube,
   type Agenda, type AgendaCompleta, type GrupoDaAgenda, type Musica, type MusicaCompleta, type ResumoDaImportacao, type Situacao,
 } from "@/app/(conteudo)/musicas-para-missa/dados";
 
@@ -58,7 +58,8 @@ function publica(m: MusicaCompleta): Musica {
     parteFixa: m.parteFixa, solenidade: m.solenidade, memoria: m.memoria, antifona: m.antifona,
   };
 }
-function agendaCompleta(data: string, s: Bruto): AgendaCompleta {
+const dataValida = (v: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(txt(v)) ? txt(v) : "");
+function agendaCompleta(id: string, s: Bruto): AgendaCompleta {
   const brutos = (s.songs ?? {}) as Bruto;
   const cantos: Record<string, string[]> = {};
   for (const parte of PARTES_DA_AGENDA) {
@@ -67,7 +68,10 @@ function agendaCompleta(data: string, s: Bruto): AgendaCompleta {
   }
   const esp = s.specialCategory as Bruto | undefined;
   return {
-    data,
+    id,
+    data: id.slice(0, 10),
+    momento: txt(s.moment),
+    liturgiaDe: dataValida(s.liturgyDate),
     titulo: txt(s.title),
     tempo: txt(s.season),
     ciclo: txt(s.cycle),
@@ -92,7 +96,7 @@ function agendaPublica(a: AgendaCompleta, publicas: Set<string>): Agenda {
     const pos = (k: string) => (a.ordem.indexOf(k) < 0 ? 99 : a.ordem.indexOf(k));
     grupos.sort((x, y) => pos(x.chave) - pos(y.chave));
   }
-  return { data: a.data, titulo: a.titulo, tempo: a.tempo, ciclo: a.ciclo, descricao: a.descricao, leituras: a.leituras, grupos };
+  return { id: a.id, data: a.data, momento: a.momento, liturgiaDe: a.liturgiaDe, titulo: a.titulo, tempo: a.tempo, ciclo: a.ciclo, descricao: a.descricao, leituras: a.leituras, grupos };
 }
 
 async function lerTudo(token?: string) {
@@ -102,9 +106,9 @@ async function lerTudo(token?: string) {
     .map(([id, v]) => completa(id, v))
     .sort((x, y) => x.titulo.localeCompare(y.titulo, "pt-BR"));
   const agenda = Object.entries(a)
-    .filter(([data, v]) => /^\d{4}-\d{2}-\d{2}$/.test(data) && v && typeof v === "object")
-    .map(([data, v]) => agendaCompleta(data, v))
-    .sort((x, y) => x.data.localeCompare(y.data));
+    .filter(([id, v]) => CHAVE_DA_AGENDA.test(id) && v && typeof v === "object")
+    .map(([id, v]) => agendaCompleta(id, v))
+    .sort((x, y) => x.id.localeCompare(y.id));
   return { musicas, agenda, brutos: { musicasParaMissa: m, agendaMissa: a } };
 }
 
@@ -175,7 +179,7 @@ export const salvarMusica = (id: string, m: Omit<MusicaCompleta, "id" | "atualiz
 export async function excluirMusica(id: string, agenda: AgendaCompleta[], brutos: Record<string, Bruto>, token: string) {
   const mudancas: Record<string, unknown> = {};
   for (const a of agenda) {
-    const bruta = brutos[a.data] ?? {};
+    const bruta = brutos[a.id] ?? {};
     const cantos = { ...((bruta.songs ?? {}) as Bruto) };
     let mudou = false;
     for (const k of Object.keys(cantos)) {
@@ -185,8 +189,8 @@ export async function excluirMusica(id: string, agenda: AgendaCompleta[], brutos
         mudou = true;
       }
     }
-    if (mudou) mudancas[`${AGENDA}/${a.data}/songs`] = cantos;
-    if (a.especial?.cantos.includes(id)) mudancas[`${AGENDA}/${a.data}/specialCategory/songs`] = a.especial.cantos.filter((x) => x !== id);
+    if (mudou) mudancas[`${AGENDA}/${a.id}/songs`] = cantos;
+    if (a.especial?.cantos.includes(id)) mudancas[`${AGENDA}/${a.id}/specialCategory/songs`] = a.especial.cantos.filter((x) => x !== id);
   }
   if (Object.keys(mudancas).length) await atualizar("", mudancas, token);
   await apagar(`${MUSICAS}/${id}`, token);
@@ -208,7 +212,10 @@ export function validarAgenda(c: Bruto, existentes: Set<string>): { ok: true; a:
   const cantosEsp = lista(e?.cantos).filter((id) => existentes.has(id));
   const ordem = lista(c.ordem).filter((k) => ORDEM_PADRAO.includes(k));
   const a: AgendaCompleta = {
+    id: "",
     data,
+    momento: campo(c.momento, 40),
+    liturgiaDe: dataValida(c.liturgiaDe) === data ? "" : dataValida(c.liturgiaDe),
     titulo: campo(c.titulo, 200),
     tempo: TEMPOS.includes(campo(c.tempo, 60)) ? campo(c.tempo, 60) : "",
     ciclo: campo(c.ciclo, 60),
@@ -225,7 +232,7 @@ export function validarAgenda(c: Bruto, existentes: Set<string>): { ok: true; a:
 function agendaParaOBanco(a: AgendaCompleta, anterior: Bruto | undefined, uid: string, email: string) {
   const agora = Date.now();
   return {
-    title: a.titulo, season: a.tempo, cycle: a.ciclo, description: a.descricao, readings: a.leituras,
+    title: a.titulo, moment: a.momento, liturgyDate: a.liturgiaDe, season: a.tempo, cycle: a.ciclo, description: a.descricao, readings: a.leituras,
     songs: Object.keys(a.cantos).length ? a.cantos : { _vazio: "" },
     order: a.ordem,
     specialCategory: a.especial ? { name: a.especial.nome, songs: a.especial.cantos } : null,
@@ -234,9 +241,13 @@ function agendaParaOBanco(a: AgendaCompleta, anterior: Bruto | undefined, uid: s
     createdByEmail: txt(anterior?.createdByEmail) || email, updatedByEmail: email,
   };
 }
-export async function salvarAgenda(a: AgendaCompleta, anterior: string | null, brutoAnterior: Bruto | undefined, uid: string, email: string, token: string) {
-  if (anterior && anterior !== a.data) await apagar(`${AGENDA}/${anterior}`, token);
-  await gravar(`${AGENDA}/${a.data}`, agendaParaOBanco(a, brutoAnterior, uid, email), token);
+/** Primeira chave livre do dia: uma celebração nova nunca apaga a que já está lá. */
+export function chaveLivre(data: string, usadas: Set<string>) {
+  return [data, ...Array.from({ length: 8 }, (_, i) => `${data}_${i + 2}`)].find((k) => !usadas.has(k)) ?? null;
+}
+export async function salvarAgenda(id: string, a: AgendaCompleta, anterior: string | null, brutoAnterior: Bruto | undefined, uid: string, email: string, token: string) {
+  // Mudou de dia: grava no novo e tira do antigo na mesma operação.
+  await atualizar(AGENDA, { [id]: agendaParaOBanco(a, brutoAnterior, uid, email), ...(anterior && anterior !== id ? { [anterior]: null } : {}) }, token);
 }
 
 /* ---------- importação (só acrescenta) ---------- */
@@ -286,6 +297,7 @@ export function prepararImportacao(
 
   const existentes = new Set(conhecidas.map((m) => m.id));
   const datas = new Set(atuais.agenda.map((a) => a.data));
+  const usadas = new Set(atuais.agenda.map((a) => a.id));
   const trocar = (v: unknown) => lista(v).map((ref) => idDaRef.get(ref) ?? ref);
   arquivo.agendas.forEach((bruta, i) => {
     const c = (bruta && typeof bruta === "object" ? bruta : {}) as Bruto;
@@ -300,8 +312,14 @@ export function prepararImportacao(
       resumo.agendasMantidas.push(v.a.data);
       return;
     }
-    datas.add(v.a.data);
-    mudancas[`${AGENDA}/${v.a.data}`] = agendaParaOBanco(v.a, undefined, uid, email);
+    // O arquivo pode trazer mais de uma celebração para o mesmo dia.
+    const id = chaveLivre(v.a.data, usadas);
+    if (!id) {
+      resumo.problemas.push(`Agenda ${v.a.data}: celebrações demais no mesmo dia`);
+      return;
+    }
+    usadas.add(id);
+    mudancas[`${AGENDA}/${id}`] = agendaParaOBanco(v.a, undefined, uid, email);
     resumo.agendasNovas.push(v.a.data);
   });
   return { resumo, mudancas };
@@ -310,10 +328,10 @@ export function prepararImportacao(
 /** Grava tudo numa única operação: ou entra a importação inteira, ou nada. */
 export const gravarImportacao = (mudancas: Record<string, unknown>, token: string) => atualizar("", mudancas, token);
 
-export const excluirAgenda = (data: string, token: string) => apagar(`${AGENDA}/${data}`, token);
+export const excluirAgenda = (id: string, token: string) => apagar(`${AGENDA}/${id}`, token);
 
 /** Restaura um backup exportado pelo painel (do site novo ou do Blogger): mesmo formato bruto. */
 export async function restaurar(musicas: Bruto, agenda: Bruto, token: string) {
-  await gravar(MUSICAS, musicas, token);
-  await gravar(AGENDA, agenda, token);
+  // Numa única operação: ou troca tudo, ou nada muda.
+  await atualizar("", { [MUSICAS]: musicas, [AGENDA]: agenda }, token);
 }
