@@ -1,10 +1,10 @@
 "use client";
 
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { JanelaDeEntrada, useConta } from "@/components/conta/Conta";
 import { PainelAdministrativo, type PedidoDoPainel } from "./PainelAdministrativo";
+import { JanelaDeImpressao, type PedidoDeImpressao } from "./Impressao";
 import { useArmazenado } from "@/lib/armazenamento";
 import { semAcento } from "@/lib/texto";
 import { buscarCelebracoes, celebracaoPadrao, type Celebracao } from "@/lib/liturgia-diaria";
@@ -303,18 +303,8 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
   const textoDoRepertorio = () =>
     gruposDoRepertorio.map(([p, l]) => `${p}\n${l.map((m) => `  • ${m.titulo}${m.autor ? ` — ${m.autor}` : ""}`).join("\n")}`).join("\n\n");
 
-  /* impressão: marca o que imprimir no <html>, imprime e desfaz */
-  const [comLetras, setComLetras] = useState(false);
-  function imprimir(o: "dia" | "repertorio", letras = false) {
-    flushSync(() => setComLetras(letras));
-    document.documentElement.dataset.imprimir = o;
-    const limpar = () => {
-      delete document.documentElement.dataset.imprimir;
-      removeEventListener("afterprint", limpar);
-    };
-    addEventListener("afterprint", limpar);
-    print();
-  }
+  /* impressão: a janela pergunta o que sai na folha (ver Impressao.tsx) */
+  const [impressao, setImpressao] = useState<PedidoDeImpressao | null>(null);
 
   /* ---------- renderização ---------- */
   const celebracaoDe = (k: string | null, id?: string) => {
@@ -437,7 +427,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
             aoMudarMes={(m) => setMesEscolhido(m)}
             aoEscolher={escolherData}
           />
-          <div className="mm-dia mm-imprimivel-dia" aria-live="polite">
+          <div className="mm-dia" aria-live="polite">
             {dataSel ? (
               <>
                 <div className="mm-dia__cabeca">
@@ -457,7 +447,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                     </div>
                   </div>
                 </div>
-                <div className="mm-linha mm-nao-imprimir">
+                <div className="mm-linha">
                   {agendaSel ? (
                     <button type="button" className="mm-botao" onClick={() => compartilhar(`${enderecoBase()}?data=${dataSel}`, agendaSel.titulo || "Celebração", `Sugestões de canto para ${agendaSel.titulo || "a celebração"}`)}>
                       Compartilhar
@@ -475,12 +465,24 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                       Levar para meu repertório
                     </button>
                   ) : null}
-                  <button type="button" className="mm-botao" onClick={() => imprimir("dia")}>
-                    Imprimir
-                  </button>
+                  {agendaSel?.grupos.length ? (
+                    <button
+                      type="button"
+                      className="mm-botao"
+                      onClick={() =>
+                        setImpressao({
+                          titulo: agendaSel.titulo || "Cantos da Missa",
+                          sub: porExtenso(dataSel),
+                          grupos: agendaSel.grupos.map((g) => ({ nome: g.nome, musicas: g.ids.flatMap((id) => porId.get(id) ?? []) })),
+                        })
+                      }
+                    >
+                      Imprimir cantos
+                    </button>
+                  ) : null}
                 </div>
                 {celebracoesSel.length > 1 && celebracaoSel ? (
-                  <label className="mm-missas mm-nao-imprimir">
+                  <label className="mm-missas">
                     Celebração
                     <select value={celebracaoSel.id} onChange={(e) => setMissa({ data: dataSel, id: e.target.value })}>
                       {celebracoesSel.map((c) => (
@@ -491,7 +493,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                     </select>
                   </label>
                 ) : null}
-                <div className="mm-abas mm-nao-imprimir" role="tablist" aria-label="Conteúdo do dia">
+                <div className="mm-abas" role="tablist" aria-label="Conteúdo do dia">
                   {(["cantos", "leitura"] as const).map((a) => (
                     <button key={a} type="button" role="tab" id={`${ids}-aba-${a}`} aria-selected={aba === a} aria-controls={`${ids}-painel`} onClick={() => setAba(a)}>
                       {a === "cantos" ? "Cantos da Missa" : "Liturgia da Palavra"}
@@ -536,7 +538,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
                                         <strong>{m.titulo}</strong>
                                         <small>{autoria(m)}</small>
                                       </div>
-                                      <div className="mm-linha mm-nao-imprimir">
+                                      <div className="mm-linha">
                                         <button type="button" className="mm-mini" data-ativo={tem || undefined} aria-pressed={tem} aria-label={`${tem ? "Remover" : "Adicionar"} ${m.titulo} ${tem ? "do" : "ao"} repertório`} onClick={() => alternarRepertorio(id)}>
                                           {tem ? "✓" : "+"}
                                         </button>
@@ -748,7 +750,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
       </section>
 
       {/* botão flutuante do repertório */}
-      <button type="button" className="mm-flutuante mm-nao-imprimir" onClick={() => repertorioJanela.current?.showModal()} aria-label={`Abrir meu repertório (${totalNoRepertorio} cantos)`}>
+      <button type="button" className="mm-flutuante" onClick={() => repertorioJanela.current?.showModal()} aria-label={`Abrir meu repertório (${totalNoRepertorio} cantos)`}>
         Meu repertório {totalNoRepertorio ? <span className="mm-flutuante__n">{totalNoRepertorio}</span> : null}
       </button>
 
@@ -769,6 +771,7 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
             noRepertorio={repertorio.includes(atual.id)}
             favoritar={() => alternarFavorito(atual.id)}
             repertoriar={() => alternarRepertorio(atual.id)}
+            imprimir={() => setImpressao({ titulo: atual.titulo, grupos: [{ nome: atual.parte || "Canto", musicas: [atual] }], tons: { [atual.id]: aberto.tom } })}
             compartilhar={() => compartilhar(`${enderecoBase()}?musica=${encodeURIComponent(atual.id)}`, atual.titulo, `${atual.titulo} — ${atual.autor || "Liturgia.br"}`)}
           />
         ) : null}
@@ -814,11 +817,12 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
               <button type="button" className="mm-botao" onClick={() => navigator.clipboard.writeText(textoDoRepertorio()).then(() => setAviso("Lista copiada."), () => setAviso("Não foi possível copiar."))}>
                 Copiar lista
               </button>
-              <button type="button" className="mm-botao" onClick={() => imprimir("repertorio")}>
-                Imprimir
-              </button>
-              <button type="button" className="ed-botao" onClick={() => imprimir("repertorio", true)}>
-                Imprimir com letras
+              <button
+                type="button"
+                className="ed-botao"
+                onClick={() => setImpressao({ titulo: "Repertório da celebração", grupos: gruposDoRepertorio.map(([nome, lista]) => ({ nome, musicas: lista })) })}
+              >
+                Imprimir letras e cifras
               </button>
               <button type="button" className="mm-botao mm-botao--perigo" onClick={() => confirm("Esvaziar o repertório?") && setRepertorio([])}>
                 Esvaziar
@@ -828,22 +832,22 @@ export function MusicasParaMissa({ musicas, agenda }: { musicas: Musica[]; agend
         )}
       </dialog>
 
-      {/* versão para impressão do repertório */}
-      <div className="mm-impressao" aria-hidden="true">
-        <p className="mm-impressao__titulo">Repertório da celebração</p>
-        {gruposDoRepertorio.map(([parte, lista]) => (
-          <section key={parte}>
-            <h2>{parte}</h2>
-            {lista.map((m) => (
-              <div key={m.id} className="mm-impressao__canto">
-                <h3>{m.titulo}</h3>
-                <p>{m.autor}</p>
-                {comLetras && m.letra ? <pre>{m.letra}</pre> : null}
-              </div>
-            ))}
-          </section>
-        ))}
-      </div>
+      {impressao ? (
+        <JanelaDeImpressao
+          pedido={impressao}
+          fechar={() => setImpressao(null)}
+          cadastrar={
+            usuario?.admin
+              ? (id) => {
+                  setImpressao(null);
+                  repertorioJanela.current?.close();
+                  janela.current?.close();
+                  abrirAdministracao({ aba: "musicas", musica: id });
+                }
+              : undefined
+          }
+        />
+      ) : null}
 
       <JanelaDeEntrada
         janela={janelaEntrada}
@@ -932,7 +936,7 @@ function Calendario({
   };
   const passos: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
   return (
-    <div className="mm-calendario mm-nao-imprimir">
+    <div className="mm-calendario">
       <div className="mm-calendario__cabeca">
         <button type="button" onClick={() => outroMes(-1)} aria-label="Mês anterior">
           ‹
@@ -1043,10 +1047,10 @@ function CartaoMusica({
 }
 
 function JanelaMusica({
-  m, d, idTitulo, escala, mudarEscala, mudar, favorito, noRepertorio, favoritar, repertoriar, compartilhar,
+  m, d, idTitulo, escala, mudarEscala, mudar, favorito, noRepertorio, favoritar, repertoriar, imprimir, compartilhar,
 }: {
   m: Musica; d: Detalhe; idTitulo: string; escala: number; mudarEscala: (x: number) => void; mudar: (p: Partial<Detalhe>) => void;
-  favorito: boolean; noRepertorio: boolean; favoritar: () => void; repertoriar: () => void; compartilhar: () => void;
+  favorito: boolean; noRepertorio: boolean; favoritar: () => void; repertoriar: () => void; imprimir: () => void; compartilhar: () => void;
 }) {
   const [video, setVideo] = useState<string | null>(null);
   const yt = idDoYoutube(m.youtube);
@@ -1084,6 +1088,9 @@ function JanelaMusica({
         </button>
         <button type="button" className="mm-botao" data-ativo={noRepertorio || undefined} aria-pressed={noRepertorio} onClick={repertoriar}>
           {noRepertorio ? "✓" : "+"} Repertório
+        </button>
+        <button type="button" className="mm-botao" onClick={imprimir}>
+          Imprimir
         </button>
         <button type="button" className="mm-botao" onClick={compartilhar}>
           Compartilhar

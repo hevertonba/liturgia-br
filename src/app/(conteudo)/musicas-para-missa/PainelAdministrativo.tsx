@@ -14,7 +14,7 @@ import {
 
 type Dados = { musicas: MusicaCompleta[]; agenda: AgendaCompleta[]; player: ConfigPlayer; backup: unknown };
 type Aba = "musicas" | "agenda" | "inicial" | "ferramentas";
-export type PedidoDoPainel = { aba: Aba; data?: string } | null;
+export type PedidoDoPainel = { aba: Aba; data?: string; /** Abre esta música para edição. */ musica?: string } | null;
 
 const MUSICA_VAZIA: Omit<MusicaCompleta, "id" | "atualizada"> = {
   titulo: "", autor: "", subautor: "", parte: "", tempo: "", descricao: "", letra: "", cifra: "", cifraMelodica: "", mostrarCifra: false,
@@ -75,10 +75,13 @@ export function PainelAdministrativo({
 
   // Pedido vindo da página (ex.: "Montar esta Missa" num dia sem agenda).
   const [pedidoAtendido, setPedidoAtendido] = useState<PedidoDoPainel>(null);
-  if (pedido && pedido !== pedidoAtendido) {
+  // Para abrir uma música é preciso esperar o catálogo do painel chegar.
+  if (pedido && pedido !== pedidoAtendido && (!pedido.musica || dados)) {
     setPedidoAtendido(pedido);
     setAba(pedido.aba);
     if (pedido.data) setAgenda(agendaVazia(pedido.data));
+    const m = pedido.musica ? dados?.musicas.find((x) => x.id === pedido.musica) : undefined;
+    if (m) setMusica(m);
   }
 
   const rolarParaOTopo = () => requestAnimationFrame(() => corpo.current?.scrollTo({ top: 0, behavior: "smooth" }));

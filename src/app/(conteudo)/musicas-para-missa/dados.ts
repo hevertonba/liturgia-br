@@ -92,23 +92,46 @@ export const chaveDaParte = (v: string) =>
 /* Transposição de cifras (igual à do original): só mexe nas linhas que contêm apenas acordes. */
 const SUSTENIDOS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 const BEMOIS = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
-const ACORDE = /^([A-G][#b]?)((?:maj|min|dim|aug|sus|add|m|M)?\d*(?:\([^)]*\))?)(?:\/([A-G][#b]?))?$/;
+// Aceita também as grafias brasileiras: D7M(9), Bm7(b5), D°, Eº, A7+.
+const ACORDE = /^([A-G][#b]?)((?:maj|min|dim|aug|sus|add|[mM°º+\-]|[#b]?\d+|\([^)\s]*\))*)(?:\/([A-G][#b]?))?$/;
 function nota(n: string, s: number) {
   let i = SUSTENIDOS.indexOf(n);
   if (i < 0) i = BEMOIS.indexOf(n);
   if (i < 0) return n;
   return (n.includes("b") ? BEMOIS : SUSTENIDOS)[(((i + s) % 12) + 12) % 12];
 }
+/** Separa o acorde dos parênteses de um trecho instrumental: "(A" ou "D7M(9))". */
+function lerAcorde(k: string) {
+  for (const [antes, depois] of [["", ""], ["(", ""], ["", ")"], ["(", ")"]]) {
+    if (!k.startsWith(antes) || !k.endsWith(depois)) continue;
+    const m = ACORDE.exec(k.slice(antes.length, k.length - depois.length));
+    if (m) return { antes, depois, raiz: m[1], tipo: m[2], baixo: m[3] };
+  }
+  return null;
+}
+/** Rótulo no começo da linha: "[Intro]", "Tom:". */
+const ROTULO = /^\s*(?:\[[^\]]*\]|[\p{L}\d]+:)\s*/u;
+/** Linha só com acordes (com ou sem rótulo, barras de compasso e parênteses), sem letra. */
+export function ehLinhaDeAcordes(linha: string) {
+  const partes = linha.replace(ROTULO, "").trim().split(/\s+/).filter(Boolean);
+  return partes.some((k) => lerAcorde(k)) && partes.every((k) => lerAcorde(k) || /^[|\-x%.()]+$/.test(k));
+}
 export function transpor(texto: string, s: number) {
   if (!s) return texto;
   return texto
     .split("\n")
     .map((linha) => {
-      const partes = linha.trim().split(/\s+/).filter(Boolean);
-      if (!partes.length || !partes.every((k) => ACORDE.test(k) || /^[|\-x%.]+$/.test(k))) return linha;
-      return linha.replace(/\S+/g, (k) => {
-        const m = ACORDE.exec(k);
-        return m ? nota(m[1], s) + m[2] + (m[3] ? "/" + nota(m[3], s) : "") : k;
+      if (!ehLinhaDeAcordes(linha)) return linha;
+      // Cada acorde fica na mesma coluna: se o nome cresce (C → C#), o espaço seguinte encolhe.
+      let sobra = 0;
+      const rotulo = ROTULO.exec(linha)?.[0] ?? "";
+      return rotulo + linha.slice(rotulo.length).replace(/(\S+)(\s*)/g, (_, k: string, espaco: string) => {
+        const m = lerAcorde(k);
+        const novo = m ? m.antes + nota(m.raiz, s) + m.tipo + (m.baixo ? "/" + nota(m.baixo, s) : "") + m.depois : k;
+        if (!espaco) return novo;
+        const livre = espaco.length + k.length - novo.length - sobra;
+        sobra = Math.max(0, 1 - livre);
+        return novo + " ".repeat(Math.max(1, livre));
       });
     })
     .join("\n");
