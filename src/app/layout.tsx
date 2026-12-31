@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { ContadorDeVisitas } from "@/components/site/ContadorDeVisitas";
 import "./globals.css";
 
 // Tipografia da identidade do Liturgia.br (ver --serif e --sans em globals.css).
@@ -71,6 +73,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         {children}
+        <Suspense fallback={null}>
+          <ContadorDeVisitas />
+        </Suspense>
       </body>
     </html>
   );
