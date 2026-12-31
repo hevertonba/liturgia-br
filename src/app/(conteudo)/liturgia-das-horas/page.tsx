@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PaginaEditorial, metadadosDaPagina } from "@/components/editorial/PaginaEditorial";
+import { DireitosAutorais } from "./DireitosAutorais";
 import { OracaoDasHoras } from "./OracaoDasHoras";
 import "./pagina.css";
 
@@ -17,6 +18,7 @@ export default function Pagina() {
         <p className="ed-lead">A oração pública da Igreja que santifica o dia. A página indica a Hora do seu relógio e leva você direto ao texto do dia; escolha outra Hora ou outra data quando quiser.</p>
       </header>
       <OracaoDasHoras />
+      <DireitosAutorais />
     </PaginaEditorial>
   );
 }
