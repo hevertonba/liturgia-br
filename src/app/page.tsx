@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { DestaquesDaInicio } from "./DestaquesDaInicio";
 import { CoroaDaInicio } from "@/components/advento/CoroaDaInicio";
+import { AdministracaoDaInicio } from "@/components/administracao/AdministracaoDaInicio";
 
 const homepageMarkup = `
 
@@ -140,7 +141,7 @@ const homepageMarkup = `
           <div class="footer-column"><h4>Música</h4><a href="/musicas-para-missa">Músicas para Missa</a><a href="/musica-sacra">Música Sacra</a><a href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">Fonte oficial CNBB</a></div>
     </div>
     <a class="footer-apoio" href="/apoie"><i class="fas fa-heart" aria-hidden="true"></i> Apoie o Liturgia.br</a>
-    <nav class="footer-nav"><a href="/sobre-nos">Sobre Nós</a><a href="/politica-de-privacidade">Política de Privacidade</a><a href="/termos-e-condicoes-gerais-de-uso">Termos de Uso</a></nav>
+    <nav class="footer-nav"><a href="/sobre-nos">Sobre Nós</a><a href="/politica-de-privacidade">Política de Privacidade</a><a href="/termos-e-condicoes-gerais-de-uso">Termos de Uso</a><span id="administracao-inicio"></span></nav>
     <div class="social-row"><a aria-label="Instagram" class="icon-btn" href="https://www.instagram.com/liturgia.br/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a><a aria-label="TikTok" class="icon-btn" href="https://www.tiktok.com/@liturgia.br" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a></div>
     <div class="footer-source">© 2026 Liturgia.br — Conteúdo para oração, formação e serviço à Igreja.</div>
   </div>
@@ -209,12 +210,14 @@ export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const [destaques, setDestaques] = useState<Element | null>(null);
   const [coroa, setCoroa] = useState<Element | null>(null);
+  const [administracao, setAdministracao] = useState<Element | null>(null);
   useEffect(() => {
     if (!root.current) return;
     root.current.innerHTML = homepageMarkup;
     // Os destaques (novena e encontros) são React, montados dentro da marcação da página.
     setDestaques(root.current.querySelector("#destaques-inicio"));
     setCoroa(root.current.querySelector("#coroa-inicio"));
+    setAdministracao(root.current.querySelector("#administracao-inicio"));
     const script = document.createElement("script");
     script.src = "/liturgia-home.js";
     script.async = false;
@@ -226,6 +229,7 @@ export default function Home() {
       <div ref={root} />
       {destaques ? createPortal(<DestaquesDaInicio />, destaques) : null}
       {coroa ? createPortal(<CoroaDaInicio />, coroa) : null}
+      {administracao ? createPortal(<AdministracaoDaInicio />, administracao) : null}
     </>
   );
 }

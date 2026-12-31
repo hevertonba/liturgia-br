@@ -3,7 +3,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { semAcento } from "@/lib/texto";
 import { PainelPlayer, type ConfigPlayer } from "./PainelPlayer";
-import { PainelVisitas } from "./PainelVisitas";
 import {
   LIMITES_MUSICA, ORDEM_PADRAO, PARTES, PARTES_DA_AGENDA, SITUACOES, TEMPOS, chaveDaParte,
   type AgendaCompleta, type MusicaCompleta, type ResumoDaImportacao, type Situacao,
@@ -252,7 +251,7 @@ export function PainelAdministrativo({
           ))}
         </nav>
 
-        <div className="mm-estatisticas" hidden={aba === "inicial"}>
+        <div className="mm-estatisticas">
           <div><strong>{estatisticas.ativas}</strong><span>Músicas ativas</span></div>
           <div><strong>{estatisticas.rascunhos}</strong><span>Rascunhos / revisão</span></div>
           <div><strong>{estatisticas.agendas}</strong><span>Agendas publicadas</span></div>
@@ -596,7 +595,6 @@ export function PainelAdministrativo({
         ) : null}
 
         {/* ---------- página inicial ---------- */}
-        {aba === "inicial" ? <PainelVisitas /> : null}
         {dados && aba === "inicial" ? (
           <PainelPlayer
             key={JSON.stringify(dados.player)}

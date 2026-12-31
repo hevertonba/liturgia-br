@@ -68,6 +68,6 @@ export async function resumoDeVisitas(token: string): Promise<ResumoDeVisitas> {
       paginas: Object.fromEntries(numeros(d?.p).map(([k, v]) => [caminhoDaChave(k), v])),
       origens: Object.fromEntries(numeros(d?.o)),
     }));
-  const usadas = new Set(lista.flatMap((d) => Object.keys(d.paginas)));
-  return { hoje, pessoasNoMes: n(mes?.u), dias: lista, titulos: Object.fromEntries([...usadas].map((c) => [c, CAMINHOS.get(c) ?? c])) };
+  const paginas = [...CAMINHOS].map(([caminho, titulo]) => ({ caminho, titulo: caminho === "/" ? "Página inicial" : titulo }));
+  return { hoje, pessoasNoMes: n(mes?.u), dias: lista, paginas };
 }

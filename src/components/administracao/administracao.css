@@ -1,0 +1,71 @@
+/* Administração da página inicial (fora do escopo .ed das páginas de conteúdo). */
+.adm-abrir { display: block; margin: 4px 0; line-height: inherit; font-size: .7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-sub); background: none; border: 0; }
+.adm-abrir:hover { color: var(--liturgica); }
+
+/* janela de entrada na página inicial */
+body > .conta-janela { --rubrica: #a52a2a; margin: auto; }
+[data-theme=dark] body > .conta-janela { --rubrica: #e0716f; }
+body > .conta-janela .conta-enviar { min-height: 44px; padding: 10px 20px; font: 600 .85rem var(--sans); color: #fff; background: #2e7d32; border: 0; border-radius: 999px; }
+body > .conta-janela .conta-enviar:disabled { opacity: .5; }
+
+.adm-janela { --adm-cor: #2e7d32; width: min(1100px, 100vw); max-width: 100vw; height: min(94vh, 1000px); max-height: 100dvh; margin: auto; padding: 0; color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-lg); box-shadow: 0 16px 40px var(--sombra-hover); }
+[data-theme=dark] .adm-janela { --adm-cor: #8fd294; }
+.adm-janela[open] { display: flex; flex-direction: column; }
+.adm-janela::backdrop { background: rgba(10, 8, 6, .65); }
+.adm-janela > header { display: flex; align-items: center; gap: 8px; padding: 14px 22px; background: var(--superficie); border-bottom: 1px solid var(--borda); }
+.adm-janela > header > div { flex: 1; min-width: 0; }
+.adm-janela h2 { font: 600 1.5rem/1.2 var(--serif); }
+.adm-janela > header p { overflow: hidden; font-size: .82rem; text-overflow: ellipsis; white-space: nowrap; color: var(--texto-sub); }
+.adm-corpo { flex: 1; overflow-y: auto; padding: 18px 22px 28px; overscroll-behavior: contain; }
+.adm-janela :is(button, select, a):focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.adm-botao { flex: none; min-height: 40px; padding: 6px 16px; font: 600 .82rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; }
+.adm-botao:hover { border-color: var(--adm-cor); }
+.adm-nota { font-size: .82rem; color: var(--texto-sub); }
+.adm-erro { font-size: .92rem; color: var(--texto); }
+
+.adm-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+.adm-filtros label { flex: 1 1 260px; display: grid; gap: 4px; min-width: 0; font-size: .78rem; font-weight: 600; color: var(--texto-sub); }
+.adm-filtros select { width: 100%; min-height: 40px; padding: 6px 12px; font: 400 .95rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.adm-periodo { display: flex; overflow: hidden; border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.adm-periodo button { min-height: 38px; padding: 0 14px; font: 600 .82rem var(--sans); color: var(--texto-sub); background: var(--superficie); border: 0; }
+.adm-periodo button + button { border-left: 1px solid var(--borda); }
+.adm-periodo button[aria-pressed=true] { color: var(--fundo); background: var(--texto); }
+.adm-janela .adm-periodo button:focus-visible { outline-offset: -3px; }
+
+.adm-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.adm-numeros > div { display: grid; align-content: start; padding: 12px 14px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.adm-numeros strong { font: 700 1.6rem/1.3 var(--sans); }
+.adm-numeros span { font-size: .78rem; color: var(--texto-sub); }
+
+.adm-cartao { min-width: 0; padding: 16px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-md); }
+.adm-cartao h3 { font: 700 .98rem/1.4 var(--sans); }
+.adm-cartao__topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.adm-cartao__topo span { display: flex; gap: 16px; }
+.adm-cartao__topo :is(a, button) { padding: 0; font: 600 .82rem/1.7 var(--sans); color: var(--texto); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.adm-leitura { min-height: 1.6em; margin: 2px 0 14px; font-size: .84rem; color: var(--texto-sub); }
+.adm-grafico { position: relative; height: 170px; margin-top: 26px; border-bottom: 1px solid var(--borda); }
+.adm-eixo { position: absolute; left: 0; right: 0; font: .7rem/1.3 var(--sans); font-variant-numeric: tabular-nums; color: var(--texto-sub); border-bottom: 1px solid var(--borda); pointer-events: none; }
+.adm-barras { position: absolute; inset: 0 0 0 34px; display: flex; }
+.adm-barras button { flex: 1 1 0; display: flex; align-items: flex-end; justify-content: center; min-width: 0; height: 100%; padding: 0 1px; background: none; border: 0; }
+.adm-barras i { display: block; width: 100%; max-width: 24px; background: var(--adm-cor); border-radius: 4px 4px 0 0; }
+.adm-barras[data-dias="90"] button { padding: 0 .5px; }
+.adm-barras[data-dias="90"] i { border-radius: 2px 2px 0 0; }
+.adm-barras button[data-marcado] { background: color-mix(in srgb, var(--adm-cor) 14%, transparent); }
+.adm-datas { display: flex; justify-content: space-between; margin: 6px 0 0 34px; font-size: .74rem; font-variant-numeric: tabular-nums; color: var(--texto-sub); }
+
+.adm-colunas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 12px; margin: 12px 0; }
+.adm-lista { margin: 0 -8px 12px; list-style: none; }
+.adm-lista li > * { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; width: 100%; padding: 6px 8px; font: 400 .9rem/1.45 var(--sans); text-align: left; color: var(--texto); background: none; border: 0; border-radius: var(--r-sm); }
+.adm-lista button:hover { background: var(--superficie2); }
+.adm-lista button[aria-pressed=true] { font-weight: 700; background: color-mix(in srgb, var(--adm-cor) 14%, transparent); }
+.adm-lista b { font-variant-numeric: lining-nums tabular-nums; }
+.adm-lista i { grid-column: 1 / -1; height: 6px; background: var(--adm-cor); border-radius: 0 4px 4px 0; }
+@media (max-width: 700px) {
+  .adm-janela { height: 100dvh; border: 0; border-radius: 0; }
+  .adm-janela > header, .adm-corpo { padding-inline: 14px; }
+  .adm-filtros label { flex-basis: 100%; }
+  .adm-periodo { flex: 1; }
+  .adm-periodo button { flex: 1; padding: 0 6px; }
+  .adm-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm-colunas { grid-template-columns: minmax(0, 1fr); }
+}

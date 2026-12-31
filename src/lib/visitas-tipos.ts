@@ -12,4 +12,4 @@ export type DiaDeVisitas = {
   paginas: Record<string, number>;
   origens: Record<string, number>;
 };
-export type ResumoDeVisitas = { hoje: string; pessoasNoMes: number; dias: DiaDeVisitas[]; titulos: Record<string, string> };
+export type ResumoDeVisitas = { hoje: string; pessoasNoMes: number; dias: DiaDeVisitas[]; /** Todas as páginas do site. */ paginas: { caminho: string; titulo: string }[] };
