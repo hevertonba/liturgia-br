@@ -1,0 +1,22 @@
+/* Apoie o Liturgia.br */
+.pg-apoie .ap-cartao { max-width: 720px; margin: 0 auto 40px; padding: 24px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--r-lg); }
+.pg-apoie .ap-valores { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; border: 0; }
+.pg-apoie .ap-valores legend { margin-bottom: 10px; font: 600 1.3rem var(--serif); }
+.pg-apoie .ap-valores label { position: relative; cursor: pointer; }
+.pg-apoie .ap-valores input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pg-apoie .ap-valores span { display: flex; align-items: center; min-height: 44px; padding: 0 18px; font-weight: 600; border: 1px solid var(--borda); border-radius: 30px; transition: background .2s, border-color .2s; }
+.pg-apoie .ap-valores input:checked + span { color: #fff; background: var(--liturgica); border-color: var(--liturgica); }
+.pg-apoie .ap-valores input:focus-visible + span { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.pg-apoie .ap-pix { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+.pg-apoie .ap-qr { display: block; width: 100%; height: auto; border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-apoie .ap-copia p { margin: 0 0 10px; font-size: .95rem; }
+.pg-apoie .ap-copia label { display: block; margin: 14px 0 6px; font-size: .85rem; font-weight: 600; }
+.pg-apoie .ap-copia textarea { display: block; width: 100%; margin-bottom: 12px; padding: 10px 12px; font: .8rem/1.5 ui-monospace, monospace; word-break: break-all; resize: none; field-sizing: content; color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: var(--r-sm); }
+.pg-apoie .ap-copia .ap-aviso { min-height: 1.5em; margin: 10px 0 0; font-size: .9rem; font-weight: 600; }
+.pg-apoie .ap-nota { margin: 16px 0 0; padding-top: 16px; font-size: .9rem; color: var(--texto-sub); border-top: 1px solid var(--borda); overflow-wrap: anywhere; }
+.pg-apoie .ap-chave { min-height: 32px; padding: 0 6px; font: inherit; font-weight: 600; color: var(--texto); text-decoration: underline; background: none; border: 0; cursor: pointer; }
+@media (max-width: 640px) {
+  .pg-apoie .ap-cartao { padding: 18px; }
+  .pg-apoie .ap-pix { grid-template-columns: 1fr; }
+  .pg-apoie .ap-qr { order: 1; max-width: 240px; margin: 0 auto; }
+}

@@ -76,6 +76,7 @@ export const ROTAS: Rota[] = [
   { blogger: "chat", caminho: "/comunidade", titulo: "Comunidade", migrada: true },
   // Páginas novas, sem equivalente no Blogger.
   { blogger: "", caminho: "/plano-de-leitura", titulo: "Plano de Leitura da Bíblia", migrada: true },
+  { blogger: "", caminho: "/apoie", titulo: "Apoie o Liturgia.br", migrada: true },
   { blogger: "", caminho: "/lembretes", titulo: "Lembretes de Oração", migrada: true },
   { blogger: "", caminho: "/novenas", titulo: "Novenas", migrada: true },
   { blogger: "", caminho: "/liturgia-das-horas/ordinario", titulo: "Ordinário da Liturgia das Horas", migrada: true },

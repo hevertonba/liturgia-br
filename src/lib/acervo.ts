@@ -62,6 +62,7 @@ export const ACERVO: GrupoAcervo[] = [
       ["Comunidade", "/comunidade"],
       ["Vela Virtual", "/vela-virtual"],
       ["Intenções da Missa", "/intencoes-da-missa"],
+      ["Apoie o site", "/apoie"],
     ],
   },
   {

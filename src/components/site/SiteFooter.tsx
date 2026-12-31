@@ -29,6 +29,9 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
+        <Link href="/apoie" className="footer-apoio">
+          <i className="fas fa-heart" aria-hidden="true" /> Apoie o Liturgia.br
+        </Link>
         <nav className="footer-nav" aria-label="Institucional">
           <Link href="/sobre-nos">Sobre Nós</Link>
           <Link href="/politica-de-privacidade">Política de Privacidade</Link>

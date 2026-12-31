@@ -90,7 +90,7 @@ const ACERVO=[
     ['Bíblia','/biblia'],['Plano de Leitura','/plano-de-leitura'],['Liturgia Diária','/liturgia'],['Liturgia das Horas','/liturgia-das-horas'],['Ordinário das Horas','/liturgia-das-horas/ordinario'],['Guia de Confissão','/confissao'],
     ['Lectio Divina','/lectio-divina'],['Orações','/oracoes'],['O Santo Rosário','/rosario'],['Novenas','/novenas'],['Coroa do Advento','/coroa-do-advento'],['Indulgências','/indulgencias'],['Via Sacra','/via-sacra'],['Lembretes de Oração','/lembretes']]},
   {titulo:'Música',links:[['Músicas para Missa','/musicas-para-missa'],['Música Sacra','/musica-sacra']]},
-  {titulo:'Comunidade',links:[['Comunidade','/comunidade'],['Vela Virtual','/vela-virtual'],['Intenções da Missa','/intencoes-da-missa']]},
+  {titulo:'Comunidade',links:[['Comunidade','/comunidade'],['Vela Virtual','/vela-virtual'],['Intenções da Missa','/intencoes-da-missa'],['Apoie o site','/apoie']]},
   {titulo:'Governo da Igreja',links:[
     ['Ministério Petrino','/ministerio-petrino'],['O Conclave','/conclave'],['O Episcopado','/episcopado'],
     ['A Igreja Local','/igreja-local'],['Papa Leão XIV','/papa-leao-xiv']]}

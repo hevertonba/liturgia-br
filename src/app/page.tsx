@@ -139,6 +139,7 @@ const homepageMarkup = `
           <div class="footer-column"><h4>Espiritualidade</h4><a href="/santo-do-dia">Santo do Dia</a><a href="/oracoes">Orações</a><a href="/novenas">Novenas</a><a href="/indulgencias">Indulgências</a><a href="/vela-virtual">Vela Virtual</a><a href="/comunidade">Comunidade</a></div>
           <div class="footer-column"><h4>Música</h4><a href="/musicas-para-missa">Músicas para Missa</a><a href="/musica-sacra">Música Sacra</a><a href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">Fonte oficial CNBB</a></div>
     </div>
+    <a class="footer-apoio" href="/apoie"><i class="fas fa-heart" aria-hidden="true"></i> Apoie o Liturgia.br</a>
     <nav class="footer-nav"><a href="/sobre-nos">Sobre Nós</a><a href="/politica-de-privacidade">Política de Privacidade</a><a href="/termos-e-condicoes-gerais-de-uso">Termos de Uso</a></nav>
     <div class="social-row"><a aria-label="Instagram" class="icon-btn" href="https://www.instagram.com/liturgia.br/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a><a aria-label="TikTok" class="icon-btn" href="https://www.tiktok.com/@liturgia.br" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a></div>
     <div class="footer-source">© 2026 Liturgia.br — Conteúdo para oração, formação e serviço à Igreja.</div>
