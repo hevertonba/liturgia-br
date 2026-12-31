@@ -163,12 +163,25 @@ const homepageMarkup = `
   </div>
 </div>
 
-<div class="yt-wrap" aria-hidden="true"><div id="youtube-audio-engine"></div></div>
+<section class="video-card" id="videoCard" aria-label="Vídeo da música sacra" inert>
+  <div class="video-topo">
+    <span class="video-titulo" id="videoTitle">Música sacra</span>
+    <button class="btn-ctrl" id="videoMinimizar" aria-label="Minimizar o vídeo" title="Minimizar (a música continua)" onclick="mostrarVideo(false)"><i class="fas fa-chevron-down"></i></button>
+  </div>
+  <div class="video-tela"><div id="youtube-audio-engine"></div></div>
+  <div class="video-acoes">
+    <button class="btn-ctrl" aria-label="Anterior" onclick="previousVideo()"><i class="fas fa-backward-step"></i></button>
+    <button class="btn-ctrl main-play" aria-label="Tocar ou pausar música sacra" onclick="togglePlayPause()"><i class="fas fa-play js-play-icon"></i></button>
+    <button class="btn-ctrl" aria-label="Próxima" onclick="nextVideo()"><i class="fas fa-forward-step"></i></button>
+    <a class="video-youtube" id="videoYoutube" href="https://www.youtube.com/" target="_blank" rel="noopener" onclick="abrirNoYoutube(this)"><i class="fab fa-youtube"></i> Abrir no YouTube</a>
+  </div>
+</section>
 
 <div class="now-strip" id="nowStrip" role="group" aria-label="Música sacra">
   <button class="btn-ctrl" aria-label="Anterior" onclick="previousVideo()"><i class="fas fa-backward-step"></i></button>
   <span id="nowTitle">Música sacra</span>
   <button class="btn-ctrl" aria-label="Próxima" onclick="nextVideo()"><i class="fas fa-forward-step"></i></button>
+  <button class="btn-ctrl js-mostrar-video" aria-label="Mostrar o vídeo" title="Mostrar o vídeo" onclick="mostrarVideo(true)"><i class="fas fa-up-right-and-down-left-from-center"></i></button>
 </div>
 <nav class="bottom-bar" aria-label="Atalhos">
   <button class="bb-btn" onclick="toggleWidget('widgetLiturgia')" aria-label="Liturgia diária"><i class="fas fa-book-open"></i><span>Liturgia</span></button>
@@ -184,6 +197,7 @@ const homepageMarkup = `
     <div class="player-info"><span class="player-status">Música sacra</span><span class="player-title" id="playerTitle">Canto Gregoriano</span></div>
     <button class="btn-ctrl" aria-label="Anterior" onclick="previousVideo()"><i class="fas fa-backward-step"></i></button>
     <button class="btn-ctrl" aria-label="Próxima" onclick="nextVideo()"><i class="fas fa-forward-step"></i></button>
+    <button class="btn-ctrl js-mostrar-video" aria-label="Mostrar o vídeo" title="Mostrar o vídeo" onclick="mostrarVideo(true)"><i class="fas fa-up-right-and-down-left-from-center"></i></button>
   </div>
 </div>
 

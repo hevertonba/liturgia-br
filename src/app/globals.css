@@ -139,7 +139,7 @@ a.hour-card{display:block;color:inherit;text-decoration:none}a.hour-card:hover,a
 .player .btn-ctrl:hover{color:var(--liturgica)}
 .player .main-play{background:var(--liturgica);color:#fff}.player .main-play:hover{color:#fff;filter:brightness(1.15)}
 .player-more{display:flex;align-items:center;max-width:0;overflow:hidden;opacity:0;transition:max-width .4s ease,opacity .3s ease}
-.player:hover .player-more,.player:focus-within .player-more,.player.playing .player-more{max-width:min(250px,calc(100vw - 220px));opacity:1}
+.player:hover .player-more,.player:focus-within .player-more,.player.playing .player-more{max-width:min(290px,calc(100vw - 180px));opacity:1}
 .player-info{min-width:0;margin:0 6px 0 10px;max-width:140px}
 .player-status{display:block;font-size:.58rem;text-transform:uppercase;font-weight:700;color:var(--liturgica);letter-spacing:1px;line-height:1.2}
 .player-title{display:block;font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -251,7 +251,21 @@ body{overflow-x:clip}
 .hero-readings.is-stale .reading-row p{opacity:.6}
 .foot-actions{display:flex;align-items:center;gap:8px}
 #clockGrid{position:relative}
-.yt-wrap{position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+/* Vídeo da música sacra: minimizado, fica fora da tela (e não oculto) para a música não parar */
+.video-card{position:fixed;left:-9999px;bottom:26px;width:min(340px,calc(100vw - 24px),max(200px,calc((100vh - 220px)*1.78)));background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-lg);box-shadow:0 16px 40px var(--sombra-hover);z-index:9997;overflow:hidden;opacity:0;transform:translate(-50%,12px);transition:opacity .25s ease,transform .25s ease}
+.video-aberto .video-card{left:50%;opacity:1;transform:translate(-50%,0)}
+.video-aberto .player,.video-aberto .now-strip{display:none!important}
+.video-topo,.video-acoes{display:flex;align-items:center;gap:4px;padding:4px 6px}
+.video-topo{padding-left:14px}
+.video-titulo{flex:1;min-width:0;font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video-tela{aspect-ratio:16/9;background:#000}
+.video-tela iframe{display:block;width:100%;height:100%;border:0}
+.video-card .btn-ctrl{width:40px;height:40px;border:0;background:transparent;border-radius:50%;color:var(--texto-sub);flex-shrink:0;transition:var(--t)}
+.video-card .btn-ctrl:hover{color:var(--liturgica)}
+.video-card .main-play,.video-card .main-play:hover{background:var(--liturgica);color:#fff}
+.video-youtube{display:inline-flex;align-items:center;gap:7px;min-height:40px;margin-left:auto;padding:0 12px;border-radius:20px;font-size:.82rem;font-weight:600;color:var(--texto);text-decoration:none;white-space:nowrap}
+.video-youtube i{color:#f00;font-size:1.1rem}
+.video-youtube:hover{background:var(--superficie2)}
 .bottom-bar,.now-strip{display:none}
 .social-row{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
@@ -286,6 +300,7 @@ body{overflow-x:clip}
   body.audio-on .now-strip{display:flex;align-items:center;gap:6px;position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9997;background:var(--superficie);border:1px solid var(--borda);border-radius:26px;padding:3px;box-shadow:0 4px 14px var(--sombra-hover)}
   .now-strip .btn-ctrl{width:36px;height:36px;border:0;background:transparent;border-radius:50%;color:var(--texto-sub);flex-shrink:0}
   .now-strip span{flex:1;min-width:0;font-size:.76rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .video-card{bottom:calc(88px + env(safe-area-inset-bottom))}
   .widget-base{left:12px!important;right:12px!important;width:auto;bottom:calc(78px + env(safe-area-inset-bottom))}
   .prayer-mode{padding-bottom:0}
   .prayer-mode .bottom-bar,.prayer-mode .now-strip{display:none!important}

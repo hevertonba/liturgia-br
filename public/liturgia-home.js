@@ -13,7 +13,7 @@ function onYouTubeIframeAPIReady(){
   configDoPlayer.then(cfg=>{
     playerConfig=cfg||PLAYER_PADRAO;
     const rotulo=playerConfig.rotulo||PLAYER_PADRAO.rotulo;
-    if($('playerTitle'))$('playerTitle').textContent=rotulo;
+    tituloDoPlayer(rotulo);
     let videoId,playerVars={autoplay:0,loop:1,rel:0,playsinline:1};
     if(playerConfig.modo==='faixas'&&playerConfig.faixas&&playerConfig.faixas.length){
       const faixas=playerConfig.aleatorio?embaralhar(playerConfig.faixas):playerConfig.faixas;
@@ -21,14 +21,39 @@ function onYouTubeIframeAPIReady(){
       videoId=faixas[0].video;
       playerVars.playlist=faixas.map(f=>f.video).join(',');
     }else{
-      videoId=(playerConfig.faixas&&playerConfig.faixas[0]&&playerConfig.faixas[0].video)||PLAYER_PADRAO.faixas[0].video;
+      /* Os Mix do YouTube (RD + vídeo) nascem de um vídeo e começam por ele; as playlists, pela primeira faixa. */
+      videoId=(/^RD([\w-]{11})$/.exec(playerConfig.playlist||'')||[])[1];
       playerVars.listType='playlist';playerVars.list=playerConfig.playlist||PLAYER_PADRAO.playlist;
     }
-    ytPlayer=new YT.Player('youtube-audio-engine',{height:'1',width:'1',videoId,playerVars,
+    ytPlayer=new YT.Player('youtube-audio-engine',{height:'100%',width:'100%',videoId,playerVars,
       events:{onReady:()=>{if(playerConfig.aleatorio&&playerConfig.modo!=='faixas'&&ytPlayer.setShuffle)ytPlayer.setShuffle(true)},onStateChange:onPlayerStateChange}});
   });
 }
-function togglePlayPause(){if(!ytPlayer||!ytPlayer.getPlayerState)return;ytPlayer.getPlayerState()===YT.PlayerState.PLAYING?ytPlayer.pauseVideo():ytPlayer.playVideo()}
+function tituloDoPlayer(t){['playerTitle','nowTitle','videoTitle'].forEach(id=>{if($(id))$(id).textContent=t})}
+/* O vídeo fica sempre no mesmo lugar da página: minimizar só o tira da tela, e a música continua.
+   A escolha de minimizar vale para as próximas visitas. */
+function mostrarVideo(abrir,lembrar=true){
+  const foco=$('videoCard').contains(document.activeElement)||document.activeElement?.closest('.js-mostrar-video');
+  $('videoCard').inert=!abrir;
+  document.body.classList.toggle('video-aberto',abrir);
+  if(lembrar)try{localStorage.setItem('liturgia:video',abrir?'1':'0')}catch(e){}
+  if(foco)(abrir?$('videoMinimizar'):[...document.querySelectorAll('.js-mostrar-video')].find(b=>b.offsetParent)||$('main-play-btn')).focus();
+}
+function abrirNoYoutube(a){
+  if(!ytPlayer||!ytPlayer.getVideoData)return;
+  const id=(ytPlayer.getVideoData()||{}).video_id,s=Math.floor(ytPlayer.getCurrentTime()||0);
+  if(!id)return;
+  const lista=playerConfig.modo!=='faixas'&&playerConfig.playlist;
+  a.href='https://www.youtube.com/watch?v='+id+(lista?'&list='+lista:'')+(s>5?'&t='+s+'s':'');
+  ytPlayer.pauseVideo();
+}
+function togglePlayPause(){
+  if(!ytPlayer||!ytPlayer.getPlayerState)return;
+  if(ytPlayer.getPlayerState()===YT.PlayerState.PLAYING){ytPlayer.pauseVideo();return}
+  let minimizado=false;try{minimizado=localStorage.getItem('liturgia:video')==='0'}catch(e){}
+  if(!minimizado)mostrarVideo(true,false);
+  ytPlayer.playVideo();
+}
 function nextVideo(){ytPlayer&&ytPlayer.nextVideo&&ytPlayer.nextVideo()}
 function previousVideo(){ytPlayer&&ytPlayer.previousVideo&&ytPlayer.previousVideo()}
 function onPlayerStateChange(e){
@@ -36,7 +61,7 @@ function onPlayerStateChange(e){
   document.querySelectorAll('.js-play-icon').forEach(i=>{i.className=(playing?'fas fa-pause':'fas fa-play')+' js-play-icon'});
   $('liturgia-player').classList.toggle('playing',playing);
   document.body.classList.toggle('audio-on',playing||e.data===YT.PlayerState.PAUSED);
-  if(playing){const v=ytPlayer.getVideoData();const t=v&&(titulosDasFaixas[v.video_id]||v.title);if(t){$('playerTitle').textContent=t;$('nowTitle').textContent=t}}
+  if(playing){const v=ytPlayer.getVideoData();const t=v&&(titulosDasFaixas[v.video_id]||v.title);if(t)tituloDoPlayer(t)}
 }
 (function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
 
@@ -130,6 +155,7 @@ function toggleWidget(id,force){
 
 /* ===== MODO ORAÇÃO & PWA ===== */
 function togglePrayerMode(){
+  mostrarVideo(false,false);
   const on=document.body.classList.toggle('prayer-mode'),b=$('prayerModeBtn');
   b.setAttribute('aria-pressed',String(on));
   b.setAttribute('aria-label',on?'Sair do modo oração':'Entrar no modo oração');
